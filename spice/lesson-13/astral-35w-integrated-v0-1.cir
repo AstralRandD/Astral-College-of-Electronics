@@ -1,0 +1,46 @@
+Astral College Ex 13 - 35W integrated amplifier CONCEPT v0.1
+* Experimental simulation - NOT a validated hardware design.
+* Input: 1Vpeak sine, 1kHz. +/-30V supply, resistive 8ohm load.
+* LTP PNP input -> NPN VAS -> GENERIC complementary drivers and outputs.
+* IMPORTANT: BUP/BDOWN are IDEAL voltage-controlled drive/bias sources;
+* they deliberately stand in for an unfinished real bias generator.
+* No thermal tracking, protection, or manufacturer device models are included.
+VPLUS VP 0 30
+VMINUS VN 0 -30
+VIN IN 0 SINE(0 1 1k)
+* STAGE A: PNP differential pair, with resistive tail and collector loads.
+RTAIL VP TAIL 15k
+QIN C1 IN TAIL PMINI
+QFB C2 FB TAIL PMINI
+RC1 C1 VN 3.3k
+RC2 C2 VN 3.3k
+* STAGE B: NPN voltage amplifier, 270ohm emitter and 3k collector resistor.
+QVAS VAS C1 EVAS NMINI
+RVE EVAS VN 270
+RCVAS VP VAS 3k
+CCOMP VAS C1 150p
+* STAGE C: two driver BJTs and two power BJTs, with 0.22ohm emitters.
+* The bias/driver-base voltage generators below remain ideal.
+BUP BU 0 V=V(VAS)+1.30
+BDOWN BD 0 V=V(VAS)-1.30
+QDU VP BU BOUTU NDRIVER
+QDD VN BD BOUTD PDRIVER
+QOUTU VP BOUTU EOU NPOWER
+QOUTD VN BOUTD EOD PPOWER
+REU EOU OUT 0.22
+RED EOD OUT 0.22
+RLOAD OUT 0 8
+* STAGE D: overall negative feedback; nominal gain 1 + 24k/1k = 25.
+RF OUT FB 24k
+RG FB 0 1k
+.model NMINI NPN(IS=1e-13 BF=100 VAF=100 IKF=0.1 CJE=15p CJC=8p)
+.model PMINI PNP(IS=1e-13 BF=100 VAF=100 IKF=0.1 CJE=15p CJC=8p)
+.model NDRIVER NPN(IS=1e-13 BF=100 VAF=100 IKF=0.6 CJE=30p CJC=18p)
+.model PDRIVER PNP(IS=1e-13 BF=100 VAF=100 IKF=0.6 CJE=30p CJC=18p)
+.model NPOWER NPN(IS=1e-13 BF=60 VAF=100 IKF=5 CJE=100p CJC=50p)
+.model PPOWER PNP(IS=1e-13 BF=60 VAF=100 IKF=5 CJE=100p CJC=50p)
+.tran 0 20m 10m 3u
+.meas TRAN OUT_MAX MAX V(OUT) FROM=12m TO=20m
+.meas TRAN OUT_MIN MIN V(OUT) FROM=12m TO=20m
+.meas TRAN LOAD_P AVG V(OUT)*I(RLOAD) FROM=12m TO=20m
+.end
