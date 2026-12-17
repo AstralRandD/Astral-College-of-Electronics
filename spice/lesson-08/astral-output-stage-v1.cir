@@ -1,0 +1,22 @@
+Astral College Experiment 08 - generic complementary emitter follower - V1 teaching starter
+* A minimal runnable LTspice netlist, not a validated construction design.
+* The NDEMO/PDEMO models are illustrative ONLY: not real part numbers.
+* Idealised +/-0.65 V base drivers will be replaced by a real driver circuit in Ex 09.
+* Symmetrical 30 V rails. 8 ohm resistive test load. No loudspeaker model.
+VPLUS VP 0 30
+VMINUS VN 0 -30
+VSIGNAL SIG 0 SINE(0 24.7 1k)
+BUP BU 0 V=V(SIG)+0.65
+BDOWN BD 0 V=V(SIG)-0.65
+QTOP VP BU EUP NDEMO
+QBOT VN BD ELOW PDEMO
+RETOP EUP OUT 0.22
+REBOTTOM OUT ELOW 0.22
+RLOAD OUT 0 8
+.model NDEMO NPN(IS=1e-13 BF=60 VAF=100 IKF=5 CJE=100p CJC=50p)
+.model PDEMO PNP(IS=1e-13 BF=60 VAF=100 IKF=5 CJE=100p CJC=50p)
+.tran 0 10m 2m 5u
+.meas TRAN OutputPeak MAX V(OUT) FROM=4m TO=10m
+.meas TRAN LoadCurrentPeak MAX I(RLOAD) FROM=4m TO=10m
+.meas TRAN LoadPower AVG V(OUT)*I(RLOAD) FROM=4m TO=10m
+.end
