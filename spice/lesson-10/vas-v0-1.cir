@@ -1,0 +1,13 @@
+Astral College Ex 10 - simple NPN VAS - unvalidated teaching model
+* The input DC offset is deliberate; the amplifier input is NOT this base voltage.
+VPLUS VP 0 30
+VMINUS VN 0 -30
+VBASE BASE 0 SINE(-26.7 0.2 1k)
+QVAS VAS BASE EVAS NMINI
+RVE EVAS VN 270
+RC VP VAS 3k
+.model NMINI NPN(IS=1e-13 BF=100 VAF=100 IKF=0.1 CJE=15p CJC=8p)
+.tran 0 10m 2m 5u
+.meas TRAN VAS_MAX MAX V(VAS) FROM=4m TO=10m
+.meas TRAN VAS_MIN MIN V(VAS) FROM=4m TO=10m
+.end
