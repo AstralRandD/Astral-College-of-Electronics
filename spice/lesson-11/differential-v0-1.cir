@@ -1,0 +1,16 @@
+Astral College Ex 11 - PNP differential input stage - teaching draft
+* PNP pair: C B E. Emitter current comes from +30 V via 15k.
+VPLUS VP 0 30
+VMINUS VN 0 -30
+VIN IN 0 SINE(0 0.01 1k)
+VREF FB 0 0
+RTAIL VP TAIL 15k
+Q1 C1 IN TAIL PMINI
+Q2 C2 FB TAIL PMINI
+RC1 C1 VN 3.3k
+RC2 C2 VN 3.3k
+.model PMINI PNP(IS=1e-13 BF=100 VAF=100 IKF=0.1 CJE=15p CJC=8p)
+.tran 0 10m 2m 5u
+.meas TRAN C1_MAX MAX V(C1) FROM=4m TO=10m
+.meas TRAN C1_MIN MIN V(C1) FROM=4m TO=10m
+.end
