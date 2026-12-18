@@ -1,0 +1,12 @@
+* Astral College DL-06: Diode clipping
+* Generic teaching example; LTspice run pending.
+V1 in 0 SINE(0 5 50)
+R1 in out 1k
+Vp pos 0 1
+Vn neg 0 -1
+D1 out pos Ddemo
+D2 neg out Ddemo
+.model Ddemo D(Is=1n N=2 Rs=1)
+.tran 0 80m 0 20u
+* Plot V(in) and V(out). Set Vp and Vn to 0 for an unbiased limiter.
+.end
