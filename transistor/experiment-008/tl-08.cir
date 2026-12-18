@@ -1,0 +1,14 @@
+* Astral College TL-08: Temperature and bias stability
+* Generic teaching model; LTspice execution pending.
+VCC vcc 0 12
+R1 vcc b 47k
+R2 b 0 10k
+RC vcc c 4.7k
+RE e 0 1k
+Q1 c b e Qdemo
+.model Qdemo NPN(IS=1e-14 BF=100 VAF=80 IKF=0.1)
+.step temp list -20 25 85
+.op
+* Compare V(b), V(c), V(e), I(RC) across temperatures.
+* SPICE varies more parameters than the browser's isolated VBE model.
+.end
