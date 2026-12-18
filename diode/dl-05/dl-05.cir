@@ -1,0 +1,15 @@
+* Astral College DL-05: The reservoir capacitor
+* Generic teaching example; LTspice run pending.
+V1 a b SINE(0 6 50)
+Rref b 0 100Meg
+D1 a p Ddemo
+D2 b p Ddemo
+D3 n a Ddemo
+D4 n b Ddemo
+Rs p out 22
+C1 out n 470u
+Rload out n 1k
+.model Ddemo D(Is=1n N=2 Rs=1)
+.tran 0 2 1.94 20u
+* Plot V(p,n) and V(out,n). Measure peak-to-peak ripple.
+.end
