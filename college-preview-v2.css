@@ -1,0 +1,110 @@
+/* Astral College — experimental prospectus design, V2.
+   Scoped to .astral-v2: no changes to other College pages. */
+.astral-v2{
+  --ink:#142b42;--muted:#4e5c67;--wine:#783041;--gold:#a2844c;--line:#d6c9ae;
+  --paper:#f7f3e9;--white:#fffdf7;--navy:#152d45;
+  --serif:Baskerville,"Libre Baskerville",Georgia,"Times New Roman",serif;
+  --body:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 var(--body);
+}
+.astral-v2 *{box-sizing:border-box}
+.astral-v2 a{color:var(--wine);text-underline-offset:.2em;text-decoration-thickness:1px}
+.astral-v2 a:hover{text-decoration-thickness:2px}
+.astral-v2 a:focus-visible{outline:3px solid #986d21;outline-offset:4px}
+.astral-v2 img{max-width:100%;height:auto}
+.astral-v2 h1,.astral-v2 h2,.astral-v2 h3{font-family:var(--serif);line-height:1.16;font-weight:normal;color:var(--ink)}
+.astral-v2 h2{font-size:clamp(1.7rem,3.1vw,2.45rem);margin:.25rem 0 .8rem;letter-spacing:-.025em}
+.astral-v2 h3{font-size:1.4rem;margin:.4rem 0 .55rem}
+.astral-v2 p{margin:.65rem 0}
+.astral-v2 .badge,.astral-v2 .eyebrow{font:700 .69rem/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#765b2e}
+.astral-v2 .shell{width:min(1180px,calc(100% - 64px));margin-inline:auto}
+.astral-v2 .preview-bar{background:var(--navy);color:#fff8e8;font:.77rem/1.5 var(--sans);border-bottom:2px solid var(--gold)}
+.astral-v2 .preview-bar .shell{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.5rem 0}
+.astral-v2 .switcher{display:flex;gap:.25rem;align-items:center;flex-wrap:wrap}
+.astral-v2 .switcher a,.astral-v2 .switcher span{border:1px solid #aab4c0;color:#fff8e8;padding:.28rem .62rem;border-radius:2px;text-decoration:none;white-space:nowrap}
+.astral-v2 .switcher [aria-current]{background:#f4ead4;color:var(--ink);border-color:#f4ead4;font-weight:700}
+.astral-v2 .skip{position:absolute;left:-999px;background:#fff;padding:10px;z-index:20}
+.astral-v2 .skip:focus{left:10px;top:10px}
+.astral-v2 .masthead{background:var(--paper);padding:1.4rem 0 .5rem;text-align:center}
+.astral-v2 .masthead h1{margin:0;line-height:0}
+.astral-v2 .masthead img{width:100%;max-width:1100px;display:block;margin:auto}
+.astral-v2 .masthead .strap{display:flex;align-items:center;justify-content:center;gap:1rem;letter-spacing:.18em;font:600 .76rem/1.5 var(--sans);text-transform:uppercase;margin:1rem 0 .6rem}
+.astral-v2 .strap:before,.astral-v2 .strap:after{content:"";height:1px;background:var(--gold);flex:1;max-width:190px}
+.astral-v2 .quick-nav{display:flex;justify-content:center;gap:.5rem 1.55rem;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:3px double var(--gold);padding:.8rem 0;margin-bottom:2rem;font:600 .81rem/1.5 var(--sans)}
+.astral-v2 .quick-nav a{color:var(--ink);text-decoration:none}
+.astral-v2 .quick-nav a:hover{text-decoration:underline;color:var(--wine)}
+.astral-v2 section[id]{scroll-margin-top:1.2rem}
+.astral-v2 .opening{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;border-bottom:1px solid var(--line);padding:0 0 2.2rem}
+.astral-v2 #founding-principle{padding:.6rem 0}
+.astral-v2 #founding-principle h2{font-size:clamp(2.05rem,4.5vw,3.45rem);line-height:1.06;margin:.55rem 0 1rem}
+.astral-v2 blockquote{margin:1rem 0;font-size:clamp(1.17rem,2.4vw,1.55rem);line-height:1.5;font-style:italic}
+.astral-v2 #founding-principle blockquote{border-left:3px solid var(--gold);padding-left:1.1rem}
+.astral-v2 #founding-principle p:nth-of-type(1){font-size:.87rem;color:var(--muted)}
+.astral-v2 #founding-principle p:nth-of-type(2){font-size:1rem}
+.astral-v2 #founding-principle p:last-child{font:600 .84rem/1.6 var(--sans)}
+.astral-v2 #welcome{background:var(--white);border-top:3px double var(--gold);border-bottom:1px solid var(--line);padding:1.5rem}
+.astral-v2 .welcome-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem}
+.astral-v2 .welcome-intro{grid-row:1}
+.astral-v2 .welcome-intro h2{font-size:clamp(1.6rem,2.6vw,2rem)}
+.astral-v2 .motto{font:600 .75rem/1.6 var(--sans);letter-spacing:.025em;color:var(--wine)}
+.astral-v2 .principal-card{margin:0;padding-top:1.05rem;border-top:1px solid var(--line);display:grid;grid-template-columns:104px minmax(0,1fr);gap:1rem;align-items:start}
+.astral-v2 .principal-portrait{display:block;line-height:0}
+.astral-v2 .principal-portrait img{width:104px;height:104px;object-fit:cover;border:3px double var(--gold);padding:3px;background:var(--navy)}
+.astral-v2 .principal-card figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;font-size:.86rem;line-height:1.45}
+.astral-v2 .principal-title,.astral-v2 .principal-gmail{font-size:.73rem;color:var(--muted)}
+.astral-v2 .principal-biography,.astral-v2 .principal-contact{font:600 .77rem/1.55 var(--sans);margin-top:.35rem}
+.astral-v2 .section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.astral-v2 #departments{padding:2.1rem 0 2.5rem}
+.astral-v2 #departments h2{font-size:clamp(1.65rem,3vw,2.4rem);text-transform:none}
+.astral-v2 #departments nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-top:3px solid var(--navy)}
+.astral-v2 #departments nav a{padding:1.5rem;display:flex;flex-direction:column;align-items:flex-start;min-width:0;background:var(--white);color:var(--ink);text-decoration:none;transition:background .15s ease,box-shadow .15s ease}
+.astral-v2 #departments nav a:hover{background:#f0e7d3;box-shadow:inset 0 -3px var(--gold)}
+.astral-v2 #departments nav a h3{font-size:clamp(1.25rem,2.15vw,1.65rem);margin:.65rem 0 .45rem}
+.astral-v2 #departments nav a p{font-size:.95rem;line-height:1.6;flex:1;margin:0 0 1rem}
+.astral-v2 #departments nav a strong{font:700 .78rem/1.4 var(--sans);color:var(--wine)}
+.astral-v2 .editorial-quote{border-block:1px solid var(--gold);padding:1.15rem 2rem 1.4rem;text-align:center}
+.astral-v2 .editorial-quote h2{font-size:1.35rem;margin:.3rem 0}
+.astral-v2 .editorial-quote blockquote{margin:.6rem auto;max-width:760px}
+.astral-v2 .editorial-quote p{font-size:.84rem;margin:.25rem 0;color:var(--muted)}
+.astral-v2 .news-band{background:#eee6d5;padding:2.2rem 0 2.5rem;border-block:1px solid var(--line);margin:2.2rem 0}
+.astral-v2 #noticeboard>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.astral-v2 #noticeboard article{background:var(--white);border-top:3px solid var(--gold);padding:1.3rem;min-width:0}
+.astral-v2 #noticeboard article:first-child{grid-column:span 2;background:var(--navy);color:#fdf6e8;border-color:var(--gold)}
+.astral-v2 #noticeboard article:first-child h3{font-size:2.05rem;color:inherit}
+.astral-v2 #noticeboard article:first-child .badge{color:#e6ce98}
+.astral-v2 #noticeboard article:first-child a{color:#f6dfa7}
+.astral-v2 #noticeboard article p{font-size:.95rem;line-height:1.6}
+.astral-v2 #noticeboard article a{font:600 .8rem/1.6 var(--sans)}
+.astral-v2 .philosophy{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);padding-bottom:2.1rem;border-bottom:1px solid var(--line)}
+.astral-v2 .philosophy section{min-width:0}
+.astral-v2 .philosophy h2{font-size:clamp(1.5rem,2.5vw,2rem)}
+.astral-v2 .philosophy p{font-size:.98rem}
+.astral-v2 .philosophy a,.astral-v2 #technical-library a,.astral-v2 #write-to-principal a{font:600 .84rem/1.6 var(--sans)}
+.astral-v2 #human-teacher p:last-child a{display:inline-block;margin:0 .8rem .55rem 0}
+.astral-v2 #mission p:last-child a,.astral-v2 #human-teacher p:last-child a:first-child,.astral-v2 #write-to-principal p:nth-of-type(2) a:first-child{display:inline-block;background:var(--navy);color:#fffaf0;padding:.65rem .95rem;text-decoration:none;border-radius:2px}
+.astral-v2 #mission p:nth-last-of-type(2){color:var(--wine);font-style:italic}
+.astral-v2 #help-build{padding:2.2rem 0}
+.astral-v2 #help-build>p{max-width:860px}
+.astral-v2 .participation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin:1.2rem 0}
+.astral-v2 .participation-grid article{display:flex;flex-direction:column;border-top:2px solid var(--gold);padding:1.05rem 0}
+.astral-v2 .participation-grid article.preserve{border-color:var(--wine)}
+.astral-v2 .participation-grid article p{flex:1;font-size:.95rem}
+.astral-v2 .participation-grid article a{font:700 .83rem/1.6 var(--sans);align-self:flex-start}
+.astral-v2 .small{font-size:.85rem;color:var(--muted)}
+.astral-v2 .closing{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding:1.7rem 0;border-block:1px solid var(--line)}
+.astral-v2 .closing section{background:var(--white);padding:1.3rem;border-top:2px solid var(--gold);min-width:0}
+.astral-v2 .closing h2{font-size:1.65rem}
+.astral-v2 .closing p{font-size:.95rem}
+.astral-v2 #write-to-principal a{display:inline-block;margin:0 .5rem .5rem 0}
+.astral-v2 #write-to-principal small{overflow-wrap:anywhere}
+.astral-v2 #principal{padding:1.6rem 0 2.4rem;text-align:center}
+.astral-v2 #principal h2{font:700 .72rem/1.5 var(--sans);letter-spacing:.13em;color:#765b2e}
+.astral-v2 #principal p{max-width:720px;margin:.6rem auto;font-size:1.25rem;font-style:italic}
+.astral-v2 #principal small{color:var(--muted)}
+.astral-v2 footer{background:var(--navy);color:#f4e9d4;padding:1.8rem 0;border-top:4px double var(--gold);font:.8rem/1.7 var(--sans)}
+.astral-v2 footer .shell{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.astral-v2 footer a{color:#f4e9d4}
+@media(max-width:850px){.astral-v2 .opening{grid-template-columns:1fr 1fr;gap:1.5rem}.astral-v2 #departments nav,.astral-v2 #noticeboard>div,.astral-v2 .participation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.astral-v2 #noticeboard article:first-child{grid-column:span 2}.astral-v2 .shell{width:calc(100% - 40px)}.astral-v2 #welcome{padding:1.15rem}.astral-v2 .principal-card{grid-template-columns:82px 1fr}.astral-v2 .principal-portrait img{width:82px;height:82px}}
+@media(max-width:620px){.astral-v2{font-size:16px}.astral-v2 .shell{width:calc(100% - 28px)}.astral-v2 .preview-bar .shell{align-items:flex-start;flex-direction:column;gap:.35rem}.astral-v2 .masthead{padding:.85rem 0 .3rem}.astral-v2 .masthead .strap{font-size:.63rem;letter-spacing:.08em;gap:.4rem}.astral-v2 .quick-nav{gap:.5rem 1rem;margin-bottom:1.1rem}.astral-v2 .opening,.astral-v2 .philosophy,.astral-v2 .closing,.astral-v2 #departments nav,.astral-v2 #noticeboard>div,.astral-v2 .participation-grid{grid-template-columns:1fr}.astral-v2 #noticeboard article:first-child{grid-column:auto}.astral-v2 #departments nav a{padding:1.15rem}.astral-v2 .editorial-quote{padding:1rem .5rem}.astral-v2 .news-band{margin:1.5rem 0;padding:1.5rem 0}.astral-v2 .participation-grid{gap:.3rem}.astral-v2 #principal p{font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){.astral-v2 *{transition:none!important;scroll-behavior:auto!important}}
+@media print{.astral-v2 .preview-bar,.astral-v2 .quick-nav,.astral-v2 .skip{display:none}.astral-v2 .shell{width:100%}.astral-v2 section,.astral-v2 article{break-inside:avoid}.astral-v2 .news-band,.astral-v2 footer{background:white;color:black}.astral-v2 #noticeboard article:first-child{background:white;color:black}.astral-v2 #noticeboard article:first-child a,.astral-v2 #noticeboard article:first-child .badge,.astral-v2 footer a{color:black}}
