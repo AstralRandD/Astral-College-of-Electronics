@@ -1,0 +1,13 @@
+* Astral College DL-04: The full-wave bridge
+* Generic teaching example; LTspice run pending.
+V1 a b SINE(0 6 50)
+Rref b 0 100Meg
+D1 a p Ddemo
+D2 b p Ddemo
+D3 n a Ddemo
+D4 n b Ddemo
+Rload p n 1k
+.model Ddemo D(Is=1n N=2 Rs=1)
+.tran 0 80m 0 20u
+* Plot V(a,b) and V(p,n), differential voltages.
+.end
