@@ -1,0 +1,14 @@
+* Astral College TL-02: LED switch
+* Illustrative device models, not manufacturer-verified
+VCC vcc 0 5
+VIN in 0 PULSE(0 5 1m 1u 1u 4m 10m)
+RB in b 4.7k
+RLED vcc a 330
+DLED a c LEDdemo
+Q1 c b 0 Qdemo
+.model Qdemo NPN(IS=1e-14 BF=100 VAF=80 IKF=0.1 RB=10 RC=1 RE=0.2 TF=0.4n TR=100n)
+.model LEDdemo D(IS=1e-20 N=2 RS=10)
+.tran 0 20m 0 5u
+* Plot V(in), V(c), I(RLED), I(RB).
+* LED model is an approximation, not a precise optical or electrical model.
+.end
