@@ -1,0 +1,47 @@
+/* Prospectus teaching extension: deliberately scoped to new pages. */
+.astral-v2 .lesson-head{border-bottom:3px double var(--gold);padding:1.5rem 0;background:var(--white)}
+.astral-v2 .college-name{font:700 .78rem/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.astral-v2 .lesson-head h1{font-size:clamp(2rem,5vw,3.55rem);margin:.6rem 0 .3rem}
+.astral-v2 .lesson-head p{max-width:70ch;color:var(--muted)}
+.astral-v2 .crumbs{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;font:600 .82rem/1.6 var(--sans);margin:.9rem 0;border-bottom:1px solid var(--line);padding-bottom:.75rem}
+.astral-v2 .reading{max-width:850px;margin:auto}
+.astral-v2 .lesson-section{padding:1.6rem 0;border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+.astral-v2 .lesson-section h2{font-size:clamp(1.55rem,3vw,2.1rem)}
+.astral-v2 .reading h3{margin-top:1.2rem}
+.astral-v2 .lead{font-size:1.2rem;line-height:1.6}
+.astral-v2 .status{display:inline-block;background:#fff0dc;color:#803c0c;border:1px solid #ad783d;padding:.22rem .55rem;font:600 .75rem/1.5 var(--sans)}
+.astral-v2 .callout{border-left:3px solid var(--gold);background:var(--white);padding:1rem 1.25rem;margin:1.25rem 0}
+.astral-v2 .callout p:first-child{margin-top:0}
+.astral-v2 .safety{border-color:var(--wine)}
+.astral-v2 .button, .astral-v2 button{display:inline-block;background:var(--navy);color:#fffaf0;text-decoration:none;border:1px solid var(--navy);border-radius:2px;padding:.58rem .9rem;font:600 .83rem/1.5 var(--sans);cursor:pointer}
+.astral-v2 button:focus-visible,.astral-v2 input:focus-visible,.astral-v2 select:focus-visible,.astral-v2 summary:focus-visible{outline:3px solid #986d21;outline-offset:3px}
+.astral-v2 .button:hover,.astral-v2 button:hover{background:#2a4863}
+.astral-v2 .experiment-link{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;border-block:1px solid var(--line);padding:.8rem 0;margin:1.1rem 0;font:.85rem/1.6 var(--sans)}
+.astral-v2 .equation{font:1.1rem/1.8 var(--serif);background:#eee6d5;padding:.7rem 1rem;overflow-wrap:anywhere}
+.astral-v2 .toc{columns:2;column-gap:2rem;font:.9rem/1.65 var(--sans);padding-left:1.5rem}
+.astral-v2 .toc li{break-inside:avoid;margin:.35rem 0}
+.astral-v2 details{border-bottom:1px solid var(--line);padding:.65rem 0}
+.astral-v2 summary{cursor:pointer;font-weight:bold;color:var(--wine)}
+.astral-v2 figure{margin:1.2rem 0;background:var(--white);border:1px solid var(--line);padding:.75rem}
+.astral-v2 figure svg{display:block;width:100%;height:auto}
+.astral-v2 figcaption{font:.82rem/1.5 var(--sans);color:var(--muted);margin-top:.5rem}
+.astral-v2 .lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-top:3px solid var(--navy);margin:1.2rem 0}
+.astral-v2 .lab-grid article{background:var(--white);padding:1.3rem;display:flex;flex-direction:column;align-items:flex-start}
+.astral-v2 .lab-grid article p{flex:1;font-size:.95rem}
+.astral-v2 .bench{display:grid;grid-template-columns:minmax(220px, .72fr) minmax(0,1.6fr);gap:1.25rem;align-items:start;margin:1.2rem 0}
+.astral-v2 .controls{background:var(--white);padding:1.1rem;border-top:3px solid var(--gold)}
+.astral-v2 .control{display:block;font:600 .86rem/1.6 var(--sans);margin:.9rem 0}
+.astral-v2 .control output{font-weight:700;color:var(--wine);float:right}
+.astral-v2 input[type=range]{width:100%;accent-color:var(--wine);display:block;margin:.55rem 0}
+.astral-v2 select{width:100%;font:inherit;padding:.4rem;background:white;color:var(--ink)}
+.astral-v2 .screen{background:var(--white);border:1px solid var(--line);padding:.8rem;min-width:0}
+.astral-v2 .screen svg{width:100%;height:auto;display:block}
+.astral-v2 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:.75rem 0}
+.astral-v2 .readouts div{background:var(--paper);padding:.6rem;font:.75rem/1.5 var(--sans)}
+.astral-v2 .readouts strong{display:block;font:700 1.08rem/1.5 var(--sans)}
+.astral-v2 .legend{font:.78rem/1.5 var(--sans);color:var(--muted)}
+.astral-v2 .nav-end{display:flex;justify-content:space-between;gap:.7rem;flex-wrap:wrap;padding:1.5rem 0}
+.astral-v2 .table-scroll{overflow:auto}.astral-v2 table{border-collapse:collapse;width:100%;font-size:.94rem}.astral-v2 th,.astral-v2 td{text-align:left;border-bottom:1px solid var(--line);padding:.65rem;vertical-align:top}.astral-v2 th{background:var(--navy);color:white}
+@media(max-width:850px){.astral-v2 .lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.astral-v2 .bench{grid-template-columns:1fr}}
+@media(max-width:550px){.astral-v2 .lab-grid{grid-template-columns:1fr}.astral-v2 .toc{columns:1}}
+@media print{.astral-v2 .crumbs,.astral-v2 .nav-end,.astral-v2 button,.astral-v2 .experiment-link .button{display:none}.astral-v2 .lesson-head{padding:.3rem 0}.astral-v2 .lesson-head h1{font-size:24pt}.astral-v2 .lesson-section{padding:.7rem 0;break-inside:auto}.astral-v2 .lesson-section h2{break-after:avoid;font-size:17pt}.astral-v2 figure,.astral-v2 .callout,.astral-v2 .equation{break-inside:avoid}.astral-v2{font-size:11pt;background:white}.astral-v2 .reading{max-width:none}.astral-v2 .shell{width:100%}.astral-v2 footer{padding:.5rem 0}.astral-v2 details{break-inside:avoid}@page{size:A4;margin:17mm}}
