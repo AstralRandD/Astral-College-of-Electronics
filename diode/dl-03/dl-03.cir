@@ -1,0 +1,9 @@
+* Astral College DL-03: Half-wave rectification
+* Generic teaching example; LTspice run pending.
+V1 in 0 SINE(0 6 50)
+D1 in out Ddemo
+Rload out 0 1k
+.model Ddemo D(Is=1n N=2 Rs=1)
+.tran 0 80m 0 20u
+* Plot V(in) and V(out).
+.end
