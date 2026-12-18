@@ -1,0 +1,9 @@
+* Astral College DL-02: Conduction and blocking
+* Generic teaching example; LTspice run pending.
+V1 in 0 5
+R1 in a 1k
+D1 a 0 Ddemo
+.model Ddemo D(Is=1n N=2 Rs=1)
+.dc V1 -6 6 0.05
+* Plot I(D1). Reverse D1 to explore the opposite orientation.
+.end
