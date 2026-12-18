@@ -1,0 +1,32 @@
+/* Prospectus treatment of the existing TT-01 workbenches.
+   Keep the circuit SVGs, controls and model scripts independent of the theme. */
+.astral-v2.transistor-bench{font:16px/1.65 Georgia,serif;background:var(--paper);color:var(--ink)}
+.astral-v2.transistor-bench header{background:var(--white);color:var(--ink);border-bottom:3px double var(--gold);padding:1.45rem max(1rem,calc((100% - 1120px)/2))}
+.astral-v2.transistor-bench header .eyebrow,.astral-v2.transistor-bench .eyebrow{color:#765b2e}
+.astral-v2.transistor-bench header h1{font:normal clamp(1.75rem,4vw,3rem)/1.15 var(--serif);margin:.55rem 0}
+.astral-v2.transistor-bench header p{color:var(--muted);margin:.3rem 0}
+.astral-v2.transistor-bench header a{color:var(--ink)}
+.astral-v2.transistor-bench main{max-width:1160px;padding:1rem clamp(.8rem,3vw,1.5rem)}
+.astral-v2.transistor-bench #astral-site-navigation{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.4rem 0 .8rem;margin:0 0 1rem;max-width:none;display:flex;flex-wrap:wrap;gap:.4rem .85rem;font:.8rem/1.6 var(--sans)}
+.astral-v2.transistor-bench h2{font:normal clamp(1.3rem,2.6vw,1.85rem)/1.2 var(--serif);color:var(--ink);margin:.35rem 0 .8rem}
+.astral-v2.transistor-bench h3{font:normal 1.25rem/1.3 var(--serif);color:var(--ink)}
+.astral-v2.transistor-bench section{background:var(--white);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:0;padding:1.1rem;min-width:0}
+.astral-v2.transistor-bench .bench{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
+.astral-v2.transistor-bench .bench section{height:auto}
+.astral-v2.transistor-bench .extra-bench{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.astral-v2.transistor-bench label{font:600 .85rem/1.55 var(--sans);margin:.75rem 0}
+.astral-v2.transistor-bench select{width:100%;background:white;color:var(--ink);border:1px solid var(--line)}
+.astral-v2.transistor-bench input[type=range]{accent-color:var(--wine)}
+.astral-v2.transistor-bench .meters{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.astral-v2.transistor-bench .meter{background:#eee6d5;color:var(--ink);padding:.65rem;border-radius:0;border-left:2px solid var(--gold);font:.74rem/1.5 var(--sans)}
+.astral-v2.transistor-bench .meter b{font:700 1.14rem/1.45 var(--sans);overflow-wrap:anywhere;color:var(--wine)}
+.astral-v2.transistor-bench .lesson-nav{border-color:var(--line)}
+.astral-v2.transistor-bench .lesson-nav a{background:var(--navy);color:#fffaf0;border-radius:2px;font:600 .8rem/1.5 var(--sans)}
+.astral-v2.transistor-bench .lesson-nav .secondary{background:var(--white);color:var(--wine);border:1px solid var(--line)}
+.astral-v2.transistor-bench .model-note{font:.8rem/1.6 var(--sans);color:var(--muted)}
+.astral-v2.transistor-bench .astral-site-footer{background:transparent;color:var(--muted);border-color:var(--line)}
+.astral-v2.transistor-bench .astral-site-footer a{color:var(--wine)}
+.astral-v2.transistor-bench .table-scroll input{min-width:4rem}
+@media(max-width:920px){.astral-v2.transistor-bench .bench{grid-template-columns:repeat(2,minmax(0,1fr))}.astral-v2.transistor-bench .bench>section:last-child{grid-column:1/-1}}
+@media(max-width:620px){.astral-v2.transistor-bench .bench,.astral-v2.transistor-bench .extra-bench{grid-template-columns:minmax(0,1fr)}.astral-v2.transistor-bench .bench>section:last-child{grid-column:auto}}
+@media print{.astral-v2.transistor-bench header{padding:.3rem}.astral-v2.transistor-bench .bench,.astral-v2.transistor-bench .extra-bench{display:block}.astral-v2.transistor-bench section{break-inside:avoid}.astral-v2.transistor-bench .lesson-nav{display:none}}
