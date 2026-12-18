@@ -1,0 +1,10 @@
+* Astral College DL-01: The diode characteristic
+* Generic teaching example; LTspice run pending.
+V1 in 0 0
+R1 in a 1k
+D1 a 0 Ddemo
+.model Ddemo D(Is=1n N=2 Rs=1)
+.dc V1 -5 5 0.02
+* Plot I(D1) against V(a); the sweep axis is supply voltage.
+* Series resistor limits current.
+.end
