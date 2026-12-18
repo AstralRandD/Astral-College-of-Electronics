@@ -20,7 +20,7 @@ function bias(type,V,RC,RB,R1,R2,RE,beta,VBE){
     ib=Math.max(0,(th-VBE-ve)/rt);ic=Math.max(0,(V-.2-ve)/RC);
     vb=ve+VBE;vc=ve+.2;
    }
-  }else if(vc<vb){region="Near saturation · model approximate";}
+  }else if(vc<=vb+.05){region="Near saturation · model approximate";}
  }
  return {ib,ic,ie:ib+ic,ve,vc,vb,vce:vc-ve,p:(vc-ve)*ic+Math.max(0,vb-ve)*ib,region,th,rt};
 }
@@ -80,7 +80,7 @@ function update(){
  const p=params(),z=solve(p);schematic(p,z);graph(p,z);
  const rd=[["Base current",fmt(z.ib*1e6,1)+" µA"],["Collector current",fmt(z.ic*1000,3)+" mA"],["Base voltage",fmt(z.vb)+" V"],["Emitter voltage",fmt(z.ve)+" V"],["Collector voltage",fmt(z.vc)+" V"],["VCE",fmt(z.vce)+" V"],["Device power",fmt(z.p*1000)+" mW"],["Region",z.region]];
  $("readouts").innerHTML=rd.map(([k,v])=>"<div>"+k+"<strong>"+v+"</strong></div>").join("");
- $("explain").textContent=(type>=3?"Divider unloaded VTH = "+fmt(z.th)+" V, RTH = "+fmt(z.rt/1000)+" kΩ. ":"")+(z.region==="Active model"?"The forward-active equations apply within the assumptions.":z.region.startsWith("Near")?"VC is below VB: the real device is approaching saturation; the piecewise estimate is not quantitatively reliable.":"The simplified model limits current in saturation or cut-off. Check the device model in SPICE.");
+ $("explain").textContent=(type>=3?"Divider unloaded VTH = "+fmt(z.th)+" V, RTH = "+fmt(z.rt/1000)+" kΩ. ":"")+(z.region==="Active model"?"The forward-active equations apply within the assumptions.":z.region.startsWith("Near")?"VC is close to or below VB: the real device is approaching saturation; the piecewise estimate is not quantitatively reliable.":"The simplified model limits current in saturation or cut-off. Check the device model in SPICE.");
  if(type===4){const cold=solve(params(p.beta,-20)),hot=solve(params(p.beta,85));$("compare").textContent="With β held fixed, IC at −20 °C: "+fmt(cold.ic*1000,3)+" mA; at +85 °C: "+fmt(hot.ic*1000,3)+" mA. This isolates the assumed VBE coefficient only.";}
 }
 controls.forEach(c=>c.addEventListener("input",update));$("reset").addEventListener("click",()=>{controls.forEach((c,i)=>c.value=defaults[i]);update()});update();
