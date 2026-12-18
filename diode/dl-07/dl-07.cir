@@ -1,0 +1,10 @@
+* Astral College DL-07: The Zener shunt regulator
+* Generic teaching example; LTspice run pending.
+V1 in 0 9
+Rs in out 470
+Rload out 0 2.2k
+Dz 0 out Zdemo
+.model Zdemo D(Is=1n N=1.5 Rs=2 Bv=5.1 Ibv=5m)
+.dc V1 0 12 0.05
+* Plot V(out), -I(Dz) and V(out)*(-I(Dz)).
+.end
