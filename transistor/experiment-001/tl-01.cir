@@ -1,0 +1,12 @@
+* Astral College TL-01: current gain and saturation
+* Generic illustrative NPN, not a verified BC547 model
+VCC vcc 0 5
+VIN in 0 0
+RB in b 47k
+RC vcc c 1k
+Q1 c b 0 Qdemo
+.model Qdemo NPN(IS=1e-14 BF=100 VAF=80 IKF=0.1 RB=10 RC=1 RE=0.2)
+.dc VIN 0 5 0.01
+* Plot V(c), I(RB), I(RC).
+* Compare at 1.2 V and at high drive; edit BF to investigate variation.
+.end
