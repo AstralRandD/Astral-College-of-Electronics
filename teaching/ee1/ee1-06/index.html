@@ -94,8 +94,8 @@
 <details><summary>The base measures 2.15 V. Has the AC earth failed?</summary><p>No. Check for a signal on the base with an AC-coupled scope. A DC reading tells you about the bias.</p></details>
 <details><summary>Would you connect a high-resistance crystal pickup directly to this stage?</summary><p>Its voltage would collapse under the load. An emitter follower or another high-input-resistance buffer would be a better first stage.</p></details>
 <details><summary>What happens if you double the bias current?</summary><p>Little rₑ roughly halves. With unchanged collector loading the small-signal voltage gain roughly doubles, provided the transistor still has room to swing. Check the DC collector voltage first.</p></details>
-<p>Next comes the Darlington pair. If one transistor needs a little base current, what happens if we ask another transistor to supply it?</p></section>
-<nav class="experiment-link"><a href="../ee1-05/">← EE1-05 · Emitter follower</a><a href="../">EE1 syllabus</a><a href="../../../">College homepage</a></nav></div></main><script>const by=id=>document.getElementById(id), val=id=>Number(by(id).value), parallel=(a,b)=>a*b/(a+b);
+<p>Next comes the <a href="../ee1-07/">Darlington pair</a>. If one transistor needs a little base current, what happens if we ask another transistor to supply it?</p></section>
+<nav class="experiment-link"><a href="../ee1-05/">← EE1-05 · Emitter follower</a><a href="../">EE1 syllabus</a><a href="../ee1-07/">EE1-07 · Darlington pair →</a><a href="../../../">College homepage</a></nav></div></main><script>const by=id=>document.getElementById(id), val=id=>Number(by(id).value), parallel=(a,b)=>a*b/(a+b);
 function solve(rs,re,rl){
  const vt=.025865, alpha=100/101, rb=parallel(10000,2200), vth=12*2200/12200;
  let lo=0,hi=vth/re;

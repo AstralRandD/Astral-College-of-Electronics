@@ -1,0 +1,88 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EE1-07 — The Darlington pair | Astral College</title><link rel="stylesheet" href="../../../college-preview-v2.css"><link rel="stylesheet" href="../../../college-teaching-v2.css"><style>.drawing{overflow:auto}.drawing svg{min-width:550px}
+#bench{background:#102a40;color:#fcf7e9;padding:clamp(12px,3vw,26px);border-top:4px solid #ae9054;font:15px/1.55 var(--sans);scroll-margin-top:8px}
+#bench h2,#bench summary{color:inherit}#bench button{border-color:#91acc1;margin:4px 0}#bench select{margin:4px 0}#bench input{accent-color:#ffcc70}#bench :focus-visible{outline-color:#ffcc70}
+.controls6,.values6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.values6 div{background:#1d405b;padding:10px;font-size:13px}.values6 strong{display:block;font-size:1.18rem}
+.panel6{background:#081e30;padding:14px;border:1px solid #547087;margin:14px 0;font-variant-numeric:tabular-nums}
+.panel6 svg{display:block;width:100%;margin:10px 0}.panel6 select{max-width:240px}#legend span{color:#66e3ee}#legend b,.label6{color:#ffcc70}.label6{font-weight:bold;text-transform:uppercase;letter-spacing:.15em}#bias{margin-top:1rem}
+@media(max-width:600px){.controls6{grid-template-columns:1fr}.values6{grid-template-columns:1fr 1fr}.astral-v2 td,.astral-v2 th{padding:.36rem;font-size:.85rem}}
+@media print{#bench{print-color-adjust:exact;-webkit-print-color-adjust:exact}.drawing svg{min-width:0}.panel6,.values6,svg{break-inside:avoid}.experiment-link{display:none}}#bench input{width:100%}#bench button{padding:.7rem;cursor:pointer}#bench p,#bench label{color:inherit}#bench output{color:#ffcc70;font-weight:bold}.track{background:#315068;height:14px;margin:6px 0 12px}.track i{display:block;height:100%;background:#66e3ee}#two{background:#ffcc70}.schem{width:100%;max-width:540px;display:block;margin:auto}#bench strong{color:inherit}.reading details summary{cursor:pointer} @media print{details>*{display:block}#bench button{display:none}}</style></head><body class="astral-v2"><a class="skip" href="#main">Skip to lesson</a><header class="lesson-head"><div class="shell"><a class="college-name" href="../../../">Astral College of Electronics</a><p class="eyebrow">Department of Teaching and Laboratories · EE1 · Lesson 07</p><h1>The Darlington pair</h1><p>Current gain · Source resistance · Voltage headroom</p></div></header><main id="main" class="shell"><nav class="crumbs"><a href="../../../">College homepage</a><a href="../../">Course catalogue</a><a href="../">EE1 syllabus</a><a href="../../../transistor/">Transistor Laboratory</a></nav><div class="reading">
+<span class="status">Teaching draft · 19 December 2026 · SPICE and bench checks pending</span>
+
+<p class="lead">“If the base needs more current than I can spare, could I get another transistor to supply it?”</p>
+<p>Yes. And you already know the circuit that will do it. Take the emitter follower from EE1-05 and let its emitter drive the base of a second follower. Join the collectors together and you have a <strong>Darlington pair</strong>.</p>
+<nav class="experiment-link"><a class="button" href="#bench">Try the workbench ↓</a><a href="#spice">LTspice</a><button onclick="window.print()">Print lesson</button></nav>
+<details class="callout"><summary>Why am I doing this?</summary><p>Imagine a meter reads 5 V at the output of a circuit. You connect a load and the reading collapses. Where did the volts go? We’ll account for every one of them and see how much a second transistor can recover.</p></details>
+<section class="lesson-section"><h2>1 · Give the first transistor a smaller job</h2>
+<p>Our source is a perfect 5 V supply behind a resistor Rₛ. The resistor represents the difficulty the source has in supplying current. Both collectors have their own direct route to the 5 V rail. Follow that route with your finger.</p>
+<svg class="schem" viewBox="0 0 400 322" role="img" aria-label="5 volt rail feeds both collectors and the source resistor. The resistor feeds Q1 base. Q1 emitter feeds Q2 base. Q2 emitter feeds a one kilohm load to zero volts." xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="322" rx="5" fill="#fffdf6"/>
+<g stroke="#17374b" stroke-width="2.5" fill="none">
+<path d="M22 40H360M36 40V114H57M57 105H111V123H57Z M111 114H154 M154 88V140 M154 104L194 75V40 M154 124L194 155V183H254 M254 157V209 M254 173L294 144V40 M254 193L294 224V238 M285 238H303V282H285Z M294 282V299H22 M294 224H364"/>
+<path stroke="#a24b22" fill="#a24b22" d="M190 152L176 148L183 139Z M290 221L276 217L283 208Z"/>
+<g fill="#17374b"><circle cx="36" cy="40" r="3"/><circle cx="194" cy="40" r="3"/><circle cx="294" cy="40" r="3"/><circle cx="294" cy="224" r="3"/><circle cx="132" cy="114" r="3"/><circle cx="215" cy="183" r="3"/></g></g>
+<g fill="#17374b" font-family="Arial,sans-serif" font-size="16"><text x="22" y="27">+5 V</text><text x="22" y="290">0 V</text><text x="74" y="94">Rₛ</text><text x="204" y="100">Q1</text><text x="305" y="167">Q2</text><text x="312" y="265">1 kΩ</text><text x="312" y="215">OUT</text><g fill="#98421d" font-weight="bold"><text x="123" y="137">A</text><text x="207" y="206">B</text><text x="42" y="250">A → B → OUT</text></g><text x="42" y="271">Two junction drops</text></g></svg>
+<p>Point <b>A</b> is the base of Q1. Point <b>B</b> does two jobs. It is the emitter of Q1 and the base of Q2. Every microamp leaving the emitter of Q1 goes into the base of Q2 in this circuit.</p>
+<p>For the single-transistor comparison, remove Q1 and connect the right-hand end of Rₛ straight to B. Keep Q2 and the load exactly as they were.</p></section>
+<section class="lesson-section"><h2>2 · Follow one microamp</h2>
+<p>Suppose each transistor has a current gain β of 100. That means 1 µA into the base of Q1 allows 100 µA to enter its collector. Both currents leave by the emitter. That makes <b>101 µA</b> available to drive Q2.</p>
+<p>Q2 takes 10,100 µA through its collector. Add the 100 µA taken by Q1 and the two collectors together draw <strong>10,200 µA</strong>. The final emitter delivers 10,201 µA, including our original microamp.</p>
+<details class="callout"><summary>Could we really get 10.201 mA through the load above?</summary><p>No. That would need 10.201 V across 1 kΩ. We only have 5 V. The arithmetic describes the gain when both devices are operating in their active region and have enough supply voltage. Now let’s put the resistors back into the calculation.</p></details>
+<p>There’s another cost. Allow roughly 0.7 V between base and emitter for each conducting silicon transistor. With 5 V at A we would expect about 4.3 V at B and 3.6 V at OUT. These are handy estimates. The actual drops vary with current and temperature.</p></section>
+<section id="bench"><div class="label6">EE1-07 · DC workbench</div><h2>Which circuit wins?</h2>
+<p>Start with a source resistance of 100 kΩ. Then try 1 kΩ. Watch how much voltage is lost in the source resistor in each circuit.</p>
+<button id="weak">100 kΩ source</button> <button id="firm">1 kΩ source</button> <button id="reset">Reset all</button>
+<div class="controls6">
+<label>Source Rₛ · <output id="res"></output><input type="range" id="rs" min="0" max="500" value="100"></label>
+<label>Q1 gain · <output id="b1"></output><input type="range" id="q1" min="20" max="250" value="100"></label>
+<label>Q2 gain · <output id="b2"></output><input type="range" id="q2" min="20" max="250" value="100"></label></div>
+<div class="panel6"><div class="label6">Load current · 0 to 5 mA</div>
+<p>Single Q2 · <strong id="single"></strong></p><div class="track"><i id="one"></i></div>
+<p>Darlington · <strong id="pair"></strong></p><div class="track"><i id="two"></i></div>
+<div id="verdict" aria-live="polite"></div></div>
+<div id="meters"></div>
+<p id="balance"></p><p>Model assumptions include a 5 V supply, a 1 kΩ load, constant β and 0.70 V per junction. Both circuits operate as followers. The model ignores leakage, heating and changes in β with current.</p></section><section class="lesson-section"><h2>3 · Where did the volts go?</h2>
+<p>Press Reset all. With Q2 alone, the current through Rₛ is 1/101 of the load current. If the load current is 2.16 mA, the base takes about 21.4 µA. Even that tiny current loses 2.14 V in 100 kΩ. Subtract another 0.70 V for Q2 and we have just 2.16 V across the load.</p>
+<p>The pair takes about 0.35 µA from the source. The loss in Rₛ falls to 0.035 V. We can afford the extra junction drop and still come out ahead.</p>
+<details class="callout"><summary>Show me how to calculate the current from scratch</summary><p>Call the emitter-to-input current ratio G. For Q2 alone, G = β₂ + 1. For the pair, G = (β₁ + 1)(β₂ + 1). The input current is the load current divided by G.</p><p>Every volt must appear across Rₛ, the junctions or the load. Rearranging gives</p><p><b>Iₗ = (5 V − junction drops) / (1 kΩ + Rₛ / G)</b></p><p>For the pair at reset, divide 3.60 V by (1,000 + 100,000 / 10,201) Ω. That gives 3.565 mA. For the combined collector gain, subtract one from G to leave out the input current.</p></details>
+<h3>Your turn</h3><p>Keep both gains at 100. Find the first whole kilohm where the pair overtakes Q2. Use the arrow keys on the slider for fine adjustments.</p>
+<details><summary>Check my answer</summary><p>At 19 kΩ, Q2 still wins by a whisker. At 20 kΩ the pair takes the lead. The crossover is about 19.87 kΩ in our model. A real pair will give a different answer.</p></details>
+<details class="callout"><summary>Why not simply use a transistor with a higher gain?</summary><p>Sometimes that’s the best choice. At 100 kΩ, try turning Q2 up to 250. A single transistor now gives just over 3 mA. If 3 mA is enough and the device can guarantee that gain at the intended current, the extra transistor may serve no purpose. Check the minimum gain in the data sheet. Two samples of the same type can differ considerably.</p></details></section>
+<section class="lesson-section"><h2>4 · Back to our power amplifier</h2>
+<p>Suppose the loudspeaker needs a peak current of 1 A. At that current a power transistor with β = 40 needs about 24 mA of base drive for 1 A at its emitter. Can the preceding voltage amplifier spare it?</p>
+<p>Add a driver with β = 100 and the demand falls to roughly 0.24 mA. The power supply provides nearly all the loudspeaker current. The voltage amplifier now has a much easier job.</p>
+<p>But the driver needs voltage headroom. A complementary output stage with two junctions on each side needs allowance for four junctions in its bias circuit. Temperature and quiescent current matter. Simply adding two drivers to an existing design can bring back crossover distortion. Stored charge can also slow turn-off in switching applications.</p></section>
+<section class="lesson-section" id="spice"><h2>5 · Compare with LTspice</h2>
+<p>Choose the settings above. The file contains both circuits with separate source resistors and the same supply. Open it in LTspice and select Run. In the DC operating point results compare V(single) and V(pair). With a 1 kΩ load, each volt corresponds to one milliamp.</p>
+<button id="cir">Download EE1-07.cir</button>
+<p>Look at V(a) − V(b) and V(b) − V(pair). Which transistor has the smaller junction drop? Q1 carries much less collector current. With the supplied transistor models its drop should be smaller. This is one reason the workbench and SPICE results differ.</p></section>
+<section class="lesson-section"><h2>6 · On the breadboard</h2>
+<p>You’ll need two small-signal NPN transistors such as BC547s, two 1 kΩ resistors, a 100 kΩ resistor, a regulated 5 V supply and a digital voltmeter. Check the pin connections for your particular devices.</p>
+<ol><li>With power off, build the single follower. Connect Q2’s collector to +5 V, its base through 100 kΩ to +5 V and its emitter through 1 kΩ to 0 V.</li><li>Switch on. Measure the emitter voltage relative to 0 V. Write it down, then switch off.</li><li>Move the base end of the 100 kΩ resistor to Q1’s base. Join both collectors and connect Q1’s emitter to Q2’s base. Check against the drawing.</li><li>Power up and record OUT, B and A in turn. Work out each junction drop. Try the second 1 kΩ resistor in place of the 100 kΩ source resistor, powering down before each change. Repeat for Q2 alone.</li></ol>
+<p>Record which circuit wins each time. If the readings surprise you, check the actual supply voltage and transistor pinout first. A meter connected to A draws a little current too. Can you see OUT change with a second meter?</p></section>
+<section class="lesson-section"><h2>7 · Before you move on</h2>
+<details><summary>Have we multiplied the voltage gain by 100?</summary><p>No. Each emitter follower has a small-signal voltage gain just below unity. The improvement comes from drawing less current from the source and losing less voltage in its resistance.</p></details>
+<details><summary>Does a base voltage of 1.4 V turn every pair fully on?</summary><p>No. There is no abrupt threshold. The two junction drops depend on their currents and temperature, and the base voltage must be measured relative to the final emitter.</p></details>
+<p>We’ve used two transistors to help one another. In the next circuit they share a tail current. What happens to one transistor’s share when the other takes a little more?</p></section>
+<nav class="experiment-link"><a href="../ee1-06/">← EE1-06 · Common base</a><a href="../">EE1 syllabus</a><a href="../../../long-tailed-pair/">EE1-08 · Long-tailed pair →</a></nav></div></main>
+<script>
+const el=id=>document.getElementById(id),val=id=>+el(id).value;
+function render(){
+ const r=val('rs'),a=val('q1'),b=val('q2'),g=b+1,h=g*(a+1),s=4.3/(1+r/g),p=3.6/(1+r/h);
+ el('res').value=r+' kΩ';el('b1').value=a;el('b2').value=b;
+ el('one').style.width=s*20+'%';el('two').style.width=p*20+'%';
+ el('single').textContent=s.toFixed(4)+' mA';el('pair').textContent=p.toFixed(4)+' mA';
+ el('verdict').textContent=(p>s?'The pair':'Q2 alone')+' delivers '+Math.abs(p-s).toFixed(4)+' mA more.';
+ function row(name,i,k){return '<div class="values6"><div>'+name+' input<strong>'+(1000*i/k).toFixed(3)+' µA</strong></div><div>Lost in Rₛ<strong>'+(r*i/k).toFixed(3)+' V</strong></div><div>Load voltage<strong>'+i.toFixed(3)+' V</strong></div></div>'}
+ el('meters').innerHTML=row('Single',s,g)+row('Pair',p,h);
+ el('balance').textContent='Pair probe readings · A '+(p+1.4).toFixed(3)+' V · B '+(p+.7).toFixed(3)+' V · OUT '+p.toFixed(3)+' V';
+}
+for(const id of ['rs','q1','q2'])el(id).oninput=render;
+el('weak').onclick=()=>{el('rs').value=100;render()};
+el('firm').onclick=()=>{el('rs').value=1;render()};
+el('reset').onclick=()=>{el('q1').value=el('q2').value=100;el('weak').click()};
+el('cir').onclick=()=>{
+const r=Math.max(.001,val('rs')*1000);
+const data=['* EE1-07 Single and Darlington followers (0 ohms approximated by 1 milliohm)','Vsup rail 0 5','Rs1 rail base '+r,'Qs rail base single OutputN','RL1 single 0 1k','Rs2 rail a '+r,'Q1 rail a b DriverN','Q2 rail b pair OutputN','RL2 pair 0 1k','.model DriverN NPN(Is=1e-14 Bf='+val('q1')+')','.model OutputN NPN(Is=1e-14 Bf='+val('q2')+')','.op','.end',''].join('\n');
+const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([data],{type:'text/plain'}));link.download='EE1-07.cir';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)};
+render()</script></body></html>
