@@ -1,0 +1,133 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EE1-06 — The common-base amplifier | Astral College</title><link rel="stylesheet" href="../../../college-preview-v2.css"><link rel="stylesheet" href="../../../college-teaching-v2.css"><style>.drawing{overflow:auto}.drawing svg{min-width:550px}
+#bench{background:#102a40;color:#fcf7e9;padding:clamp(12px,3vw,26px);border-top:4px solid #ae9054;font:15px/1.55 var(--sans);scroll-margin-top:8px}
+#bench h2,#bench summary{color:inherit}#bench button{border-color:#91acc1;margin:4px 0}#bench select{margin:4px 0}#bench input{accent-color:#ffcc70}#bench :focus-visible{outline-color:#ffcc70}
+.controls6,.values6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.values6 div{background:#1d405b;padding:10px;font-size:13px}.values6 strong{display:block;font-size:1.18rem}
+.panel6{background:#081e30;padding:14px;border:1px solid #547087;margin:14px 0;font-variant-numeric:tabular-nums}
+.panel6 svg{display:block;width:100%;margin:10px 0}.panel6 select{max-width:240px}#legend span{color:#66e3ee}#legend b,.label6{color:#ffcc70}.label6{font-weight:bold;text-transform:uppercase;letter-spacing:.15em}#bias{margin-top:1rem}
+@media(max-width:600px){.controls6{grid-template-columns:1fr}.values6{grid-template-columns:1fr 1fr}.astral-v2 td,.astral-v2 th{padding:.36rem;font-size:.85rem}}
+@media print{#bench{print-color-adjust:exact;-webkit-print-color-adjust:exact}.drawing svg{min-width:0}.panel6,.values6,svg{break-inside:avoid}.experiment-link{display:none}}</style></head><body class="astral-v2"><a class="skip" href="#main">Skip to lesson</a><header class="lesson-head"><div class="shell"><a class="college-name" href="../../../">Astral College of Electronics</a><p class="eyebrow">Department of Teaching and Laboratories · EE1 · Lesson 06</p><h1>The common-base amplifier</h1><p>Low input resistance · Voltage gain · High-frequency behaviour</p></div></header><main id="main" class="shell"><nav class="crumbs"><a href="../../../">College homepage</a><a href="../../">Course catalogue</a><a href="../">EE1 syllabus</a><a href="../../../transistor/">Transistor Laboratory</a></nav><div class="reading">
+<span class="status">Teaching draft · 19 December 2026 · SPICE and bench checks pending</span>
+
+<p class="lead">“If the base is common, where on earth do we put the signal?”</p>
+<p>Into the emitter. The terminal we used as an output in EE1-05 is now our input. Take the output from the collector and we have the third of the three ways of using a single transistor as an amplifier.</p>
+<nav class="experiment-link"><a class="button" href="#bench">Try the workbench ↓</a><a href="#spice">LTspice</a><button onclick="window.print()">Print lesson</button></nav>
+<details class="callout"><summary>Why am I doing this?</summary><p>Suppose a circuit gives a voltage gain of 120 on paper. You connect your signal generator and measure a gain of three. Before you change the transistor, try moving the oscilloscope probe. This lesson shows why both figures can be right.</p></details>
+<section class="lesson-section"><h2>1 · Which terminal is common?</h2>
+<p>Imagine two pairs of test leads. One pair supplies a signal and the other measures the result. With only three transistor terminals, one must do duty twice. That’s the common terminal.</p>
+<div class="table-scroll"><table><thead><tr><th>Stage</th><th>Signal in</th><th>Signal out</th><th>Output phase*</th></tr></thead><tbody><tr><td>Common emitter</td><td>Base</td><td>Collector</td><td>Inverted</td></tr><tr><td>Common collector</td><td>Base</td><td>Emitter</td><td>In step</td></tr><tr><td><strong>Common base</strong></td><td>Emitter</td><td>Collector</td><td>In step</td></tr></tbody></table></div>
+<p><small>*For small midband voltage signals measured relative to the common AC reference.</small></p>
+<p>We want the base to sit at about 2.1 V and stay there whilst the signal goes up and down. R1 and R2 set the steady voltage. C3 gives the alternating base current an easy path to 0 V. This is what engineers mean by an <strong>AC earth</strong>. A DC voltmeter will still read about 2.1 V.</p>
+<figure><div class="drawing"><svg viewBox="0 0 680 425" role="img" aria-labelledby="schematic"><title id="schematic">12 V NPN common-base amplifier. R1 and R2 bias the base, C3 bypasses it. C1 feeds the emitter from a source with series resistance. C2 connects the collector to the load.</title>
+<g stroke="#18334b" stroke-width="2.4" fill="none" stroke-linejoin="round">
+<path d="M48 35H622M48 389H622M170 35V79m0 62V255m0 59V389M170 197H313M70 197H170M70 197V265m0 10V389M53 265H87M53 275H87"/>
+<rect x="160" y="79" width="20" height="62"/><rect x="160" y="255" width="20" height="59"/>
+<circle cx="331" cy="197" r="51"/><path stroke-width="5" d="M313 164V230"/><path d="M313 183L361 148V130M361 72V35M313 211L361 246V285m0 60V389"/>
+<path fill="#18334b" d="M351 239L333 234L341 224Z"/>
+<rect x="351" y="72" width="20" height="58"/><rect x="351" y="285" width="20" height="60"/>
+<path d="M361 143H467m10 0H598V216m0 60V389M467 126V160M477 126V160"/>
+<rect x="588" y="216" width="20" height="60"/>
+<path d="M361 265H434m10 0H472m53 0H540V309m0 48V389M434 249V281M444 249V281"/>
+<rect x="472" y="256" width="53" height="18"/><circle cx="540" cy="333" r="24"/><path d="M524 333q8 -19 16 0t16 0"/>
+</g>
+<g fill="#783041"><circle cx="170" cy="35" r="5"/><circle cx="170" cy="197" r="5"/><circle cx="170" cy="389" r="5"/><circle cx="70" cy="389" r="5"/><circle cx="361" cy="35" r="5"/><circle cx="361" cy="143" r="5"/><circle cx="361" cy="265" r="5"/><circle cx="361" cy="389" r="5"/><circle cx="598" cy="389" r="5"/><circle cx="540" cy="389" r="5"/><circle cx="598" cy="143" r="5"/></g>
+<g font-family="system-ui" font-size="17" fill="#142b42">
+<text x="48" y="26">+12 V</text><text x="48" y="414">0 V</text><text x="191" y="103">R1</text><text x="191" y="125">10 kΩ</text><text x="191" y="278">R2</text><text x="191" y="300">2.2 kΩ</text>
+<text x="386" y="96">RC</text><text x="386" y="118">4.7 kΩ</text><text x="277" y="310">RE</text><text x="277" y="334" id="reFig">1.5 kΩ</text>
+<text x="43" y="302">C3</text><text x="28" y="325">100 µF</text><text x="85" y="255">+</text>
+<text x="483" y="81">C2</text><text x="483" y="103">10 µF</text><text x="445" y="132">+</text>
+<text x="406" y="304">C1</text><text x="392" y="326">220 µF</text><text x="411" y="254">+</text>
+<text x="488" y="245">Rs</text><text x="620" y="248">RL</text><text x="462" y="356">1 kHz</text><text x="387" y="203">Q1 · NPN</text>
+<g font-weight="bold" fill="#783041"><text x="222" y="185">B</text><text x="379" y="166">C</text><text x="369" y="248">E</text><text x="535" y="132">OUT</text><text x="482" y="290">IN ←</text></g></g></svg></div>
+<figcaption>Fig. 1 · Follow the signal from the generator at bottom right, through Rs and C1 to E, then from C through C2 to the load. The plus signs show electrolytic polarity. The workbench sets Rs, RE and RL.</figcaption></figure>
+<details><summary>Why can’t I just wire the base to 0 V?</summary><p>With this single positive supply, RE would pull the emitter to 0 V as well. There would be no forward bias and virtually no collector current. C3 lets us keep the DC bias. A circuit with a negative emitter supply could use a directly grounded base.</p></details></section>
+<section class="lesson-section"><h2>2 · Follow one positive half-cycle</h2>
+<p>Hold the base still. Raise the emitter voltage by 1 mV. The difference V<sub>BE</sub> = V<sub>B</sub> − V<sub>E</sub> has just <em>fallen</em> by 1 mV. The collector current falls too.</p>
+<p>Less current through RC means less voltage dropped across it. Subtract this smaller drop from 12 V and the collector voltage <strong>rises</strong>. Two changes of direction have cancelled one another.</p>
+<div class="equation">Emitter rises → V<sub>BE</sub> falls → I<sub>C</sub> falls → collector rises</div>
+<p>Try the reverse on paper before touching the controls. Which way will the collector go when the emitter goes negative relative to its resting voltage?</p></section>
+<section id="bench"><p class="label6">EE1 / 06 &nbsp; · &nbsp; Virtual bench</p><h2>Move the input probe</h2>
+<p>1 kHz sine wave · 2 mV peak open circuit · 12 V supply · β = 100</p>
+<div class="controls6"><label>Source Rs<select id="rs"><option value="10" >10 Ω</option><option value="25" >25 Ω</option><option value="50" selected>50 Ω</option><option value="100" >100 Ω</option><option value="250" >250 Ω</option><option value="500" >500 Ω</option><option value="1000" >1 kΩ</option><option value="2000" >2 kΩ</option><option value="5000" >5 kΩ</option></select></label><label>Emitter RE<select id="re"><option value="1000" >1 kΩ</option><option value="1500" selected>1.5 kΩ</option><option value="2200" >2.2 kΩ</option><option value="2900">2.9 kΩ</option><option value="3300" >3.3 kΩ</option></select></label><label>Load RL<select id="rl"><option value="1000" >1 kΩ</option><option value="2200" >2.2 kΩ</option><option value="4700" >4.7 kΩ</option><option value="10000" selected>10 kΩ</option><option value="47000" >47 kΩ</option><option value="1000000" >1 MΩ</option></select></label></div>
+<div class="buttons6"><button id="reset">Reset</button> <button id="weak">Try a 1 kΩ source</button> <button id="match">Aim for 50 Ω input</button></div>
+<div id="bias"></div>
+<div class="panel6"><label>Channel A · <select id="probe"><option value="e">Emitter</option><option value="s">Generator before Rs</option><option value="b">Base</option></select></label>
+<p id="legend"></p><svg viewBox="0 0 600 250" role="img" aria-label="One cycle of signal voltages centred on their DC levels. Independent vertical scales.">
+<path d="M0 0v250" stroke="#34556a"/><path d="M60 0v250" stroke="#34556a"/><path d="M120 0v250" stroke="#34556a"/><path d="M180 0v250" stroke="#34556a"/><path d="M240 0v250" stroke="#34556a"/><path d="M300 0v250" stroke="#34556a"/><path d="M360 0v250" stroke="#34556a"/><path d="M420 0v250" stroke="#34556a"/><path d="M480 0v250" stroke="#34556a"/><path d="M540 0v250" stroke="#34556a"/><path d="M600 0v250" stroke="#34556a"/><path d="M0 5h600" stroke="#34556a"/><path d="M0 35h600" stroke="#34556a"/><path d="M0 65h600" stroke="#34556a"/><path d="M0 95h600" stroke="#34556a"/><path d="M0 125h600" stroke="#34556a"/><path d="M0 155h600" stroke="#34556a"/><path d="M0 185h600" stroke="#34556a"/><path d="M0 215h600" stroke="#34556a"/><path d="M0 245h600" stroke="#34556a"/>
+<path d="M0 125H600" stroke="#9fb7bc"/><path id="traceA" fill="none" stroke="#66e3ee" stroke-width="3"/><path id="traceB" fill="none" stroke="#ffcc70" stroke-width="3" stroke-dasharray="8 4"/><path id="cursor" stroke="white" stroke-width="1.6"/></svg>
+<label>Time cursor · <output id="time"></output><input id="phase" type="range" min="0" max="360" value="90"></label><div id="instant"></div></div>
+<p>AC coupling · 0.1 ms/div · Separate vertical scales. Compare the timing of the peaks. Read the voltages below to compare their sizes.</p>
+<div class="values6" aria-live="polite" id="meters"></div>
+<details open><summary>Show the arithmetic</summary><div id="math"></div></details>
+<p><small>Linear midband estimate at 27 °C. Capacitors act as AC shorts and DC opens. The model neglects transistor output conductance, stray capacitance and distortion. It cannot predict clipping or RF bandwidth.</small></p></section><section class="lesson-section"><h2>3 · The case of the missing gain</h2>
+<p>Press <strong>Reset</strong>. Leave channel A on the emitter. The generator produces 2 mV peak before its internal 50 Ω resistance. At the emitter we find just 0.688 mV. Yet at the load we have 81.6 mV.</p>
+<div class="equation">Stage gain ≈ 81.6 ÷ 0.688 ≈ 119<br>Overall gain ≈ 81.6 ÷ 2 ≈ 41</div>
+<p>Now try the <strong>1 kΩ source</strong>. Before reading on, decide which of the two gains you expect to change. Switch channel A between generator and emitter.</p>
+<details><summary>Where did the voltage go?</summary><p>The source now sees only about 26 Ω at the end of 1,000 Ω. Almost all the available signal appears across the source resistance. The transistor gets 0.051 mV peak and delivers about 6.06 mV peak to the load. The stage still gives nearly 119, but the gain from the generator is barely three.</p><p>Think back to the emitter follower. Its low output resistance makes it a much better candidate for driving this input than a high-resistance detector.</p></details>
+<p>Reset again. Move the cursor from 0.25 ms to 0.75 ms and watch ΔIC, the change in collector current. Its sign reverses. At the negative peak the collector current is <em>above</em> its resting value.</p></section>
+<section class="lesson-section"><h2>4 · How can a transistor have two emitter resistances?</h2>
+<p>RE is the 1,500 Ω component you fitted. Little r<sub>e</sub> describes how much the emitter voltage must change to produce a small change in emitter current with the base fixed. It is the local slope of the transistor’s voltage–current curve, expressed in ohms.</p>
+<p class="equation">r<sub>e</sub> ≈ 26 mV ÷ I<sub>E</sub> at room temperature<br>At 1 mA that gives 26 Ω. At ½ mA it gives 52 Ω.</p>
+<p>From the emitter, the signal has two paths to AC earth. One is through RE and the other is into the transistor. The two resistances are in parallel. At reset, 26.68 Ω in parallel with 1,500 Ω gives 26.22 Ω.</p>
+<details><summary>Why doesn’t 1.45 V divided by 0.97 mA give 26 Ω?</summary><p>That division gives the value of the external resistor. To find the transistor’s incremental resistance, imagine moving the emitter by just 1 mV with the base fixed. The transistor’s emitter current changes in magnitude by about 37.5 µA. Divide 1 mV by 37.5 µA and you get 26.7 Ω.</p></details>
+<p>Try <strong>Aim for 50 Ω input</strong>. Changing RE alters the steady current and hence the input resistance. This is a useful first estimate for a 50 Ω source. A real radio-frequency match also depends on reactance and layout.</p></section>
+<section class="lesson-section"><h2>5 · Less current out than in?</h2>
+<p>Every milliamp leaving the emitter arrived through either the collector or the base. If the collector supplies 100 parts and the base supplies one part, the emitter carries 101 parts.</p>
+<p class="equation">β = I<sub>C</sub> / I<sub>B</sub> = 100<br>α = I<sub>C</sub> / I<sub>E</sub> = 100 / 101 ≈ 0.9901</p>
+<p>Alpha describes the transistor currents. Some of the generator current also flows through RE, and some of the collector signal current flows through RC instead of the load.</p>
+<p>Here’s the trick. A current change of 10 µA at the emitter takes only about 0.267 mV. Nearly the same current change at the collector develops about 31.7 mV across the effective 3.20 kΩ collector load. The extra signal power comes from the 12 V supply.</p>
+<details><summary>Why 3.20 kΩ when RC says 4.7 kΩ?</summary><p>At signal frequencies C2 connects the load to the collector and the supply rail is effectively at AC earth. RC and RL are therefore in parallel for the signal. At DC, C2 isolates the load. Try changing RL to 1 kΩ and check which meter readings stay put.</p></details></section>
+<section class="lesson-section"><h2>6 · Why radio engineers take an interest</h2>
+<p>There is a tiny capacitance between collector and base. In a common-emitter stage, when the base goes up by 1 mV the collector might go down by 50 mV. The voltage across that tiny capacitor then changes by 51 mV. The source has to supply the charging current. This is the <strong>Miller effect</strong>.</p>
+<p>In common base, one plate of that capacitance sits at a nearly steady base voltage. The other is at the collector. Neither plate is on the emitter input. The source escapes that particular multiplication of input capacitance. Other capacitances, transistor speed and the wiring still matter.</p>
+<aside class="callout"><strong>Two transistors, one useful arrangement</strong><p>Feed the collector current of a common-emitter transistor into the low-resistance emitter of a common-base transistor. The first collector now swings very little. The second collector supplies the large voltage swing. This is the <em>cascode</em>.</p><a href="https://wiki.analog.com/university/courses/engineering_discovery/lab_12">Further reading · Analog Devices common-base and cascode laboratory ↗</a></aside></section>
+<section class="lesson-section" id="spice"><h2>7 · Compare with LTspice</h2>
+<p>Choose the resistors on the workbench. The button writes those values into a complete circuit file. Open it in LTspice and run the transient analysis. Use Add Trace to plot V(src), V(e) and V(out). The emitter trace sits on a DC pedestal, so give it its own plot pane.</p>
+<button id="cir">Download EE1-06.cir</button>
+<p>Look in the SPICE error log for the peak-to-peak measurements over the final five cycles. At reset the simple model predicts about <strong>4.00 mV, 1.38 mV and 163 mV peak-to-peak</strong> respectively. Compare like with like. The bench meters show peaks.</p>
+<details><summary>Why might SPICE disagree?</summary><p>The netlist uses a nonlinear transistor and finite capacitors. At 1 kHz, C1 alone has about 0.72 Ω of reactance. Try changing 220u to 1u in a copy. Its reactance is now about 159 Ω. Expect a smaller emitter signal and a phase shift. The midband workbench will not show this.</p></details></section>
+<section class="lesson-section"><h2>8 · On the breadboard</h2>
+<p>Use a current-limited 12 V DC bench supply, a small-signal NPN such as a BC547, the parts in Fig. 1 and electrolytics rated 25 V or more. Check the pin arrangement for your particular device. Wire with the supply off. Connect instrument commons to circuit 0 V.</p>
+<ol><li>Start with RE = 1.5 kΩ and RL = 10 kΩ. Leave the generator disconnected. Check capacitor polarity and the transistor connections before applying power.</li><li>Measure B, E and C relative to 0 V. Expect roughly 2.1 V, 1.45 V and 7.5 V. Record your own figures. If C is near 12 V, check whether any current is flowing through RE.</li><li>Set a 1 kHz sine wave. Check for 4 mV peak-to-peak with the generator disconnected from the circuit and a high-impedance scope input. A generator marked 50 Ω may already contain all of Rs. Avoid adding a second 50 Ω resistor.</li><li>Connect through C1. Use AC coupling and short probe earth leads. Find the larger output signal across RL first. A millivolt at the emitter can be hard to distinguish from noise. Try scope averaging with a stable trigger.</li><li>Switch off, change RL to 1 kΩ and repeat. Compare the DC collector voltage and the output swing with your earlier readings.</li></ol>
+<details><summary>Can I measure the input resistance without an ohmmeter?</summary><p>Measure the generator’s open-circuit peak-to-peak voltage V₀ and the loaded peak-to-peak voltage V₁ at its terminal. With known Rs and negligible C1 reactance, R<sub>in</sub> ≈ Rs × V₁ / (V₀ − V₁). Keep the generator setting unchanged. This measures the working circuit’s response to a small signal.</p></details></section>
+<section class="lesson-section"><h2>9 · Before you move on</h2>
+<details><summary>The base measures 2.15 V. Has the AC earth failed?</summary><p>No. Check for a signal on the base with an AC-coupled scope. A DC reading tells you about the bias.</p></details>
+<details><summary>Would you connect a high-resistance crystal pickup directly to this stage?</summary><p>Its voltage would collapse under the load. An emitter follower or another high-input-resistance buffer would be a better first stage.</p></details>
+<details><summary>What happens if you double the bias current?</summary><p>Little rₑ roughly halves. With unchanged collector loading the small-signal voltage gain roughly doubles, provided the transistor still has room to swing. Check the DC collector voltage first.</p></details>
+<p>Next comes the Darlington pair. If one transistor needs a little base current, what happens if we ask another transistor to supply it?</p></section>
+<nav class="experiment-link"><a href="../ee1-05/">← EE1-05 · Emitter follower</a><a href="../">EE1 syllabus</a><a href="../../../">College homepage</a></nav></div></main><script>const by=id=>document.getElementById(id), val=id=>Number(by(id).value), parallel=(a,b)=>a*b/(a+b);
+function solve(rs,re,rl){
+ const vt=.025865, alpha=100/101, rb=parallel(10000,2200), vth=12*2200/12200;
+ let lo=0,hi=vth/re;
+ for(let j=0;j<60;j++){
+  const i=(lo+hi)/2;
+  if(i*(re+rb/101)+vt*Math.log1p(alpha*i/2.25e-15)>vth)hi=i;else lo=i;
+ }
+ const ie=(lo+hi)/2,ic=alpha*ie,ve=ie*re,vb=vth-ie*rb/101,vc=12-4700*ic;
+ const ri=vt/ie,zin=parallel(ri,re),load=parallel(4700,rl),av=ic*load/vt,e=2*zin/(rs+zin),out=av*e;
+ return {rs,re,rl,ie,ic,ve,vb,vc,ri,zin,load,av,e,out,s:2,b:0}
+}
+const fmt=(v,n=2)=>v.toFixed(n),mv=v=>fmt(v,3)+' mV';
+function render(){
+ const m=solve(val('rs'),val('re'),val('rl')),a=m[by('probe').value],phase=val('phase'),k=Math.sin(phase*Math.PI/180);
+ by('reFig').textContent=m.re/1000+' kΩ';
+ by('bias').textContent='DC  •  B '+fmt(m.vb)+' V   ·   E '+fmt(m.ve)+' V   ·   C '+fmt(m.vc)+' V   ·   IE '+fmt(m.ie*1000,3)+' mA';
+ const div=v=>[.005,.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100,200,500].find(d=>v<=3.8*d);
+ const da=div(a||1),db=div(m.out);
+ by('legend').innerHTML='<span>━ A '+da+' mV/div</span> &nbsp; <b>┄ B Load '+db+' mV/div</b>';
+ function draw(id,v,d){by(id).setAttribute('d',Array.from({length:301},(_,i)=>(i?'L':'M')+i*2+' '+fmt(125-30*v/d*Math.sin(i*Math.PI/150))).join(' '))}
+ draw('traceA',a,da);draw('traceB',m.out,db);
+ by('cursor').setAttribute('d','M'+phase*600/360+' 0v250');
+ by('time').textContent=fmt(phase/360,3)+' ms';
+ by('instant').textContent='A '+mv(a*k)+'  ·  B '+mv(m.out*k)+'  ·  ΔIC '+fmt(-m.ic/.025865*m.e*k*1000,1)+' µA';
+ by('meters').innerHTML=[['Input resistance',fmt(m.zin,1)+' Ω'],['Emitter peak',mv(m.e)],['Load peak',mv(m.out)],['Emitter → load','× '+fmt(m.av,1)],['Source → load','× '+fmt(m.out/2)],['IC / IE',fmt(100/101,4)]].map(x=>'<div>'+x[0]+'<strong>'+x[1]+'</strong></div>').join('');
+ by('math').innerHTML='<p>rₑ = 25.865 mV ÷ '+fmt(m.ie*1000,3)+' mA = '+fmt(m.ri)+' Ω. With RE in parallel the source sees '+fmt(m.zin)+' Ω.</p><p>Emitter peak = 2 mV × '+fmt(m.zin)+' / ('+m.rs+' + '+fmt(m.zin)+') = '+mv(m.e)+'.</p><p>RC ∥ RL = '+fmt(m.load,1)+' Ω. Gain ≈ 0.9901 × '+fmt(m.load,1)+' / '+fmt(m.ri)+' = '+fmt(m.av,1)+'. Output peak = '+mv(m.out)+'.</p>';
+}
+function preset(rs,re){Object.entries({rs,re,rl:10000,phase:90,probe:'e'}).forEach(([id,v])=>by(id).value=v);render()}
+by('reset').onclick=()=>preset(50,1500);
+by('weak').onclick=()=>preset(1000,1500);
+by('match').onclick=()=>preset(50,2900);
+for(const id of ['rs','re','rl','phase','probe'])by(id).oninput=render;
+function netlist(m){return ['* Astral College EE1-06 common base, 2 mV peak','Vcc rail 0 12','Vs src 0 SIN(0 2m 1k)','Rs src terminal '+m.rs,'C1 e terminal 220u','R1 rail b 10k','R2 b 0 2.2k','C3 b 0 100u','Q1 c b e Tutor','Re e 0 '+m.re,'Rc rail c 4.7k','C2 c out 10u','Rl out 0 '+m.rl,'.model Tutor NPN(Is=2.25e-15 Bf=100)','.temp 27','.tran 0 50m 0 2u',...['src','e','out'].map(n=>'.meas tran '+n+'_pp PP V('+n+') FROM 45m TO 50m'),'.end',''].join('\n')}
+by('cir').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([netlist(solve(val('rs'),val('re'),val('rl')))],{type:'text/plain'}));link.download='EE1-06.cir';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)};
+render();</script></body></html>
