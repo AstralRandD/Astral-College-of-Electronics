@@ -447,6 +447,13 @@
     "question": "Compare the aerial and tuned probes at 900 kHz. Do all three carriers remain at the aerial? Check the six cycles in 10 µs at 600 kHz and describe the detector sound at 0% and 140%."
   },
   {
+    "id": "EE2-02",
+    "title": "Wind your first tuning coil",
+    "path": "teaching/ee2/ee2-02/index.html",
+    "checks": "cwb",
+    "question": "Recalculate L001 at 78 and 79 turns. Did the winding fit? Compare the predicted and measured resistance, note your actual wire diameter and check the tuning limits."
+  },
+  {
     "id": "EE2-DIAL",
     "path": "teaching/ee2/index.html",
     "title": "Radio and Communications Electronics · Tuning dial",

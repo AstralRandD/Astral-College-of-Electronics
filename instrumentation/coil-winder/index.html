@@ -1,0 +1,49 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CW-01 · Virtual coil winding machine | Astral College</title><link rel="stylesheet" href="../../college-preview-v2.css"><link rel="stylesheet" href="../../college-teaching-v2.css"><link rel="stylesheet" href="./winder.css"></head><body class="astral-v2"><a class="skip" href="#main">Skip to main content</a><header class="lesson-head"><div class="shell"><a class="college-name" href="../../">Astral College of Electronics</a><p class="eyebrow">Test Equipment and Instrumentation · CW-01</p><h1>Virtual coil winding machine</h1><p>Single-layer design · Resonance calculator · Workshop records</p></div></header>
+<main class="shell" id="main"><nav class="crumbs"><a href="../../">College homepage</a><a href="../../teaching/ee2/">EE2 syllabus</a><a href="../../teaching/ee2/ee2-02/">Construction lesson</a><a href="../">Instrumentation</a></nav><div id="coilLesson">
+<p>Enter the former and wire dimensions. Use the diameter of the bare copper and the total extra diameter due to insulation. The winding target is an estimate. Ferrite mode illustrates an assumed ratio. <a href="#record">Go to the winding record ↓</a></p>
+<noscript>Enable JavaScript to use the machine and record controls.</noscript>
+<section id="coilLab" aria-labelledby="machineTitle">
+<div class="labelPlate">Astral instrument laboratory &nbsp; / &nbsp; CW–01</div>
+<h2 id="machineTitle">Virtual coil winding machine</h2>
+<p class="small">Single layer · round copper wire · all dimensions in millimetres. Drag the turn control or wind one turn at a time.</p>
+<div class="coilRow"><button class="primary" id="starter">Load L001 · 78 turns</button><button id="minus">−1 turn</button><button id="plus">+1 turn</button><button id="wind">Wind to target</button></div>
+<svg viewBox="0 0 840 284" id="winding" role="img" aria-label="Side view of the winding on its former">
+<defs>
+<linearGradient id="paperTube" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a58359"/><stop offset=".23" stop-color="#f4deb3"/><stop offset=".6" stop-color="#d2b184"/><stop offset="1" stop-color="#7c5937"/></linearGradient>
+<linearGradient id="cu" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#87350e"/><stop offset=".14" stop-color="#da702a"/><stop offset=".29" stop-color="#ffd297"/><stop offset=".39" stop-color="#e88745"/><stop offset=".69" stop-color="#ab441a"/><stop offset=".92" stop-color="#72290e"/><stop offset="1" stop-color="#eb9a59"/></linearGradient>
+<linearGradient id="graphite" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#20282c"/><stop offset=".25" stop-color="#818d91"/><stop offset="1" stop-color="#121516"/></linearGradient>
+</defs>
+<g id="picture"></g></svg>
+<p class="small" id="dimensions"></p>
+<div class="readings" aria-live="polite"><div id="indBox"><span id="indLabel">Air-core estimate</span><output id="ind"></output></div><div>Winding length<output id="len"></output></div><div>Wire incl. tails<output id="wire"></output></div><div>DC at 20 °C<output id="dc"></output></div></div>
+<div class="controlGrid">
+<label>Turns<output id="nRead"></output><input type="range" id="n" min="5" max="240" step="1" value="78"></label><label>Former Ø<output id="diaRead"></output><input type="range" id="dia" min="6" max="90" step="0.5" value="40"></label><label>Bare copper Ø<output id="bareRead"></output><input type="range" id="bare" min="0.1" max="0.8" step="0.01" value="0.3"></label><label>Added Ø from enamel<output id="coatRead"></output><input type="range" id="coat" min="0.01" max="0.1" step="0.005" value="0.04"></label><label>Clear gap between turns<output id="gapRead"></output><input type="range" id="gap" min="0" max="2" step="0.005" value="0"></label>
+<label>Core<select id="core"><option value="air">Air · tube or non-magnetic former</option><option value="rod">Ferrite rod · illustrative only</option></select></label>
+<label id="factorBox" hidden>Assumed L ratio with rod<output id="factorRead"></output><input type="range" id="factor" min="1" max="20" step=".1" value="4"></label>
+<label>Set winding length (mm)<input id="wantLen" type="number" step="any" min="0" placeholder="Enter length, then apply"></label>
+<label>Design target (µH)<input type="number" id="goal" min=".01" step="any" value="220"></label></div>
+<div class="coilRow"><button id="applyLen">Apply length</button><button id="findN">Find nearest whole turn</button><button id="compare">Compare with twice the turns</button></div>
+<div id="result" role="status"></div>
+<p id="limits" class="note warn"></p>
+<details><summary>How did the machine calculate that?</summary><p id="sums"></p><p class="small">Dimensions are taken at the wire centre. Pitch = finished diameter + gap. The length is measured across the outside edges of the end turns. Wire follows a helix with two 100 mm tails. Resistance uses 0.01724 Ω mm²/m and bare copper area. The drawing rescales to fit. The separate coupling winding is excluded.</p></details>
+<h3 id="tuner">Connect the tuning capacitor</h3>
+<svg viewBox="0 0 720 148" role="img" aria-label="Parallel resonant circuit with the wound coil, variable capacitor and stray capacitance across the same terminals">
+<g fill="none" stroke="#a5e4d5" stroke-width="3.5" stroke-linejoin="round"><path d="M95 30H601V65M601 81V124H95V111q-32 -10 0 -20q-32 -10 0 -20q-32 -10 0 -20V30M350 30V65M350 81V124M318 65H382M318 81H382M573 65H629M573 81H629M314 106L385 40L379 55M385 40L370 45"/><circle cx="350" cy="30" r="4" fill="#a5e4d5"/><circle cx="350" cy="124" r="4" fill="#a5e4d5"/></g>
+<g fill="#fff4d3" font-size="22" font-family="system-ui"><text x="117" y="81">L1</text><text x="397" y="81">Variable C</text><text x="638" y="81">Stray</text></g></svg>
+<div class="tuner"><div class="scale"><span style="left:0%">500</span><span style="left:16.666666666666668%">700</span><span style="left:33.333333333333336%">900</span><span style="left:50%">1100</span><span style="left:66.66666666666667%">1300</span><span style="left:83.33333333333333%">1500</span><span style="left:100%">1700</span><i id="needle"></i></div><output id="freq"></output><p class="small" id="offScale"></p></div>
+<div class="controlGrid"><label>Variable C<output id="capRead"></output><input id="cap" type="range" min="10" max="365" step=".1" value="302.6"></label><label>Stray C<output id="strayRead"></output><input id="stray" type="range" min="0" max="60" step=".5" value="20"></label></div>
+<div class="coilRow"><button data-station="600">Archibald · 600 kHz</button><button data-station="900">Astral · 900 kHz</button><button data-station="1200">HAL · 1200 kHz</button></div>
+<p id="tuneMsg" role="status"></p><p id="coverage" class="note"></p>
+<p class="small">Calculated resonance only. Use the same three stations as EE2-01 for target practice. The dial has a linear frequency scale. A real capacitor need not give equal frequency changes for equal knob movements.</p>
+<div class="coilRow"><a style="color:#ffcf84" href="#record">Record this design ↓</a></div>
+</section><section id="record"><div class="eyebrow">Astral College · Workshop records · EE2-02</div><h2>Coil winding record</h2>
+<p class="mini">The design below follows the controls until you lock it. Lock one winding before trying another setting. Your measurements stay separate. Save or print before closing.</p>
+<div class="coilRow"><button id="lock">Lock this design</button><button id="card">Print winding record</button><button id="saveCard">Save text record</button></div>
+<p class="mini" role="status" id="lockStatus">Following the machine.</p>
+<div class="recordGrid"><label>Coil reference<input id="ref" maxlength="42" value="L001"></label><label>Date wound<input type="date" id="date"></label></div>
+<p class="estimate" id="design"></p>
+<div class="recordGrid"><label>Actual turns and winding length<input id="actual" maxlength="65"></label><label>Wire gauge / measured diameter<input id="gauge" maxlength="65"></label><label>Former, core and position<input id="position" maxlength="65"></label><label>Coupling turns and separation<input id="coupling" maxlength="65"></label><label>Measured inductance (µH)<input id="measL" maxlength="65"></label><label>Measured DC resistance (Ω)<input id="measR" maxlength="65"></label><label>Measured resonance (kHz)<input id="measF" maxlength="65"></label><label>Test capacitance (pF)<input id="measC" maxlength="65"></label></div>
+<label>Instrument, test frequency and observations<textarea id="notes" maxlength="1600"></textarea></label>
+<div class="printOnly" id="hardcopy"></div>
+<p class="mini">Use a new reference for a different winding. The text record includes the design and any measurements entered. This form does not send information to the College.</p></section><details><summary>Engineering notes and further reading</summary><ul><li>H. A. Wheeler, <a href="https://www.worldradiohistory.com/Archive-IRE/20s/IRE-1928-10.pdf#page=140">Simple Inductance Formulas for Radio Coils</a>, Proceedings of the IRE, October 1928. The machine uses the single-layer expression with dimensions converted to mm.</li><li>Alan Payne, <a href="https://coil32.net/files/Alan_Payne/Web-The-Inductance-of-Ferrite-Rod-Antennas-issue-3.pdf">The Inductance of Ferrite Rod Antennas</a>.</li><li>Copper Development Association, <a href="https://www.copper.org/publications/pub_list/pdf/7014.pdf#page=71">reference conductivity and resistivity at 20 °C</a>.</li><li>HSE, <a href="https://www.hse.gov.uk/asthma/solderers.htm">solder fume precautions</a>.</li></ul></details>
+<nav class="nav-end"><a href="../../teaching/ee2/ee2-01/">← What’s in the aerial wire?</a><a href="../../teaching/ee2/#ee2-03">EE2-03 · See the plan →</a></nav></div></main><script src="./winder.js"></script></body></html>

@@ -1,0 +1,43 @@
+#coilLab{--cream:#fff4d3;--amber:#ffcf84;--mint:#97e3d1;background:#102b42;color:#f6f3e8;border-block:4px double #cba669;padding:clamp(12px,2.4vw,25px);font:1rem/1.55 var(--sans);margin:1.3rem 0;scroll-margin-top:1rem}
+#coilLab h2,#coilLab h3,#coilLab summary{color:var(--cream)}
+#coilLab label,#coilLab .readings,#coilLab .small,#record label,.mini{font:600 .85rem/1.55 var(--sans)}
+#coilLab .small,.mini{font-weight:400}
+#coilLab output{color:var(--amber);font-variant-numeric:tabular-nums}
+#coilLab .controlGrid output{float:right}
+#coilLab input[type=range]{accent-color:var(--amber);margin:.3rem 0 .75rem;cursor:pointer;height:1.6rem}
+#coilLab select,#coilLab input[type=number],#record input,#record textarea{box-sizing:border-box;display:block;max-width:100%;width:100%;background:#fffdf7;color:#142b42;border:1px solid #918672;border-radius:3px;font:1rem/1.4 var(--sans);padding:.45rem;min-width:0}
+#coilLab :focus-visible{outline-color:var(--amber)}
+#coilLab button{border:1px solid #a1b4c0}
+#coilLab .primary{background:var(--amber);color:#132e42;border:1px solid #ffc15c}
+#coilLab button:hover{background:#356080;color:white}
+.coilRow{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.8rem 0}
+#coilLab .labelPlate{font:bold .76rem/1.5 var(--sans);text-transform:uppercase;letter-spacing:.13em;color:var(--mint)}
+#coilLab .controlGrid,#record .recordGrid,.twoPanels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1.25rem}
+#coilLab .readings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:.7rem 0}
+#coilLab .readings div{background:#071e30;padding:.75rem}
+#coilLab .readings output{display:block;font:600 clamp(1rem,2vw,1.3rem)/1.6 monospace;overflow-wrap:anywhere}
+#coilLab .note{background:#213f54;border-left:3px solid #cdaa70;padding:.7rem 1rem}
+#coilLab .warn{color:#ffe3b3}
+#coilLab svg,.twoPanels svg{width:100%;height:auto;display:block}
+#coilLab #winding{border:1px solid #496579;background:#0c2234}
+#coilLab .tuner{padding:1rem;background:#0b332f;border:4px ridge #d1ae74;color:#ffeab9;margin:1rem 0}
+#coilLab .tuner output{display:block;text-align:center;color:#ffda89;font:1.5rem/1.4 monospace}
+#coilLab .tuner p{margin:.25rem 0;text-align:center}
+#coilLab .scale{position:relative;margin:1.8rem 1.2rem .5rem;border-bottom:1px solid #edd396;height:36px;background:repeating-linear-gradient(to right,#e7cd93 0 1px,transparent 1px 2%) bottom/100% 12px no-repeat}
+#coilLab .scale span{position:absolute;bottom:15px;transform:translateX(-50%);font:600 .9rem monospace}
+#coilLab .scale i{position:absolute;bottom:-5px;background:#ff7753;width:3px;height:52px;box-shadow:0 0 6px #ff7d43}
+#record{border:2px solid #987a43;background:#fffdf7;padding:clamp(.9rem,2vw,1.6rem);margin:1rem auto;max-width:900px}
+#record textarea{min-height:100px;resize:vertical}
+#record label{display:block;margin:.5rem 0}
+#record :focus-visible{outline:3px solid #91691e;outline-offset:3px}
+#record .recordGrid>*{min-width:0}
+#record .estimate{padding:.7rem 1rem;background:#f4edde;border-block:1px solid #c8b792;white-space:pre-line;font:1rem/1.7 var(--body)}
+#record .printOnly,[hidden]{display:none!important}
+#coilLesson{max-width:940px;margin:auto;overflow-wrap:anywhere}
+#coilLesson .twoPanels figure{margin:.45rem 0}
+#coilLesson .twoPanels figcaption{font-size:.94rem}
+@media(max-width:660px){#coilLab .readings{grid-template-columns:1fr 1fr}#coilLab .controlGrid,#record .recordGrid,.twoPanels{grid-template-columns:1fr}#coilLab .scale span:nth-child(even){display:none}#coilLab .tuner{padding:.55rem}#coilLab .scale span{font-size:.77rem}}
+@media print{#coilLab,.twoPanels figure{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#coilLab{font-size:9pt;padding:10px}#coilLab #winding{max-height:48mm}#coilLab .controlGrid{grid-template-columns:1fr 1fr}#coilLab .controlGrid label{break-inside:avoid}#coilLab .readings{grid-template-columns:repeat(4,1fr)}#coilLab .readings div{padding:4px}#coilLab .readings output{font-size:10pt}#coilLab input[type=range],#record label,#record .recordGrid,#record .mini,.coilRow,body.astral-v2 button,.experiment-link{display:none!important}#record .printOnly{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere;font:11pt/1.8 Georgia,serif}
+#record{break-before:page;border:2px solid #654b22;padding:6mm}#record .estimate{font-size:10pt}#coilLab .tuner,#coilLab .readings{break-inside:avoid}
+body.cardPrint>*:not(main),body.cardPrint main>*:not(#coilLesson),body.cardPrint #coilLesson>*:not(#record){display:none!important}body.cardPrint #record{break-before:auto;margin:0}body.cardPrint #coilLesson{display:block!important}}
