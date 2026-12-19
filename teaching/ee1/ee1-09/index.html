@@ -1,0 +1,144 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EE1-09 — The constant-current source | Astral College</title><link rel="stylesheet" href="../../../college-preview-v2.css"><link rel="stylesheet" href="../../../college-teaching-v2.css"><style>
+.schematic{display:block;width:100%;max-width:570px;margin:1rem auto;background:var(--white)}
+#bench{background:#102a40;color:#fffaf0;padding:clamp(12px,3vw,26px);border-top:4px solid var(--gold);font:15px/1.55 var(--sans);scroll-margin-top:8px;font-variant-numeric:tabular-nums}
+#bench h2,#bench p,#bench label{color:inherit}#bench button{margin:.2rem .1rem;padding:.65rem;background:#fff7de;color:#102a40;min-height:44px}#bench button:hover{background:#ffcf76}#bench :focus-visible{outline-color:#ffcf76}
+#bench input{display:block;accent-color:#ffcf76;width:100%;min-height:34px;margin:0}
+.knobs,.meters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1rem 0}
+.meters div{background:#1c405b;padding:10px;font-size:.88rem}.meters b{display:block;font-size:1.22rem}
+#bench output,.gold,#bench .eyebrow{color:#ffcf76;font-weight:bold}.cyan{color:#70ebf0}
+#plot{width:100%;display:block;background:#081e30;margin:auto;max-width:640px}
+#sum{border-top:1px solid #617e94;padding-top:.8rem}#message{border-left:3px solid #ffcf76;padding-left:.8rem}
+.reading summary{cursor:pointer}.reading .wallet{border:1px solid var(--gold);background:var(--white);padding:1rem;margin:1rem 0}
+@media(max-width:540px){.knobs{grid-template-columns:1fr}.meters div{padding:7px;font-size:.79rem}.meters b{font-size:1.05rem}}
+@media print{#bench{print-color-adjust:exact;-webkit-print-color-adjust:exact;break-before:page}#bench button,.experiment-link{display:none}.schematic,#plot,.meters{break-inside:avoid}}
+</style></head><body class="astral-v2"><a class="skip" href="#main">Skip to lesson</a><header class="lesson-head"><div class="shell"><a class="college-name" href="../../../">Astral College of Electronics</a><p class="eyebrow">Department of Teaching and Laboratories · EE1 · Lesson 09</p><h1>The constant-current source</h1><p>Current regulation · Voltage headroom · Biasing a differential pair</p></div></header><main id="main" class="shell"><nav class="crumbs"><a href="../../../">College homepage</a><a href="../../">Course catalogue</a><a href="../">EE1 syllabus</a><a href="../../../transistor/">Transistor Laboratory</a></nav><div class="reading">
+<span class="status">Teaching draft · 19 December 2026 · SPICE and bench checks pending</span>
+
+<p class="lead">“In the last experiment I selected ‘Ideal 2 mA sink’. Which drawer do we keep those in?”</p>
+<p>We can get quite close with a transistor, two diodes and two resistors. But before we build it, let’s give an ordinary resistor a fair chance.</p>
+<nav class="experiment-link"><a class="button" href="#bench">Try the workbench ↓</a><a href="#tail">Back to EE1-08</a><a href="#spice">LTspice</a><a href="#build">Breadboard</a><button onclick="window.print()">Print lesson</button></nav>
+<details class="callout"><summary>Why am I doing this?</summary><p>The two transistors in our amplifier’s input stage share a current. We want to change how they divide it while keeping the total steady. The steadier the tail current, the less either collector responds to a voltage change common to both inputs.</p></details>
+<section class="lesson-section"><h2>1 · Start with two milliamps</h2>
+<p>Put a 3.3 kΩ load in series with the 1.2 kΩ resistor we used in EE1-08. Connect the pair across 9 V. The same current passes through both.</p>
+<p class="equation">I = 9 V ÷ (3.3 kΩ + 1.2 kΩ) = <strong>2 mA</strong></p>
+<p>So far, so good. Now replace the load with 1 kΩ. The current jumps to 9 V ÷ 2.2 kΩ, or <strong>4.09 mA</strong>. The resistor gave us exactly the current we wanted, but only for one combination of supply and load.</p>
+<p>Keep the load at the top. Replace the lower resistor with a circuit that adjusts its own voltage drop. We call this a <strong>current sink</strong> because current enters it from the load and flows down towards 0 V. A high-side current source supplies current to the load from above. You’ll hear “constant-current source” used for the whole family.</p></section>
+<section class="lesson-section"><h2>2 · Give the transistor a reference</h2>
+<svg class="schematic" viewBox="0 0 420 366" role="img" aria-label="Supply feeds a 3.3 kilohm resistor and two forward silicon diodes to zero volts. The junction of the resistor and upper diode drives the NPN base. The load feeds its collector. A 330 ohm emitter resistor returns to zero volts.">
+<g fill="none" stroke="#142b42" stroke-width="2.5" stroke-linejoin="round">
+<path d="M28 36H390 M86 36V66H77V120H95V66H86 M86 120V201 M86 219V258 M86 276V331 M28 331H390 M86 175H233 M233 146V204 M233 163L280 128V116 M280 116H270V62H290V116H280 M280 62V36 M233 187L280 222V255H270V305H290V255H280 M280 305V331"/>
+<path fill="#142b42" d="M73 201H99L86 219Z M73 258H99L86 276Z M278 221L261 217L269 207Z"/>
+<path d="M71 219H101 M71 276H101"/>
+<path stroke="#943f32" d="M280 128H312 M280 226H312"/>
+<g fill="#943f32" stroke="none"><circle cx="86" cy="175" r="4"/><circle cx="280" cy="128" r="4"/><circle cx="280" cy="226" r="4"/></g>
+<g fill="#142b42"><circle cx="86" cy="36" r="2.6"/><circle cx="280" cy="36" r="2.6"/><circle cx="86" cy="331" r="2.6"/><circle cx="280" cy="331" r="2.6"/></g></g>
+<g fill="#142b42" font-family="Arial,sans-serif" font-size="17"><text x="28" y="25">+9 V</text><text x="28" y="354">0 V</text><text x="109" y="89">3.3 kΩ</text><text x="109" y="109">Bias</text><text x="304" y="85">Load</text><text x="304" y="106">3.3 kΩ</text><text x="306" y="286">330 Ω</text><text x="111" y="215">D1</text><text x="111" y="273">D2</text><text x="266" y="173">Q1</text><text x="266" y="194">NPN</text><g fill="#943f32" font-weight="bold"><text x="117" y="163">B ≈ 1.33 V</text><text x="321" y="136">C</text><text x="320" y="232">E</text></g></g></svg>
+<p><strong>Read the left side first.</strong> The 3.3 kΩ bias resistor feeds the two silicon diodes. At a few milliamps, each drops roughly 0.66 V. Together they hold the base at about 1.32 V. The banded ends of both diodes point towards 0 V.</p>
+<p><strong>Now follow the right side.</strong> Allow about 0.66 V from base to emitter. That leaves about 0.66 V across 330 Ω. Ohm’s law gives an emitter current of 0.66 V ÷ 330 Ω = <strong>2 mA</strong>. Most of it comes through the collector and load. A small part comes through the base.</p>
+<details class="callout"><summary>What actually keeps the current steady?</summary><p>Suppose the emitter current starts to rise. The voltage across 330 Ω rises with it. With the base held nearly still, the base–emitter voltage falls. Q1 conducts less, opposing the original increase. This is local negative feedback.</p><p>The bias branch also uses current. At 9 V it draws about (9 − 1.33) ÷ 3.3 kΩ = 2.32 mA. A meter in the battery lead therefore reads considerably more than 2 mA.</p></details></section>
+<section id="bench"><span class="eyebrow">EE1-09 · DC workbench</span><h2>Where does regulation fail?</h2>
+<p>Both circuits have the same supply and load. The gold trace uses Q1. The dashed blue trace uses the 1.2 kΩ resistor. Move the load slider to travel along the curves.</p>
+<div class="knobs"><label>Supply · <output id="supply"></output><input type="range" id="vs" min="3" max="12" step="0.1" value="9"></label><label>Load · <output id="load"></output><input type="range" id="rl" min="0.5" max="6" step="0.1" value="3.3"></label></div>
+<button id="reset">Reset · 9 V</button> <button id="light">Try 1 kΩ</button> <button id="limit">Try 6 kΩ</button> <button id="low">6 V · 1 kΩ</button>
+<div class="meters"><div class="gold">Transistor sink<b id="active"></b></div><div class="cyan">1.2 kΩ resistor<b id="passive"></b></div></div>
+<svg id="plot" role="img" aria-label="Load current against load resistance" viewBox="0 0 380 242"></svg>
+<div class="meters"><div>Base B<b id="vb"></b></div><div>Emitter E<b id="ve"></b></div><div>Collector C<b id="vc"></b></div><div>Across Q1 · VCE<b id="vce"></b></div></div>
+<p id="message" aria-live="polite"></p><p id="sum"></p><p>All probe voltages are relative to 0 V. The voltage across Q1 is C minus E.</p><noscript>Enable JavaScript for the instruments and circuit download.</noscript></section><section class="lesson-section"><h2>3 · Follow the missing volts</h2>
+<p>Press Reset. The two readings agree within a few hundredths of a milliamp. Now press <b>Try 1 kΩ</b>. The resistor circuit rises to 4.09 mA. Q1 still passes about 2.01 mA.</p>
+<details class="wallet" open><summary>How can the current remain constant? What happened to Ohm’s law?</summary>
+<p>Put the voltmeter across the <em>load</em>. At 3.3 kΩ it had about 6.64 V across it. At 1 kΩ it has about 2.01 V. Divide each voltage by its own resistance and you get the same current to two decimal places.</p>
+<p>Now put the meter across Q1. Its voltage rose from about 1.69 V to 6.32 V. There are the missing 4.63 volts. The supply stayed at 9 V. The load’s share of those volts changed.</p></details>
+<h3>Try to break it</h3><p>Press Reset and increase the load slowly through 4 kΩ. Q1 has very little voltage left between collector and emitter. As it goes deeper into saturation, the load current falls away from the flat part of the gold curve.</p>
+<p>Press <b>Try 6 kΩ</b>. At 2 mA that load alone would need 12 V. We have only 9 V for the entire circuit. No adjustment to the base can solve that problem.</p>
+<details class="callout"><summary>What does “compliance voltage” mean?</summary><p>For this sink, it’s useful to ask how low the collector can go while we still get the specified current accuracy. If we budget 0.67 V for the emitter resistor and allow 0.30 V across Q1, we need roughly 1 V at C. At 9 V that leaves 8 V for the load, or about 4 kΩ at 2 mA.</p><p>That is a design estimate. The transition is gradual. The acceptable limit depends on the transistor and how much current error you can tolerate.</p></details>
+<h3>Change the supply instead</h3>
+<p>Press <b>6 V · 1 kΩ</b> and then raise the supply to 12 V. The resistor current doubles. The transistor current creeps up from about 1.94 mA to 2.06 mA. Why?</p>
+<details><summary>Look at the base voltage</summary><p>The bias resistor passes more current at the higher supply. The forward drops of D1 and D2 increase a little. The emitter follows the base upwards, so the current through 330 Ω increases too. A better reference could reduce this effect.</p></details>
+<details><summary>How much should I trust the graph?</summary><p>The workbench solves a simplified DC transistor model with forward and reverse junction currents, forward gain 200 and reverse gain 2. The two diodes and Q1 use the same illustrative saturation current of 16.5 fA at 27 °C. Real parts differ. The model omits the Early effect, self-heating, series resistance and component tolerances. A real plateau will usually slope slightly.</p><p>The dashed line uses I = supply ÷ (load + 1.2 kΩ). Each trace represents a separate circuit. The vertical scale adjusts with the supply.</p></details></section>
+<section id="tail" class="lesson-section"><h2>4 · Put it back in the long-tailed pair</h2>
+<p>Remove the load resistor from Q1’s collector. Connect C to the joined emitters of the pair in EE1-08, in place of its 1.2 kΩ tail. Keep the bias resistor connected to +9 V and share the 0 V rail. We now have three transistors.</p>
+<p>At balance the joined emitters sit near 2.4 V. The sink’s own emitter sits near 0.67 V. That leaves about 1.73 V across the sink transistor, comfortably above the bend in the curve.</p>
+<p>If the joined emitters rise by 0.50 V, the resistor tail would take an extra 0.50 V ÷ 1.2 kΩ ≈ <strong>0.42 mA</strong>. With the sink, Q1 takes up the extra half volt across collector and emitter. The total current barely changes.</p>
+<details class="callout"><summary>What if both inputs fall too far?</summary><p>When the joined emitters approach 1 V, the sink begins to run short of headroom. Allow another 0.6 V or so for the input transistors. That puts our rough lower limit for the two bases near 1.6 V. The ideal sink in EE1-08 has no such limitation.</p></details>
+<a class="button" href="../ee1-08/#bench">Repeat the common-mode experiment →</a></section>
+<section id="spice" class="lesson-section"><h2>5 · Compare with LTspice</h2>
+<p>Choose the supply and load in the workbench. The file contains both circuits at those settings. Open it in LTspice and select Run. Read I(Rload) for the transistor and I(Rcompare) for the resistor circuit. Multiply the readings in amps by 1,000 to get milliamps.</p>
+<button id="cir">Download EE1-09.cir</button>
+<p>Check V(b), V(e) and V(c) against the three probes. Try 9 V with 1 kΩ, 3.3 kΩ and 6 kΩ, downloading a fresh file each time. The last case is especially interesting. Compare I(Re) with I(Rload). Their difference is base current, which becomes appreciable in saturation.</p></section>
+<section id="build" class="lesson-section"><h2>6 · On the breadboard</h2>
+<p>Use a 9 V battery, a small NPN such as a BC547, two 1N4148 silicon diodes, a 330 Ω resistor, two 3.3 kΩ resistors, a 1.2 kΩ resistor and a 1 kΩ resistor. Use quarter-watt resistors and a digital voltmeter. Check the transistor pinout and disconnect the battery before rewiring.</p>
+<ol><li>Start with the 3.3 kΩ load and 1.2 kΩ resistor in series across the battery. Measure the voltage across the load. Divide by its resistance in kilohms to get milliamps. Repeat with the 1 kΩ load.</li>
+<li>Set those loads aside. Build the diode chain and its own 3.3 kΩ bias resistor. Check that both bands point towards 0 V. Apply power and measure B. Expect roughly 1.2 to 1.4 V.</li>
+<li>Disconnect the battery. Add Q1, the 330 Ω emitter resistor and the 3.3 kΩ load as drawn. With power restored, measure B, E and C relative to 0 V. Measure the actual battery voltage as well.</li>
+<li>Calculate the collector current from (battery voltage − C) ÷ load resistance. Calculate emitter current from E ÷ 330 Ω. Use volts and ohms for amps. How closely do the two agree?</li>
+<li>Repeat with 1 kΩ, then with 3.3 kΩ and 1 kΩ in series as a 4.3 kΩ load. Set the same values on the workbench. Record the load current and C − E each time. Where does your circuit start to lose regulation?</li></ol>
+<p>Leave the meter on DC volts throughout. There’s no need to break into a live circuit to measure current. If your current differs from the model, use the measured emitter voltage first. A change of only 33 mV across 330 Ω means a change of 0.10 mA.</p></section>
+<section class="lesson-section"><h2>7 · Before you move on</h2>
+<details><summary>Could we make a 1 mA sink by changing just one resistor?</summary><p>As a first estimate, double the emitter resistor to 660 Ω. Try the nearby standard value of 680 Ω. The base–emitter drop also changes with current, so calculate the actual result from your measured emitter voltage.</p></details>
+<p>We have spent more than 2 mA in a bias branch to set up another 2 mA in a load. What if several stages need the same current? In <strong>EE1-10 · The current mirror</strong> we’ll see how one reference current can be copied.</p></section>
+<nav class="experiment-link"><a href="../ee1-08/">← EE1-08 · Long-tailed pair</a><a href="../">EE1 syllabus</a><a href="../../../transistor/#workbenches">Transistor Laboratory</a></nav></div></main><script>
+// Voltages in V, currents in mA and resistances in kilohms.
+const vt=.025865, Is=1.65e-11, bf=200, br=2, re=.33, rb=3.3;
+function solve(vs,rl,fixedC){
+ function junction(b,r){
+  let f=2;
+  const p=1+1/bf;
+  for(let j=0;j<7;j++){
+   const error=re*(p*f-r)+vt*Math.log1p(f/Is)-b;
+   f=Math.max(f*.1,f-error/(re*p+vt/(f+Is)));
+  }
+  const e=re*(p*f-r),i=f-r*(1+1/br),c=fixedC??(vs-rl*i);
+  return {b,e,c,i,f,r}
+ }
+ function at(b){
+  let x=junction(b,0);
+  if(x.c<b){
+   let lo=0,hi=16;
+   for(let j=0;j<37;j++){
+    const r=(lo+hi)/2;
+    x=junction(b,r);
+    if(x.c+vt*Math.log1p(r/Is)<b)lo=r;else hi=r
+   }
+  }
+  return x
+ }
+ let lo=.95,hi=1.5,x;
+ for(let j=0;j<32;j++){
+  const b=(lo+hi)/2;
+  x=at(b);
+  const d=Is*Math.expm1(b/(2*vt));
+  if((vs-b)/rb>d+x.f/bf+x.r/br)lo=b;else hi=b;
+ }
+ return {...x,vce:x.c-x.e,passive:vs/(rl+1.2),load:rl*x.i}
+}
+const el=id=>document.getElementById(id),fmt=n=>n.toFixed(2),V=n=>fmt(n)+' V',I=n=>fmt(n)+' mA';
+let cachedV,curves;
+function plot(v,l,x){
+ const top=Math.ceil(v/1.7),X=r=>37+(r-.5)*59,Y=i=>201-i*163/top;
+ if(cachedV!==v){
+  const pts=Array.from({length:111},(_,j)=>{const r=.5+j*.05;return {r,...solve(v,r)}});
+  curves='<g font-family="Arial,sans-serif" font-size="13" fill="#ecf5ff"><text x="10" y="20">mA</text><text x="200" y="237" text-anchor="middle">Load (kΩ)</text>';
+  for(let i=0;i<=top;i++)curves+='<path stroke="#365164" d="M37 '+Y(i)+'H362"/><text x="28" y="'+(Y(i)+4)+'" text-anchor="end">'+i+'</text>';
+  for(const r of [.5,1,2,3,4,5,6])curves+='<text x="'+X(r)+'" y="219" text-anchor="middle">'+r+'</text>';
+  curves+='</g>';
+  for(const k of ['passive','i'])curves+='<polyline fill="none" stroke-width="2.6" '+(k==='i'?'stroke="#ffcf76"':'stroke="#70ebf0" stroke-dasharray="6 4"')+' points="'+pts.map(p=>X(p.r).toFixed(2)+','+Y(p[k]).toFixed(2)).join(' ')+'"/>';
+  cachedV=v;
+ }
+ el('plot').innerHTML=curves+'<path stroke="#fffb" stroke-dasharray="3 4" d="M'+X(l)+' 30V201"/><circle fill="#081e30" stroke="#70ebf0" stroke-width="2" cx="'+X(l)+'" cy="'+Y(x.passive)+'" r="6"/><circle fill="#ffcf76" cx="'+X(l)+'" cy="'+Y(x.i)+'" r="3.5"/>';
+}
+function render(){
+ const v=+el('vs').value,l=+el('rl').value,x=solve(v,l),ref=solve(v,.5).i;
+ el('supply').value=v.toFixed(1)+' V';el('load').value=l.toFixed(1)+' kΩ';
+ const state=x.i<ref*.99?'Losing regulation. The load current has fallen by more than 1% from its value at 0.5 kΩ for this supply.':x.c<x.b?'Near the bend. The collector is below the base, but current is still within 1% of the 0.5 kΩ reading.':'Regulating. Q1 has room to absorb changes in the load voltage.';
+ const readings={active:I(x.i),passive:I(x.passive),vb:V(x.b),ve:V(x.e),vc:V(x.c),vce:V(x.vce),message:state,sum:'Voltage check · Load '+V(x.load)+' + Q1 '+V(x.vce)+' + emitter resistor '+V(x.e)+' ≈ '+V(v)};
+ for(const id in readings)el(id).textContent=readings[id];
+ plot(v,l,x)
+}
+for(const id of ['vs','rl'])el(id).oninput=render;
+for(const [id,[v,l]] of Object.entries({reset:[9,3.3],light:[null,1],limit:[null,6],low:[6,1]}))el(id).onclick=()=>{if(v)el('vs').value=v;el('rl').value=l;render()};
+function circuit(v,l){
+ return ['* Astral College EE1-09 - independent DC comparisons','Vs rail 0 '+v,'Rb rail b 3.3k','D1 b mid RefD','D2 mid 0 RefD','Rload rail c '+l+'k','Q1 c b e Tutor','Re e 0 330','Rcompare rail p '+l+'k','Rtail p 0 1.2k','.model Tutor NPN(Is=1.65e-14 Bf=200 Br=2)','.model RefD D(Is=1.65e-14 N=1)','.temp 27','.op','.end',''].join('\n')
+}
+el('cir').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([circuit(el('vs').value,el('rl').value)],{type:'text/plain'}));a.download='EE1-09.cir';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+render();
+</script></body></html>

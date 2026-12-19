@@ -71,8 +71,8 @@
 <p>To reproduce your readings on screen choose the resistor tail. Enter the measured base difference in millivolts and set the mean to (V1 + V2) / 2 as closely as the controls allow. Real devices can give unequal collector currents even at equal base voltages.</p></section>
 <section class="lesson-section"><h2>7 · Before you move on</h2>
 <details><summary>How does Q2 know what happened at Q1?</summary><p>The emitters are joined. Raise just V1 and the emitter voltage rises. With V2 fixed, Q2’s base–emitter voltage shrinks and its collector current falls. That’s the connection we were looking for.</p></details>
-<p>In the workbench we made the tail current stay at 2 mA by selecting a menu option. On the breadboard we have no such luxury. <strong>EE1-09 · The constant-current source</strong> will look at how to build one. A circuit drawing current down towards 0 V is also called a current sink.</p></section>
-<nav class="experiment-link"><a href="../ee1-07/">← EE1-07 · Darlington pair</a><a href="../">EE1 syllabus</a><a href="../../../long-tailed-pair/">Original experiment</a></nav></div></main><script>
+<p>In the workbench we made the tail current stay at 2 mA by selecting a menu option. On the breadboard we have no such luxury. In <a href="../ee1-09/">EE1-09 · The constant-current source</a> we build a transistor circuit to do that job. A circuit drawing current down towards 0 V is also called a current sink.</p></section>
+<nav class="experiment-link"><a href="../ee1-07/">← EE1-07 · Darlington pair</a><a href="../">EE1 syllabus</a><a href="../../../long-tailed-pair/">Original experiment</a><a href="../ee1-09/">EE1-09 · Constant-current source →</a></nav></div></main><script>
 const $=id=>document.getElementById(id),fmt=x=>x.toFixed(3),V=x=>fmt(x)+' V',I=x=>fmt(x)+' mA';
 function model(d,m,res){
  const vt=.02585,x=d/2000,v1=m+x,v2=m-x,k=1/(1+Math.exp(-2*x/vt));
