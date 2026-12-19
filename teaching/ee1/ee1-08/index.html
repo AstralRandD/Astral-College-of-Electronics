@@ -1,0 +1,120 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EE1-08 — The long-tailed pair | Astral College</title><link rel="stylesheet" href="../../../college-preview-v2.css"><link rel="stylesheet" href="../../../college-teaching-v2.css"><style>.drawing{overflow:auto}.drawing svg{min-width:550px}
+#bench{background:#102a40;color:#fcf7e9;padding:clamp(12px,3vw,26px);border-top:4px solid #ae9054;font:15px/1.55 var(--sans);scroll-margin-top:8px}
+#bench h2,#bench summary{color:inherit}#bench button{border-color:#91acc1;margin:4px 0}#bench select{margin:4px 0}#bench input{accent-color:#ffcc70}#bench :focus-visible{outline-color:#ffcc70}
+.controls6,.values6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.values6 div{background:#1d405b;padding:10px;font-size:13px}.values6 strong{display:block;font-size:1.18rem}
+.panel6{background:#081e30;padding:14px;border:1px solid #547087;margin:14px 0;font-variant-numeric:tabular-nums}
+.panel6 svg{display:block;width:100%;margin:10px 0}.panel6 select{max-width:240px}#legend span{color:#66e3ee}#legend b,.label6{color:#ffcc70}.label6{font-weight:bold;text-transform:uppercase;letter-spacing:.15em}#bias{margin-top:1rem}
+@media(max-width:600px){.controls6{grid-template-columns:1fr}.values6{grid-template-columns:1fr 1fr}.astral-v2 td,.astral-v2 th{padding:.36rem;font-size:.85rem}}
+@media print{#bench{print-color-adjust:exact;-webkit-print-color-adjust:exact}.drawing svg{min-width:0}.panel6,.values6,svg{break-inside:avoid}.experiment-link{display:none}}#bench input{width:100%}#bench button{padding:.7rem;cursor:pointer}#bench p,#bench label{color:inherit}#bench output{color:#ffcc70;font-weight:bold}.track{background:#315068;height:14px;margin:6px 0 12px}.track i{display:block;height:100%;background:#66e3ee}#two{background:#ffcc70}.schem{width:100%;max-width:540px;display:block;margin:auto}#bench strong{color:inherit}.reading details summary{cursor:pointer} @media print{details>*{display:block}#bench button{display:none}}#bench button,#bench select{font:600 1rem var(--sans);min-height:44px;padding:8px;background:#fff9e9;color:#122f46;border:1px solid #caa65a;border-radius:4px;max-width:100%}#bench button:hover{background:#ffdf98}#bench input{min-height:30px;margin:0}#bench .track{height:18px;border-radius:3px}.read8{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}#bench select{display:block}.wallet{border:1px solid #b99d62;background:#fffdf6;padding:1rem;margin:1rem 0}.wallet .tag{font:bold .75rem var(--sans);letter-spacing:.12em;color:#78521b}.wallet summary{font-weight:bold;padding:.6rem 0}#bench .values6{grid-template-columns:1fr 1fr}#bench .values6 strong{font-size:1rem}.reading .schem{background:#fffdf6;max-width:640px}#bench{font-variant-numeric:tabular-nums}#bench .panel6 p{margin:8px 0}#bench .label6{color:#ffcc70}#bench .controls6{grid-template-columns:1fr 1fr}@media(max-width:600px){#bench .controls6{grid-template-columns:1fr}}@media print{#bench{break-before:page}.wallet{break-inside:avoid}}</style></head><body class="astral-v2"><a class="skip" href="#main">Skip to lesson</a><header class="lesson-head"><div class="shell"><a class="college-name" href="../../../">Astral College of Electronics</a><p class="eyebrow">Department of Teaching and Laboratories · EE1 · Lesson 08</p><h1>The long-tailed pair</h1><p>Current steering · Common-mode signals · Negative feedback</p></div></header><main id="main" class="shell"><nav class="crumbs"><a href="../../../">College homepage</a><a href="../../">Course catalogue</a><a href="../">EE1 syllabus</a><a href="../../../transistor/">Transistor Laboratory</a></nav><div class="reading">
+<span class="status">Teaching draft · 19 December 2026 · SPICE and bench checks pending</span>
+
+<p class="lead">“If I turn up the voltage on the left, why does the meter on the <em>right</em> go up?”</p>
+<p>Put a voltmeter on each collector. Give the left base a little more voltage and the two needles move in opposite directions. There’s no wire between the collectors. So how does the right-hand transistor know what we’ve done?</p>
+<nav class="experiment-link"><a class="button" href="#bench">Try the workbench ↓</a><a href="#spice">LTspice</a><a href="#build">Breadboard</a><button onclick="window.print()">Print lesson</button></nav>
+<details class="callout"><summary>Why am I doing this?</summary><p>Our power amplifier needs to compare the music arriving at its input with a small sample of what it has just sent to the loudspeaker. Here is a circuit that can detect a difference of a few millivolts even when both inputs sit several volts above ground.</p></details>
+<aside class="wallet"><div class="tag">ASTRAL POCKET NOTES · 001</div><details><summary>“Did he say dovetailed pair?”</summary><p><strong>No — long-tailed pair!</strong> Nothing to do with cabinetmaking. The two emitters join together and share a resistor leading towards the negative supply. In the traditional circuit this resistor is relatively large, making the shared current approximately constant. That common emitter branch is the “tail”. Modern circuits often replace the resistor with a constant-current source, but the name remains.</p><p>Think of two transistors competing for a shared supply of current. One takes more, the other takes less.</p></details></aside>
+<section class="lesson-section"><h2>1 · Find the missing connection</h2>
+<p>Look below Q1 and Q2. Their emitters meet at the red dot. That’s the route by which a change on one side reaches the other. We’ll use one 9 V supply, so the bottom of the tail goes to 0 V.</p>
+<svg class="schem" viewBox="15 0 530 350" role="img" aria-label="Two NPN transistors with separate collector resistors to positive supply and common emitters connected through a tail resistor to zero volts"><g fill="none" stroke="#14283f" stroke-width="2.5" stroke-linejoin="round"><path d="M150 30H410 M190 30V48l-8 7 16 10-16 10 16 10-8 7V110L155 135 M370 30V48l-8 7 16 10-16 10 16 10-8 7V110L405 135 M155 115V175 M405 115V175 M65 145H155 M405 145H495 M155 155L190 185V215H370V185L405 155 M280 215V235l-8 7 16 10-16 10 16 10-8 7V310 M250 310H310"/><circle cx="165" cy="145" r="43"/><circle cx="395" cy="145" r="43"/><path d="M190 185l-17-5 10-12 M370 185l17-5-10-12" fill="#14283f"/><path d="M190 105H100 M370 105H460"/></g><g fill="#14283f" font-size="19" font-family="Arial"><text x="260" y="22">+9 V</text><text x="205" y="76">1.8 kΩ</text><text x="385" y="76">1.8 kΩ</text><text x="25" y="138">V1</text><text x="500" y="138">V2</text><text x="110" y="205">Q1</text><text x="425" y="205">Q2</text><text x="62" y="98">OUT 1</text><text x="445" y="98">OUT 2</text><text x="300" y="260" fill="#762039">1.2 kΩ</text><text x="265" y="332">0 V</text></g><circle cx="280" cy="215" r="4" fill="#762039"/></svg>
+<p>For a first estimate set both bases to 3.00 V. Allow 0.60 V across each base–emitter junction at this current. The shared emitter sits at about 2.40 V. There’s only one tail resistor, so we do this sum just once.</p>
+<div class="callout"><b>Tail current</b> ≈ 2.40 V ÷ 1.2 kΩ = 2.00 mA<br><b>Each collector</b> ≈ 1.00 mA with matched devices and negligible base currents<br><b>Each output</b> ≈ 9 V − (1 mA × 1.8 kΩ) = 7.20 V</div>
+<p>Each meter reads 7.20 V relative to ground. Put a meter <em>between</em> the collectors and it reads zero. Keep that distinction in mind.</p>
+<details><summary>How long is a long tail?</summary><p>“Long” describes the traditional high-resistance tail. Imagine the joined emitters rising by 0.12 V. With 1.2 kΩ the current rises by 0.10 mA. With 12 kΩ it rises by only 0.01 mA. But to keep 2 mA flowing through 12 kΩ we’d need 24 V across it. A supply rail much further below the emitters would be needed. That’s quite a price to pay.</p></details></section>
+<section class="lesson-section"><h2>2 · Steer the current</h2>
+<p>Raise Q1’s base by 10 mV and lower Q2’s by 10 mV. The difference is now <b>+20 mV</b>. Q1 conducts more. Its collector resistor drops more voltage, so OUT 1 falls. Q2 gets a smaller share, its resistor drops less voltage and OUT 2 rises.</p>
+<p>Start with an ideal 2 mA tail to isolate this effect. Predict which collector will be nearer 9 V, then press <b>+20 mV</b>.</p>
+<p><a href="../../../long-tailed-pair/">Open the original two-bar experiment</a> or use its extended version below.</p></section>
+<section id="bench"><div class="label6">EE1-08 · Differential amplifier</div><h2>Where does the 2 mA go?</h2>
+<div class="controls6"><label>Tail connection<select id="mode"><option value="ideal">Ideal 2 mA sink</option><option value="res">1.2 kΩ to 0 V</option></select></label>
+<div><button id="play">Run slow sweep</button> <button id="reset">Reset</button></div>
+<label>V1 − V2 · <output id="diff"></output><input type="range" id="dv" min="-150" max="150" value="0" step="1"></label>
+<label>Mean base voltage · <output id="mean"></output><input type="range" min="2500" max="3500" step="10" id="cm" value="3000"></label></div>
+<button id="neg">−20 mV</button> <button id="zero">Balance</button> <button id="pos">+20 mV</button> <button id="both">Both bases at 3.50 V</button>
+<div class="panel6">
+<div class="read8"><span id="left"></span><span id="right"></span></div>
+<p class="label6">Collector currents · 0 to 2.6 mA</p>
+<div class="read8"><b id="i1"></b><span id="o1"></span></div><div class="track"><i id="one"></i></div>
+<div class="read8"><b id="i2"></b><span id="o2"></span></div><div class="track"><i id="two"></i></div>
+<div class="values6"><div>Tail current<strong id="it"></strong></div><div>Joined emitters<strong id="ve"></strong></div><div>OUT 2 − OUT 1<strong id="vo"></strong></div><div>Mean output<strong id="avg"></strong></div></div>
+<p id="explain"></p></div>
+<p>The sweep slows the input down so you can follow it. Pause at any point to export the readings as a DC circuit. Moving a slider stops the sweep.</p></section><section class="lesson-section"><h2>3 · Two quite different experiments</h2>
+<h3>Move the bases apart</h3>
+<p>Press Reset, then +20 mV. Q1 takes about 1.37 mA and Q2 about 0.63 mA. The total stays at 2 mA. OUT 1 falls by about 0.66 V while OUT 2 rises by the same amount. Measure between them and you see twice the change.</p>
+<p>Now try +150 mV. Almost all the current has gone to Q1. A further increase can hardly move the output. That’s why a pair used for faithful audio amplification normally works very close to balance.</p>
+<details class="callout"><summary>How does the workbench decide who gets what?</summary>
+<p>Both transistors have the same emitter voltage. Subtract their two base–emitter voltages and that common voltage cancels. For matched transistors, the ratio of collector currents is exp((V1 − V2)/V<sub>T</sub>), where V<sub>T</sub> is about 25.85 mV at room temperature.</p>
+<p>Q1’s share is 1 / (1 + exp(−ΔV/V<sub>T</sub>)). Q2 takes the remainder. A difference of about 18 mV gives a ratio near 2 to 1. Try it.</p>
+<p>We assume 0.60 V at 1 mA and use the exponential law to find the emitter voltage. With the resistor selected, the workbench adjusts that voltage until the two currents add up to the current through 1.2 kΩ. It ignores base current, mismatch, output resistance and temperature changes.</p></details>
+<h3>Move the bases together</h3>
+<p>Press Reset, then <b>Both bases at 3.50 V</b>. The emitters follow upwards by half a volt. Neither collector reading moves. This is a <strong>common-mode</strong> change. The ideal sink holds the total current steady and the two inputs still agree.</p>
+<p>Now select <b>1.2 kΩ to 0 V</b>. The extra voltage across the resistor increases the tail current to about 2.41 mA. Both collector voltages fall to about 6.83 V. What does the meter between them read?</p>
+<details><summary>Surely the resistor has spoiled the result?</summary><p>It depends on which meter you read. Either collector alone responds to that common change. The difference is still zero because the model has two identical transistors and two identical collector resistors. Real components differ slightly, so some common-mode signal can appear in the difference too.</p></details>
+<details><summary>Can I measure the gain?</summary><p>Reset and set the difference to +1 mV. OUT 2 − OUT 1 is about +70 mV. That’s a differential voltage gain of about 70. OUT 1 alone moves by roughly −35 mV. State which output you measured whenever you quote a gain.</p></details></section>
+<section class="lesson-section"><h2>4 · What the loudspeaker tells the input</h2>
+<p>Imagine our complete amplifier feeds one twentieth of its output voltage back to Q2. Q1 receives the audio input. For this example, follow the signal changes around the DC operating point.</p>
+<ol><li>The input rises to 100 mV. The output has reached only 1.8 V, so the sample is 90 mV.</li><li>Q1 is 10 mV ahead. It takes more current and OUT 2 rises. We arrange the following stages so this drives the loudspeaker voltage upwards.</li><li>At 2 V the sample is 100 mV. The two signals nearly agree in normal operation. A small remaining difference drives the amplifier.</li></ol>
+<details class="callout"><summary>What if the output overshoots to 2.2 V?</summary><p>The sample rises to 110 mV. Q2 now wins by 10 mV. OUT 2 falls and the amplifier tends to bring the output down again. That corrective action is negative feedback. The complete circuit must also remain stable as frequency changes.</p></details>
+<p>The two transistors don’t need to know the intended gain is twenty. The feedback divider sets the comparison ratio. Our workbench shows the input pair alone, so the feedback example is a thought experiment.</p></section>
+<section class="lesson-section" id="spice"><h2>5 · Compare with LTspice</h2>
+<p>Choose the tail and input settings above. Download the circuit, open it in LTspice and select Run. Find V(c1), V(c2) and V(e) in the operating point results. Those are OUT 1, OUT 2 and the joined emitters.</p>
+<button id="cir">Download EE1-08.cir</button>
+<p>Try balance, +20 mV and then 3.50 V on both bases. Repeat with the other tail. The file uses matched teaching models with β = 200. Some emitter current therefore flows through the bases. For a 2 mA tail at balance each collector carries about 0.995 mA. Can you account for the extra 9 mV at each collector?</p>
+<details><summary>Check the voltage</summary><p>The collector resistor carries about 5 µA less than in the workbench. Multiply by 1.8 kΩ and the voltage drop falls by about 9 mV. The collector sits that much higher.</p></details></section>
+<section class="lesson-section" id="build"><h2>6 · Two transistors and a meter</h2>
+<p>Use a 9 V battery, two NPN transistors of the same type such as BC547s, two 1.8 kΩ collector resistors, one 1.2 kΩ tail resistor, two 2 kΩ resistors, two 1 kΩ resistors and one 100 kΩ resistor. Check the transistor pinout. Disconnect the battery before changing any connections.</p>
+<ol><li>Build the resistor-tail circuit in the drawing. Make <strong>two separate</strong> voltage dividers. For each one, connect 2 kΩ from +9 V to its base and 1 kΩ from that base to 0 V. Keep the bases separate.</li>
+<li>Connect the battery. With the black meter lead at 0 V, record the supply, both bases, the joined emitters and both collectors. Expect roughly 3 V, 2.4 V and 7.2 V respectively for the bases, emitters and collectors with a fresh nominal 9 V supply.</li>
+<li>Divide the emitter voltage by 1.2 kΩ. For each collector, subtract its voltage from the measured supply and divide by 1.8 kΩ. Compare the sum of those currents with the tail current.</li>
+<li>With power off, put 100 kΩ in parallel with Q1’s upper 2 kΩ resistor. Reconnect and measure again. This nudges V1 up by about 40 mV before allowing for base loading. Which collector falls?</li>
+<li>Move the 100 kΩ resistor to Q2’s upper resistor with power off. Repeat the measurements. Compare the <em>changes</em> in readings even if the original balance was poor.</li></ol>
+<p>To reproduce your readings on screen choose the resistor tail. Enter the measured base difference in millivolts and set the mean to (V1 + V2) / 2 as closely as the controls allow. Real devices can give unequal collector currents even at equal base voltages.</p></section>
+<section class="lesson-section"><h2>7 · Before you move on</h2>
+<details><summary>How does Q2 know what happened at Q1?</summary><p>The emitters are joined. Raise just V1 and the emitter voltage rises. With V2 fixed, Q2’s base–emitter voltage shrinks and its collector current falls. That’s the connection we were looking for.</p></details>
+<p>In the workbench we made the tail current stay at 2 mA by selecting a menu option. On the breadboard we have no such luxury. <strong>EE1-09 · The constant-current source</strong> will look at how to build one. A circuit drawing current down towards 0 V is also called a current sink.</p></section>
+<nav class="experiment-link"><a href="../ee1-07/">← EE1-07 · Darlington pair</a><a href="../">EE1 syllabus</a><a href="../../../long-tailed-pair/">Original experiment</a></nav></div></main><script>
+const $=id=>document.getElementById(id),fmt=x=>x.toFixed(3),V=x=>fmt(x)+' V',I=x=>fmt(x)+' mA';
+function model(d,m,res){
+ const vt=.02585,x=d/2000,v1=m+x,v2=m-x,k=1/(1+Math.exp(-2*x/vt));
+ const e0=m-.6+vt*Math.log(Math.cosh(x/vt));
+ let t=2;
+ if(res){
+  let lo=0,hi=3;
+  for(let j=0;j<48;j++){const z=(lo+hi)/2;if(1.2*z+vt*Math.log(z/2)>e0)hi=z;else lo=z}
+  t=(lo+hi)/2
+ }
+ const e=e0-vt*Math.log(t/2),a=t*k,b=t-a;
+ return {v1,v2,t,e,a,b,c1:9-1.8*a,c2:9-1.8*b}
+}
+function render(){
+ const d=+$('dv').value,m=+$('cm').value/1000,res=$('mode').value==='res';
+ const {v1,v2,t,e,a,b,c1,c2}=model(d,m,res);
+ $('diff').value=(d>0?'+':'')+d+' mV';$('mean').value=V(m);
+ const values={left:'V1  '+V(v1),right:'V2  '+V(v2),i1:'Q1  '+I(a),i2:'Q2  '+I(b),o1:'OUT 1  '+V(c1),o2:'OUT 2  '+V(c2),it:I(t),ve:V(e),vo:V(c2-c1),avg:V((c1+c2)/2),explain:d===0?'Equal base voltages. Each transistor takes half the tail current.':d>0?'Q1 takes the larger share. OUT 1 is lower.':'Q2 takes the larger share. OUT 2 is lower.'};
+ for(const id in values)$(id).textContent=values[id];
+ $('one').style.width=a/2.6*100+'%';$('two').style.width=b/2.6*100+'%';
+ return {v1,v2,res}
+}
+let frame=null;
+function pauseSweep(){if(frame!==null)cancelAnimationFrame(frame);frame=null;$('play').textContent='Run slow sweep'}
+$('play').onclick=()=>{
+ if(frame!==null){pauseSweep();return}
+ const phase=Math.asin(+$('dv').value/150),start=performance.now();
+ function tick(now){$('dv').value=Math.round(150*Math.sin(phase+(now-start)*Math.PI/8000));render();frame=requestAnimationFrame(tick)}
+ $('play').textContent='Pause sweep';frame=requestAnimationFrame(tick)
+};
+for(const id of ['dv','cm','mode'])$(id).oninput=()=>{pauseSweep();render()};
+for(const [id,d] of Object.entries({neg:-20,zero:0,pos:20,both:0,reset:0}))$(id).onclick=()=>{
+ pauseSweep();$('dv').value=d;
+ if(id==='both')$('cm').value=3500;
+ if(id==='reset'){$('cm').value=3000;$('mode').value='ideal'}
+ render()
+};
+function circuit({v1,v2,res}){
+ return ['* Astral College EE1-08 matched differential pair','Vcc rail 0 9','V1 b1 0 '+v1.toFixed(5),'V2 b2 0 '+v2.toFixed(5),'Rc1 rail c1 1.8k','Rc2 rail c2 1.8k','Q1 c1 b1 e Tutor','Q2 c2 b2 e Tutor',res?'Rt e 0 1.2k':'It e 0 2m','.model Tutor NPN(Is=8.31e-14 Bf=200)','.temp 27','.op','.end',''].join('\n')
+}
+$('cir').onclick=()=>{pauseSweep();const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([circuit(render())],{type:'text/plain'}));link.download='EE1-08.cir';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseSweep()});
+window.addEventListener('beforeprint',pauseSweep);
+render();
+</script></body></html>
