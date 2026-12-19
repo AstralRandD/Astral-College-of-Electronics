@@ -515,7 +515,7 @@ const catalogue = {
    "path": "teaching/ee2/ee2-02/index.html",
    "checks": "rcwb",
    "question": "Recalculate L001 at 78 and 79 turns. Did the winding fit? Compare the predicted and measured resistance, note your actual wire diameter and check the tuning limits.",
-   "version": "a37b72a5418a"
+   "version": "08d480b85084"
   },
   {
    "id": "EE2-DIAL",
@@ -523,7 +523,7 @@ const catalogue = {
    "title": "Radio and Communications Electronics · Tuning dial",
    "checks": "rcw",
    "question": "Tune to 600 kHz. Can you explain why the 1,510 kHz station is also heard when the aerial tuning is bypassed? Compare the notes and check both mixer differences.",
-   "version": "164aa5a18075"
+   "version": "9cfe524bb22a"
   }
  ],
  "labels": {
