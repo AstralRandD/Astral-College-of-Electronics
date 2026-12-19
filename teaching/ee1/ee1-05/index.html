@@ -1,0 +1,218 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EE1-05 — The emitter follower | Astral College</title><link rel="stylesheet" href="../../../college-preview-v2.css"><link rel="stylesheet" href="../../../college-teaching-v2.css"><style>
+#bench{background:#102a40;color:#fcf7e9;padding:clamp(12px,2vw,26px);border-top:4px solid #ae9054;font:15px/1.55 var(--sans);scroll-margin-top:8px}
+#bench h2,#bench h3{color:inherit;margin:0 0 10px}
+#bench button{border-color:#91acc1;margin:2px 0}
+#bench button[aria-pressed=true]{background:#ffda93;color:#102a40}
+#bench svg{display:block;width:100%;height:auto}
+.grid5,.controls5,.metrics5,.steps5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.controls5,.metrics5{grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps5{grid-template-columns:repeat(3,minmax(0,1fr))}
+.controls5 label,.metrics5 div{background:#203e55;padding:10px}
+.controls5 select,.controls5 input,#cursor{display:block;width:100%;font:inherit;accent-color:#ffda93}
+.metrics5 b{display:block;color:#89f0d3;font:bold clamp(15px,1.5vw,21px)/1.6 monospace}
+#bench .plate5{background:#fffaf0;color:#152d45;padding:12px}
+#bench h3{font:700 15px var(--sans);letter-spacing:.04em}
+#bench .scope5{background:#081e2e;padding:12px}
+#bench output,#bench summary{color:#ffda93}
+#bench .state5{border-left:3px solid #ffcf7c;padding-left:12px}
+#bench .bar5{background:#304b61;margin:4px 0 12px;height:9px}
+.bar5 i{display:block;height:100%;background:#79e6ce}
+#bench .dim5{color:#c4d5e2;font-size:14px}
+@media(max-width:820px){.grid5{grid-template-columns:1fr}.controls5,.metrics5{grid-template-columns:1fr 1fr;gap:6px}.steps5{gap:4px}#bench .steps5 button{padding:8px 3px}}
+@media print{#bench{print-color-adjust:exact;-webkit-print-color-adjust:exact}.actions5,#play,#download,#reset{display:none}.grid5,.metrics5,svg{break-inside:avoid}}
+</style></head><body class="astral-v2"><a class="skip" href="#main">Skip to lesson</a><header class="lesson-head"><div class="shell"><a class="college-name" href="../../../">Astral College of Electronics</a><p class="eyebrow">Department of Teaching and Laboratories · EE1 · Lesson 05</p><h1>The emitter follower</h1><p>Common collector · Buffering a weak signal source</p></div></header><main id="main" class="shell"><nav class="crumbs"><a href="../../../">College homepage</a><a href="../../">Course catalogue</a><a href="../">EE1 syllabus</a><a href="../../../transistor/">Transistor Laboratory</a></nav><div class="reading">
+<span class="status">Teaching draft · 19 December 2026 · SPICE and bench checks pending</span>
+
+<p class="lead">You measure a healthy signal at the output of a radio detector. Connect the next stage and most of the signal disappears. Disconnect it and the signal comes back. Where did it go?</p>
+<div class="actions5"><a class="button" href="#bench">Go to the workbench ↓</a> <button onclick="window.print()">Print lesson</button></div>
+<details class="callout"><summary>Why am I doing this?</summary><p>At the bench you will often find a signal that looks fine on a high-impedance oscilloscope but collapses under load. You’ll learn to recognise that symptom, work out where the voltage is lost and choose whether a buffer will help.</p><p>In our power amplifier, a voltage-amplifying stage eventually has to drive an output stage. This experiment explains why we divide those jobs between transistors.</p></details>
+<nav class="experiment-link"><a href="#load">Loading</a><a href="#circuit">Circuit</a><a href="#gain">Gain</a><a href="#impedance">Impedance</a><a href="#try">Experiments</a><a href="#spice">LTspice</a><a href="#build">Bench notes</a><a href="#quiz">Self-test</a></nav>
+<section class="lesson-section" id="load"><h2>1 · Lose most of a signal with one resistor</h2>
+<p>Imagine a perfect sine-wave generator with a 4.7 kΩ resistor hidden inside its case, in series with the output. Together they represent a real source. We call that internal resistance R<sub>S</sub>. With nothing connected, no current flows and there is no voltage drop across it. A meter with very high input resistance sees the full 100 mV peak.</p>
+<p>Now connect a 1 kΩ load, R<sub>L</sub>. The two resistors form a potential divider. The same alternating current flows through both.</p>
+<div class="equation">I = 100 mV / (4.7 kΩ + 1 kΩ) = 17.54 µA peak<br>V<sub>L</sub> = 17.54 µA × 1 kΩ = 17.54 mV peak</div>
+<p>The missing 82.46 mV appears across the source resistance. Can a transistor with a voltage gain <em>less than one</em> improve that result? Try the three switches in order.</p></section></div>
+<section id="bench">
+<h2>Loading experiment</h2>
+<div>1 kHz sine wave · All signal voltages are peak values unless marked otherwise.</div>
+<noscript>Enable JavaScript to operate the instruments and generate LTspice files.</noscript>
+<div class="steps5">
+<button id="open">1 · Open circuit</button><button id="direct">2 · Connect load</button><button id="buffer">3 · Insert follower</button></div>
+<div class="controls5">
+<label>Source peak <output id="level"></output><input type="range" id="amplitude" min="10" max="150" value="100" step="10"></label>
+<label>Source RS (Ω)<select id="rs"><option>10</option><option>50</option><option>1000</option><option selected>4700</option><option>10000</option><option>22000</option></select></label>
+<label>Load RL (Ω)<select id="rl"><option>470</option><option selected>1000</option><option>2200</option><option>10000</option><option>47000</option></select></label>
+<label>Transistor β<select id="beta"><option>50</option><option selected>100</option><option>200</option><option>300</option></select></label></div>
+<button id="reset">Reset experiment</button> <button id="strong">Try a 10 Ω source</button>
+<div class="metrics5" aria-live="polite"><div>Output peak<b id="out"></b></div><div>Load current<b id="il"></b></div><div>Load power<b id="power"></b></div><div>Source current<b id="is"></b></div></div>
+<p class="state5" id="comment"></p>
+<div class="grid5">
+<div class="plate5">
+<h3 id="route">Signal path</h3>
+<svg viewBox="0 0 420 315" role="img" aria-labelledby="drawing"><title id="drawing">Signal source, resistance and load</title>
+<g fill="none" stroke="#142b42" stroke-width="2">
+<path d="M32 207V145H56v-8H112v16H56V145 M112 145H138 M32 255V290H386"/>
+<circle cx="32" cy="231" r="24"/><path d="M16 231q8 -18 16 0t16 0"/>
+<g id="straight"><path d="M138 145H386V182"/></g>
+<g id="stage">
+<path d="M138 145H144 M144 130V160 M154 130V160 M154 145H236 M236 121V169 M236 138L271 112V32 M236 153L271 179V211H263V259H279V211H271 M271 259V290 M167 32H310 M184 32V60H176V108H192V60H184 M184 108V202H176V250H192V202H184 M184 250V290 M271 188H321 M321 173V203 M331 173V203 M331 188H386V182"/>
+<circle cx="251" cy="145" r="37"/>
+<path fill="#142b42" d="M266 175l-13 -3 6 -8z"/>
+<g fill="#142b42"><circle cx="184" cy="145" r="3"/><circle cx="271" cy="188" r="3"/><circle cx="184" cy="32" r="3"/><circle cx="271" cy="32" r="3"/></g>
+</g>
+<path id="loadR" d="M386 182V217H378V265H394V217H386 M386 265V290"/>
+<g id="gap"><path d="M138 145H365"/><circle cx="370" cy="145" r="5"/><circle cx="370" cy="290" r="5" fill="#fffaf0"/></g>
+</g>
+<g fill="#142b42" font-family="system-ui" font-size="15">
+<text x="10" y="192" id="sourceText"/><text x="48" y="122" id="rsText"/>
+<text x="27" y="310">0 V</text><text x="405" y="166" text-anchor="end" fill="#8a3142">OUT</text>
+<text x="369" y="245" text-anchor="end" id="rlText"/>
+<g id="parts">
+<text x="168" y="22">+12 V</text><text x="200" y="87">47 kΩ</text><text x="166" y="231" text-anchor="end">10 kΩ</text><text x="255" y="241" text-anchor="end">1 kΩ</text><text x="135" y="113">C1</text><text x="155" y="130">+</text><text x="310" y="160">C2</text><text x="302" y="181">+</text><text x="294" y="122">NPN</text><text x="230" y="104">C</text><text x="199" y="137">B</text><text x="247" y="195">E</text></g></g></svg>
+<div id="bias"></div></div>
+<div class="scope5"><h3>Output comparison · Same source</h3>
+<div id="openV"></div><div class="bar5"><i style="width:100%;background:#ffce79"></i></div>
+<div id="directV"></div><div class="bar5"><i id="barD" style="background:#ff9888"></i></div>
+<div id="bufferV"></div><div class="bar5"><i id="barB"></i></div>
+<h3>Inside the follower</h3>
+<div id="numbers"></div>
+<p class="dim5">The comparison always shows both loaded cases. The top meters and scope follow your selected circuit.</p></div></div>
+<div class="scope5"><h3>Oscilloscope · 0.1 ms/div · <span id="scale"></span></h3>
+<div style="color:#ffce79" id="gold"></div><div style="color:#79e6ce" id="green"></div>
+<svg viewBox="0 0 640 244" role="img" aria-label="Two AC traces, source terminal above and output below on the same voltage scale">
+<defs><pattern id="grid" width="64" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0H64" fill="none" stroke="#537282"/></pattern></defs>
+<rect width="640" height="240" fill="url(#grid)"/><path d="M0 60H640M0 180H640" stroke="#8aa2af" stroke-dasharray="4 5"/>
+<path id="ch1" stroke="#ffce79" fill="none" stroke-width="3"/><path id="ch2" stroke="#79e6ce" fill="none" stroke-width="3"/><path id="line" stroke="#ff9888" stroke-width="2"/></svg>
+<label>Time cursor <input type="range" min="0" max="360" id="cursor" value="90"></label>
+<button id="play">Play slowly</button> <button id="peak">Positive peak</button>
+<p id="sample"></p></div>
+<p class="dim5">Both traces use the same scale and separate zero lines. On direct connection the probes share one node. With the follower, compare the AC changes at base and emitter. Playback stretches 1 ms into six seconds.</p>
+<details><summary>What does the model assume?</summary><p>A linear small-signal approximation at room temperature, a fixed 0.70 V resting base–emitter drop, constant β and an ideal 12 V supply. Coupling capacitors block DC and act as shorts for the 1 kHz signal. The model ignores capacitance inside Q1, finite collector output resistance, distortion and phase shift. The limited drive range keeps the example near its resting point. The open-circuit probe draws zero current.</p></details></section>
+<div class="reading">
+<section class="lesson-section" id="circuit"><h2>2 · Move the output to the emitter</h2>
+<p>Return to the <a href="../ee1-04/">common-emitter amplifier</a>. Keep its 12 V supply, 47 kΩ upper bias resistor, 10 kΩ lower resistor and 1 kΩ emitter resistor RE. Remove the collector resistor and connect the collector directly to +12 V. Leave the emitter bypass capacitor out. Take C2 from the emitter to the load.</p>
+<p>Choose <a href="#bench" id="show">Insert follower on the workbench ↑</a> to see the complete circuit. C1 and C2 are each 10 µF. C1 keeps the source from disturbing the base bias. C2 keeps the steady emitter voltage off the load. Bypassing RE would also bypass the signal we want to use.</p>
+<h3>Why “common collector”?</h3>
+<p>The supply holds the collector at a fixed voltage. For small AC changes, the supply rail acts as a common reference for the input and output. The collector stays still while the base and emitter move together.</p>
+<div class="equation">At β = 100, V<sub>B</sub> ≈ 2.00 V and V<sub>E</sub> ≈ 1.30 V<br>I<sub>E</sub> ≈ 1.30 V / 1 kΩ = 1.30 mA<br>V<sub>CE</sub> ≈ 12 − 1.30 = 10.70 V</div>
+<p>These are the same base and emitter DC readings as EE1-04 in our model. The collector is now at 12 V. On the far side of C2 the load holds the output near 0 V DC.</p>
+<details><summary>Where did the 2 V base reading come from?</summary><p>The divider has an open-circuit voltage of 12 × 10 / 57 = 2.105 V and resistance RB = 47 kΩ ∥ 10 kΩ = 8.246 kΩ. The symbol ∥ means “in parallel”. Divide (2.105 − 0.70) V by [1 kΩ + 8.246 kΩ / (β + 1)] to obtain the emitter current. Multiply by RE for the emitter voltage, then add 0.70 V for the base.</p></details></section>
+<section class="lesson-section" id="gain"><h2>3 · Does a 0.7 V drop swallow a 60 mV signal?</h2>
+<p>Imagine the base rising from 2.000 V to 2.060 V. At first the base–emitter voltage increases. More current flows and the emitter voltage rises too. This rise opposes the change in base–emitter voltage. That is negative feedback.</p>
+<p>The emitter moves from about 1.300 V to 1.358 V. The base rose 60 mV and the emitter rose about 58 mV. The steady offset is still there. Only the <em>change</em> matters for the audio signal. Both peaks occur together, so the gain is positive.</p>
+<h3>Estimate the voltage gain</h3>
+<p>For AC, the 1 kΩ load and 1 kΩ emitter resistor both carry changing current. Their combined resistance R′ is 500 Ω. The transistor contributes a small internal emitter resistance r<sub>e</sub> ≈ 26 mV / 1.30 mA ≈ 20 Ω. This is a property of the transistor at that current.</p>
+<div class="equation">A<sub>v</sub> = ΔV<sub>E</sub> / ΔV<sub>B</sub> ≈ R′ / (R′ + r<sub>e</sub>)<br>≈ 500 / 520 ≈ +0.962</div>
+<p>Compare the base and emitter traces on the same scale. The emitter falls just short of the base on each excursion. Turn on slow playback and watch the two readings change sign together.</p></section>
+<section class="lesson-section" id="impedance"><h2>4 · What the source and load each see</h2>
+<p>Input impedance tells us how hard the source must work to develop a voltage at the input. Output impedance tells us how much the output voltage sags when the load draws current. At our chosen frequency we approximate both by resistances.</p>
+<h3>Look into the base</h3>
+<p>For a change of 1 µA in base current, the emitter current changes by about 101 µA at β = 100. The source therefore sees the emitter circuit through a multiplying factor of 101.</p>
+<div class="equation">Transistor input ≈ 101 × (500 + 20) Ω = 52.52 kΩ<br>Whole input R<sub>in</sub> ≈ 52.52 kΩ ∥ 47 kΩ ∥ 10 kΩ = 7.13 kΩ</div>
+<p>The bias resistors take signal current too. That explains why the source sees only 7.13 kΩ. Apply the potential-divider calculation again.</p>
+<div class="equation">Base peak ≈ 100 × 7.13 / (4.70 + 7.13) = 60.3 mV<br>Load peak ≈ 60.3 × 0.962 = 58.0 mV</div>
+<p>Three different ratios answer three different questions. The transistor stage passes about 96% of the base signal. The whole circuit delivers 58% of the original source voltage. Compared with direct connection, the load receives about 3.3 times the voltage.</p>
+<h3>Look back into the output</h3>
+<p>For this calculation remove RL and set the ideal source voltage to zero, leaving RS connected. The base sees about 4.7 kΩ ∥ 8.246 kΩ = 2.99 kΩ. Looking back from the emitter divides that resistance by 101.</p>
+<div class="equation">R<sub>out</sub> ≈ RE ∥ [r<sub>e</sub> + (RS ∥ RB) / (β + 1)]<br>≈ 1 kΩ ∥ (20 Ω + 29.6 Ω) ≈ 47.3 Ω</div>
+<p>A 1 kΩ load is heavy work for a 4.7 kΩ source. It is light work for this 47 Ω output.</p></section>
+<section class="lesson-section"><h2>5 · Where does the extra power come from?</h2>
+<p>At the default settings the source supplies (100 − 60.26) mV / 4.7 kΩ ≈ 8.46 µA peak. The load receives 57.94 µA peak. That gives a current gain of about 6.85 from the whole input to the load. Some source current flows through the bias resistors, and the emitter current divides between RE and RL.</p>
+<p>For a sine wave in a resistor the average power is peak voltage times peak current divided by two.</p>
+<div class="equation">AC input power ≈ 60.26 mV × 8.46 µA / 2 ≈ 0.255 µW<br>Load power ≈ 57.94 mV × 57.94 µA / 2 ≈ 1.68 µW<br>Signal power gain ≈ 6.59</div>
+<p>The 12 V supply provides the extra energy. Even in silence the emitter carries about 1.3 mA. Signal power gain and power efficiency are different quantities. A single stage biased like this is a poor choice for an 8 Ω loudspeaker.</p></section>
+<section id="try" class="lesson-section"><h2>6 · Put the buffer to the test</h2>
+<ol><li><strong>Recover the signal.</strong> Reset. Step through all three connections and record the voltage, current and power. Which circuit takes less current from the source while delivering more to the load?</li>
+<li><strong>Try a stronger source.</strong> Choose 10 Ω and leave RL at 1 kΩ. Before looking at the bars, estimate the direct voltage from the divider. Is there still a benefit?</li>
+<li><strong>Lighten the load.</strong> Reset and select 47 kΩ for RL. Compare direct and buffered readings. Identify the parts of the follower that draw more signal current than this load.</li>
+<li><strong>Exchange transistors.</strong> Reset, insert the follower and change β from 50 to 300. Watch the bias voltages and input resistance. Why does the input resistance fail to increase sixfold?</li></ol>
+<details><summary>Compare your results</summary><p>At the starting values direct connection gives 17.54 mV and 0.154 µW. The follower gives 57.94 mV and 1.68 µW. With 10 Ω the direct reading is 99.01 mV and the follower gives 96.02 mV. At 50 Ω it is almost a tie (95.24 mV direct and 95.48 mV buffered).</p><p>A 47 kΩ load receives 90.91 mV directly. The 8.25 kΩ bias network loads the source more heavily than 47 kΩ. It also limits the benefit of increasing β, since the input resistance can never exceed the parallel bias resistance in this circuit.</p></details>
+<p><a href="#bench">Back to the instruments ↑</a></p></section>
+<section class="lesson-section" id="spice"><h2>7 · Compare with LTspice</h2>
+<p>One download gives you both circuits, each driven by its own identical source. The file uses the current source amplitude, RS, RL and β settings. It includes real capacitor values and a generic NPN model.</p>
+<button id="download">Download EE1-05.cir</button>
+<ol><li>Start with Reset. Download the file, open it in LTspice and run the transient analysis.</li><li>Plot V(src), V(direct) and V(buffered) together. Compare peak-to-peak readings over the final five cycles. Expect roughly 200 mV, 35 mV and 116 mV respectively.</li><li>Plot V(b) and V(e) to see the DC offset. Plot V(b)−V(e) to see the small variation in base–emitter voltage. Compare V(e) with V(buffered) to see the effect of C2.</li><li>Look in the SPICE error log for peak-to-peak measurements. Divide emitter swing by base swing. Change the source resistance, download again and repeat.</li></ol>
+<p>Small differences are expected. The transistor model determines its own bias voltage and the capacitors have finite reactance. These predictions await an LTspice run.</p></section>
+<section class="lesson-section" id="build"><h2>8 · Build the experiment on breadboard</h2>
+<p>Use a small-signal NPN such as a BC547, resistors of 47 kΩ, 10 kΩ, 4.7 kΩ and two of 1 kΩ, two 10 µF capacitors rated at least 16 V, a current-limited isolated 12 V DC supply, a generator and an oscilloscope. Check the exact transistor lead order on its data sheet. This is a proposed breadboard experiment. No TT-01 board connections have been assumed.</p>
+<ol><li>Set the generator to 1 kHz sine and zero DC offset. Check for 200 mV peak to peak with a high-impedance scope input. Add 4.7 kΩ in series. Connect a 1 kΩ load between the far end and 0 V. Record the voltage across it. A generator with a 50 Ω output adds about 1% to the intended source resistance.</li>
+<li>Switch off before rewiring. Disconnect the test load. Wire the collector to +12 V, RE from emitter to 0 V, 47 kΩ from +12 V to base and 10 kΩ from base to 0 V. Use the other 1 kΩ as RL from OUT to 0 V. Fit C2 between emitter and OUT, positive end towards emitter. Connect all instrument returns to circuit 0 V.</li>
+<li>With the generator disconnected, power up and check collector, base, emitter and OUT. Expect roughly 12, 2, 1.3 and 0 V. If readings differ substantially, switch off and check the wiring.</li>
+<li>Power down. Connect the source through the same 4.7 kΩ resistor and C1 to the base, positive end of C1 towards the base. Restore power and signal. Use AC coupling on both scope channels to compare base and OUT at the same volts per division.</li>
+<li>Record source, direct, base and buffered peak-to-peak voltages. Work out the voltage gain and the improvement over direct connection separately. Compare your readings with the workbench and LTspice.</li></ol>
+<aside class="callout"><strong>Investigate a discrepancy.</strong> If the base trace is unexpectedly small, check the bias resistor values and the scope input termination. A 50 Ω termination can become the heaviest load in the experiment.</aside></section>
+<section class="lesson-section" id="quiz"><h2>9 · Before you move on</h2>
+<details><summary>Which voltage goes up when the base voltage goes up?</summary><p>The emitter voltage rises. The collector is fixed at the supply. This stage preserves the polarity of a small midband signal.</p></details>
+<details><summary>Can we simply remove the bias resistors to improve input impedance?</summary><p>With C1 blocking DC, removing both resistors leaves the base without a defined DC bias. We would need another bias arrangement.</p></details>
+<details><summary>Why does a near-unity voltage gain matter in a power amplifier?</summary><p>A preceding stage can develop voltage while a follower supplies the larger current demanded by the next stage. A practical loudspeaker output stage must also handle much larger currents in both directions.</p></details>
+<p>Next in the syllabus is the common-base amplifier. Imagine holding the base steady and applying the signal to the emitter. From which end would you now be looking into the transistor?</p></section>
+<nav class="experiment-link"><a href="../ee1-04/">← EE1-04 · Common-emitter amplifier</a><a href="../">EE1 syllabus</a><a href="../../../">College homepage</a></nav></div></main>
+<script>
+const el=id=>document.getElementById(id), num=id=>Number(el(id).value), put=(id,v)=>el(id).textContent=v;
+const parallel=(x,y)=>x*y/(x+y), mv=x=>x.toFixed(2)+' mV';
+let mode='open',timer=null,model;
+function calculate(v,s,l,b){
+ const rb=parallel(47000,10000),ie=(120/57-.7)/(1000+rb/(b+1)),re=.026/ie;
+ const load=parallel(l,1000),av=load/(load+re),rin=parallel(rb,(b+1)*(load+re));
+ const rout=parallel(1000,re+parallel(s,rb)/(b+1)),base=v*rin/(s+rin);
+ return {v,s,l,b,ie,re,av,rin,rout,base,direct:v*l/(s+l),buffer:base*av,open:v};
+}
+function render(){
+ const m=model=calculate(num('amplitude'),num('rs'),num('rl'),num('beta'));
+ const {v,s,l,b,ie,av,rin,rout,base,direct,buffer}=m;
+ const active=mode==='buffer',idle=mode==='open',out=m[mode],input=active?base:out;
+ const il=idle?0:out*1000/l,is=active?base*1000/rin:il;
+ for(const id of ['open','direct','buffer'])el(id).setAttribute('aria-pressed',String(mode===id));
+ for(const [id,show] of Object.entries({stage:active,parts:active,gap:idle,straight:mode==='direct',loadR:!idle}))el(id).style.display=show?'':'none';
+ put('level',v+' mV');put('out',mv(out));put('il',il.toFixed(2)+' µA');put('is',is.toFixed(2)+' µA');
+ const power=out*il/2000;
+ put('power',power>0&&power<.1?(power*1000).toFixed(2)+' nW':power.toFixed(3)+' µW');
+ put('route',{open:'01 · Open circuit',direct:'02 · Direct connection',buffer:'03 · Common collector'}[mode]);
+ put('drawing',el('route').textContent+' with '+s+' ohm source resistance'+(idle?' and no load':' and '+l+' ohm load'));
+ const ohm=r=>(r>=1000?r/1000+' k':r+' ')+'Ω';
+ put('rsText',ohm(s));put('sourceText',v+' mV');put('rlText',idle?'Open':ohm(l));
+ put('bias',active?'DC · B '+(ie*1000+.7).toFixed(2)+' V · E '+(ie*1000).toFixed(2)+' V · C 12 V · C1 and C2 each 10 µF':idle?'The probe draws no current. The full signal reaches OUT.':'RS and RL form a voltage divider. The output is measured across RL.');
+ put('openV','Open · '+mv(v));put('directV','Direct · '+mv(direct));put('bufferV','Follower · '+mv(buffer));
+ el('barD').style.width=100*direct/v+'%';el('barB').style.width=100*buffer/v+'%';
+ const factor=buffer/direct;
+ put('comment',idle?'No voltage is lost in RS. Predict what will happen when you connect the load.':active?
+ (Math.abs(factor-1)<.005?'Almost a tie. ':factor>1?'The buffer helps. ':'Direct connection gives more voltage. ')+'The load now receives '+(100*factor).toFixed(1)+'% of the direct voltage. The base receives '+mv(base)+'.':
+ mv(v-direct)+' is dropped across RS. Insert the follower and compare the result.');
+ el('numbers').innerHTML='Base peak · '+mv(base)+'<br>Voltage gain · +'+av.toFixed(3)+'<br>Input resistance · '+(rin/1000).toFixed(2)+' kΩ<br>Output resistance · '+rout.toFixed(1)+' Ω<br>Current gain · '+(av*rin/l).toFixed(2)+'<br>Power gain · '+(av*av*rin/l).toFixed(2);
+ put('gold','CH1 · '+(active?'Base':'After RS')+' · '+mv(input));put('green','CH2 · OUT · '+mv(out));
+ put('scale',(v/1.5).toFixed(2)+' mV/div');
+ for(const [id,offset,amp] of [['ch1',60,input],['ch2',180,out]]){
+ let path='';
+ for(let x=0;x<=640;x+=2)path+=(x?'L':'M')+x+' '+(offset-45*amp/v*Math.sin(x*Math.PI/320)).toFixed(2);
+ el(id).setAttribute('d',path);
+ }
+ sample();
+}
+function sample(){
+ const n=num('cursor'),sin=Math.sin(n*Math.PI/180),out=model[mode];
+ el('line').setAttribute('d','M'+640*n/360+' 0v240');
+ put('sample',(n/360).toFixed(3)+' ms · CH1 '+mv((mode==='buffer'?model.base:out)*sin)+' · CH2 '+mv(out*sin));
+}
+function stop(){clearInterval(timer);timer=null;put('play','Play slowly')}
+function choose(id){mode=id;render()}
+for(const id of ['open','direct','buffer'])el(id).onclick=()=>choose(id);
+el('show').onclick=()=>choose('buffer');
+for(const id of ['rs','rl','amplitude','beta'])el(id).oninput=render;
+el('cursor').oninput=()=>{stop();sample()};
+el('peak').onclick=()=>{stop();el('cursor').value=90;sample()};
+el('play').onclick=()=>{if(timer)return stop();put('play','Pause');timer=setInterval(()=>{el('cursor').value=(num('cursor')+2)%360;sample()},1000/30)};
+function preset(s,id){
+ stop();el('rs').value=s;el('rl').value=1000;el('amplitude').value=100;el('beta').value=100;el('cursor').value=90;choose(id)
+}
+el('reset').onclick=()=>preset(4700,'open');el('strong').onclick=()=>preset(10,'buffer');
+function netlist({v,s,l,b}){
+ return ['* Astral EE1-05 direct and buffered comparison','Vs src 0 SINE(0 '+v+'m 1k)','Rsd src direct '+s,'Rld direct 0 '+l,
+ 'Vcopy copy 0 SINE(0 '+v+'m 1k)','Rsb copy terminal '+s,'C1 terminal b 10u','Vcc rail 0 12','R1 rail b 47k','R2 b 0 10k','Q1 rail b e Tutor','Re e 0 1k','C2 e buffered 10u','Rlb buffered 0 '+l,
+ '.model Tutor NPN(Is=2.25e-15 Bf='+b+')','.temp 27','.tran 0 100m 0 2u',
+ ...['src','direct','b','e','buffered'].map(n=>'.meas tran '+n+'_pp PP V('+n+') FROM 95m TO 100m'),'.end',''].join('\n')
+}
+el('download').onclick=()=>{
+ const link=document.createElement('a');link.download='EE1-05.cir';link.href=URL.createObjectURL(new Blob([netlist(model)],{type:'text/plain'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};
+render();
+</script></body></html>
