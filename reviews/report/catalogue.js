@@ -6,7 +6,7 @@ const catalogue = {
    "title": "Diodes and Rectifiers",
    "checks": "rcwsb",
    "question": "Trace the conducting diodes on both halves of a bridge cycle. What ripple frequency do you get and why?",
-   "version": "386fff453925"
+   "version": "1cb950957ab6"
   },
   {
    "id": "EE1-02",
@@ -14,7 +14,7 @@ const catalogue = {
    "title": "Transistor Fundamentals",
    "checks": "rcwsb",
    "question": "At what point does increasing base current stop producing a proportional rise in collector current? Compare the switch example with TL-01.",
-   "version": "f824212e514b"
+   "version": "859fd29e5996"
   },
   {
    "id": "EE1-03",
@@ -54,7 +54,7 @@ const catalogue = {
    "title": "The Darlington pair",
    "checks": "rcwsb",
    "question": "Compare one transistor with the pair. How much input current is saved and how much voltage is lost across the two junctions?",
-   "version": "e0e1e9559db9"
+   "version": "aae77029ad8f"
   },
   {
    "id": "EE1-08",
@@ -62,7 +62,7 @@ const catalogue = {
    "title": "The long-tailed pair",
    "checks": "rcwsb",
    "question": "Start with the 2 mA tail. Do the branch currents add up? Compare moving both bases together with moving them apart.",
-   "version": "b737877ad8ed"
+   "version": "02eafc622eb9"
   },
   {
    "id": "EE1-09",
@@ -90,11 +90,11 @@ const catalogue = {
   },
   {
    "id": "EE1-12",
-   "path": null,
-   "title": "Negative feedback (offline edition)",
+   "path": "teaching/ee1/ee1-12/index.html",
+   "title": "Negative feedback",
    "checks": "rcwsb",
    "question": "Compare open and closed loop gain. What happens to the error signal when the output clips? Note your settings.",
-   "version": "3680cea078a3"
+   "version": "3e37c65e2c27"
   },
   {
    "id": "DL-01",
@@ -507,7 +507,7 @@ const catalogue = {
    "title": "What’s in the aerial wire?",
    "checks": "rcw",
    "question": "Compare the aerial and tuned probes at 900 kHz. Do all three carriers remain at the aerial? Check the six cycles in 10 µs at 600 kHz and describe the detector sound at 0% and 140%.",
-   "version": "92c5c3f2f35b"
+   "version": "58a113a4e9d8"
   },
   {
    "id": "EE2-02",

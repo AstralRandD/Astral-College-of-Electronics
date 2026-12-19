@@ -81,8 +81,7 @@
     "path": "teaching/ee1/ee1-12/index.html",
     "title": "Negative feedback",
     "checks": "cwsb",
-    "question": "Compare open and closed loop gain. What happens to the error signal when the output clips? Note your settings.",
-    "version": "3680cea078a3"
+    "question": "Compare open and closed loop gain. What happens to the error signal when the output clips? Note your settings."
   },
   {
     "id": "DL-01",
