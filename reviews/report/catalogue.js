@@ -6,7 +6,7 @@ const catalogue = {
    "title": "Diodes and Rectifiers",
    "checks": "rcwsb",
    "question": "Trace the conducting diodes on both halves of a bridge cycle. What ripple frequency do you get and why?",
-   "version": "fc0ca62d59de"
+   "version": "386fff453925"
   },
   {
    "id": "EE1-02",
@@ -14,7 +14,7 @@ const catalogue = {
    "title": "Transistor Fundamentals",
    "checks": "rcwsb",
    "question": "At what point does increasing base current stop producing a proportional rise in collector current? Compare the switch example with TL-01.",
-   "version": "077a0d55b65c"
+   "version": "f824212e514b"
   },
   {
    "id": "EE1-03",
@@ -22,7 +22,7 @@ const catalogue = {
    "title": "Transistor Biasing",
    "checks": "rcwsb",
    "question": "Change transistor gain in the linked bias experiments. Which circuit keeps its collector voltage steadiest? Quote both readings.",
-   "version": "e913cd5a61ae"
+   "version": "c7588d5067e2"
   },
   {
    "id": "EE1-04",
@@ -30,7 +30,7 @@ const catalogue = {
    "title": "The common-emitter amplifier",
    "checks": "rcwsb",
    "question": "Follow a rising input through the collector resistor. Which peak clips first at your chosen bias and does the load line explain it?",
-   "version": "f99b28c050af"
+   "version": "3c701ce72531"
   },
   {
    "id": "EE1-05",
@@ -38,7 +38,7 @@ const catalogue = {
    "title": "The emitter follower",
    "checks": "rcwsb",
    "question": "Keep source and load fixed. How much voltage reaches the load directly and through the follower? Explain the difference.",
-   "version": "81bb746236cb"
+   "version": "8f15af5142e7"
   },
   {
    "id": "EE1-06",
@@ -46,7 +46,7 @@ const catalogue = {
    "title": "The common-base amplifier",
    "checks": "rcwsb",
    "question": "Try the 1 kΩ source. Can you reproduce a gain near 119 from the emitter but only 3 from the generator? Record all three peak voltages.",
-   "version": "6bf896cc8e5c"
+   "version": "2f9c18301048"
   },
   {
    "id": "EE1-07",
@@ -54,7 +54,7 @@ const catalogue = {
    "title": "The Darlington pair",
    "checks": "rcwsb",
    "question": "Compare one transistor with the pair. How much input current is saved and how much voltage is lost across the two junctions?",
-   "version": "1c2891fede52"
+   "version": "e0e1e9559db9"
   },
   {
    "id": "EE1-08",
@@ -62,7 +62,7 @@ const catalogue = {
    "title": "The long-tailed pair",
    "checks": "rcwsb",
    "question": "Start with the 2 mA tail. Do the branch currents add up? Compare moving both bases together with moving them apart.",
-   "version": "d4cd7fa01b8e"
+   "version": "b737877ad8ed"
   },
   {
    "id": "EE1-09",
@@ -70,7 +70,7 @@ const catalogue = {
    "title": "The constant-current source",
    "checks": "rcwsb",
    "question": "Vary the load until the current sink loses regulation. At what voltage or resistance did you notice the change?",
-   "version": "73364f56222f"
+   "version": "7d1d05072b58"
   },
   {
    "id": "EE1-10",
@@ -78,7 +78,7 @@ const catalogue = {
    "title": "The current mirror",
    "checks": "rcwsb",
    "question": "Can you account for the difference between 1.777 mA and 1.742 mA? What changes when only one device warms up?",
-   "version": "d7df09d2223d"
+   "version": "c240455a6651"
   },
   {
    "id": "EE1-11",
@@ -86,7 +86,7 @@ const catalogue = {
    "title": "Bootstrapping",
    "checks": "rcwsb",
    "question": "Compare the AC voltages at both ends of the 10 kΩ resistor. Does the apparent resistance change as you lower the frequency?",
-   "version": "ba1ed517afab"
+   "version": "639b595ec140"
   },
   {
    "id": "EE1-12",
@@ -94,7 +94,7 @@ const catalogue = {
    "title": "Negative feedback (offline edition)",
    "checks": "rcwsb",
    "question": "Compare open and closed loop gain. What happens to the error signal when the output clips? Note your settings.",
-   "version": "720d1261eb1f"
+   "version": "3680cea078a3"
   },
   {
    "id": "DL-01",

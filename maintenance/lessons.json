@@ -82,7 +82,7 @@
     "title": "Negative feedback (offline edition)",
     "checks": "cwsb",
     "question": "Compare open and closed loop gain. What happens to the error signal when the output clips? Note your settings.",
-    "version": "720d1261eb1f"
+    "version": "3680cea078a3"
   },
   {
     "id": "DL-01",
