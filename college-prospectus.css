@@ -1,0 +1,20 @@
+/* Prospectus presentation for existing College pages. Leave print and laboratory controls to their own stylesheets. */
+@media screen {
+html body {margin:0;background:#f7f3e9;color:#142b42;font:17px/1.7 Georgia,"Times New Roman",serif}
+body>header,body.v2-lesson>header {background:#fffdf7;color:#4e5c67;border-bottom:3px double #a2844c;text-align:left;padding:1.5rem max(calc((100% - 1180px)/2),clamp(16px,4vw,32px));overflow-wrap:anywhere}
+body>header>:is(small,div,span,a,p):first-child {font:700 .78rem/1.5 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#142b42}
+body>header a,body>header a:hover {color:#783041}
+body>header h1,body.v2-lesson>header h1,body>main>h1 {color:#142b42;font:normal clamp(2rem,5vw,3.55rem)/1.16 Baskerville,Georgia,serif;max-width:none;margin:.6rem 0 .3rem;letter-spacing:normal}
+body>header p,body.v2-lesson>header p {color:#4e5c67;max-width:70ch;margin:.5rem 0 0}
+body>main {box-sizing:border-box;min-width:0;overflow-wrap:break-word}
+body>main>nav:first-of-type {font:600 .82rem/1.6 system-ui,sans-serif;flex-wrap:wrap}
+body>main>section>h2,body>main>h2 {font:normal clamp(1.55rem,3vw,2.1rem)/1.16 Baskerville,Georgia,serif;letter-spacing:-.025em}
+body>main>section {scroll-margin-top:1rem}
+body a {text-underline-offset:.2em}
+body :focus-visible {outline:3px solid #986d21;outline-offset:3px}
+@media(max-width:650px){
+html body {font-size:16px}
+body>main img {max-width:100%}
+body>main pre {overflow-x:auto}
+}
+}
