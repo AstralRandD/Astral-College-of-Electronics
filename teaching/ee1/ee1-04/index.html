@@ -1,0 +1,186 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EE1-04 — The common-emitter amplifier | Astral College</title><link rel="stylesheet" href="../../../college-preview-v2.css"><link rel="stylesheet" href="../../../college-teaching-v2.css"><style>
+#bench{background:#112b41;color:#fcf7e9;padding:clamp(10px,2vw,24px);border-top:4px solid #ae9054;font:15px/1.55 var(--sans);scroll-margin-top:10px}
+#bench h2,#bench h3{color:inherit;margin:0 0 10px}
+#bench button{border-color:#94aabb;margin:3px 0}
+#bench button:hover,#bench #run{background:#f6d189;color:#112b41}
+#bench svg{display:block;width:100%;height:auto}
+.pair,.knobs,.meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.knobs,.meters{grid-template-columns:repeat(4,minmax(0,1fr))}
+.knobs label,.meters div{background:#203e55;padding:10px}
+.knobs select,.knobs input[type=range],#phase{display:block;width:100%;accent-color:#ffcf7c;font:inherit}
+.meters b{display:block;color:#89f0d3;font: bold 19px/1.6 monospace}
+#bench .plate{background:#fffaf0;color:#152d45;padding:10px}
+#bench .plate h3{font:700 14px var(--sans);letter-spacing:.06em}
+#bench .screen{background:#091e2d;padding:10px}
+#bench output{color:#ffda92}
+#bench .note{font-size:14px;color:#c9dbe6}
+#bench .state{border-left:3px solid #ffcf7c;padding-left:12px}
+@media(max-width:800px){.pair{grid-template-columns:1fr}.knobs,.meters{grid-template-columns:1fr 1fr;gap:6px}}
+@media print{#bench{print-color-adjust:exact;-webkit-print-color-adjust:exact}#bench button,.actions{display:none}.pair,.meters,svg{break-inside:avoid}}
+</style></head><body class="astral-v2"><a class="skip" href="#main">Skip to lesson</a><header class="lesson-head"><div class="shell"><a class="college-name" href="../../../">Astral College of Electronics</a><p class="eyebrow">Department of Teaching and Laboratories · EE1 · Lesson 04</p><h1>The common-emitter amplifier</h1><p>From a steady collector voltage to an inverted, amplified signal</p></div></header><main id="main" class="shell"><nav class="crumbs"><a href="../../../">College homepage</a><a href="../../">Course catalogue</a><a href="../">EE1 syllabus</a><a href="../../../transistor/">Transistor Laboratory</a></nav><div class="reading">
+<span class="status">Teaching draft · 19 December 2026 · SPICE and bench checks pending</span>
+<p class="lead">A microphone produces a tiny voltage. How can a transistor turn it into a larger copy of the same sound, and where does the extra energy come from?</p>
+<div class="actions"><a class="button" href="#bench">Go to the workbench ↓</a> <button onclick="window.print()">Print lesson</button></div>
+<details class="callout"><summary>Why am I doing this?</summary><p>Imagine tracing a fault in a radio. You can see an audio signal at the base of a transistor. What should you see at its collector? By the end you can predict the DC reading, estimate the signal size and recognise when a stage is running out of room.</p><p>The same reasoning will help you investigate the voltage amplifier in our power amplifier project. This stage alone is intended to feed a high-impedance input, such as a scope.</p></details>
+<nav class="experiment-link"><a href="#start">Circuit</a><a href="#gain">Gain</a><a href="#line">Load lines</a><a href="#try">Experiments</a><a href="#spice">LTspice</a><a href="#practical">TT-01</a><a href="#check">Self-test</a></nav>
+<section class="lesson-section" id="start"><h2>1 · Start with silence</h2>
+<p>Take the divider circuit from <a href="../ee1-03/">EE1-03</a>. Leave the signal generator at zero. The collector already sits at nearly 6 V. That reading is deliberate. A sound wave must be able to move the voltage both up and down.</p>
+<p>In the diagram below, the input acts between base and emitter and the output stage uses the collector and emitter. The emitter is common to both transistor circuits. We measure the three node voltages relative to circuit 0 V.</p>
+<h3>Retrace the DC calculation</h3>
+<p>On 12 V, R1 and R2 give 12 × 10 / 57 = 2.105 V before the transistor draws any base current. Their equivalent resistance is 47 kΩ in parallel with 10 kΩ, or 8.246 kΩ. Assume current gain β = 100 and a resting base–emitter drop of 0.70 V.</p>
+<div class="equation">I<sub>B</sub> = (2.105 − 0.70) V / (8.246 + 101 × 1) kΩ ≈ 12.86 µA<br>I<sub>C</sub> ≈ 1.286 mA &nbsp; · &nbsp; I<sub>E</sub> ≈ 1.299 mA<br>V<sub>C</sub> = 12 − (1.2863 × 4.7) ≈ 5.954 V<br>V<sub>CE</sub> = V<sub>C</sub> − V<sub>E</sub> ≈ 4.66 V</div>
+<p>Those last two readings differ by the voltage across RE. Put the black meter lead on 0 V to measure V<sub>C</sub>, or on the emitter to measure V<sub>CE</sub>. The resting pair of values I<sub>C</sub> and V<sub>CE</sub> defines the quiescent point, usually called <strong>Q</strong>.</p></section>
+<section class="lesson-section"><h2>2 · Follow one positive half-cycle</h2>
+<p>Raise the base voltage a little. Collector current increases. More current through RC means a larger voltage drop across it. The top of RC stays at +12 V, so its lower end must fall. That lower end is our collector.</p>
+<aside class="callout"><strong>Try the arithmetic.</strong> An extra 0.01 mA through 4.7 kΩ drops another 47 mV. The collector voltage falls by 47 mV. On the other half-cycle the current decreases and the collector voltage rises.</aside>
+<p>This is inversion. For a small midband sine wave the peaks of one trace line up with the troughs of the other, a phase difference of 180°. The signal controls energy drawn from the DC supply. In normal Class A operation the transistor conducts throughout the cycle.</p></section></div>
+<section id="bench">
+<h2>Common-emitter workbench</h2>
+<div>1 kHz sine wave &nbsp; / &nbsp; 12 V supply &nbsp; / &nbsp; High-impedance output</div>
+<noscript>Enable JavaScript to use the instruments and generate the LTspice file.</noscript>
+<div class="knobs">
+<label>Base peak <output id="mv"></output><input type="range" min="0" max="100" value="10" id="amp" step="1"></label>
+<label>RC (kΩ)<select id="rc"><option>2.2</option><option>3.3</option><option selected>4.7</option><option>5.6</option></select></label>
+<label>RE (kΩ)<select id="re"><option>0.82</option><option selected>1</option><option>1.5</option><option>2.2</option></select></label>
+<label>R1 (kΩ)<select id="r1"><option>47</option><option>56</option><option>68</option><option>82</option></select></label></div>
+<label><input id="by" type="checkbox"> Connect C3 across RE (ideal AC bypass)</label>
+<div><button id="reset">Reset</button> <button id="quiet">Silence</button> <button id="tiny">Bypass · 2 mV</button> <button id="clip">Overdrive · 40 mV</button></div>
+<div class="meters"><div>Resting IC<b id="ic"></b></div><div>Resting VCE<b id="vce"></b></div><div>Small-signal gain<b id="av"></b></div><div>Collector swing<b id="pp"></b></div></div>
+<div class="pair">
+<div class="plate"><h3>01 &nbsp; CIRCUIT · DC READINGS</h3>
+<svg viewBox="0 0 410 326" role="img" aria-label="NPN amplifier. R1 and R2 bias the base. RC feeds the collector. RE returns the emitter to zero volts. C1 couples the input and C2 the output. C3 is optional.">
+<g stroke="currentColor" stroke-width="2" fill="none">
+<path d="M80 26H305 M111 26V55h-8v48h16V55h-8 M111 103V213h-8v48h16V213h-8 M111 261V300 M80 300H340 M248 26V55h-8v48h16V55h-8 M248 103V141L211 164 M211 145V193 M211 175L248 200V226h-8v44h16V226h-8 M248 270V300 M211 169H65 M65 152v34 M54 152v34 M54 169H9 M248 121H323 M323 105v32 M334 105v32 M334 121H401"/>
+<circle cx="227" cy="170" r="37"/><path fill="currentColor" d="M241 195l-14 -3 6 -9z"/>
+<g id="c3"><path d="M248 209H329V244 M312 244h34 M312 255h34 M329 255V300"/><circle fill="currentColor" cx="248" cy="209" r="3"/></g>
+</g>
+<g fill="currentColor"><circle cx="111" cy="169" r="4"/><circle cx="248" cy="121" r="4"/><circle cx="111" cy="26" r="3"/><circle cx="248" cy="26" r="3"/></g>
+<g font-family="system-ui" font-size="15" fill="currentColor">
+<text x="80" y="18">+12 V</text><text x="80" y="320">0 V</text>
+<text x="127" y="73">R1</text><text x="127" y="93" id="r1t"/>
+<text x="127" y="232">R2</text><text x="127" y="252">10 kΩ</text>
+<text x="265" y="73">RC</text><text x="265" y="93" id="rct"/>
+<text x="225" y="245" text-anchor="end">RE</text><text x="225" y="264" text-anchor="end" id="ret"/>
+<text x="7" y="158">IN</text><text x="46" y="144">C1</text><text x="315" y="96">C2</text><text x="358" y="111">OUT</text><text x="351" y="254" id="c3label">C3</text>
+<text x="264" y="173">Q1 · NPN</text>
+<g fill="#903044" font-weight="bold"><text x="119" y="156" id="vb"/><text x="210" y="133" text-anchor="end" id="vc"/><text x="260" y="198" id="ve"/></g></g></svg>
+<div>C1, C2 · 10 µF each &nbsp; | &nbsp; C3 · <span id="cap"></span></div></div>
+<div class="screen"><h3>02 &nbsp; Load lines</h3>
+<svg viewBox="0 0 410 320" role="img" aria-label="Collector current in milliamps against collector-emitter voltage. Q is the resting point.">
+<g stroke="#355064" fill="none"><path d="M44 26V266H380 M44 218H380 M44 170H380 M44 122H380 M44 74H380 M44 26H380 M128 26V266 M212 26V266 M296 26V266 M380 26V266"/></g>
+<g font-size="14" fill="#e6edf3"><text x="12" y="16">IC (mA)</text><text x="24" y="271">0</text><text x="24" y="223">1</text><text x="24" y="175">2</text><text x="24" y="127">3</text><text x="24" y="79">4</text><text x="24" y="31">5</text><text x="40" y="286">0</text><text x="124" y="286">3</text><text x="208" y="286">6</text><text x="292" y="286">9</text><text x="372" y="286">12</text><text x="189" y="310">VCE (V)</text></g>
+<path id="dc" stroke="#ffce79" stroke-width="3"/><path id="ac" stroke="#76ecd1" stroke-width="2.5" stroke-dasharray="7 5"/>
+<circle id="q" r="10" fill="none" stroke="white" stroke-width="2"/><circle id="dot" r="5" fill="#ff928a"/></svg>
+<div><span style="color:#ffce79">━ DC</span> &nbsp; <span style="color:#76ecd1">┄ AC</span> &nbsp; ○ Q &nbsp; <span style="color:#ff928a">● Signal</span></div></div></div>
+<div class="screen"><h3>03 &nbsp; Oscilloscope · one cycle, 1 ms</h3>
+<div style="color:#ffce79" id="ch1"></div><div style="color:#76ecd1" id="ch2"></div>
+<svg viewBox="0 0 640 246" role="img" aria-label="Gold input and green collector signal, centred on their respective DC levels with independent vertical scales">
+<defs><pattern id="grid" width="64" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0H64" fill="none" stroke="#486577"/></pattern></defs>
+<rect width="640" height="240" fill="url(#grid)"/><path d="M0 60H640M0 180H640" stroke="#8aa2af" stroke-dasharray="4 5"/>
+<path id="input" stroke="#ffce79" fill="none" stroke-width="3"/><path id="out" stroke="#76ecd1" fill="none" stroke-width="3"/><path id="cursor" stroke="#ff928a" stroke-width="2"/></svg>
+<label>Time cursor <input type="range" id="phase" min="0" max="360" value="90"></label>
+<button id="run">Play slowly</button> <button id="peak">Positive peak</button>
+<p id="sample"></p></div>
+<p class="state" id="state" aria-live="polite"></p>
+<div class="note">Move the cursor or play one cycle every six seconds. The circuit labels show steady voltages. The pink dot tracks the signal. Both traces auto-scale independently, so compare the readings, not the drawn heights. The load-line window ends at 5 mA.</div>
+</section>
+<div class="reading">
+<section class="lesson-section" id="gain"><h2>3 · How much bigger?</h2>
+<p>Press Reset. The base moves 10 mV either side of its resting value, or 20 mV peak to peak. The collector moves about 91 mV peak to peak. Divide like by like and give the result a minus sign for inversion.</p>
+<div class="equation">Voltage gain ≈ −91 mV / 20 mV ≈ −4.55</div>
+<p>Why so much smaller than β = 100? β relates two <em>currents</em>. Here we are comparing two voltages. As current rises, RE lifts the emitter voltage, opposing the increase in base–emitter voltage. This local negative feedback, called <strong>emitter degeneration</strong>, makes gain more predictable and reduces distortion.</p>
+<h3>A better estimate than −RC / RE</h3>
+<p>At room temperature a small change in base–emitter voltage produces a change in collector current. Their ratio, 26 mV / I<sub>C</sub>, is about 20 Ω at our bias current. Allow also for the emitter carrying 1.01 times the collector current.</p>
+<div class="equation">A<sub>v</sub> ≈ −4700 / (20 + 1.01 × 1000) ≈ −4.56</div>
+<p>Connect C3. Once charged it draws no steady current, so Q stays put. At 1 kHz a 220 µF capacitor has about 0.72 Ω reactance. It provides an easy path for changes in emitter current. With the emitter held almost still, the ideal small-signal gain approaches −4700 / 20.2 ≈ −233. Even a few millivolts now matter.</p>
+<p>C1 keeps the generator from upsetting the DC bias. C2 keeps the collector’s DC voltage out of the following stage. At low frequencies their reactance rises and less signal may pass. C3 also becomes less effective. The workbench assumes midband operation.</p></section>
+<section class="lesson-section" id="line"><h2>4 · How far can the signal travel?</h2>
+<p>Trace the supply loop through RC, Q1 and RE. Whatever voltage the resistors take leaves the rest for the transistor. This constraint draws the gold DC load line.</p>
+<div class="equation">V<sub>CE</sub> = 12 − I<sub>C</sub> × (RC + 1.01 RE)</div>
+<p>At zero current the full 12 V appears across Q1. Extend the line to zero volts and you get 12 / 5.71 ≈ 2.10 mA. That end is an extrapolation. The transistor reaches saturation before it gets there.</p>
+<p>Without C3 the AC and DC lines overlap in this unloaded model. With C3 the emitter stays near 1.30 V during a cycle. The dashed line pivots through Q because each change in current now changes V<sub>CE</sub> mainly through RC.</p>
+<p>On positive input peaks the collector can fall only to about the emitter voltage plus 0.2 V. Its trough flattens. On negative peaks the current dwindles towards cut-off and the collector approaches +12 V. Watch for curvature even before a flat edge appears.</p>
+<details><summary>What does the simulator calculate?</summary><p>The loaded divider sets Q using a fixed 0.70 V resting drop. For each base excursion v the model solves v = 26 mV × ln(I / I<sub>Q</sub>) + 1.01 × RE × (I − I<sub>Q</sub>). With C3 the second term vanishes. It limits current at V<sub>CE</sub> = 0.20 V. The gain meter gives the slope at Q. The swing meter uses the waveform extrema.</p><p>Assumptions include constant β, ideal base drive, no output loading and no stored-charge effects or bias shift during overdrive. The clipped waveform illustrates the limit only. A real transistor has a gradual knee and its resting VBE varies with current and temperature.</p></details></section>
+<section class="lesson-section" id="try"><h2>5 · Three experiments</h2>
+<ol><li><strong>Find the inversion.</strong> Reset, then select Positive peak. Record the collector reading. Slide the cursor to 0.75 ms and record it again. Subtract the two and divide the magnitude by 20 mV. Does it agree with the gain meter?</li>
+<li><strong>Change one resistor.</strong> Keep C3 out. Change RC to 2.2 kΩ. Predict which of IC, VC and gain will change. Check the meters, then try varying R1 and watch Q move.</li>
+<li><strong>Catch the first distortion.</strong> Select Bypass · 2 mV. Increase the amplitude a millivolt at a time until the collector trough flattens. Compare with Overdrive, then disconnect C3 at the same input level.</li></ol>
+<details><summary>Compare your observations</summary><p>At reset expect roughly 5.91 V and 6.00 V. With 2.2 kΩ, IC stays near 1.29 mA, VC rises to about 9.17 V and gain falls in magnitude to about 2.14. With C3 and the original resistors, the model reaches saturation near 15 mV peak. Disconnecting C3 restores feedback and removes the flat trough at 40 mV.</p></details>
+<p><a href="#bench">Return to the instruments ↑</a> · <a href="../../class-a-simulator/">Open the original Class A simulator →</a></p></section>
+<section class="lesson-section" id="spice"><h2>6 · Check it in LTspice</h2>
+<p>Reset the workbench for your first run. This file takes the current resistor settings, C3 switch and signal amplitude. It adds finite capacitors, a 1 MΩ output load and an illustrative NPN model. The generator amplitude is specified ahead of C1.</p>
+<button id="download">Download EE1-04.cir</button>
+<ol><li>Open the .cir file in LTspice and run the transient analysis. Add traces V(b), V(e), V(c) and V(out). Use separate panes for signals of very different sizes.</li><li>Over the final five cycles compare the average of V(c) with Q’s collector voltage. Compare V(c) and V(out) to see what C2 removes.</li><li>Read the measured values in the SPICE error log. Divide collector peak-to-peak voltage by base peak-to-peak voltage for the gain magnitude. Check inversion from the waveforms. Skip the division at zero input.</li><li>Download a fresh file with C3 connected and 2 mV peak. Compare the gain. Explain any difference using the simulated bias current, finite bypass impedance and transistor model.</li></ol>
+<p>These are predictions awaiting verification. A particular BC547 may give different readings.</p></section>
+<section class="lesson-section" id="practical"><h2>7 · At the bench with TT-01</h2>
+<p><a href="../../../transistor/experiment-003/">Open TL-03 in the Transistor Laboratory →</a></p>
+<p>TL-03 uses a separate <strong>5 V</strong> circuit. Use its 22 kΩ and 6.8 kΩ divider, 2.2 kΩ collector resistor, 470 Ω emitter resistor and 1 µF input capacitor. Leave C3 out. Its expected gain magnitude is roughly 2,200 / 470 ≈ 4.7 before allowing for the transistor. Calculate a fresh DC operating point for this circuit.</p>
+<ol><li>With power off, check the transistor lead order against its data sheet and the input capacitor polarity (positive towards the base for a zero-offset generator). Use an isolated, current-limited 5 V supply. Connect both scope ground clips and generator return to circuit 0 V.</li><li>Power up with no signal. Record VB, VE and VC. Check that VC is above VB and below 5 V before applying a signal. If unexpected, switch off and check the wiring.</li><li>Apply a 1 kHz sine wave. Aim for 20 mV peak to peak measured at the base. Use the scope to compare base and collector signals. Increase the drive gradually and sketch the first visible distortion.</li></ol>
+<aside class="callout"><strong>Notebook entry</strong><p>For each run record supply, RC, RE, VB, VE, VC, base and collector peak-to-peak voltages, gain and which peak flattened first. Label each result as calculated, simulated or measured. Compare the two circuits by gain and inversion, since their DC voltages differ.</p></aside></section>
+<section class="lesson-section" id="check"><h2>8 · Before you move on</h2>
+<details><summary>Why can the collector voltage fall when the current rises?</summary><p>RC drops more of the fixed supply voltage. Less remains between collector and 0 V.</p></details>
+<details><summary>Why does C3 increase gain without moving Q?</summary><p>It carries changing current around RE, reducing AC feedback. Once charged, it leaves the DC bias path intact.</p></details>
+<details><summary>Would a gain of −233 turn 100 mV peak into 23.3 V peak here?</summary><p>No. That is a local slope for tiny signals. The supply and transistor limit the swing, and the transfer curve bends well before that prediction.</p></details>
+<p>Next comes the emitter follower. What might happen if we take the output from the resistor whose voltage <em>rises</em> when the base voltage rises?</p></section>
+<nav class="experiment-link"><a href="../ee1-03/">← EE1-03 · Transistor biasing</a><a href="../">EE1 syllabus</a><a href="../../../">College homepage</a></nav>
+</div></main>
+<script>
+const el=id=>document.getElementById(id), put=(id,v)=>el(id).textContent=v, val=id=>Number(el(id).value);
+let timer, wave, current;
+function render(){
+ const rc=val('rc'),re=val('re'),r=val('r1'),a=val('amp')/1000,b=el('by').checked;
+ const i=(120/(r+10)-.7)*100/(10*r/(r+10)+101*re), e=1.01*i*re,c=12-i*rc,q=c-e;
+ const k=b?0:1.01*re, limit=(11.8-(b?e:0))/(rc+k), gain=-rc/(.026/i+k);
+ current={rc,re,r,a,b};
+ function point(deg){
+  const v=a*Math.sin(deg*Math.PI/180);
+  let lo=0,hi=limit;
+  for(let n=0;n<36;n++){
+   const mid=(lo+hi)/2;
+   if(.026*Math.log(mid/i)+k*(mid-i)<v)lo=mid;else hi=mid;
+  }
+  const j=(lo+hi)/2,h=12-j*rc;
+  return {v,j,h,x:h-e-k*(j-i)};
+ }
+ wave=Array.from({length:361},(_,n)=>point(n));
+ const low=wave[90],high=wave[270],span=high.h-low.h;
+ put('mv',val('amp')+' mV'); put('ic',i.toFixed(3)+' mA'); put('vce',q.toFixed(2)+' V');put('av',gain.toFixed(2));put('pp',span.toFixed(3)+' Vpp');
+ for(const [id,n] of [['r1',r],['rc',rc],['re',re]])put(id+'t',n+' kΩ');
+ for(const [id,n] of [['vb',e+.7],['ve',e],['vc',c]])put(id,id[1].toUpperCase()+' '+n.toFixed(2)+' V');
+ el('c3label').style.display=el('c3').style.display=b?'':'none';put('cap',b?'220 µF':'out');
+ function line(id,start,slope,end){
+  const j=Math.min(5,(start-end)/slope);
+  el(id).setAttribute('d','M'+(44+28*start)+' 266L'+(44+28*(start-j*slope))+' '+(266-48*j));
+ }
+ line('dc',12,rc+1.01*re,0);line('ac',b?12-e:12,rc+k,.2);
+ mark('q',q,i);
+ const scale=Math.max(.001,Math.max(c-low.h,high.h-c)/1.75);
+ for(const id of ['input','out'])el(id).setAttribute('d',wave.map((p,n)=>(n?'L':'M')+(640*n/360).toFixed(2)+' '+(id==='input'?60-45*p.v/(a||1):180-30*(p.h-c)/scale).toFixed(2)).join(''));
+ put('ch1','CH1 · Base  '+(a?(a*1000/1.5).toFixed(2):'1')+' mV/div above and below VB');
+ put('ch2','CH2 · Collector  '+(scale*1000).toFixed(2)+' mV/div above and below VC');
+ put('state',!a?'Silence. The signal point rests at Q.':low.x<.200001?'Saturation. The collector trough is clipped. Reduce the input or remove C3.':b?'C3 holds the emitter nearly steady. Compare the two halves of the output for curvature.':'RE provides feedback. Compare the input peak with the collector trough.');
+ sample();
+}
+function mark(id,x,y){el(id).setAttribute('cx',44+28*x);el(id).setAttribute('cy',266-48*y)}
+function sample(){
+ const n=val('phase'),p=wave[n];mark('dot',p.x,p.j);
+ el('cursor').setAttribute('d','M'+640*n/360+' 0v240');
+ put('sample',(n/360).toFixed(3)+' ms  ·  Base change '+(1000*p.v).toFixed(1)+' mV  ·  VC '+p.h.toFixed(3)+' V  ·  IC '+p.j.toFixed(3)+' mA  ·  VCE '+p.x.toFixed(3)+' V');
+}
+function stop(){clearInterval(timer);timer=null;put('run','Play slowly')}
+el('run').onclick=()=>{if(timer)return stop();put('run','Pause');timer=setInterval(()=>{el('phase').value=(val('phase')+2)%360;sample()},1000/30)};
+el('phase').oninput=()=>{stop();sample()};
+el('peak').onclick=()=>{stop();el('phase').value=90;sample()};
+for(const id of ['amp','rc','re','r1','by'])el(id).oninput=render;
+el('quiet').onclick=()=>{stop();el('amp').value=0;render()};
+for(const [id,m] of [['reset',10],['tiny',2],['clip',40]])el(id).onclick=()=>{
+ stop();for(const s of document.querySelectorAll('#bench select'))s.value={r1:47,rc:4.7,re:1}[s.id];
+ el('amp').value=m;el('by').checked=id!=='reset';el('phase').value=90;render()
+};
+el('download').onclick=()=>{
+ const {rc,re,r,a,b}=current;
+ const net=['* Astral EE1-04 common emitter','Vcc supply 0 12','Vin in 0 SINE(0 '+a+' 1k)','C1 in b 10u','R1 supply b '+r+'k','R2 b 0 10k','Rc supply c '+rc+'k','Re e 0 '+re+'k','Q1 c b e Tutor','C2 c out 10u','RL out 0 1Meg',b?'C3 e 0 220u':'* C3 absent','.model Tutor NPN(Is=2.25e-15 Bf=100)','.temp 27','.tran 0 100m 0 2u','.meas tran base_pp PP V(b) FROM 95m TO 100m','.meas tran collector_pp PP V(c) FROM 95m TO 100m','.meas tran collector_mean AVG V(c) FROM 95m TO 100m','.end',''].join('\n');
+ const link=document.createElement('a');link.download='EE1-04.cir';link.href=URL.createObjectURL(new Blob([net],{type:'text/plain'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};
+render();
+</script></body></html>
