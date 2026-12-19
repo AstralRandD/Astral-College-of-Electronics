@@ -1,0 +1,284 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EE1-12 — Negative feedback | Astral College</title><style>/* Astral College — experimental prospectus design, V2.
+   Scoped to .astral-v2: no changes to other College pages. */
+.astral-v2{
+  --ink:#142b42;--muted:#4e5c67;--wine:#783041;--gold:#a2844c;--line:#d6c9ae;
+  --paper:#f7f3e9;--white:#fffdf7;--navy:#152d45;
+  --serif:Baskerville,"Libre Baskerville",Georgia,"Times New Roman",serif;
+  --body:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 var(--body);
+}
+.astral-v2 *{box-sizing:border-box}
+.astral-v2 a{color:var(--wine);text-underline-offset:.2em;text-decoration-thickness:1px}
+.astral-v2 a:hover{text-decoration-thickness:2px}
+.astral-v2 a:focus-visible{outline:3px solid #986d21;outline-offset:4px}
+.astral-v2 img{max-width:100%;height:auto}
+.astral-v2 h1,.astral-v2 h2,.astral-v2 h3{font-family:var(--serif);line-height:1.16;font-weight:normal;color:var(--ink)}
+.astral-v2 h2{font-size:clamp(1.7rem,3.1vw,2.45rem);margin:.25rem 0 .8rem;letter-spacing:-.025em}
+.astral-v2 h3{font-size:1.4rem;margin:.4rem 0 .55rem}
+.astral-v2 p{margin:.65rem 0}
+.astral-v2 .badge,.astral-v2 .eyebrow{font:700 .69rem/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#765b2e}
+.astral-v2 .shell{width:min(1180px,calc(100% - 64px));margin-inline:auto}
+.astral-v2 .preview-bar{background:var(--navy);color:#fff8e8;font:.77rem/1.5 var(--sans);border-bottom:2px solid var(--gold)}
+.astral-v2 .preview-bar .shell{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.5rem 0}
+.astral-v2 .switcher{display:flex;gap:.25rem;align-items:center;flex-wrap:wrap}
+.astral-v2 .switcher a,.astral-v2 .switcher span{border:1px solid #aab4c0;color:#fff8e8;padding:.28rem .62rem;border-radius:2px;text-decoration:none;white-space:nowrap}
+.astral-v2 .switcher [aria-current]{background:#f4ead4;color:var(--ink);border-color:#f4ead4;font-weight:700}
+.astral-v2 .skip{position:absolute;left:-999px;background:#fff;padding:10px;z-index:20}
+.astral-v2 .skip:focus{left:10px;top:10px}
+.astral-v2 .masthead{background:var(--paper);padding:1.4rem 0 .5rem;text-align:center}
+.astral-v2 .masthead h1{margin:0;line-height:0}
+.astral-v2 .masthead img{width:100%;max-width:1100px;display:block;margin:auto}
+.astral-v2 .masthead .strap{display:flex;align-items:center;justify-content:center;gap:1rem;letter-spacing:.18em;font:600 .76rem/1.5 var(--sans);text-transform:uppercase;margin:1rem 0 .6rem}
+.astral-v2 .strap:before,.astral-v2 .strap:after{content:"";height:1px;background:var(--gold);flex:1;max-width:190px}
+.astral-v2 .quick-nav{display:flex;justify-content:center;gap:.5rem 1.55rem;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:3px double var(--gold);padding:.8rem 0;margin-bottom:2rem;font:600 .81rem/1.5 var(--sans)}
+.astral-v2 .quick-nav a{color:var(--ink);text-decoration:none}
+.astral-v2 .quick-nav a:hover{text-decoration:underline;color:var(--wine)}
+.astral-v2 section[id]{scroll-margin-top:1.2rem}
+.astral-v2 .opening{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;border-bottom:1px solid var(--line);padding:0 0 2.2rem}
+.astral-v2 #founding-principle{padding:.6rem 0}
+.astral-v2 #founding-principle h2{font-size:clamp(2.05rem,4.5vw,3.45rem);line-height:1.06;margin:.55rem 0 1rem}
+.astral-v2 blockquote{margin:1rem 0;font-size:clamp(1.17rem,2.4vw,1.55rem);line-height:1.5;font-style:italic}
+.astral-v2 #founding-principle blockquote{border-left:3px solid var(--gold);padding-left:1.1rem}
+.astral-v2 #founding-principle p:nth-of-type(1){font-size:.87rem;color:var(--muted)}
+.astral-v2 #founding-principle p:nth-of-type(2){font-size:1rem}
+.astral-v2 #founding-principle p:last-child{font:600 .84rem/1.6 var(--sans)}
+.astral-v2 #welcome{background:var(--white);border-top:3px double var(--gold);border-bottom:1px solid var(--line);padding:1.5rem}
+.astral-v2 .welcome-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem}
+.astral-v2 .welcome-intro{grid-row:1}
+.astral-v2 .welcome-intro h2{font-size:clamp(1.6rem,2.6vw,2rem)}
+.astral-v2 .motto{font:600 .75rem/1.6 var(--sans);letter-spacing:.025em;color:var(--wine)}
+.astral-v2 .principal-card{margin:0;padding-top:1.05rem;border-top:1px solid var(--line);display:grid;grid-template-columns:104px minmax(0,1fr);gap:1rem;align-items:start}
+.astral-v2 .principal-portrait{display:block;line-height:0}
+.astral-v2 .principal-portrait img{width:104px;height:104px;object-fit:cover;border:3px double var(--gold);padding:3px;background:var(--navy)}
+.astral-v2 .principal-card figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;font-size:.86rem;line-height:1.45}
+.astral-v2 .principal-title,.astral-v2 .principal-gmail{font-size:.73rem;color:var(--muted)}
+.astral-v2 .principal-biography,.astral-v2 .principal-contact{font:600 .77rem/1.55 var(--sans);margin-top:.35rem}
+.astral-v2 .section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.astral-v2 #departments{padding:2.1rem 0 2.5rem}
+.astral-v2 #departments h2{font-size:clamp(1.65rem,3vw,2.4rem);text-transform:none}
+.astral-v2 #departments nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-top:3px solid var(--navy)}
+.astral-v2 #departments nav a{padding:1.5rem;display:flex;flex-direction:column;align-items:flex-start;min-width:0;background:var(--white);color:var(--ink);text-decoration:none;transition:background .15s ease,box-shadow .15s ease}
+.astral-v2 #departments nav a:hover{background:#f0e7d3;box-shadow:inset 0 -3px var(--gold)}
+.astral-v2 #departments nav a h3{font-size:clamp(1.25rem,2.15vw,1.65rem);margin:.65rem 0 .45rem}
+.astral-v2 #departments nav a p{font-size:.95rem;line-height:1.6;flex:1;margin:0 0 1rem}
+.astral-v2 #departments nav a strong{font:700 .78rem/1.4 var(--sans);color:var(--wine)}
+.astral-v2 .editorial-quote{border-block:1px solid var(--gold);padding:1.15rem 2rem 1.4rem;text-align:center}
+.astral-v2 .editorial-quote h2{font-size:1.35rem;margin:.3rem 0}
+.astral-v2 .editorial-quote blockquote{margin:.6rem auto;max-width:760px}
+.astral-v2 .editorial-quote p{font-size:.84rem;margin:.25rem 0;color:var(--muted)}
+.astral-v2 .news-band{background:#eee6d5;padding:2.2rem 0 2.5rem;border-block:1px solid var(--line);margin:2.2rem 0}
+.astral-v2 #noticeboard>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.astral-v2 #noticeboard article{background:var(--white);border-top:3px solid var(--gold);padding:1.3rem;min-width:0}
+.astral-v2 #noticeboard article:first-child{grid-column:span 2;background:var(--navy);color:#fdf6e8;border-color:var(--gold)}
+.astral-v2 #noticeboard article:first-child h3{font-size:2.05rem;color:inherit}
+.astral-v2 #noticeboard article:first-child .badge{color:#e6ce98}
+.astral-v2 #noticeboard article:first-child a{color:#f6dfa7}
+.astral-v2 #noticeboard article p{font-size:.95rem;line-height:1.6}
+.astral-v2 #noticeboard article a{font:600 .8rem/1.6 var(--sans)}
+.astral-v2 .philosophy{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);padding-bottom:2.1rem;border-bottom:1px solid var(--line)}
+.astral-v2 .philosophy section{min-width:0}
+.astral-v2 .philosophy h2{font-size:clamp(1.5rem,2.5vw,2rem)}
+.astral-v2 .philosophy p{font-size:.98rem}
+.astral-v2 .philosophy a,.astral-v2 #technical-library a,.astral-v2 #write-to-principal a{font:600 .84rem/1.6 var(--sans)}
+.astral-v2 #human-teacher p:last-child a{display:inline-block;margin:0 .8rem .55rem 0}
+.astral-v2 #mission p:last-child a,.astral-v2 #human-teacher p:last-child a:first-child,.astral-v2 #write-to-principal p:nth-of-type(2) a:first-child{display:inline-block;background:var(--navy);color:#fffaf0;padding:.65rem .95rem;text-decoration:none;border-radius:2px}
+.astral-v2 #mission p:nth-last-of-type(2){color:var(--wine);font-style:italic}
+.astral-v2 #help-build{padding:2.2rem 0}
+.astral-v2 #help-build>p{max-width:860px}
+.astral-v2 .participation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin:1.2rem 0}
+.astral-v2 .participation-grid article{display:flex;flex-direction:column;border-top:2px solid var(--gold);padding:1.05rem 0}
+.astral-v2 .participation-grid article.preserve{border-color:var(--wine)}
+.astral-v2 .participation-grid article p{flex:1;font-size:.95rem}
+.astral-v2 .participation-grid article a{font:700 .83rem/1.6 var(--sans);align-self:flex-start}
+.astral-v2 .small{font-size:.85rem;color:var(--muted)}
+.astral-v2 .closing{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding:1.7rem 0;border-block:1px solid var(--line)}
+.astral-v2 .closing section{background:var(--white);padding:1.3rem;border-top:2px solid var(--gold);min-width:0}
+.astral-v2 .closing h2{font-size:1.65rem}
+.astral-v2 .closing p{font-size:.95rem}
+.astral-v2 #write-to-principal a{display:inline-block;margin:0 .5rem .5rem 0}
+.astral-v2 #write-to-principal small{overflow-wrap:anywhere}
+.astral-v2 #principal{padding:1.6rem 0 2.4rem;text-align:center}
+.astral-v2 #principal h2{font:700 .72rem/1.5 var(--sans);letter-spacing:.13em;color:#765b2e}
+.astral-v2 #principal p{max-width:720px;margin:.6rem auto;font-size:1.25rem;font-style:italic}
+.astral-v2 #principal small{color:var(--muted)}
+.astral-v2 footer{background:var(--navy);color:#f4e9d4;padding:1.8rem 0;border-top:4px double var(--gold);font:.8rem/1.7 var(--sans)}
+.astral-v2 footer .shell{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.astral-v2 footer a{color:#f4e9d4}
+@media(max-width:850px){.astral-v2 .opening{grid-template-columns:1fr 1fr;gap:1.5rem}.astral-v2 #departments nav,.astral-v2 #noticeboard>div,.astral-v2 .participation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.astral-v2 #noticeboard article:first-child{grid-column:span 2}.astral-v2 .shell{width:calc(100% - 40px)}.astral-v2 #welcome{padding:1.15rem}.astral-v2 .principal-card{grid-template-columns:82px 1fr}.astral-v2 .principal-portrait img{width:82px;height:82px}}
+@media(max-width:620px){.astral-v2{font-size:16px}.astral-v2 .shell{width:calc(100% - 28px)}.astral-v2 .preview-bar .shell{align-items:flex-start;flex-direction:column;gap:.35rem}.astral-v2 .masthead{padding:.85rem 0 .3rem}.astral-v2 .masthead .strap{font-size:.63rem;letter-spacing:.08em;gap:.4rem}.astral-v2 .quick-nav{gap:.5rem 1rem;margin-bottom:1.1rem}.astral-v2 .opening,.astral-v2 .philosophy,.astral-v2 .closing,.astral-v2 #departments nav,.astral-v2 #noticeboard>div,.astral-v2 .participation-grid{grid-template-columns:1fr}.astral-v2 #noticeboard article:first-child{grid-column:auto}.astral-v2 #departments nav a{padding:1.15rem}.astral-v2 .editorial-quote{padding:1rem .5rem}.astral-v2 .news-band{margin:1.5rem 0;padding:1.5rem 0}.astral-v2 .participation-grid{gap:.3rem}.astral-v2 #principal p{font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){.astral-v2 *{transition:none!important;scroll-behavior:auto!important}}
+@media print{.astral-v2 .preview-bar,.astral-v2 .quick-nav,.astral-v2 .skip{display:none}.astral-v2 .shell{width:100%}.astral-v2 section,.astral-v2 article{break-inside:avoid}.astral-v2 .news-band,.astral-v2 footer{background:white;color:black}.astral-v2 #noticeboard article:first-child{background:white;color:black}.astral-v2 #noticeboard article:first-child a,.astral-v2 #noticeboard article:first-child .badge,.astral-v2 footer a{color:black}}
+
+/* Prospectus teaching extension: deliberately scoped to new pages. */
+.astral-v2 .lesson-head{border-bottom:3px double var(--gold);padding:1.5rem 0;background:var(--white)}
+.astral-v2 .college-name{font:700 .78rem/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.astral-v2 .lesson-head h1{font-size:clamp(2rem,5vw,3.55rem);margin:.6rem 0 .3rem}
+.astral-v2 .lesson-head p{max-width:70ch;color:var(--muted)}
+.astral-v2 .crumbs{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;font:600 .82rem/1.6 var(--sans);margin:.9rem 0;border-bottom:1px solid var(--line);padding-bottom:.75rem}
+.astral-v2 .reading{max-width:850px;margin:auto}
+.astral-v2 .lesson-section{padding:1.6rem 0;border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+.astral-v2 .lesson-section h2{font-size:clamp(1.55rem,3vw,2.1rem)}
+.astral-v2 .reading h3{margin-top:1.2rem}
+.astral-v2 .lead{font-size:1.2rem;line-height:1.6}
+.astral-v2 .status{display:inline-block;background:#fff0dc;color:#803c0c;border:1px solid #ad783d;padding:.22rem .55rem;font:600 .75rem/1.5 var(--sans)}
+.astral-v2 .callout{border-left:3px solid var(--gold);background:var(--white);padding:1rem 1.25rem;margin:1.25rem 0}
+.astral-v2 .callout p:first-child{margin-top:0}
+.astral-v2 .safety{border-color:var(--wine)}
+.astral-v2 .button, .astral-v2 button{display:inline-block;background:var(--navy);color:#fffaf0;text-decoration:none;border:1px solid var(--navy);border-radius:2px;padding:.58rem .9rem;font:600 .83rem/1.5 var(--sans);cursor:pointer}
+.astral-v2 button:focus-visible,.astral-v2 input:focus-visible,.astral-v2 select:focus-visible,.astral-v2 summary:focus-visible{outline:3px solid #986d21;outline-offset:3px}
+.astral-v2 .button:hover,.astral-v2 button:hover{background:#2a4863}
+.astral-v2 .experiment-link{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;border-block:1px solid var(--line);padding:.8rem 0;margin:1.1rem 0;font:.85rem/1.6 var(--sans)}
+.astral-v2 .equation{font:1.1rem/1.8 var(--serif);background:#eee6d5;padding:.7rem 1rem;overflow-wrap:anywhere}
+.astral-v2 .toc{columns:2;column-gap:2rem;font:.9rem/1.65 var(--sans);padding-left:1.5rem}
+.astral-v2 .toc li{break-inside:avoid;margin:.35rem 0}
+.astral-v2 details{border-bottom:1px solid var(--line);padding:.65rem 0}
+.astral-v2 summary{cursor:pointer;font-weight:bold;color:var(--wine)}
+.astral-v2 figure{margin:1.2rem 0;background:var(--white);border:1px solid var(--line);padding:.75rem}
+.astral-v2 figure svg{display:block;width:100%;height:auto}
+.astral-v2 figcaption{font:.82rem/1.5 var(--sans);color:var(--muted);margin-top:.5rem}
+.astral-v2 .lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-top:3px solid var(--navy);margin:1.2rem 0}
+.astral-v2 .lab-grid article{background:var(--white);padding:1.3rem;display:flex;flex-direction:column;align-items:flex-start}
+.astral-v2 .lab-grid article p{flex:1;font-size:.95rem}
+.astral-v2 .bench{display:grid;grid-template-columns:minmax(220px, .72fr) minmax(0,1.6fr);gap:1.25rem;align-items:start;margin:1.2rem 0}
+.astral-v2 .controls{background:var(--white);padding:1.1rem;border-top:3px solid var(--gold)}
+.astral-v2 .control{display:block;font:600 .86rem/1.6 var(--sans);margin:.9rem 0}
+.astral-v2 .control output{font-weight:700;color:var(--wine);float:right}
+.astral-v2 input[type=range]{width:100%;accent-color:var(--wine);display:block;margin:.55rem 0}
+.astral-v2 select{width:100%;font:inherit;padding:.4rem;background:white;color:var(--ink)}
+.astral-v2 .screen{background:var(--white);border:1px solid var(--line);padding:.8rem;min-width:0}
+.astral-v2 .screen svg{width:100%;height:auto;display:block}
+.astral-v2 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:.75rem 0}
+.astral-v2 .readouts div{background:var(--paper);padding:.6rem;font:.75rem/1.5 var(--sans)}
+.astral-v2 .readouts strong{display:block;font:700 1.08rem/1.5 var(--sans)}
+.astral-v2 .legend{font:.78rem/1.5 var(--sans);color:var(--muted)}
+.astral-v2 .nav-end{display:flex;justify-content:space-between;gap:.7rem;flex-wrap:wrap;padding:1.5rem 0}
+.astral-v2 .table-scroll{overflow:auto}.astral-v2 table{border-collapse:collapse;width:100%;font-size:.94rem}.astral-v2 th,.astral-v2 td{text-align:left;border-bottom:1px solid var(--line);padding:.65rem;vertical-align:top}.astral-v2 th{background:var(--navy);color:white}
+@media(max-width:850px){.astral-v2 .lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.astral-v2 .bench{grid-template-columns:1fr}}
+@media(max-width:550px){.astral-v2 .lab-grid{grid-template-columns:1fr}.astral-v2 .toc{columns:1}}
+@media print{.astral-v2 .crumbs,.astral-v2 .nav-end,.astral-v2 button,.astral-v2 .experiment-link .button{display:none}.astral-v2 .lesson-head{padding:.3rem 0}.astral-v2 .lesson-head h1{font-size:24pt}.astral-v2 .lesson-section{padding:.7rem 0;break-inside:auto}.astral-v2 .lesson-section h2{break-after:avoid;font-size:17pt}.astral-v2 figure,.astral-v2 .callout,.astral-v2 .equation{break-inside:avoid}.astral-v2{font-size:11pt;background:white}.astral-v2 .reading{max-width:none}.astral-v2 .shell{width:100%}.astral-v2 footer{padding:.5rem 0}.astral-v2 details{break-inside:avoid}@page{size:A4;margin:17mm}}
+.knobs label,.meters div{min-width:0;overflow-wrap:anywhere} @media(max-width:400px){.meters b{font-size:.94rem}} </style><style>
+.schematic{display:block;width:100%;max-width:570px;margin:1rem auto;background:var(--white)}
+#bench{background:#102a40;color:#fffaf0;padding:clamp(12px,3vw,26px);border-top:4px solid var(--gold);font:15px/1.55 var(--sans);scroll-margin-top:8px;font-variant-numeric:tabular-nums}
+#bench h2,#bench p,#bench label{color:inherit}#bench button{margin:.2rem .1rem;padding:.65rem;background:#fff7de;color:#102a40;min-height:44px}#bench button:hover{background:#ffcf76}#bench :focus-visible{outline-color:#ffcf76}
+#bench input{display:block;accent-color:#ffcf76;width:100%;min-height:34px;margin:0}
+.knobs,.meters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1rem 0}
+.meters div{background:#1c405b;padding:10px;font-size:.88rem}.meters b{display:block;font-size:1.22rem}
+#bench output,.gold,#bench .eyebrow{color:#ffcf76;font-weight:bold}.cyan{color:#70ebf0}
+#plot{width:100%;display:block;background:#081e30;margin:auto;max-width:640px}
+#sum{border-top:1px solid #617e94;padding-top:.8rem}#message{border-left:3px solid #ffcf76;padding-left:.8rem}
+.reading summary{cursor:pointer}.reading .wallet{border:1px solid var(--gold);background:var(--white);padding:1rem;margin:1rem 0}
+@media(max-width:540px){.knobs{grid-template-columns:1fr}.meters div{padding:7px;font-size:.79rem}.meters b{font-size:1.05rem}}
+@media print{#bench{print-color-adjust:exact;-webkit-print-color-adjust:exact;break-before:page}#bench button,.experiment-link{display:none}.schematic,#plot,.meters{break-inside:avoid}}
+#bench select{display:block;max-width:100%;width:100%;font:inherit;padding:.5rem;background:#fffdf6;color:#102a40;border-radius:3px}#bench button[aria-pressed="true"]{background:#ffcf76;box-shadow:inset 0 -4px #bc7e22}#bench .eyebrow{color:#ffcf76}#bench label{min-width:0}#bench .meters b{font-size:1.05rem}#bench .pink{color:#ff9db8}#bench .key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-weight:bold}.reading summary{cursor:pointer}.reading .equation{overflow-wrap:anywhere}.knobs label,.meters div{min-width:0;overflow-wrap:anywhere} @media(max-width:400px){.meters b{font-size:.94rem}} </style><style>
+.ee-reading{scroll-margin-top:1rem;overflow-wrap:anywhere}
+.ee-reading .book{break-inside:avoid;margin:1rem 0;padding:.15rem 0 .15rem 1rem;border-left:3px solid #bb9a59}
+.ee-reading .book p{margin:.25rem 0;line-height:1.5}
+.ee-reading .book a{font-weight:bold;color:#76273d;text-decoration:underline;text-underline-offset:3px}
+.ee-reading .shelf-note{font:600 .88rem/1.55 system-ui,sans-serif;color:#455164}
+.ee-reading .level{display:inline-block;padding:.1rem .5rem;margin:0 .35rem .15rem 0;border-radius:3px;font-size:.82rem}
+.ee-reading .l0{background:#deefdc;color:#23512b}
+.ee-reading .l1{background:#ffebc9;color:#774000}
+.ee-reading .l2{background:#dceaf8;color:#163f70}
+.ee-reading a:focus-visible{outline:3px solid #96671b;outline-offset:3px}
+@media print{.ee-reading .book{padding-left:.6rem}.ee-reading .level{border:1px solid currentColor}}
+</style></head><body class="astral-v2"><a class="skip" href="#main">Skip to lesson</a><header class="lesson-head"><div class="shell"><a class="college-name" href="https://astralcollege.org.uk/">Astral College of Electronics</a><p class="eyebrow">Department of Teaching and Laboratories · EE1 · Lesson 12</p><h1>Negative feedback</h1><p>Loop gain · The long-tailed pair · Clipping</p></div></header><main id="main" class="shell"><nav class="crumbs"><a href="https://astralcollege.org.uk/">College homepage</a><a href="https://astralcollege.org.uk/teaching/">Course catalogue</a><a href="https://astralcollege.org.uk/teaching/ee1/">EE1 syllabus</a><a href="https://astralcollege.org.uk/transistor/">Transistor Laboratory</a></nav><div class="reading">
+<span class="status">Teaching draft · 19 December 2026 · SPICE and bench checks pending</span>
+
+<p class="lead">“It took me all afternoon to get a gain of a thousand. Now you want me to reduce it to ten?”</p>
+<p>Imagine you’ve built two identical amplifiers for a stereo system. You feed the same signal into both and the singer stands distinctly to the left of the fireplace. You swap the amplifiers over. The singer moves to the right.</p>
+<p>One amplifier has more gain than the other. You could fit a preset and adjust it. But what if the gain changes again as the transistors warm up?</p>
+<nav class="experiment-link"><a class="button" href="#bench">Try the workbench ↓</a><a href="#sums">The sums</a><a href="#spice">LTspice</a><a href="#build">Breadboard</a><button onclick="window.print()">Print lesson</button></nav>
+<details class="wallet" open><summary>Why am I doing this?</summary><p>When we join the stages of our power amplifier together, one wire will run all the way from the output back to the input stage. By the end of this lesson you’ll know where to connect it, what sets the gain and why that wire can’t rescue an amplifier that’s run out of voltage swing.</p></details>
+<section class="lesson-section"><h2>1 · Give the other transistor a job</h2>
+<p>Remember the long-tailed pair in EE1-08? It had two bases. A rise at one base steered current one way. A rise at the other steered it back again. Here’s a use for that second input.</p>
+<svg viewBox="0 0 480 272" role="img" aria-label="Signal enters the plus input. Output returns through 9 kilohms to the minus input with 1 kilohm from that junction to zero volts." style="width:100%;background:#fffdf7">
+<g fill="none" stroke="#152d45" stroke-width="2.4" stroke-linejoin="round"><path d="M22 54H152M152 16V150L300 83Z M300 83H454 M152 112H112V189H192 M274 189H365V83"/><path fill="#f3e6c8" d="M192 178H274V200H192Z M101 206H123V245H101Z"/><path d="M112 189V206M112 245V256M94 256H130M101 262H123M108 268H116"/></g>
+<g fill="#783041"><circle cx="365" cy="83" r="5"/><circle cx="112" cy="189" r="5"/></g>
+<g fill="#142b42" font-family="Georgia" font-size="18"><text x="22" y="43">Input</text><text x="381" y="71">Output</text><text x="161" y="60">+</text><text x="161" y="118">−</text><text x="201" y="89">A</text><text x="211" y="195">9 kΩ</text><text x="134" y="233">1 kΩ</text><text x="42" y="261">0 V</text><text x="16" y="180">Sample</text><text x="285" y="169" fill="#783041">← Feedback</text></g></svg>
+<p>The triangle stands for the whole amplifier. The + and − marks tell us which way the output moves when we raise each input in turn. They aren’t power connections.</p>
+<p>Suppose the output is +1 V. The two resistors in series carry 100 µA, assuming the input draws negligible current. That puts +100 mV across the lower resistor. We send those 100 mV back to the minus input.</p>
+<p>Now suppose the output creeps up by 20 mV. The sample rises by 2 mV. With the music signal unchanged, the difference between the inputs gets smaller. The amplifier drives the output back down. That opposing action gives <strong>negative feedback</strong> its name.</p>
+<details><summary>Which base is the minus input on my circuit?</summary><p>Follow the signal through every stage to the final output. The base whose rising voltage makes that output fall is the inverting input. Taking the signal from the other collector of the pair can reverse the answer. Never rely on which side of the drawing the transistor occupies.</p></details></section>
+<section class="lesson-section"><h2>2 · Move the singer back to the middle</h2>
+<p>Start with a tiny 5 mV peak input. With feedback out, note the output. Press <strong>Halve gain</strong>. Then reset, switch feedback in and repeat. Compare the percentage change in each case. The scope changes scale automatically, so read the figures as well.</p></section>
+<section id="bench"><span class="eyebrow">EE1-12 · Amplifier workbench</span><h2>How much does the output move?</h2>
+<button id="off" aria-pressed="true">Feedback out</button> <button id="on" aria-pressed="false">Feedback in</button> <button id="half">Halve gain</button> <button id="example">100 mV example</button> <button id="clip">Try clipping</button> <button id="reset">Reset</button>
+<div class="knobs"><label>Open-loop gain A · <output id="aVal"></output><input id="a" type="range" min="10" max="1000" step="1" value="1000"></label>
+<label>Input peak · <output id="vVal"></output><input id="v" type="range" min="5" max="1500" step="5" value="5"></label>
+<label>Upper resistor (lower stays 1 kΩ)<select id="r"><option value="4">4 kΩ</option><option value="9" selected>9 kΩ</option><option value="19">19 kΩ</option></select></label>
+<label>Scope display<select id="view"><option>Output and reference</option><option>Input and returned sample</option><option>Difference alone</option></select></label></div>
+<div class="meters" aria-live="polite"><div>Linear gain (V/V)<b id="gain"></b></div><div>Output peak<b id="out"></b></div><div>Returned peak<b id="fb"></b></div><div>Input difference peak<b id="err"></b></div></div>
+<p id="key"></p><svg id="plot" viewBox="0 0 560 230" role="img" aria-label="Two cycles of a one kilohertz sine wave"></svg>
+<p id="scale"></p><p id="message" aria-live="polite"></p>
+<details><summary>What’s inside the model?</summary><p>A voltage amplifier with constant gain, infinite input resistance, zero output resistance and a hard output limit of ±10 V. Feedback out holds the minus input at zero. The reference uses the same settings with A fixed at 1,000. Both outputs are limited. There is no delay, loading, noise or frequency dependence.</p></details><noscript>Enable JavaScript for the controls. The worked examples below give the same results.</noscript></section>
+<section class="lesson-section"><h2>3 · What did we buy with all that gain?</h2>
+<p>Without feedback the output fell from 5 V to 2.5 V. With feedback it fell from 49.50 mV to 49.02 mV. The first fall was 50%. The second was just under 1%.</p>
+<p>There’s a fair objection here. We’ve made the signal much quieter. Couldn’t we simply turn down the volume control?</p>
+<details class="wallet"><summary>Try a fixed attenuator instead</summary><p>Divide the original 5 mV by 100 before feeding the open-loop amplifier. At a gain of 1,000 we now get 50 mV, almost exactly what we got with feedback. Halve the gain and we get 25 mV. The volume control has no way of knowing what happened at the output.</p></details>
+<p>In our stereo example the two channels can now have quite different transistor gains and still deliver nearly the same signal to the loudspeakers. The matching of the two resistor ratios starts to matter a great deal.</p></section>
+<section class="lesson-section" id="sums"><h2>4 · The missing millivolt</h2>
+<p>Press <strong>100 mV example</strong>. Choose <strong>Input and returned sample</strong>. The traces almost coincide. Now choose <strong>Difference alone</strong>.</p>
+<p>That little signal is doing all the work. At the positive crest the input is 100 mV and the returned sample is about 99.01 mV. The remaining 0.99 mV, multiplied by 1,000, accounts for practically the whole volt at the output.</p>
+<details open><summary>Why can’t the two inputs be exactly equal?</summary><p>In this model, zero difference multiplied by 1,000 gives zero output. We need a small difference to sustain the output. Treating the inputs as equal is a useful approximation when the amplifier has plenty of gain in reserve and is working within its limits.</p></details>
+<details><summary>Show me where the gain formula comes from</summary><p>Call the fraction returned β (beta). Here β = 1/10. This use of beta has nothing to do with transistor current gain. Call the input x and the output y.</p><p>y = A(x − βy)</p><p>Expand the brackets, then collect both terms containing y on the left.</p><p>y + Aβy = Ax</p><p><strong>Closed-loop gain = y/x = A/(1 + Aβ)</strong></p><p>For A = 1,000 the answer is 1,000/101 = 9.901. The product Aβ is called the loop gain. When it is much larger than one, the gain approaches 1/β, or 1 + upper resistance / lower resistance.</p></details>
+<p>Try 19 kΩ above the 1 kΩ resistor. We return less signal, so the output has to rise further to produce the same sample. Predict the new gain before looking at the meter.</p></section>
+<section class="lesson-section"><h2>5 · When the amplifier can’t oblige</h2>
+<p>Press <strong>Try clipping</strong>. The input now asks for nearly 15 V peak. The output stops at 10 V. Look at the difference trace. At the crest the sample can only reach 1 V, leaving a whole half volt of error. Turn the input down to 900 mV and watch the error shrink.</p>
+<p>In our power amplifier the supply rails, output transistors and loudspeaker load all affect the available swing. Feedback can reduce errors introduced inside the loop while there’s room to correct them. It can’t provide the missing volts.</p>
+<details class="callout"><summary>Can we keep adding gain?</summary><p>Real stages take time to respond. At high frequencies their phase shifts can add up until the returned signal reinforces a disturbance. If enough loop gain remains, the amplifier can oscillate. This is why designers check stability and use frequency compensation. Our instantaneous model cannot show that effect.</p></details></section>
+<section class="lesson-section" id="spice"><h2>6 · Check the arithmetic in LTspice</h2>
+<p>Save the circuit below as <strong>EE1-12.cir</strong>, open it in LTspice and run it. In Plot Settings → Add Trace enter <strong>V(out)</strong>. The two runs use gains of 1,000 and 500. Expect peaks of about 0.990 V and 0.980 V. Plot <strong>V(in,fb)</strong> separately to see the small difference grow as the gain falls.</p>
+<pre id="net" style="overflow:auto;background:#fffdf7;padding:1em;font-size:.84em">EE1-12 Negative feedback
+Vin in 0 SINE(0 0.1 1k)
+Eamp out 0 in fb {A}
+Rtop out fb 9k
+Rbottom fb 0 1k
+.step param A list 1000 500
+.tran 0 2m 0 2u
+.end</pre>
+<button id="save">Save EE1-12.cir</button>
+<p>Eamp is a voltage-controlled voltage source. It multiplies the difference between in and fb by A. This simple source has unlimited swing, so use it for the linear experiment only.</p></section>
+<section class="lesson-section" id="build"><h2>7 · On the breadboard</h2>
+<p>Before building an amplifier, check the part that decides its gain. With the supply off, put 9.1 kΩ and 1 kΩ in series. Connect the 1 kΩ end to 0 V and the 9.1 kΩ end to +5 V on a regulated low-voltage supply. Switch on and measure the junction relative to 0 V.</p>
+<details><summary>I’ve got about 0.495 V. Is that right?</summary><p>Yes. We used a readily available 9.1 kΩ resistor. The sample is 5 × 1/10.1 = 0.495 V. If you read about 4.5 V, check which resistor is at the bottom. For a closer match to the drawing, make 9 kΩ from two 18 kΩ resistors in parallel.</p></details>
+<p>This tests the divider alone. Leave the power amplifier disconnected. Its feedback path needs to be checked as part of the complete design.</p></section>
+<section class="lesson-section"><h2>8 · Before you move on</h2>
+<details><summary>With A = 100 and one tenth returned, is the gain ten?</summary><p>It’s 100/11, or about 9.09. Try it on the workbench. The approximation gets worse as loop gain falls.</p></details>
+<details><summary>Where have I already seen negative feedback?</summary><p>In the emitter follower. As the emitter rises towards the base voltage, the rise in base-emitter voltage is reduced. We were already comparing two voltages inside a single transistor.</p></details>
+<details><summary>How does this fit with bootstrapping?</summary><p>In EE1-11 we moved the far end of a resistor in sympathy with the signal to reduce the current drawn. Here we subtract a sample of the output to control gain. Both tricks can be at work in different parts of the same amplifier.</p></details></section>
+<section class="lesson-section ee-reading" id="further-reading"><h2>Further Reading — From the Technical Library</h2><p>These readings are optional. Pick a question that interests you or go straight on to the next lesson. The links need an internet connection.</p><div class="book"><p class="shelf-note"><span class="level l0">Beginner</span> All About Circuits</p><p><a href="https://www.allaboutcircuits.com/textbook/semiconductors/chpt-8/negative-feedback/">Negative feedback in an op amp</a> · Advantage of Negative Feedback in Op-Amps</p><p>Suppose the output rises too far. Follow the return path to the inverting input and predict the next movement of the output.</p></div>
+<div class="book"><p class="shelf-note"><span class="level l1">Some experience</span> Analog Devices · MT-032</p><p><a href="https://www.analog.com/media/en/training-seminars/tutorials/MT-032.pdf#page=3">The ideal voltage feedback op amp</a> · PDF p. 3 · Fig. 4 and p. 5 · Fig. 6</p><p>Identify the two resistors that set the returned fraction. Compare the ideal gain with the 9.901 you get in our experiment.</p></div>
+<div class="book"><p class="shelf-note"><span class="level l1">Some experience</span> Mullard Outlook · November 1963</p><p><a href="https://www.r-type.org/articles/art-246.htm">From Triodes to Transistors in Hi-Fi</a> · Passage on pentodes and the 5-10</p><p>Look for the link between output power, feedback and distortion. What happens to the correction when our simulated amplifier clips?</p></div>
+<div class="book"><p class="shelf-note"><span class="level l2">Technically adventurous</span> Analog Devices · MT-033</p><p><a href="https://www.analog.com/media/en/training-seminars/tutorials/MT-033.pdf#page=4">What happens as frequency rises?</a> · PDF p. 4 · Fig. 3</p><p>Locate the gap labelled loop gain. If open-loop gain falls with frequency, how much gain remains available to correct errors?</p></div>
+<p><a href="https://astralcollege.org.uk/technical-library/ee1/#ee1-12">Browse the EE1 reading catalogue →</a></p></section><nav class="experiment-link"><a href="https://astralcollege.org.uk/teaching/ee1/ee1-11/">← EE1-11 · Bootstrapping</a><a href="https://astralcollege.org.uk/teaching/ee1/">EE1 syllabus</a><a href="https://astralcollege.org.uk/transistor/#workbenches">Transistor Laboratory</a></nav></div><section class="lesson-section"><h2>Volunteer to review this lesson</h2><p>One observation is enough. Tell us where you got stuck, what you measured, or how the diagrams could improve.</p><p><a href="../../../reviews/report/?lesson=EE1-12">Complete the lesson review →</a></p></section></main><script>const el=id=>document.getElementById(id),val=id=>+el(id).value,put=(id,s)=>el(id).textContent=s;
+let closed=false;
+function fmt(x){return x>=1?x.toFixed(3)+' V':(1000*x).toFixed(x<.001?4:2)+' mV'}
+function draw(){
+const A=val('a'),v=val('v')/1000,b=closed?1/(1+val('r')):0,g=A/(1+A*b),ref=1000/(1+1000*b),mode=el('view').selectedIndex;
+const lim=x=>Math.min(10,Math.max(-10,x)),y=lim(g*v),z=lim(ref*v);
+put('aVal',A);put('vVal',val('v')+' mV');put('gain',g.toFixed(3));put('out',fmt(y));put('fb',fmt(b*y));put('err',fmt(v-b*y));
+el('half').disabled=A<=10;el('r').disabled=!closed;
+for(let id of ['on','off'])el(id).setAttribute('aria-pressed',String(closed===(id==='on')));
+let max=[z,v,v-b*y][mode]*1.1;
+let svg='<path stroke="#26495e" d="'+Array.from({length:11},(_,i)=>'M'+56*i+' 0v230').join('')+Array.from({length:9},(_,i)=>'M0 '+28.75*i+'h560').join('')+'"/><path stroke="#7795a5" d="M0 115H560"/>';
+for(let j=0;j<(mode===2?1:2);j++){
+let d='';
+for(let i=0;i<=560;i++){
+let x=v*Math.sin(i*Math.PI/140),o=lim(x*g),u=[j?lim(x*ref):o,j?b*o:x,x-b*o][mode];
+d+=(i?'L':'M')+i+' '+(115-115*u/max).toFixed(3)
+}
+svg+='<path fill="none" stroke="'+(j?'#70ebf0':'#ffcf76')+'" stroke-width="'+(j?2.5:4)+'" '+(j?'stroke-dasharray="7 6"':'')+' d="'+d+'"/>'
+}
+el('plot').innerHTML=svg;
+put('key',['Gold · Output     /     Cyan dashed · Reference (A = 1,000)','Gold · Input     /     Cyan dashed · Returned sample','Gold · Input minus returned sample'][mode]);
+put('scale','Centre 0 V · '+fmt(max/4)+' per vertical division · 0.2 ms per horizontal division');
+put('message',(v*g>10?'Clipping at ±10 V. ':v*ref>10?'The reference is clipping. ':'')+'Output peak has fallen '+(100*(1-y/z)).toFixed(2)+'% from the reference.'+(mode===0&&y===z&&g===ref?' The traces coincide.':''));
+}
+function setup(c,a,v){closed=c;el('a').value=a;el('v').value=v;el('r').value=9;el('view').selectedIndex=0;draw()}
+el('on').onclick=()=>{closed=true;draw()};el('off').onclick=()=>{closed=false;draw()};
+el('half').onclick=()=>{el('a').value=Math.max(10,Math.round(val('a')/2));draw()};
+el("example").onclick=()=>setup(true,1000,100);el('reset').onclick=()=>setup(false,1000,5);el('clip').onclick=()=>setup(true,1000,1500);
+document.querySelectorAll('input,select').forEach(e=>e.oninput=draw);
+el('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([el('net').textContent+'\n'],{type:'text/plain'}));a.download='EE1-12.cir';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+draw()
+</script></body></html>
