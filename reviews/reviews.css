@@ -1,0 +1,30 @@
+[hidden]{display:none!important}
+#main{padding-bottom:3rem;overflow-wrap:anywhere}
+#main .intro{display:grid;grid-template-columns:1.55fr 1fr;gap:2rem;align-items:start}
+#main .intro details{margin:0}
+#main h2{font-size:clamp(1.35rem,3vw,1.85rem)}
+#main label,#main legend,.ref,#count,.fine,#main .review-link{font:600 .88rem/1.55 var(--sans)}
+#main input:not([type=checkbox]),#main textarea,#main select{display:block;width:100%;margin:.32rem 0 0;background:#fff;color:#142b42;font:1rem/1.5 var(--sans);border:1px solid #778693;border-radius:2px;padding:.55rem;min-width:0}
+#main textarea{resize:vertical}
+#main textarea:focus-visible{outline:3px solid #986d21;outline-offset:3px}
+#main label{display:block}#main input[type=checkbox]{width:1.25rem;height:1.25rem;vertical-align:middle;accent-color:#783041}
+.filters{display:grid;grid-template-columns:1.5fr 1fr auto;align-items:end;gap:1rem;background:#eae3d3;padding:1.2rem;margin:1.5rem 0 1rem}
+.filters button{min-height:46px}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+#list article,fieldset,.paper{background:#fffdf7;border:1px solid #d6c9ae;border-top:3px solid #a2844c;padding:clamp(1rem,3vw,1.6rem);margin:0;min-width:0}
+#list article{display:flex;flex-direction:column;align-items:start}
+#list .review-link{margin-top:auto;padding:.5rem 0}
+.ref{color:#783041;letter-spacing:.06em}
+#main fieldset{margin:1.5rem 0}
+#main legend{color:#783041;background:#f7f3e9;padding:.2rem .6rem}
+#form label{margin:.9rem 0}
+#form label small{display:block;font-weight:400;font-size:.9rem}
+#main .primary{background:#783041;color:white}
+#main .fine{font-weight:400;color:#4e5c67}
+#preview{white-space:pre-wrap;font:1rem/1.6 var(--body);overflow-wrap:anywhere}
+#main .actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.75rem 0}
+#warning,#error{color:#87283e;font-weight:bold}
+@media(max-width:750px){#main .intro,#list,.filters{grid-template-columns:1fr;gap:.85rem}}
+@media print{.filters,.actions,#form,.skip,#draft a{display:none!important}#list{display:block}article{break-inside:avoid}}
+@media screen{#certificate{display:none}}
+@media print{body.certificate-mode>*:not(#certificate){display:none!important}#certificate{border:5px double #a2844c;text-align:center;padding:3cm 1cm;color:#142b42}#certificate h1{font:italic 26pt Georgia}#certificate h2{color:#783041;font-size:28pt}#certificate p{margin:1.2cm 0;font:15pt Georgia}#certificate small{font:12pt Georgia}}

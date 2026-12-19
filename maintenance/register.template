@@ -1,0 +1,23 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Volunteer reviews | Astral College of Electronics</title><link rel="stylesheet" href="../college-preview-v2.css"><link rel="stylesheet" href="../college-teaching-v2.css"><link rel="stylesheet" href="invite.css"><link rel="stylesheet" href="reviews.css"></head><body class="astral-v2"><a href="#main" class="skip">Skip to main content</a><header class="lesson-head"><div class="shell"><a class="college-name" href="../">Astral College of Electronics</a><p class="eyebrow">Volunteer review scheme</p><h1>Help test a lesson</h1><p>You can start with one sentence that made you stop and read it twice.</p></div></header>
+<main id="main" class="shell"><nav class="crumbs"><a href="../">College homepage</a><a href="../teaching/">Teaching and Laboratories</a><a href="../founders-announcement/">A message from the Founder</a></nav>
+<div class="intro"><div><h2>Choose one small check</h2><p>Open a lesson by its title, or go straight to its review form. Pick any part you like. We welcome first impressions, calculations, simulator readings and practical results. No qualifications or equipment needed to comment on the teaching.</p><p>The form prepares an email for the Principal. You decide whether to send it and whether to be credited by name.</p></div>
+<details class="callout"><summary>What does “Checked” mean?</summary><p>The Principal has accepted a volunteer’s check of that aspect and edition. It does not certify the whole lesson or guarantee safety. A reported problem can be flagged for another test. An edition changes when the lesson source or linked experiment script changes.</p><p>Only the Principal can publish a review record. Earlier acknowledgements retain their edition number. To correct or remove a credit, contact <a href="mailto:principal@astralcollege.org.uk">the Principal</a>.</p></details></div>
+<div class="filters"><label>Find a lesson<input type="search" id="find" placeholder="Try EE1-06 or current mirror"></label><label>Checks still needed<select id="need"><option value="">All lessons</option><option value="any">Any outstanding check</option>@@OPTIONS@@</select></label><button id="clear">Show all</button></div>
+<p id="count" role="status">@@COUNT@@ review forms</p><div id="list">@@LIST@@</div>
+<nav class="nav-end"><a href="#main">Back to top ↑</a><a href="../">College homepage</a></nav></main>
+<script>
+const search=document.getElementById('find'),need=document.getElementById('need');
+function updateList(){
+ const q=search.value.toLowerCase().trim().replace(/[‐‑–]/g,'-');let n=0;
+ for(const lesson of document.querySelectorAll('#list article')){
+ const matches=lesson.textContent.toLowerCase().includes(q);
+ const pending=lesson.dataset.pending;
+ lesson.hidden=!matches||(need.value==='any'?!pending:!pending.includes(need.value));
+ if(!lesson.hidden)n++;
+ }
+ document.getElementById('count').textContent=n?n+' of @@COUNT@@ review forms':'No matches. Try Show all.';
+}
+search.oninput=need.onchange=updateList;
+document.getElementById('clear').onclick=()=>{search.value=need.value='';updateList();search.focus()};
+updateList();
+</script><section hidden id="certificate"><p>Astral College of Electronics</p><h1>Certificate of appreciation</h1><p>The College gratefully acknowledges</p><h2></h2><p>for contributing an independent review of</p><h3></h3><small></small><p>Office of the Principal</p></section><script src="certificate.js"></script></body></html>
