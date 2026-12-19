@@ -62,7 +62,7 @@ const catalogue = {
    "title": "The long-tailed pair",
    "checks": "rcwsb",
    "question": "Start with the 2 mA tail. Do the branch currents add up? Compare moving both bases together with moving them apart.",
-   "version": "02eafc622eb9"
+   "version": "b26b7976dfb3"
   },
   {
    "id": "EE1-09",
