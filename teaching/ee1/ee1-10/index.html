@@ -1,0 +1,137 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EE1-10 — The current mirror | Astral College</title><link rel="stylesheet" href="../../../college-preview-v2.css"><link rel="stylesheet" href="../../../college-teaching-v2.css"><style>
+.schematic{display:block;width:100%;max-width:570px;margin:1rem auto;background:var(--white)}
+#bench{background:#102a40;color:#fffaf0;padding:clamp(12px,3vw,26px);border-top:4px solid var(--gold);font:15px/1.55 var(--sans);scroll-margin-top:8px;font-variant-numeric:tabular-nums}
+#bench h2,#bench p,#bench label{color:inherit}#bench button{margin:.2rem .1rem;padding:.65rem;background:#fff7de;color:#102a40;min-height:44px}#bench button:hover{background:#ffcf76}#bench :focus-visible{outline-color:#ffcf76}
+#bench input{display:block;accent-color:#ffcf76;width:100%;min-height:34px;margin:0}
+.knobs,.meters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1rem 0}
+.meters div{background:#1c405b;padding:10px;font-size:.88rem}.meters b{display:block;font-size:1.22rem}
+#bench output,.gold,#bench .eyebrow{color:#ffcf76;font-weight:bold}.cyan{color:#70ebf0}
+#plot{width:100%;display:block;background:#081e30;margin:auto;max-width:640px}
+#sum{border-top:1px solid #617e94;padding-top:.8rem}#message{border-left:3px solid #ffcf76;padding-left:.8rem}
+.reading summary{cursor:pointer}.reading .wallet{border:1px solid var(--gold);background:var(--white);padding:1rem;margin:1rem 0}
+@media(max-width:540px){.knobs{grid-template-columns:1fr}.meters div{padding:7px;font-size:.79rem}.meters b{font-size:1.05rem}}
+@media print{#bench{print-color-adjust:exact;-webkit-print-color-adjust:exact;break-before:page}#bench button,.experiment-link{display:none}.schematic,#plot,.meters{break-inside:avoid}}
+.track10{height:15px;background:#31516c;margin:5px 0 13px}.track10 span{display:block;height:100%;background:#ffcf76}#outbar{background:#70ebf0}.read10{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}#bench .scale10{font-size:.85rem;color:#d3e1eb}#bench .knobs label{min-width:0}.reading .wallet summary{font-weight:bold}.reading .schematic{max-width:620px}.reading .equation{overflow-wrap:anywhere}#bench .meters b{font-size:1.03rem}#bench .meters div{min-width:0}#bench .knobs output{white-space:nowrap}@media print{#bench{font-size:12px}.knobs,.meters{margin:.5rem 0}.knobs input{display:none}}</style></head><body class="astral-v2"><a class="skip" href="#main">Skip to lesson</a><header class="lesson-head"><div class="shell"><a class="college-name" href="../../../">Astral College of Electronics</a><p class="eyebrow">Department of Teaching and Laboratories · EE1 · Lesson 10</p><h1>The current mirror</h1><p>Reference current · Transistor matching · Active loads</p></div></header><main id="main" class="shell"><nav class="crumbs"><a href="../../../">College homepage</a><a href="../../">Course catalogue</a><a href="../">EE1 syllabus</a><a href="../../../transistor/">Transistor Laboratory</a></nav><div class="reading">
+<span class="status">Teaching draft · 19 December 2026 · SPICE and bench checks pending</span>
+
+<p class="lead">“I’ve got 1.777 mA going down one side and 1.742 mA going down the other. Have I picked two badly matched transistors?”</p>
+<p>Possibly. But those readings came from two perfectly matched transistors. Before you get the component drawers out, let’s see if we can account for the missing 35 microamps.</p>
+<nav class="experiment-link"><a class="button" href="#bench">Try the workbench ↓</a><a href="#amplifier">Active loads</a><a href="#spice">LTspice</a><a href="#build">Breadboard</a><button onclick="window.print()">Print lesson</button></nav>
+<details class="callout"><summary>Why am I doing this?</summary><p>In EE1-09 we set the tail current of a differential pair. Now imagine an amplifier with several stages needing the same bias current. We can establish one reference and use it to control several branches. We can also put a mirror at the top of the differential pair and make both sides contribute to one output.</p></details>
+<section class="lesson-section"><h2>1 · Who sets the base voltage?</h2>
+<p>Look at the wire running from Q1’s collector to the two bases. It is quite deliberate. First trace the left-hand branch from the 9 V rail down through the 4.7 kΩ resistor to point B.</p>
+<svg class="schematic" viewBox="0 0 440 338" role="img" aria-label="Two NPN emitters connect to zero volts. The 4.7 kilohm resistor from plus nine volts feeds Q1 collector and both bases. A separate 2.2 kilohm load feeds Q2 collector from the same supply.">
+<g stroke="#142b42" stroke-width="2.6" fill="none" stroke-linejoin="round">
+<path d="M24 36H416 M89 36V64 M79 64H99V122H79Z M351 36V64 M341 64H361V122H341Z M89 122V163L151 201 M151 181V241 M151 221L89 262V301 M351 122V163L289 201 M289 181V241 M289 221L351 262V301 M24 301H416"/>
+<path fill="#142b42" d="M93 259L104 244L111 255Z M347 259L329 255L336 244Z"/>
+<path stroke="#922f42" d="M89 144H220V211 M151 211H289"/>
+<g fill="#922f42" stroke="none"><circle cx="89" cy="144" r="4.5"/><circle cx="220" cy="211" r="4.5"/><circle cx="351" cy="144" r="4.5"/></g>
+<g fill="#142b42"><circle cx="89" cy="36" r="2.6"/><circle cx="351" cy="36" r="2.6"/><circle cx="89" cy="301" r="2.6"/><circle cx="351" cy="301" r="2.6"/></g>
+<path stroke="#936314" d="M50 62V115L44 105M50 115L56 105"/><path stroke="#086b72" d="M390 62V115L384 105M390 115L396 105"/></g>
+<g fill="#142b42" font-family="Arial,sans-serif" font-size="18"><text x="24" y="25">+9 V</text><text x="24" y="326">0 V</text><text x="112" y="85" fill="#835614">Reference</text><text x="112" y="110">4.7 kΩ</text><text x="325" y="85" text-anchor="end" fill="#086b72">Load</text><text x="325" y="110" text-anchor="end">2.2 kΩ</text><text x="66" y="217">Q1</text><text x="349" y="217">Q2</text><text x="232" y="160" fill="#922f42">B</text><text x="367" y="152" fill="#922f42">C</text><text x="220" y="283" text-anchor="middle">Both NPN</text></g></svg>
+<p>Q1’s base and collector are joined, so it behaves like a two-terminal device. We call it a <strong>diode-connected transistor</strong>. If B rises, Q1 conducts more and pulls B back down. If B falls, Q1 conducts less and the resistor pulls B up. The circuit settles near 0.65 V at our starting current.</p>
+<p class="equation">Reference current ≈ (9 − 0.65) V ÷ 4.7 kΩ ≈ 1.78 mA</p>
+<p>Now look at Q2. Its base is on the same wire and its emitter is at the same 0 V. Both transistors therefore have exactly the same base–emitter voltage. If they have matching characteristics, are at the same temperature and have enough collector voltage, their collector currents will be very nearly equal.</p>
+<details class="wallet"><summary>Where does the extra current come from? Surely we’re creating electricity?</summary><p>Follow the second arrow. The battery supplies current through the 2.2 kΩ load into Q2. There are two paths out of the positive terminal. A meter in the battery lead reads their sum, about 3.52 mA at the starting settings.</p><p>The shared wire tells Q2 how hard to conduct. The battery pays for both branches.</p></details></section>
+<section class="lesson-section"><h2>2 · The missing 35 microamps</h2>
+<p>At B the reference current splits three ways. It feeds Q1’s collector, Q1’s base and Q2’s base. A meter in Q2’s collector lead measures only one collector current.</p>
+<p>Suppose both collectors take 1.742 mA and the current gain β of each transistor is 100. Each base needs 1.742 mA ÷ 100 = 17.42 µA. Together they take <strong>34.84 µA</strong>. There’s our discrepancy.</p>
+<details class="callout"><summary>Can we predict the error before we build it?</summary>
+<p>Call each collector current I. Each base takes I ÷ β. Add the three currents at B.</p>
+<p class="equation">I<sub>ref</sub> = I + I/β + I/β<br>I<sub>out</sub> = I<sub>ref</sub> × β/(β + 2)</p>
+<p>At β = 100 we copy 100/102, or 98.04% of the reference. At β = 25 we copy 25/27, or 92.59%. This shortcut assumes matched devices operating away from saturation.</p></details></section>
+<section id="bench"><span class="eyebrow">EE1-10 · Current mirror · 9 V</span><h2>How good is the copy?</h2>
+<p>Set the reference current with the first slider. It changes the left-hand resistor. The actual current appears below. Try the presets one at a time. Each starts from the original circuit.</p>
+<button id="reset">Reset</button> <button id="gain">β = 25</button> <button id="mismatch">Mismatch +5 mV</button> <button id="warm">Warm Q2 by 5 °C</button> <button id="limit">Load 6.8 kΩ</button>
+<div class="knobs">
+<label>Reference target · <output id="target"></output><input type="range" id="ref" min="0.5" max="3" step="0.01" value="1.78"></label>
+<label>Load · <output id="load"></output><input type="range" id="rl" min="0.5" max="10" step="0.1" value="2.2"></label>
+<label>Both gains β · <output id="gainval"></output><input type="range" id="beta" min="25" max="300" step="5" value="100"></label>
+<label>Q2 advantage · <output id="offval"></output><input type="range" id="offset" min="-10" max="10" step="1" value="0"></label>
+<label>Q2 relative to Q1 · <output id="temp"></output><input type="range" id="dt" min="-5" max="5" step="1" value="0"></label>
+<div>Reference resistor<br><strong id="resistor"></strong></div></div>
+<div class="read10 gold"><b>Reference branch</b><b id="iref"></b></div><div class="track10"><span id="refbar"></span></div>
+<div class="read10 cyan"><b>Q2 collector</b><b id="iout"></b></div><div class="track10"><span id="outbar"></span></div>
+<p class="scale10" id="scale"></p>
+<div class="meters"><div>Copy error<b id="err"></b></div><div>Battery current<b id="total"></b></div><div>Common base B<b id="vb"></b></div><div>Q2 collector C<b id="vc"></b></div><div>Q1 base current<b id="ib1"></b></div><div>Q2 base current<b id="ib2"></b></div></div>
+<p id="message" aria-live="polite"></p><p id="sum"></p>
+<p>Positive advantage means Q2 needs less base–emitter voltage for the same current. Positive error means the output exceeds the reference.</p><noscript>Enable JavaScript for the instruments and circuit download.</noscript></section><section class="lesson-section"><h2>3 · Three ways to upset a mirror</h2>
+<h3>Choose two slightly different transistors</h3>
+<p>Press <b>Mismatch +5 mV</b>. Q2 now needs 5 mV less than Q1 to pass the same collector current. We give them the same voltage, so Q2 takes more current. The output rises from about 1.74 mA to 2.11 mA. Move the advantage to −5 mV. Can you get below 1.5 mA?</p>
+<details class="callout"><summary>How can five millivolts matter so much?</summary><p>At room temperature a transistor’s collector current changes by a factor of about 2 for every 18 mV change in base–emitter voltage in its normal operating region. For a 5 mV advantage the factor is exp(5/25.865) ≈ 1.21. That is the ratio between the <em>collector</em> currents. The reference branch also supplies both bases.</p></details>
+<h3>Warm just one of them</h3>
+<p>Press <b>Warm Q2 by 5 °C</b>. At a fixed current a silicon transistor often needs roughly 2 mV less base–emitter voltage per degree of warming. We have given Q2 the equivalent of a 10 mV advantage. The predicted output is now about 2.55 mA.</p>
+<p>Try giving Q2 a −10 mV device disadvantage while keeping it 5 °C warmer. The two effects cancel in this simple model. Real devices won’t compensate one another so neatly.</p>
+<h3>Ask for too much voltage</h3>
+<p>Press <b>Load 6.8 kΩ</b>. To pass 1.74 mA through 6.8 kΩ we’d need nearly 12 V across the resistor. Our supply is 9 V. The collector voltage collapses and Q2 saturates. The output falls to about 1.32 mA. Look at Q2’s base current. It has risen sharply and now takes a larger share of the reference.</p>
+<p>Leave the load at 6.8 kΩ and turn the reference target down to 1 mA. The collector voltage recovers. We’ve returned to the operating region explored in <a href="../ee1-09/#bench">EE1-09</a>.</p>
+<details><summary>What does the model leave out?</summary>
+<p>The target control chooses a reference resistance using 8.36 V divided by the requested current, rounded to 0.01 kΩ. The model then solves for the actual base voltage and currents. It uses forward and reverse junction currents at 27 °C, with adjustable forward gain and a reverse gain of 2.</p>
+<p>Q2’s saturation current is multiplied by exp((advantage + 2 × temperature difference)/25.865), with advantage in millivolts and temperature difference in °C. This approximates a small temperature difference by a voltage shift. It does not calculate self-heating. We also omit the Early effect, which makes real collector current depend slightly on collector voltage even when the device is well clear of saturation.</p></details></section>
+<section class="lesson-section" id="amplifier"><h2>4 · Turn two current changes into one output</h2>
+<p>Return to the <a href="../ee1-08/#bench">long-tailed pair</a>. Imagine its 2 mA tail split equally. Each NPN collector takes 1 mA. Now replace the two collector resistors with a <strong>PNP mirror</strong> at the positive rail. Its emitters connect to the positive supply. Its reference side senses the left collector current and its output side supplies the right collector.</p>
+<p>Suppose a small input signal steers 0.10 mA from the right transistor to the left. Ignore base currents for this example.</p>
+<div class="callout"><p><strong>Left branch</strong> takes 1.10 mA. The mirror copies that current into the right-hand output node.</p><p><strong>Right branch</strong> draws only 0.90 mA from that node.</p><p><strong>Available to the next stage</strong> = 1.10 − 0.90 = 0.20 mA.</p></div>
+<p>One side supplies an extra 0.10 mA while the other draws 0.10 mA less. Both changes help drive the same output. That is why a current mirror makes such a useful <strong>active load</strong>. Its high incremental resistance can turn a small current change into a substantial voltage change. The following stage and the available voltage swing set practical limits.</p>
+<details class="wallet"><summary>Why are integrated circuits full of current mirrors?</summary><p>Two nearby transistors on the same chip can be made with closely matched geometry and tend to share a temperature. A designer can run one bias connection to several output transistors and choose different device areas to obtain different currents. On a breadboard the two transistor cases can be at different temperatures even when the part numbers match.</p></details></section>
+<section class="lesson-section" id="spice"><h2>5 · Compare with LTspice</h2>
+<p>Press Reset above and download the circuit. Open it in LTspice and select Run. Compare I(Rref) and I(Rload) in the DC operating point results. Multiply amps by 1,000 to obtain milliamps. V(b) and V(c) are the two red test points.</p>
+<button id="cir">Download EE1-10.cir</button>
+<p>Repeat with β = 25 and then with the 6.8 kΩ load. Download a fresh file after each change. Check whether I(Rref) equals Ic(Q1) + Ib(Q1) + Ib(Q2). The file uses the current slider settings and represents mismatch and relative warming through Q2’s model parameter Is. Both devices run at the same simulator temperature.</p></section>
+<section class="lesson-section" id="build"><h2>6 · On the breadboard</h2>
+<p>Use a 9 V battery, two NPN transistors of the same type such as BC547s, a 4.7 kΩ reference resistor, 2.2 kΩ and 6.8 kΩ loads, and a digital voltmeter. Quarter-watt resistors are ample. Check the pinout for your devices. Disconnect the battery before changing wiring.</p>
+<ol><li>Connect both emitters to 0 V. Join the bases, then link Q1’s collector to those bases. Leave Q2’s collector separate.</li>
+<li>Connect 4.7 kΩ from +9 V to B and 2.2 kΩ from +9 V to C. Check the wiring against the drawing. Connect the battery.</li>
+<li>Measure the supply, B and C relative to 0 V. Subtract B from the measured supply and divide by 4.7. Subtract C from the supply and divide by 2.2. With volts and kilohms your answers are in milliamps.</li>
+<li>Record both currents. Switch off, swap the two transistors, reconnect and repeat. If one transistor consistently takes more current when used as Q2, the devices may be poorly matched. The two base currents still have to come from the reference branch.</li>
+<li>With the 2.2 kΩ load fitted, gently warm just Q2’s plastic case between your fingers, keeping clear of the leads. Watch C. If the output current rises, which way should that voltage move? Let both devices return to room temperature.</li>
+<li>With power off, change the load to 6.8 kΩ. Measure again, this time dividing the load voltage by 6.8. Compare with the saturation preset.</li></ol>
+<details><summary>My readings disagree with the screen. Which should I trust?</summary><p>Start with the measured voltage drops and actual resistor values. Check the pinout and the link from Q1’s collector to B. A fresh battery may supply more than 9 V. Two loose transistors can have different gains and junction voltages. Try to explain the direction of each change before chasing the last decimal place.</p></details></section>
+<section class="lesson-section"><h2>7 · Before you move on</h2>
+<details><summary>Does a mirror make the reference current constant?</summary><p>No. Reduce the supply and the current through 4.7 kΩ falls. The mirror attempts to copy whatever reference current you give it, within its voltage and current limits.</p></details>
+<details><summary>Does warming Q2 make its collector voltage rise or fall?</summary><p>With adequate headroom, Q2 takes more current. The load resistor drops more voltage, leaving less at C. The meter reading falls.</p></details>
+<p>We’ve made a transistor behave like a load with a high incremental resistance. In <strong>EE1-11 · Bootstrapping</strong> we’ll ask how an ordinary resistor can appear much larger to a changing signal than its colour bands suggest.</p></section>
+<nav class="experiment-link"><a href="../ee1-09/">← EE1-09 · Constant-current source</a><a href="../">EE1 syllabus</a><a href="../../../transistor/#workbenches">Transistor Laboratory</a></nav></div></main><script>
+// kΩ, mA and V. Both emitters are at 0 V.
+function solve(rr,rl,beta,offset,dt){
+ const vt=.025865,is=2.25e-11,scale=Math.exp((offset+2*dt)*.001/vt),br=2;
+ let low=.35,high=.8,ans;
+ for(let j=0;j<40;j++){
+  const b=(low+high)/2,ref=(9-b)/rr,q1=is*Math.expm1(b/vt),f=q1*scale;
+  let c=9-rl*f,r=0;
+  if(c<b){
+   let lo=0,hi=b;
+   for(let k=0;k<44;k++){
+    c=(lo+hi)/2;
+    r=is*scale*Math.expm1((b-c)/vt);
+    if(f-r*(1+1/br)>(9-c)/rl)hi=c;else lo=c
+   }
+  }
+  const out=f-r*(1+1/br),ib1=q1/beta,ib2=f/beta+r/br;
+  ans={b,c,ref,q1,out,ib1,ib2,scale,loss:(f-out)/f,err:100*(out/ref-1)};
+  if(q1+ib1+ib2>ref)high=b;else low=b
+ }
+ return ans
+}
+const el=id=>document.getElementById(id),read=id=>Number(el(id).value),ma=x=>x.toFixed(3)+' mA',sign=x=>x>0?'+'+x:String(x);
+function render(){
+ const target=read('ref'),rr=Math.round(836/target)/100,rl=read('rl'),beta=read('beta'),offset=read('offset'),dt=read('dt');
+ const x=solve(rr,rl,beta,offset,dt),top=Math.max(2,Math.ceil(Math.max(x.ref,x.out)));
+ el('target').value=target.toFixed(2)+' mA';el('load').value=rl.toFixed(1)+' kΩ';el('gainval').value=beta;el('offval').value=sign(offset)+' mV';el('temp').value=sign(dt)+' °C';
+ el('refbar').style.width=x.ref/top*100+'%';el('outbar').style.width=x.out/top*100+'%';
+ const state=x.loss>.01?'Q2 is losing regulation. Try a smaller load resistance or a lower reference current.':x.c<x.b?'Q2 is approaching its voltage limit. Watch C as you increase the load resistance.':offset+2*dt===0?'The collectors match closely. Both base currents come from the reference branch.':'The same base voltage now produces different collector currents. Compare Q1 below with Q2 above.';
+ const values={resistor:rr.toFixed(2)+' kΩ',iref:ma(x.ref),iout:ma(x.out),scale:'Both bars run from 0 to '+top+' mA.',err:(x.err>0?'+':'')+x.err.toFixed(2)+'%',total:ma(x.ref+x.out),vb:x.b.toFixed(4)+' V',vc:x.c.toFixed(3)+' V',ib1:(1000*x.ib1).toFixed(2)+' µA',ib2:(1000*x.ib2).toFixed(2)+' µA',message:state,sum:'At B · Q1 collector '+ma(x.q1)+' + both bases '+ma(x.ib1+x.ib2)+' ≈ '+ma(x.ref)};
+ for(const id in values)el(id).textContent=values[id];
+ return {rr,rl,beta,offset,dt,scale:x.scale}
+}
+const defaults={ref:1.78,rl:2.2,beta:100,offset:0,dt:0};
+for(const id in defaults)el(id).oninput=render;
+for(const [id,options] of Object.entries({reset:{},gain:{beta:25},mismatch:{offset:5},warm:{dt:5},limit:{rl:6.8}})){
+ el(id).onclick=()=>{for(const k in defaults)el(k).value=options[k]??defaults[k];render()}
+}
+function circuit({rr,rl,beta,offset,dt,scale}){
+ return ['* Astral College EE1-10 - two-transistor current mirror','* Q2 advantage '+offset+' mV; relative temperature '+dt+' C approximated with Is','Vs rail 0 9','Rref rail b '+rr+'k','Rload rail c '+rl+'k','Q1 b b 0 MasterN','Q2 c b 0 CopyN','.model MasterN NPN(Is=2.25e-14 Bf='+beta+' Br=2)','.model CopyN NPN(Is='+(scale*2.25e-14).toExponential(10)+' Bf='+beta+' Br=2)','.temp 27','.op','.end',''].join('\n')
+}
+el('cir').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([circuit(render())],{type:'text/plain'}));a.download='EE1-10.cir';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+render();
+</script></body></html>

@@ -75,8 +75,8 @@
 <p>Leave the meter on DC volts throughout. There’s no need to break into a live circuit to measure current. If your current differs from the model, use the measured emitter voltage first. A change of only 33 mV across 330 Ω means a change of 0.10 mA.</p></section>
 <section class="lesson-section"><h2>7 · Before you move on</h2>
 <details><summary>Could we make a 1 mA sink by changing just one resistor?</summary><p>As a first estimate, double the emitter resistor to 660 Ω. Try the nearby standard value of 680 Ω. The base–emitter drop also changes with current, so calculate the actual result from your measured emitter voltage.</p></details>
-<p>We have spent more than 2 mA in a bias branch to set up another 2 mA in a load. What if several stages need the same current? In <strong>EE1-10 · The current mirror</strong> we’ll see how one reference current can be copied.</p></section>
-<nav class="experiment-link"><a href="../ee1-08/">← EE1-08 · Long-tailed pair</a><a href="../">EE1 syllabus</a><a href="../../../transistor/#workbenches">Transistor Laboratory</a></nav></div></main><script>
+<p>We have spent more than 2 mA in a bias branch to set up another 2 mA in a load. What if several stages need the same current? In <a href="../ee1-10/">EE1-10 · The current mirror</a> we’ll see how one reference current can be copied.</p></section>
+<nav class="experiment-link"><a href="../ee1-08/">← EE1-08 · Long-tailed pair</a><a href="../">EE1 syllabus</a><a href="../../../transistor/#workbenches">Transistor Laboratory</a><a href="../ee1-10/">EE1-10 · Current mirror →</a></nav></div></main><script>
 // Voltages in V, currents in mA and resistances in kilohms.
 const vt=.025865, Is=1.65e-11, bf=200, br=2, re=.33, rb=3.3;
 function solve(vs,rl,fixedC){
