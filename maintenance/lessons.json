@@ -453,6 +453,13 @@
     "question": "Recalculate L001 at 78 and 79 turns. Did the winding fit? Compare the predicted and measured resistance, note your actual wire diameter and check the tuning limits."
   },
   {
+    "id": "EE2-03",
+    "title": "Find the peak",
+    "path": "teaching/ee2/ee2-03/index.html",
+    "checks": "cwsb",
+    "question": "Where did you find the L001 peak before and after adding the probe? Could you recover the inductance and identify the mystery capacitor? If you tried LTspice or the bench, include your coupling and readings."
+  },
+  {
     "id": "EE2-DIAL",
     "path": "teaching/ee2/index.html",
     "title": "Radio and Communications Electronics · Tuning dial",

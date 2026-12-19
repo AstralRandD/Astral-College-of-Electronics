@@ -1,0 +1,26 @@
+#peak figure{margin:1em auto;max-width:720px;background:#fffaf0;border:1px solid #baa67a;padding:1em;border-radius:6px}
+#peak svg{display:block;width:100%;height:auto}
+#peak figcaption,#peak #book{font: .97rem/1.5 system-ui;color:#34495d}
+#peak li{margin-bottom:.7em}
+#peak .rack{background:#10273b;border:3px solid #b69553;color:#fff7da;padding:clamp(10px,2vw,24px);border-radius:12px;font: 1rem/1.5 system-ui}
+#peak .rack p,#peak .rack label{color:inherit;font:inherit}
+#peak .screens,#peak .meters,#peak .settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+#peak .screens>div{min-width:0;background:#061822;padding:9px;border-radius:6px;color:#dfede8;font-size:.89rem;text-align:center}
+#peak .meters strong{display:block;font: bold clamp(1rem,3.2vw,1.9rem) monospace;color:#83f4bf}
+#peak #dial{color:#ffce79}
+#peak input[type=range]{display:block;width:100%;accent-color:#f1b95e;height:32px;margin:0}
+#peak .keys,#peak .calc{display:flex;gap:7px;flex-wrap:wrap;margin:.6rem 0}
+#peak .calc{background:#efe6cf;padding:1rem;align-items:end}
+#peak .calc output{display:block;width:100%;font-weight:bold}
+#peak .keys button,#peak select,#peak .calc input,#peak .calc button{background:#fffaee;color:#10273b;border:1px solid #ab955c;border-radius:5px;min-height:42px;padding:.45em;font:600 1rem system-ui;cursor:pointer}
+#peak .keys button{flex:1 0 auto}
+#peak #log,#peak .calc button{background:#ffce79}
+#peak .keys button:hover,#peak .calc button:hover{background:#83f4bf}
+#peak .calc input,#peak select{display:block;width:100%;min-width:0}
+#peak .settings{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
+#peak #hint{color:#ffce79;margin:1em 0}
+#peak pre{background:#112b42;color:white;padding:1rem;overflow:auto;font-size:1rem}
+#peak details{margin:1em 0;padding:1em;border-left:4px solid #b39151;background:#fffaf0}
+#peak summary{font-weight:bold;cursor:pointer}
+@media(max-width:690px){#peak .screens{grid-template-columns:1fr}#peak .screens>div:first-child svg{max-height:145px}#peak .screens>div:last-child svg{max-height:165px}#peak figure{padding:5px}}
+@media print{#peak .rack,#peak .screens>div,#peak pre{print-color-adjust:exact;-webkit-print-color-adjust:exact}#peak .keys,#peak input[type=range]{display:none}#peak figure,#peak .rack{break-inside:avoid}}

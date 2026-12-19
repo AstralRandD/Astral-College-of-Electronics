@@ -515,7 +515,15 @@ const catalogue = {
    "path": "teaching/ee2/ee2-02/index.html",
    "checks": "rcwb",
    "question": "Recalculate L001 at 78 and 79 turns. Did the winding fit? Compare the predicted and measured resistance, note your actual wire diameter and check the tuning limits.",
-   "version": "08d480b85084"
+   "version": "b9cf3f974ee4"
+  },
+  {
+   "id": "EE2-03",
+   "title": "Find the peak",
+   "path": "teaching/ee2/ee2-03/index.html",
+   "checks": "rcwsb",
+   "question": "Where did you find the L001 peak before and after adding the probe? Could you recover the inductance and identify the mystery capacitor? If you tried LTspice or the bench, include your coupling and readings.",
+   "version": "88f76da7ce20"
   },
   {
    "id": "EE2-DIAL",
@@ -523,7 +531,7 @@ const catalogue = {
    "title": "Radio and Communications Electronics · Tuning dial",
    "checks": "rcw",
    "question": "Tune to 600 kHz. Can you explain why the 1,510 kHz station is also heard when the aerial tuning is bypassed? Compare the notes and check both mixer differences.",
-   "version": "9cfe524bb22a"
+   "version": "dfaa10edc8d4"
   }
  ],
  "labels": {
