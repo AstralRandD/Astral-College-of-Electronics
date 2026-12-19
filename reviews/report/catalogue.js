@@ -502,12 +502,20 @@ const catalogue = {
    "version": "4d3343f56495"
   },
   {
+   "id": "EE2-01",
+   "path": "teaching/ee2/ee2-01/index.html",
+   "title": "What’s in the aerial wire?",
+   "checks": "rcw",
+   "question": "Compare the aerial and tuned probes at 900 kHz. Do all three carriers remain at the aerial? Check the six cycles in 10 µs at 600 kHz and describe the detector sound at 0% and 140%.",
+   "version": "6818e0ff7920"
+  },
+  {
    "id": "EE2-DIAL",
    "path": "teaching/ee2/index.html",
    "title": "Radio and Communications Electronics · Tuning dial",
    "checks": "rcw",
    "question": "Tune to 600 kHz. Can you explain why the 1,510 kHz station is also heard when the aerial tuning is bypassed? Compare the notes and check both mixer differences.",
-   "version": "95f7125b8f7c"
+   "version": "0a95e8f545b7"
   }
  ],
  "labels": {
