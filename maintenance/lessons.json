@@ -438,5 +438,12 @@
     "title": "The Sussex Valve Tester",
     "checks": "",
     "question": "Can you trace the purpose of the valve tester controls from the description? Which photograph or label needs clarification?"
+  },
+  {
+    "id": "EE2-DIAL",
+    "path": "teaching/ee2/index.html",
+    "title": "Radio and Communications Electronics · Tuning dial",
+    "checks": "cw",
+    "question": "Tune to 600 kHz. Can you explain why the 1,510 kHz station is also heard when the aerial tuning is bypassed? Compare the notes and check both mixer differences."
   }
 ]

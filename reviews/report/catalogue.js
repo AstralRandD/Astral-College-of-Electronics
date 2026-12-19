@@ -500,6 +500,14 @@ const catalogue = {
    "checks": "r",
    "question": "Can you trace the purpose of the valve tester controls from the description? Which photograph or label needs clarification?",
    "version": "4d3343f56495"
+  },
+  {
+   "id": "EE2-DIAL",
+   "path": "teaching/ee2/index.html",
+   "title": "Radio and Communications Electronics · Tuning dial",
+   "checks": "rcw",
+   "question": "Tune to 600 kHz. Can you explain why the 1,510 kHz station is also heard when the aerial tuning is bypassed? Compare the notes and check both mixer differences.",
+   "version": "95f7125b8f7c"
   }
  ],
  "labels": {
