@@ -55,12 +55,13 @@ function initialise(l){
  form.onsubmit=e=>{
   e.preventDefault();el('error').textContent='';
   const results=controls.filter(([,s])=>s.value).map(([k,s])=>catalogue.labels[k]+' — '+s.selectedOptions[0].textContent);
-  if(!results.length)return fail('Please choose a result for one check.',controls[0][1]);
-  if(!field('notes'))return fail('Please add a brief observation.',el('notes'));
+  const diagramFeedback=field('diagrams')||field('diagramNotes');
+  if(!results.length&&!diagramFeedback)return fail('Choose a check or give feedback on the diagrams.',controls[0][1]);
+  if(!field('notes')&&!diagramFeedback)return fail('Please add a brief observation.',el('notes'));
   if(consent.checked&&!field('name'))return fail('Enter a public name or untick the permission box.',name);
   const subject='Volunteer review · '+l.id+' · '+l.version;
   const lines=[subject,l.title,l.path?source.href:'EE1-12-Offline.html','',...results,''];
-  for(const [key,title] of [['where','Location'],['notes','Findings'],['idea','Suggestion'],['gear','Equipment or software'],['level','Experience']]){
+  for(const [key,title] of [['where','Location'],['diagrams','Diagram assessment'],['diagramNotes','Diagram suggestions'],['notes','Findings'],['idea','Suggestion'],['gear','Equipment or software'],['level','Experience']]){
    if(field(key)&&!(key==='gear'&&el('gearLabel').hidden))lines.push(title+': '+field(key))
   }
   lines.push('',consent.checked?'Public name approved for lesson and register with work, edition and date: '+field('name'):'No public name permitted.');

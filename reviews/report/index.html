@@ -5,10 +5,19 @@
 <p class="lead">What did you notice?</p><p>A single unclear sentence is a useful finding. Choose only the checks you tried. Please report practical work only if you have already done it safely.</p>
 <aside class="callout"><strong>One thing to try</strong><p id="question"></p></aside>
 <form id="form">
-<fieldset><legend>1 · What did you check?</legend><p class="fine">Choose at least one result. Leave everything else at “Not tried”.</p><div id="checks"></div></fieldset>
+<fieldset><legend>1 · What did you check?</legend><p class="fine">Choose a result for anything you tried, or go straight to the diagram questions below.</p><div id="checks"></div>
+<label>Are the diagrams clear, accurate and easy to understand? (optional)
+<select id="diagrams">
+<option value="">Not reviewed or no diagrams</option>
+<option>Yes — no improvements needed</option>
+<option>Mostly, but some could be improved</option>
+<option>No — some diagrams are confusing or misleading</option>
+</select></label>
+<label>Are there any diagrams you would improve, or places where an additional diagram would help? (optional)
+<textarea id="diagramNotes" rows="3" maxlength="2000" placeholder="Mention the figure or section if you can. What would you like to see?"></textarea></label></fieldset>
 <fieldset><legend>2 · Tell us what happened</legend>
 <label>Section, figure or step (optional)<input id="where" maxlength="110" placeholder="e.g. Fig. 1, just below the diagram"></label>
-<label>Your findings<textarea id="notes" rows="6" required maxlength="6000" placeholder="What did you expect? What did you see? A few words are fine. Include readings and units if useful."></textarea></label>
+<label>Your findings (optional for diagram feedback)<textarea id="notes" rows="6" maxlength="6000" placeholder="What did you expect? What did you see? A few words are fine. Include readings and units if useful."></textarea></label>
 <label>Suggested improvement (optional)<textarea rows="2" id="idea" maxlength="2000"></textarea></label>
 <label id="gearLabel">Equipment, browser or software version (optional)<input id="gear" maxlength="180"></label>
 <label>Your experience (optional)<select id="level"><option value="">Prefer not to say</option><option>Just starting out</option><option>Student</option><option>Hobbyist</option><option>Technician or engineer</option><option>Teacher or lecturer</option><option>Other</option></select></label></fieldset>
@@ -23,4 +32,4 @@
 <p id="instructions"></p><div class="actions"><a class="button primary" id="mail">Open email draft</a><button id="copy">Copy report</button><button id="save">Save text file</button><button id="edit">Edit report</button></div><p id="feedback" role="status"></p>
 <p class="fine">If no email app opens, copy the report into your webmail or attach the saved text file. Check your message and press Send in your email app. The College website cannot confirm delivery.</p></section></div>
 <p>Questions or corrections? Email <a href="mailto:principal@astralcollege.org.uk">principal@astralcollege.org.uk</a>.</p></div></main>
-<script src="catalogue.js"></script><script src="report.js"></script></body></html>
+<script src="catalogue.js"></script><script src="report.js?v=2"></script></body></html>
