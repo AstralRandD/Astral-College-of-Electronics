@@ -6,7 +6,7 @@ const catalogue = {
    "title": "Diodes and Rectifiers",
    "checks": "rcwsb",
    "question": "Trace the conducting diodes on both halves of a bridge cycle. What ripple frequency do you get and why?",
-   "version": "1cb950957ab6"
+   "version": "c8c94e7626c4"
   },
   {
    "id": "EE1-02",
@@ -14,7 +14,7 @@ const catalogue = {
    "title": "Transistor Fundamentals",
    "checks": "rcwsb",
    "question": "At what point does increasing base current stop producing a proportional rise in collector current? Compare the switch example with TL-01.",
-   "version": "859fd29e5996"
+   "version": "fdfafc31c38e"
   },
   {
    "id": "EE1-03",
@@ -22,7 +22,7 @@ const catalogue = {
    "title": "Transistor Biasing",
    "checks": "rcwsb",
    "question": "Change transistor gain in the linked bias experiments. Which circuit keeps its collector voltage steadiest? Quote both readings.",
-   "version": "c7588d5067e2"
+   "version": "0bdc2646bedb"
   },
   {
    "id": "EE1-04",
@@ -30,7 +30,7 @@ const catalogue = {
    "title": "The common-emitter amplifier",
    "checks": "rcwsb",
    "question": "Follow a rising input through the collector resistor. Which peak clips first at your chosen bias and does the load line explain it?",
-   "version": "3c701ce72531"
+   "version": "e7b9de52fd47"
   },
   {
    "id": "EE1-05",
@@ -38,7 +38,7 @@ const catalogue = {
    "title": "The emitter follower",
    "checks": "rcwsb",
    "question": "Keep source and load fixed. How much voltage reaches the load directly and through the follower? Explain the difference.",
-   "version": "8f15af5142e7"
+   "version": "f294a6d5d65b"
   },
   {
    "id": "EE1-06",
@@ -46,7 +46,7 @@ const catalogue = {
    "title": "The common-base amplifier",
    "checks": "rcwsb",
    "question": "Try the 1 kΩ source. Can you reproduce a gain near 119 from the emitter but only 3 from the generator? Record all three peak voltages.",
-   "version": "2f9c18301048"
+   "version": "c445db391545"
   },
   {
    "id": "EE1-07",
@@ -54,7 +54,7 @@ const catalogue = {
    "title": "The Darlington pair",
    "checks": "rcwsb",
    "question": "Compare one transistor with the pair. How much input current is saved and how much voltage is lost across the two junctions?",
-   "version": "aae77029ad8f"
+   "version": "35094182fd6e"
   },
   {
    "id": "EE1-08",
@@ -62,7 +62,7 @@ const catalogue = {
    "title": "The long-tailed pair",
    "checks": "rcwsb",
    "question": "Start with the 2 mA tail. Do the branch currents add up? Compare moving both bases together with moving them apart.",
-   "version": "b26b7976dfb3"
+   "version": "d3bb4531ccdd"
   },
   {
    "id": "EE1-09",
@@ -70,7 +70,7 @@ const catalogue = {
    "title": "The constant-current source",
    "checks": "rcwsb",
    "question": "Vary the load until the current sink loses regulation. At what voltage or resistance did you notice the change?",
-   "version": "7d1d05072b58"
+   "version": "f5e9569fb021"
   },
   {
    "id": "EE1-10",
@@ -78,7 +78,7 @@ const catalogue = {
    "title": "The current mirror",
    "checks": "rcwsb",
    "question": "Can you account for the difference between 1.777 mA and 1.742 mA? What changes when only one device warms up?",
-   "version": "c240455a6651"
+   "version": "9238b24996ee"
   },
   {
    "id": "EE1-11",
@@ -86,7 +86,7 @@ const catalogue = {
    "title": "Bootstrapping",
    "checks": "rcwsb",
    "question": "Compare the AC voltages at both ends of the 10 kΩ resistor. Does the apparent resistance change as you lower the frequency?",
-   "version": "639b595ec140"
+   "version": "a5ee87600cf7"
   },
   {
    "id": "EE1-12",
@@ -507,7 +507,7 @@ const catalogue = {
    "title": "What’s in the aerial wire?",
    "checks": "rcw",
    "question": "Compare the aerial and tuned probes at 900 kHz. Do all three carriers remain at the aerial? Check the six cycles in 10 µs at 600 kHz and describe the detector sound at 0% and 140%.",
-   "version": "58a113a4e9d8"
+   "version": "4da572c14a3b"
   },
   {
    "id": "EE2-02",
@@ -515,7 +515,7 @@ const catalogue = {
    "path": "teaching/ee2/ee2-02/index.html",
    "checks": "rcwb",
    "question": "Recalculate L001 at 78 and 79 turns. Did the winding fit? Compare the predicted and measured resistance, note your actual wire diameter and check the tuning limits.",
-   "version": "b9cf3f974ee4"
+   "version": "668da25ecdf9"
   },
   {
    "id": "EE2-03",
@@ -523,7 +523,7 @@ const catalogue = {
    "path": "teaching/ee2/ee2-03/index.html",
    "checks": "rcwsb",
    "question": "Where did you find the L001 peak before and after adding the probe? Could you recover the inductance and identify the mystery capacitor? If you tried LTspice or the bench, include your coupling and readings.",
-   "version": "88f76da7ce20"
+   "version": "2400a8e9052b"
   },
   {
    "id": "EE2-DIAL",
@@ -531,7 +531,7 @@ const catalogue = {
    "title": "Radio and Communications Electronics · Tuning dial",
    "checks": "rcw",
    "question": "Tune to 600 kHz. Can you explain why the 1,510 kHz station is also heard when the aerial tuning is bypassed? Compare the notes and check both mixer differences.",
-   "version": "dfaa10edc8d4"
+   "version": "0076f376723a"
   }
  ],
  "labels": {
