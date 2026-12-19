@@ -90,8 +90,8 @@
 <section class="lesson-section"><h2>7 · Before you move on</h2>
 <details><summary>Does a mirror make the reference current constant?</summary><p>No. Reduce the supply and the current through 4.7 kΩ falls. The mirror attempts to copy whatever reference current you give it, within its voltage and current limits.</p></details>
 <details><summary>Does warming Q2 make its collector voltage rise or fall?</summary><p>With adequate headroom, Q2 takes more current. The load resistor drops more voltage, leaving less at C. The meter reading falls.</p></details>
-<p>We’ve made a transistor behave like a load with a high incremental resistance. In <strong>EE1-11 · Bootstrapping</strong> we’ll ask how an ordinary resistor can appear much larger to a changing signal than its colour bands suggest.</p></section>
-<nav class="experiment-link"><a href="../ee1-09/">← EE1-09 · Constant-current source</a><a href="../">EE1 syllabus</a><a href="../../../transistor/#workbenches">Transistor Laboratory</a></nav></div></main><script>
+<p>We’ve made a transistor behave like a load with a high incremental resistance. In <a href="../ee1-11/">EE1-11 · Bootstrapping</a> we’ll ask how an ordinary resistor can appear much larger to a changing signal than its colour bands suggest.</p></section>
+<nav class="experiment-link"><a href="../ee1-09/">← EE1-09 · Constant-current source</a><a href="../">EE1 syllabus</a><a href="../../../transistor/#workbenches">Transistor Laboratory</a><a href="../ee1-11/">EE1-11 · Bootstrapping →</a></nav></div></main><script>
 // kΩ, mA and V. Both emitters are at 0 V.
 function solve(rr,rl,beta,offset,dt){
  const vt=.025865,is=2.25e-11,scale=Math.exp((offset+2*dt)*.001/vt),br=2;

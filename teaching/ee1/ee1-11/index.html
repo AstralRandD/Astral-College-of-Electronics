@@ -1,0 +1,152 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EE1-11 — Bootstrapping | Astral College</title><link rel="stylesheet" href="../../../college-preview-v2.css"><link rel="stylesheet" href="../../../college-teaching-v2.css"><style>
+.schematic{display:block;width:100%;max-width:570px;margin:1rem auto;background:var(--white)}
+#bench{background:#102a40;color:#fffaf0;padding:clamp(12px,3vw,26px);border-top:4px solid var(--gold);font:15px/1.55 var(--sans);scroll-margin-top:8px;font-variant-numeric:tabular-nums}
+#bench h2,#bench p,#bench label{color:inherit}#bench button{margin:.2rem .1rem;padding:.65rem;background:#fff7de;color:#102a40;min-height:44px}#bench button:hover{background:#ffcf76}#bench :focus-visible{outline-color:#ffcf76}
+#bench input{display:block;accent-color:#ffcf76;width:100%;min-height:34px;margin:0}
+.knobs,.meters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1rem 0}
+.meters div{background:#1c405b;padding:10px;font-size:.88rem}.meters b{display:block;font-size:1.22rem}
+#bench output,.gold,#bench .eyebrow{color:#ffcf76;font-weight:bold}.cyan{color:#70ebf0}
+#plot{width:100%;display:block;background:#081e30;margin:auto;max-width:640px}
+#sum{border-top:1px solid #617e94;padding-top:.8rem}#message{border-left:3px solid #ffcf76;padding-left:.8rem}
+.reading summary{cursor:pointer}.reading .wallet{border:1px solid var(--gold);background:var(--white);padding:1rem;margin:1rem 0}
+@media(max-width:540px){.knobs{grid-template-columns:1fr}.meters div{padding:7px;font-size:.79rem}.meters b{font-size:1.05rem}}
+@media print{#bench{print-color-adjust:exact;-webkit-print-color-adjust:exact;break-before:page}#bench button,.experiment-link{display:none}.schematic,#plot,.meters{break-inside:avoid}}
+#bench select{display:block;max-width:100%;width:100%;font:inherit;padding:.5rem;background:#fffdf6;color:#102a40;border-radius:3px}#bench button[aria-pressed="true"]{background:#ffcf76;box-shadow:inset 0 -4px #bc7e22}#bench .eyebrow{color:#ffcf76}#bench label{min-width:0}#bench .meters b{font-size:1.05rem}#bench .pink{color:#ff9db8}#bench .key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-weight:bold}.reading summary{cursor:pointer}.reading .equation{overflow-wrap:anywhere}</style></head><body class="astral-v2"><a class="skip" href="#main">Skip to lesson</a><header class="lesson-head"><div class="shell"><a class="college-name" href="../../../">Astral College of Electronics</a><p class="eyebrow">Department of Teaching and Laboratories · EE1 · Lesson 11</p><h1>Bootstrapping</h1><p>Input impedance · Signal swing · The emitter follower</p></div></header><main id="main" class="shell"><nav class="crumbs"><a href="../../../">College homepage</a><a href="../../">Course catalogue</a><a href="../">EE1 syllabus</a><a href="../../../transistor/">Transistor Laboratory</a></nav><div class="reading">
+<span class="status">Teaching draft · 19 December 2026 · SPICE and bench checks pending</span>
+
+<p class="lead">“It says 10 kΩ on the resistor. How can it look like 300 kΩ to the signal?”</p>
+<p>Put a voltmeter across a resistor and you have to connect <em>two</em> leads. We usually spend a great deal of time thinking about what happens at the first lead. This time the trick is at the other one.</p>
+<nav class="experiment-link"><a class="button" href="#bench">Try the workbench ↓</a><a href="#swing">Amplifier swing</a><a href="#spice">LTspice</a><a href="#build">Breadboard</a><button onclick="window.print()">Print lesson</button></nav>
+<details class="callout"><summary>Why am I doing this?</summary><p>A weak signal source can lose most of its voltage before the signal even reaches the first transistor. We need the bias resistors to establish a steady operating point. Could we keep them for DC but make them draw much less signal current?</p></details>
+<section class="lesson-section"><h2>1 · Move the other end</h2>
+<p>Imagine a 10 kΩ resistor between B and X. Let B rise by 100 mV while X stays still. The extra current is 100 mV ÷ 10 kΩ = 10 µA.</p>
+<p>Now let X rise by 90 mV at the same instant. The voltage <em>across</em> the resistor has changed by only 10 mV. The source supplies just 1 µA through that branch.</p>
+<div class="callout"><p>From the source’s point of view, 100 mV produced 1 µA. That’s the same response it would get from <strong>100 kΩ</strong> connected to a fixed point.</p><p>From the resistor’s point of view, 10 mV produced 1 µA. Its resistance is still <strong>10 kΩ</strong>.</p></div>
+<details class="wallet"><summary>Why call it bootstrapping?</summary><p>Picture somebody trying to lift themselves by pulling on their own bootstraps. Here the follower uses its own output to lift the far end of part of its input circuit. The transistor gets the energy to do that from the battery.</p></details></section>
+<section class="lesson-section"><h2>2 · Borrow the emitter follower</h2>
+<p>In <a href="../ee1-05/">EE1-05</a> we found that the emitter follows the base quite closely. That makes it a good place to get the moving voltage for X. First imagine C2 is disconnected.</p>
+<svg class="schematic" viewBox="0 0 460 420" role="img" aria-label="9 volt NPN follower. Two 10 kilohm resistors divide the supply at X. A third 10 kilohm resistor connects X to base B. The input reaches B through 47 kilohms and C1. The collector connects to 9 volts. The emitter E returns to ground through 2.2 kilohms. C2 connects E to X.">
+<g stroke="#142b42" stroke-width="2.5" fill="none" stroke-linejoin="round">
+<path d="M27 35H425 M70 35V78 M61 78H79V135H61Z M70 135V305 M61 305H79V362H61Z M70 362V387 M27 387H425 M70 183H130 M130 174H193V192H130Z M193 183H311 M311 149V217 M311 169L365 130V35 M311 197L365 236V305 M356 305H374V362H356Z M365 362V387"/>
+<path d="M114 107H145 M145 98H194V116H145Z M194 107H233 M233 89V125 M244 89V125 M244 107H264V183"/>
+<path fill="#142b42" d="M361 233L344 229L352 218Z"/>
+<path stroke="#92344c" d="M70 269H205 M205 249V289 M217 249V289 M217 269H365"/>
+<g fill="#142b42"><circle cx="70" cy="35" r="2.7"/><circle cx="365" cy="35" r="2.7"/><circle cx="70" cy="387" r="2.7"/><circle cx="365" cy="387" r="2.7"/><circle cx="114" cy="107" r="3"/></g>
+<g fill="#92344c" stroke="none"><circle cx="70" cy="183" r="4.5"/><circle cx="264" cy="183" r="4.5"/><circle cx="365" cy="269" r="4.5"/><circle cx="70" cy="269" r="4.5"/></g></g>
+<g font-family="Arial,sans-serif" font-size="17" fill="#142b42">
+<text x="26" y="24">+9 V</text><text x="26" y="410">0 V</text><text x="9" y="111">10 kΩ</text><text x="9" y="339">10 kΩ</text><text x="135" y="164">10 kΩ</text><text x="388" y="340">2.2 kΩ</text><text x="100" y="132">IN</text><text x="141" y="86">47 kΩ</text><text x="214" y="75">C1 · 10 µF</text><text x="258" y="100">+</text><text x="382" y="177">Q1</text><text x="382" y="198">NPN</text>
+<g fill="#92344c" font-weight="bold"><text x="46" y="178">X</text><text x="256" y="208">B</text><text x="378" y="275">E</text><text x="165" y="315">C2 · 1 µF</text></g></g></svg>
+<p>The two vertical 10 kΩ resistors form the bias divider. The horizontal 10 kΩ resistor carries base current from X to B. The 47 kΩ resistor represents a source that struggles to supply current. C1 lets the signal in while keeping DC out of the generator.</p>
+<p>Connect C2 between the emitter and X. As E rises and falls, C2 makes X move with it. Less signal current passes through the horizontal resistor. With less current flowing through the 47 kΩ source resistance, more of the generator voltage arrives at B.</p>
+<details><summary>Why not simply join X to E with a wire?</summary><p>In the model, X sits near 4.44 V DC and E near 3.69 V. A wire would force them to the same DC voltage and upset the bias. C2 holds a charge and lets the two points move together while retaining different average voltages.</p></details></section>
+<section id="bench"><span class="eyebrow">EE1-11 · Two probes and a difference trace</span><h2>Watch both ends of the 10 kΩ resistor</h2>
+<p>The generator supplies a sine wave of 100 mV peak. Start with C2 out, then connect it. Watch the pink trace as the gold one grows.</p>
+<button id="off" aria-pressed="true">C2 out</button> <button id="on" aria-pressed="false">C2 in</button> <button id="bass">Try 10 Hz</button> <button id="reset">Reset</button>
+<div class="knobs">
+<label>Frequency (Hz)<select id="freq"><option>5</option><option>10</option><option>50</option><option>100</option><option>500</option><option selected>1000</option><option>5000</option><option>10000</option></select></label>
+<label>Source resistance<select id="rs"><option value="1">1 kΩ</option><option value="10">10 kΩ</option><option value="47" selected>47 kΩ</option><option value="100">100 kΩ</option></select></label>
+<label>Bootstrap capacitor C2<select id="cap"><option value="0.01">10 nF</option><option value="0.1">100 nF</option><option value="1" selected>1 µF</option><option value="10">10 µF</option></select></label>
+<label>Display<select id="view"><option value="all">All three traces</option><option value="diff">B − X only · auto scale</option><option value="pair">B and X only</option></select></label></div>
+<p class="key"><span class="gold">B · Base</span><span class="cyan">X · Divider</span><span class="pink">B − X · Across 10 kΩ</span></p>
+<svg id="plot" viewBox="0 0 420 234" role="img" aria-label="Two cycles of the selected AC signals, with DC removed"></svg>
+<p id="caption"></p>
+<div class="meters"><div>Base B<b id="base"></b></div><div>Divider X<b id="tap"></b></div><div>Across 10 kΩ<b id="drop"></b></div><div>Through 10 kΩ<b id="amps"></b></div><div>Branch |Z|<b id="branch"></b></div><div>Total input |Z| at B<b id="zin"></b></div><div>Emitter E<b id="out"></b></div><div>Emitter ÷ base<b id="gain"></b></div></div>
+<p id="message" aria-live="polite"></p><p>All signal readings are peak magnitudes. The scope removes the steady DC levels. |Z| means the magnitude of the impedance.</p><noscript>Enable JavaScript to use the scope and download circuits.</noscript></section><section class="lesson-section"><h2>3 · Where did the extra signal come from?</h2>
+<p>Press Reset and note the reading at B. Now press <b>C2 in</b>. With the same generator setting, B rises from about 23.4 to 79.2 mV peak. Yet the current through the horizontal resistor <em>falls</em> from 1.56 to 0.263 µA peak.</p>
+<p>Choose <b>B − X only</b> to magnify the difference. Check the vertical scale as you switch C2. The meter readings always show the actual signal values.</p>
+<details class="wallet" open><summary>Has our emitter follower suddenly acquired voltage gain?</summary><p>Compare E with B. The emitter is still just below the base in signal amplitude. The improvement happened before the signal reached the transistor. We are losing less of the available 100 mV inside the source.</p><p>Set the source resistance to 1 kΩ and repeat. The improvement is much smaller because a low-resistance source could already drive the circuit quite well.</p></details>
+<h3>Two different impedances</h3>
+<p>At the starting frequency with C2 in, divide the base signal by the current through the 10 kΩ resistor. The branch looks like about 301 kΩ. But the source also supplies AC base current to Q1. Taking both paths together, the whole input at B looks like about 161 kΩ.</p>
+<details><summary>Why can’t I simply subtract the two meter readings?</summary>
+<p>At 1 kHz the two peaks are about 79.16 and 78.29 mV. Subtract those numbers and you get 0.87 mV. The difference trace measures about 2.63 mV peak. Which is right?</p>
+<p>The peaks occur at slightly different times. The scope subtracts the two voltages <em>at each instant</em> and then finds the peak of the result. Subtracting peak readings only works when the waves rise and fall exactly in step.</p></details>
+<details><summary>Show me the general rule</summary><p>If X follows a fraction A of the signal at B, the voltage across the resistor is (1 − A) times the signal at B. Divide that voltage by R to get the current. The impedance of this branch as seen at B is</p>
+<p class="equation">Z<sub>branch</sub> = R / (1 − A)</p>
+<p>With A = 0.9 and no phase shift, 10 kΩ looks like 100 kΩ. With a capacitor in the circuit, A can include a phase shift. The workbench uses complex numbers to keep track of both amplitude and phase. Even with C2 out, X moves a little because the two divider resistors together present 5 kΩ to the AC signal. The branch then looks like 10 kΩ + 5 kΩ.</p></details></section>
+<section class="lesson-section"><h2>4 · What happens to the bass?</h2>
+<p>Press <b>Try 10 Hz</b>. With C2 connected the base signal is now only about 23.9 mV. Switch C2 out and back in. At this frequency the 1 µF capacitor makes very little difference.</p>
+<p>Leave C2 in and change it to 10 µF. The base signal recovers to about 46.8 mV. Why only part of the way?</p>
+<details class="callout"><summary>Look at the capacitor’s reactance</summary><p>At 10 Hz a 1 µF capacitor has a reactance of about 15.9 kΩ. At 1 kHz it is about 159 Ω. At the lower frequency, X is much less tightly coupled to the emitter. Increasing C2 tenfold helps, but at 10 Hz even 10 µF still presents about 1.59 kΩ.</p></details>
+<details><summary>Can the base signal exceed the generator voltage?</summary><p>Try 5 Hz with a 1 kΩ source, C2 in and 10 µF selected. The model gives about 106 mV at B from a 100 mV source. The input capacitor and the frequency-dependent impedance of the bootstrapped circuit introduce phase shifts. Their AC voltage drops can partly cancel. That creates a small peak in the response. The emitter still follows the base with a gain below one.</p></details>
+<details><summary>What’s inside the workbench model?</summary><p>It first finds Q1’s DC bias with β = 150 and a saturation current of 22.5 fA at 27 °C. It then calculates the small AC changes at B, X and E, including both capacitors, the source resistance, base current and the loading of the divider on the emitter. No external load is connected to E.</p><p>The supply is an AC ground. The model ignores transistor stray capacitance, output resistance, distortion and clipping. The graph always shows two cycles. It cannot predict the maximum undistorted output of a power amplifier.</p></details></section>
+<section class="lesson-section" id="swing"><h2>5 · Back to the power amplifier</h2>
+<p>Imagine a driver supplied through a 4.7 kΩ resistor. At rest there’s 10 V across it, so it passes about 2.13 mA. The driver end of the resistor now swings up by 8 V. If the supply end stays put, only 2 V remains across the resistor. The current falls to 0.43 mA just when the output stage may need more drive.</p>
+<p>In a bootstrapped driver we can split the supply resistance and couple a moving output voltage to the junction with a capacitor. Suppose the far end of that same 4.7 kΩ section rises by 7.5 V while the driver end rises by 8 V.</p>
+<p class="equation">New voltage across the resistor = 10 + 7.5 − 8 = 9.5 V<br>Available current ≈ 9.5 V ÷ 4.7 kΩ = 2.02 mA</p>
+<p>Keeping that drive current available can let the output swing further before clipping. The capacitor stores charge and must recharge during the cycle. Its size, the load and transistor headroom all matter. This is a separate application of the same trick we used at the input.</p>
+<details><summary>Isn’t this positive feedback?</summary><p>Yes. An increase at B produces an increase at E which helps X rise, reducing the current taken from the source. This local positive feedback raises input impedance. The amount and phase of the feedback matter. A real design needs checking for unwanted peaks or oscillation.</p></details></section>
+<section class="lesson-section" id="spice"><h2>6 · Compare with LTspice</h2>
+<p>Choose the source resistance, frequency and C2 value above. The file includes <strong>both</strong> circuits so you can compare them on one graph. The C2 switch only changes the browser display.</p>
+<button id="cir">Download EE1-11.cir</button>
+<p>Open the file in LTspice and select Run. It sweeps from 1 Hz to 100 kHz. In the waveform window choose <b>Plot Settings → Add Trace</b> and add <code>V(b_off)</code> and <code>V(b_on)</code>. For the voltage across the bootstrapped resistor, add <code>V(b_on,x_on)</code>.</p>
+<p>AC plots usually start in decibels. Right-click the vertical scale and select a linear magnitude scale to compare volts. The measurement statements also give the magnitudes in volts at your chosen frequency in the SPICE error log. Multiply by 1,000 for millivolts.</p></section>
+<section class="lesson-section" id="build"><h2>7 · On the breadboard</h2>
+<p>Use a 9 V battery, an NPN transistor such as a BC547, three 10 kΩ resistors, 47 kΩ and 2.2 kΩ resistors, a 10 µF input capacitor and a 1 µF film capacitor for C2. You’ll also need a sine-wave generator, a voltmeter and a two-channel oscilloscope.</p>
+<ol><li>Build the drawing with C2 left out. Check the transistor pinout. Fit C1 with its positive end towards B. Use the battery negative as 0 V. Disconnect the battery before rewiring.</li>
+<li>Check the DC voltages first. With the example device the model gives X ≈ 4.44 V, B ≈ 4.33 V and E ≈ 3.69 V. Real transistor gain will affect these readings.</li>
+<li>Connect the generator through the 47 kΩ resistor as shown. Set a 1 kHz sine wave with no DC offset. Check for 200 mV peak-to-peak at IN using the scope. That is 100 mV peak.</li>
+<li>Connect both probe ground clips and the generator return to the same 0 V point. Use ×10 probes. Put CH1 on B and CH2 on X. Use AC coupling at 1 kHz and select CH1 minus CH2 in the maths menu. Keep both ground clips at 0 V.</li>
+<li>Record the peak-to-peak readings for B, X and their difference. Disconnect power, fit C2 and repeat. Halve peak-to-peak readings before comparing with the workbench.</li>
+<li>To investigate 10 Hz, use DC coupling with sufficient vertical offset if your scope allows it. The scope’s own AC coupling can attenuate low frequencies. If it cannot resolve the small signal on several volts of DC, use the simulation for this comparison.</li></ol>
+<details><summary>Why is the little difference trace so noisy?</summary><p>You are subtracting two much larger voltages. Put both probe tips on B. The difference should be very small. Any residue gives you an idea of the channel mismatch and noise. Check both probe settings and compensation before trusting a reading of a few millivolts.</p></details></section>
+<section class="lesson-section"><h2>8 · Before you move on</h2>
+<details><summary>Could I prove this with an ohmmeter?</summary><p>With the power disconnected and one end of the resistor lifted, the meter will read about 10 kΩ. The large effective impedance depends on a working amplifier moving the other end in sympathy with the test signal.</p></details>
+<p>We’ve fed part of the output back to help the input move. In <strong>EE1-12 · Negative feedback</strong> we’ll see why an amplifier designer might deliberately give away gain to make the result more predictable.</p></section>
+<nav class="experiment-link"><a href="../ee1-10/">← EE1-10 · Current mirror</a><a href="../">EE1 syllabus</a><a href="../../../transistor/#workbenches">Transistor Laboratory</a></nav></div></main><script>
+// Complex small-signal quantities in volts, amperes and ohms
+const add=([a,b],[c,d])=>[a+c,b+d],sub=([a,b],[c,d])=>[a-c,b-d],mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c],div=([a,b],[c,d])=>[(a*c+b*d)/(c*c+d*d),(b*c-a*d)/(c*c+d*d)],mag=z=>Math.hypot(...z);
+const beta=150,vt=.025865,Is=2.25e-14,one=[1,0];
+let lo=0,hi=.003;
+for(let i=0;i<55;i++){
+ const ie=(lo+hi)/2;
+ if(ie*(2200+15000/(beta+1))+vt*Math.log1p(ie*beta/(beta+1)/Is)>4.5)hi=ie;else lo=ie
+}
+const G=lo/vt;
+function solve(f,rs,cap){
+ const w=2*Math.PI*f,y=[0,w*cap*1e-6],p=[.0001,0],a=add([.0003,0],y),d=add([G+1/2200,0],y);
+ const det=sub(mul(a,d),mul(y,y)),x=div(add(mul(p,d),mul(y,[G,0])),det),e=div(add(mul(a,[G,0]),mul(y,p)),det);
+ const yin=add(mul(p,sub(one,x)),mul([G/(beta+1),0],sub(one,e))),zin=div(one,yin);
+ const B=div([.1,0],add(one,mul([rs,-1/(w*10e-6)],yin))),X=mul(x,B),E=mul(e,B),D=sub(B,X);
+ return {B,X,E,D,zin,branch:10000/mag(sub(one,x)),ir:mag(D)/10000}
+}
+const el=id=>document.getElementById(id),read=id=>Number(el(id).value),mv=z=>(1000*mag(z)).toFixed(2)+' mV',imp=z=>(z/1000).toFixed(1)+' kΩ';
+let connected=false;
+function scope(x,f){
+ const view=el('view').value,top=view==='diff'?[1,2,5,10,20,50,100,200].find(n=>n>=1000*mag(x.D)):(Math.max(mag(x.B),mag(x.X),mag(x.D))>.1?120:100);
+ let svg='<g stroke="#2e516a" fill="none">';
+ for(let j=0;j<=8;j++)svg+='<path d="M'+(52+j*44)+' 20v180 M52 '+(20+j*22.5)+'h352"/>';
+ svg+='</g><path stroke="#8499aa" d="M52 110h352"/><g fill="#fff6e6" font-size="13" font-family="Arial,sans-serif"><text x="5" y="14">mV</text><text x="45" y="26" text-anchor="end">+'+top+'</text><text x="45" y="114" text-anchor="end">0</text><text x="45" y="203" text-anchor="end">−'+top+'</text><text x="52" y="222">0</text><text x="228" y="222" text-anchor="middle">'+(1000/f).toFixed(2)+' ms</text><text x="404" y="222" text-anchor="end">'+(2000/f).toFixed(2)+' ms</text></g>';
+ for(const [key,color] of [['B','#ffcf76'],['X','#70ebf0'],['D','#ff9db8']]){
+  if((view==='diff'&&key!=='D')||(view==='pair'&&key==='D'))continue;
+  const [a,b]=x[key];let points=[];
+  for(let j=0;j<=352;j++){const t=4*Math.PI*j/352;points.push((52+j)+','+(110-90000*(a*Math.sin(t)+b*Math.cos(t))/top).toFixed(2))}
+  svg+='<polyline stroke="'+color+'" '+(key==='X'?'stroke-dasharray="6 4"':'')+' fill="none" stroke-width="2.3" points="'+points.join(' ')+'"/>'
+ }
+ el('plot').innerHTML=svg;
+ el('caption').textContent=(connected?'C2 connected':'C2 disconnected')+' · '+f+' Hz · ±'+top+' mV full scale';
+}
+function render(){
+ const f=read('freq'),r=read('rs')*1000,c=read('cap'),x=solve(f,r,connected?c:0),other=solve(f,r,connected?0:c);
+ for(const id of ['off','on'])el(id).setAttribute('aria-pressed',String((id==='on')===connected));
+ const values={base:mv(x.B),tap:mv(x.X),out:mv(x.E),drop:mv(x.D),amps:(x.ir*1e6).toFixed(3)+' µA',zin:imp(mag(x.zin)),branch:imp(x.branch),gain:(mag(x.E)/mag(x.B)).toFixed(4),message:'At B with C2 '+(connected?'out':'in')+' the signal would be '+mv(other.B)+'. Switching C2 in multiplies the base signal by '+(connected?mag(x.B)/mag(other.B):mag(other.B)/mag(x.B)).toFixed(2)+'.'};
+ for(const id in values)el(id).textContent=values[id];scope(x,f)
+}
+for(const id of ['freq','rs','cap','view'])el(id).onchange=render;
+for(const id of ['off','on','reset','bass'])el(id).onclick=()=>{
+ connected=id==='on'||id==='bass';
+ if(id==='reset'||id==='bass'){el('freq').value=id==='bass'?'10':'1000';el('rs').value='47';el('cap').value='1';el('view').value='all'}
+ render()
+};
+function circuit(f,rs,c){
+ const lines=['* EE1-11 - bootstrapped follower comparison','Vcc rail 0 9','Vin src 0 AC 0.1','.model Tutor NPN(Is=2.25e-14 Bf=150)','.temp 27'];
+ for(const k of ['off','on']){
+  const b='b_'+k,x='x_'+k,e='e_'+k;
+  lines.push('Rs'+k+' src in_'+k+' '+rs+'k','Cin'+k+' in_'+k+' '+b+' 10u','Rtop'+k+' rail '+x+' 10k','Rbot'+k+' '+x+' 0 10k','Rb'+k+' '+x+' '+b+' 10k','Q'+k+' rail '+b+' '+e+' Tutor','Re'+k+' '+e+' 0 2.2k');
+  if(k==='on')lines.push('Cboot x_on e_on '+c+'u');
+  for(const [name,node] of [['base',b],['divider',x],['output',e],['difference',b+','+x]])lines.push('.meas AC '+name+'_'+k+' FIND mag(V('+node+')) AT='+f)
+ }
+ return lines.concat(['.ac dec 200 1 100k','.end','']).join('\n')
+}
+el('cir').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([circuit(read('freq'),read('rs'),read('cap'))],{type:'text/plain'}));a.download='EE1-11.cir';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+render()
+</script></body></html>
