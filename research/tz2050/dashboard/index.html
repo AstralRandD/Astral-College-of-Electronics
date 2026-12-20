@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TZ2050 · Engineering Development Dashboard | Astral College</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f2e5;color:#14283f;font:18px/1.53 Georgia,serif}
+main,header>div,nav>div,footer{width:min(1100px,92%);margin:auto}
+header{color:#fffaf0;background:#14283f;border-bottom:5px solid #b99a59}
+header>div{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:30px 0}
+header a,header .label{color:#efd59e}h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.15}
+h1{font-size:clamp(36px,5vw,58px);margin:12px 0 6px;font-weight:normal}
+h2{color:#782e40;font-size:29px;margin-bottom:14px}h3{font-size:21px;margin-bottom:6px}
+a{color:#782e40;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #b77f25;outline-offset:3px}
+p+p,ol,ul{margin:12px 0 0}li+li{margin-top:9px}ol,ul{padding-left:1.2em}
+small,nav,.label,figcaption,button,.btn,footer,summary,textarea,label,.status,.steps{font:15px/1.5 system-ui,sans-serif}
+.label{font-weight:bold;text-transform:uppercase;font-size:12px;letter-spacing:1.6px;margin-bottom:8px;color:#805b24}
+nav{background:#fffaf0;border-bottom:1px solid #cebb98}nav>div,.actions{display:flex;gap:10px 20px;flex-wrap:wrap}
+nav>div{padding:13px 0}nav a,summary,.btn,button{font-weight:bold}nav a{text-decoration:none}a:hover{text-decoration:underline}
+section,aside{background:#fffaf0;border:1px solid #cfbf9f;padding:clamp(17px,3vw,28px);margin-top:22px;border-radius:5px;min-width:0}
+.split{display:grid;grid-template-columns:1.35fr 1fr;gap:22px}
+#next{border-top:5px solid #287062}aside{border-top:5px solid #b99a59}#next .label{color:#206153}
+.btn,button{display:inline-block;padding:10px 14px;background:#14283f;border:0;color:white;cursor:pointer;text-decoration:none;border-radius:4px}
+.actions{gap:10px;margin-top:20px}.primary{background:#206153}
+summary{cursor:pointer;color:#782e40;font-size:17px}details p{margin-top:10px}
+.steps{padding:0;list-style:none}.steps li{display:grid;grid-template-columns:2em 1fr auto;gap:14px;align-items:start;border-top:1px solid #dbcfb8;padding:13px 0;margin:0}
+.steps a{display:block;font-weight:bold;font-size:17px}.steps b{font:700 17px monospace;color:#805b24;padding-top:4px}
+.status{font-size:13px;background:#ece9e1;padding:4px 9px;border-radius:4px;font-weight:bold}.active{color:#185749;background:#dfefe6}
+label{display:block;font-weight:bold;margin-top:14px}input,textarea{display:block;width:100%;margin-top:4px;background:#fff;border:1px solid #958974;border-radius:3px;padding:9px;font:16px/1.45 system-ui,sans-serif;color:inherit}
+footer{padding:25px 0 44px}svg{width:100%;display:block;margin:12px 0}figcaption,small{font-size:14px}
+section:target{box-shadow:0 0 0 2px #b99a59}
+@media(max-width:780px){header>div,.split{display:block}header .meta{margin-top:14px}nav>div{gap:8px 15px}body{font-size:17px}.steps li{grid-template-columns:2em 1fr;gap:8px}.status{grid-column:2;justify-self:start}}
+@media print{nav,button,.actions{display:none}header,body,section,aside{color:black;background:white}.split,header>div{display:block}li,figure{break-inside:avoid}}
+</style></head>
+<body>
+<header><div><div><div class="label"><a href="../">← Research headquarters</a> · Astral Engineering</div>
+<h1>Aarduark TZ2050</h1><p>Engineering Development Dashboard · Digital television standards converter</p></div>
+<div class="meta"><div class="label">20 December 2026</div><strong>Carrier received</strong><br>Inspection pending</div></div></header>
+<nav aria-label="Project"><div><a href="#next">Next task</a><a href="#record">Bench notes</a><a href="#roadmap">Roadmap</a><a href="#hardware">Hardware</a><a href="#results">Results</a><a href="#journal">Journal</a><a href="#files">Files &amp; revisions</a></div></nav>
+<main>
+<div class="split">
+<section id="next"><div class="label">Next task · Stage 01 · No power required</div>
+<h2>Which board arrived?</h2>
+<p>The carrier arrived on 17 December. The design files say <strong>V0.1</strong>. Before we rely on those drawings, let’s read the markings on the board itself.</p>
+<ol><li>Leave the carrier unpowered and the iCESugar-Pro separate. If you’ve already unpacked it, start with the board as it is.</li>
+<li>Photograph both faces square on. Include the board edges, revision lettering and a close-up of J1. Keep address labels and order details out of shot.</li>
+<li>Count the boards. Record the exact legend, whether the J1 socket is fitted and any visible damage. Compare TP6 with the guide alongside.</li>
+<li>Save the notes with the photographs. If anything differs, flag it before using the V0.1 drawings for inspection.</li></ol>
+<div class="actions"><a class="btn primary" href="#record">Record the delivery ↓</a><a class="btn" href="../experimental-platform/stage-01/">Open Stage 01</a></div>
+</section>
+<aside><div class="label">Hardware guide · expected V0.1</div><h2>Where to look</h2>
+<figure>
+<svg viewBox="0 0 156 125" role="img" aria-labelledby="mapTitle mapDesc" xmlns="http://www.w3.org/2000/svg">
+<title id="mapTitle">Carrier landmarks viewed from the component side</title>
+<desc id="mapDesc">Revision at the top, J1 below centre towards the left, TP6 between J3 and J4 on the right.</desc>
+<g transform="translate(-47 3)" font-family="system-ui,sans-serif" font-size="5" fill="#fff9e8">
+<rect x="55" y="5" width="140" height="109" rx="2" fill="#175448" stroke="#103e34"/>
+<circle cx="60" cy="10" r="2" fill="#fffaf0" stroke="#eec376"/><circle cx="60" cy="109" r="2" fill="#fffaf0" stroke="#eec376"/><circle cx="190" cy="10" r="2" fill="#fffaf0" stroke="#eec376"/><circle cx="190" cy="109" r="2" fill="#fffaf0" stroke="#eec376"/>
+<text x="118" y="14" fill="#ffdc8e" text-anchor="middle" font-weight="bold">AARDUARK TZ2050 / V0.1</text>
+<path d="M71 75H139V105H71Z" stroke="#aed1be" stroke-dasharray="2 2" fill="none"/>
+<path d="M71 75H139" stroke="#ffdc8e" stroke-width="5"/>
+<text x="105" y="69" text-anchor="middle">J1 · module socket</text>
+<text x="105" y="93" text-anchor="middle">Module area</text>
+<rect x="147" y="39" width="24" height="30" stroke="#aed1be" fill="none"/>
+<text x="159" y="56" text-anchor="middle">DAC</text>
+<g fill="#ffdc8e"><circle cx="187.5" cy="32" r="2.3"/><circle cx="195" cy="22" r="1.6"/><circle cx="187" cy="44" r="1.6"/><circle cx="69.4" cy="47" r="1.6"/><circle cx="108" cy="31.3" r="1.6"/></g>
+<text x="182" y="34" text-anchor="end" fill="#ffdc8e" font-weight="bold">TP6</text>
+<text x="184" y="24">J3</text><text x="177" y="46">J4</text><text x="65" y="42">J2</text><text x="105" y="26">J6</text>
+</g></svg>
+<figcaption>Selected footprint positions from the KiCad layout, viewed from above. Nominal outline 140 × 109 mm. Shapes are schematic.</figcaption></figure>
+<p>Look for <strong>SCOPE GND</strong> between the video socket J3 and the trigger header J4. TP6 moved here for V0.1. Earlier notes place it near the DAC.</p></aside>
+</div>
+<section id="record"><details><summary>Stage 01 · Fill in a delivery record and download it</summary>
+<p>These notes stay in this tab until you download them. They won’t update the public notebook. Save before leaving the page.</p>
+<form id="log">
+<label>Date of inspection<input type="text"></label>
+<label>Board quantity and exact revision text<input type="text"></label>
+<label>J1 fitted? Other parts fitted?<input type="text"></label>
+<label>TP6 position and markings<input type="text"></label>
+<label>Condition and discrepancies<textarea rows="3"></textarea></label>
+<label>Photo filenames<input type="text"></label>
+<label>Assistance used or accessibility issues<input type="text"></label>
+<label>Next question for visual inspection<input type="text"></label>
+<div class="actions"><button type="button" id="save">Download notes (.txt)</button></div></form></details></section>
+<section id="roadmap"><div class="label">Roadmap · first milestone</div><h2>A 405-line test card from our own hardware</h2>
+<p>Each stage opens its original <a href="../experimental-platform/">experimental notebook</a> entry. The first picture will test the output path. Converting a live HDMI picture will take further work.</p>
+<ol class="steps"><li><b>01</b><div><a href="../experimental-platform/stage-01/">Arrival and unpacking</a>Document the hardware as delivered before making any changes.</div><span class="status active">Record delivery</span></li>
+<li><b>02</b><div><a href="../experimental-platform/stage-02/">Visual inspection</a>Establish whether the delivered hardware matches the intended design.</div><span class="status ">Pending</span></li>
+<li><b>03</b><div><a href="../experimental-platform/stage-03/">Unpowered electrical checks</a>Look for obvious assembly and connectivity faults before energising the carrier.</div><span class="status ">Pending</span></li>
+<li><b>04</b><div><a href="../experimental-platform/stage-04/">First power-up</a>Establish the carrier supply behaviour before fitting the FPGA.</div><span class="status ">Pending</span></li>
+<li><b>05</b><div><a href="../experimental-platform/stage-05/">Installing and detecting the FPGA</a>Confirm that the iCESugar-Pro can be safely fitted and recognised by its programming tools.</div><span class="status ">Pending</span></li>
+<li><b>06</b><div><a href="../experimental-platform/stage-06/">First FPGA experiment — Blink</a>Demonstrate a minimal reproducible FPGA design on the experimental platform.</div><span class="status ">Pending</span></li>
+<li><b>07</b><div><a href="../experimental-platform/stage-07/">Video DAC investigation</a>Characterise the analogue video output path independently of television timing.</div><span class="status ">Pending</span></li>
+<li><b>08</b><div><a href="../experimental-platform/stage-08/">405-line television timing</a>Generate and measure line and field timing independently of picture content.</div><span class="status ">Pending</span></li>
+<li><b>09</b><div><a href="../experimental-platform/stage-09/">First television picture</a>Produce simple monochrome bars and greyscale with correct timing.</div><span class="status ">Pending</span></li>
+<li><b>10</b><div><a href="../experimental-platform/stage-10/">405-line test card generation</a>Generate a recognisable test card using the experimental platform.</div><span class="status ">Pending</span></li>
+<li><b>11</b><div><a href="../experimental-platform/stage-11/">Research findings and next steps</a>Assess the experimental platform and identify lessons for the wider TZ2050 project.</div><span class="status ">Pending</span></li></ol>
+<h3>Beyond the test card</h3><p>Evaluate the ADV7611 receiver, capture and store video, then investigate scaling, line conversion and interlace. The <a href="https://github.com/AstralRandD/TZ2060-Modulator">TZ2060 modulator</a> is a separate project for the RF output.</p></section>
+<div class="split"><section id="hardware"><div class="label">Hardware register</div><h2>What we have to check</h2>
+<p><strong>Carrier.</strong> Receipt reported. Quantity, revision and assembly state await the delivery record. The archived fabrication job specifies two layers and a 1.6 mm board.</p>
+<p><strong>J1 module socket.</strong> The parts list identifies TE 1473005-4. The stored placement file is a V17 trial. Establish what was actually fitted and check orientation against the module before insertion.</p>
+<p><strong>J3 composite output.</strong> The design notes describe a trial RCA footprint. Check the actual connector fit and contact identification at inspection.</p>
+<p><strong>iCESugar-Pro.</strong> Retain the standalone Blink project if available. The carrier repository has no FPGA source, constraints or bitstream on the reviewed branch. The Tang Primer test card is a separate implementation.</p>
+</section>
+<aside id="results"><div class="label">Evidence · 20 December</div><h2>What has passed?</h2>
+<p><strong>Design checks, 7 December.</strong> The saved ERC report lists zero messages. DRC lists zero rule violations and zero unconnected pads, with one J1 footprint and symbol value mismatch warning. Both reports list excluded checks.</p>
+<p><strong>Bench results.</strong> No stage has recorded a test result yet. Earlier standalone FPGA work cannot establish that the new carrier works.</p>
+<p>Keep the first measurement log with the board revision, setup, test point, expected reading, actual reading and units. Later, retain the FPGA sources, pin constraints, tool versions and build log alongside the scope traces.</p>
+</aside></div>
+<section id="journal"><div class="label">Engineering journal</div><h2>How we got here</h2>
+<p><strong>20 December 2026</strong> · The PCB and schematic inside the project ZIP match the extracted KiCad files byte for byte. The loose PCB copy also matches. The Gerber job identifies V0.1. Which revision did the manufacturer deliver?</p>
+<p><strong>17 December</strong> · <a href="../experimental-platform/stage-01/">Arrival reported</a>. The same unpacking record will support <a href="../../../engineering-without-barriers/icesugar-motherboard.html">Engineering Without Barriers</a>.</p>
+<p><strong>7 December</strong> · Design checks and fabrication job generated. The <a href="https://github.com/AstralRandD/TZ2050-Converter/blob/9755eabf37ff06bd749262c8d4ae757fb39253b2/TZ2050_Carrier_V0.1/README.txt">revision notes</a> follow the design through V24 to V0.1. Earlier V21 opening instructions are historical. Open the V0.1 project in the extracted folder.</p></section>
+<section id="files"><div class="label">Project files · reviewed revision</div><h2>Keep the drawings with the evidence</h2>
+<ul><li><a href="https://github.com/AstralRandD/TZ2050-Converter/raw/9755eabf37ff06bd749262c8d4ae757fb39253b2/TZ2050_Carrier_V0.1.zip">KiCad V0.1 project ZIP</a> · <a href="https://github.com/AstralRandD/TZ2050-Converter/blob/9755eabf37ff06bd749262c8d4ae757fb39253b2/TZ2050_Carrier_V0.1/TZ2050_Carrier_V0.1.kicad_sch">Schematic</a> · <a href="https://github.com/AstralRandD/TZ2050-Converter/blob/9755eabf37ff06bd749262c8d4ae757fb39253b2/TZ2050_Carrier_V0.1/TZ2050_Carrier_V0.1.kicad_pcb">PCB</a></li>
+<li><a href="https://github.com/AstralRandD/TZ2050-Converter/blob/9755eabf37ff06bd749262c8d4ae757fb39253b2/TZ2050_Carrier_V0.1/V0.1-ERC.rpt">Electrical check</a> · <a href="https://github.com/AstralRandD/TZ2050-Converter/blob/9755eabf37ff06bd749262c8d4ae757fb39253b2/TZ2050_Carrier_V0.1/V0.1-DRC.rpt">Board check</a> · <a href="https://github.com/AstralRandD/TZ2050-Converter/raw/9755eabf37ff06bd749262c8d4ae757fb39253b2/TZ2050_V0.1_JLCPCB_Gerbers.zip">Archived fabrication ZIP</a></li>
+<li>Historical J1 files only · <a href="https://github.com/AstralRandD/TZ2050-Converter/blob/9755eabf37ff06bd749262c8d4ae757fb39253b2/TZ2050_V17_JLCPCB_J1_BOM.csv">V17 parts list</a> · <a href="https://github.com/AstralRandD/TZ2050-Converter/blob/9755eabf37ff06bd749262c8d4ae757fb39253b2/TZ2050_V17_JLCPCB_J1_CPL_270deg_Yminus3p75_Trial.csv">Trial placement</a></li>
+<li><a href="https://github.com/AstralRandD/TZ2050-Converter">Current repository</a> · <a href="https://github.com/AstralRandD/TZ2050-Converter/commits/main/">Revision history</a> · <a href="https://github.com/AstralRandD/TZ2050-Converter/tree/9755eabf37ff06bd749262c8d4ae757fb39253b2">Reviewed snapshot 9755eab</a></li></ul>
+</section></main>
+<footer><a href="#next">Next task ↑</a> · <a href="../">TZ2050 headquarters</a> · <a href="../../../">Astral College</a></footer>
+<script>
+function openRecord(){
+ if(location.hash==='#record'){
+  document.querySelector('#record details').open=true;
+  document.getElementById('record').scrollIntoView();
+ }
+}
+addEventListener('hashchange',openRecord);
+openRecord();
+document.getElementById('save').onclick=()=>{
+ const rows=Array.from(document.querySelectorAll('#log label'),label=>label.firstChild.textContent+' — '+(label.lastElementChild.value.trim()||'Unrecorded'));
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob(['TZ2050 · Stage 01 · Delivery record\n\n'+rows.join('\n\n')],{type:'text/plain;charset=utf-8'}));
+ link.download='TZ2050-stage-01.txt';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+</script></body></html>
