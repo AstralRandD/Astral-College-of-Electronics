@@ -291,7 +291,7 @@ const catalogue = {
    "title": "Why bother with decibels — what's wrong with just the raw number?",
    "checks": "rc",
    "question": "Try one voltage ratio and one power ratio. Does the guide make it clear when to use 20 or 10 in the logarithm?",
-   "version": "619582ba0f0b"
+   "version": "b4923f9dc513"
   },
   {
    "id": "TT-LOOP",
@@ -532,6 +532,54 @@ const catalogue = {
    "checks": "rcw",
    "question": "Tune to 600 kHz. Can you explain why the 1,510 kHz station is also heard when the aerial tuning is bypassed? Compare the notes and check both mixer differences.",
    "version": "0076f376723a"
+  },
+  {
+   "id": "PSY-01",
+   "path": "teaching/psychophysics/psy-01.html",
+   "title": "Can you feel an extra ten grams?",
+   "checks": "rcw",
+   "question": "At 5%, does the model step rise from 5 g to 50 g when the load rises from 100 g to 1,000 g?",
+   "version": "bb884d89b880"
+  },
+  {
+   "id": "PSY-02",
+   "path": "teaching/psychophysics/psy-02.html",
+   "title": "Why does nature sometimes seem to work logarithmically?",
+   "checks": "rcw",
+   "question": "Try three and seven doublings. Do the last increases agree with your arithmetic?",
+   "version": "f5740e2481fb"
+  },
+  {
+   "id": "PSY-03",
+   "path": "teaching/psychophysics/psy-03.html",
+   "title": "How much louder is the Quad 405?",
+   "checks": "rcw",
+   "question": "Compare 45/100 W, equal power and reversed order. Check the dB readings and, if using sound, the Stop button.",
+   "version": "804531632f46"
+  },
+  {
+   "id": "PSY-04",
+   "path": "teaching/psychophysics/psy-04.html",
+   "title": "Can two identical greys look different?",
+   "checks": "rw",
+   "question": "Match and swap the surrounds. Did the two fixed centres behave as described?",
+   "version": "4bcf6b5bee64"
+  },
+  {
+   "id": "PSY-05",
+   "path": "teaching/psychophysics/psy-05.html",
+   "title": "What happens when the pitch changes?",
+   "checks": "rcw",
+   "question": "Select 250 and 1,000 Hz. Check the cycle counts and whether the silent route makes sense.",
+   "version": "35d41fc595a3"
+  },
+  {
+   "id": "PSY-06",
+   "path": "teaching/psychophysics/psy-06.html",
+   "title": "Where does the logarithm let us down?",
+   "checks": "rcw",
+   "question": "Check the two endpoints and the predicted responses at 10× with exponent 0.3.",
+   "version": "993d57d8f30f"
   }
  ],
  "labels": {

@@ -465,5 +465,47 @@
     "title": "Radio and Communications Electronics · Tuning dial",
     "checks": "cw",
     "question": "Tune to 600 kHz. Can you explain why the 1,510 kHz station is also heard when the aerial tuning is bypassed? Compare the notes and check both mixer differences."
+  },
+  {
+    "id": "PSY-01",
+    "path": "teaching/psychophysics/psy-01.html",
+    "title": "Can you feel an extra ten grams?",
+    "checks": "cw",
+    "question": "At 5%, does the model step rise from 5 g to 50 g when the load rises from 100 g to 1,000 g?"
+  },
+  {
+    "id": "PSY-02",
+    "path": "teaching/psychophysics/psy-02.html",
+    "title": "Why does nature sometimes seem to work logarithmically?",
+    "checks": "cw",
+    "question": "Try three and seven doublings. Do the last increases agree with your arithmetic?"
+  },
+  {
+    "id": "PSY-03",
+    "path": "teaching/psychophysics/psy-03.html",
+    "title": "How much louder is the Quad 405?",
+    "checks": "cw",
+    "question": "Compare 45/100 W, equal power and reversed order. Check the dB readings and, if using sound, the Stop button."
+  },
+  {
+    "id": "PSY-04",
+    "path": "teaching/psychophysics/psy-04.html",
+    "title": "Can two identical greys look different?",
+    "checks": "w",
+    "question": "Match and swap the surrounds. Did the two fixed centres behave as described?"
+  },
+  {
+    "id": "PSY-05",
+    "path": "teaching/psychophysics/psy-05.html",
+    "title": "What happens when the pitch changes?",
+    "checks": "cw",
+    "question": "Select 250 and 1,000 Hz. Check the cycle counts and whether the silent route makes sense."
+  },
+  {
+    "id": "PSY-06",
+    "path": "teaching/psychophysics/psy-06.html",
+    "title": "Where does the logarithm let us down?",
+    "checks": "cw",
+    "question": "Check the two endpoints and the predicted responses at 10× with exponent 0.3."
   }
 ]
