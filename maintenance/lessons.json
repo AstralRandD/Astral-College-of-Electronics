@@ -507,5 +507,12 @@
     "title": "Where does the logarithm let us down?",
     "checks": "cw",
     "question": "Check the two endpoints and the predicted responses at 10× with exponent 0.3."
+  },
+  {
+    "id": "FFT-01",
+    "path": "food-for-thought/monty-hall/index.html",
+    "title": "The Monty Hall problem",
+    "checks": "cw",
+    "question": "Does Archibald always show a goat behind an unchosen door? Try both decisions, then check that the two win counts add up to the number of simulated games."
   }
 ]

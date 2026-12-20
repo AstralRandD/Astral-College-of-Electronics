@@ -580,6 +580,14 @@ const catalogue = {
    "checks": "rcw",
    "question": "Check the two endpoints and the predicted responses at 10× with exponent 0.3.",
    "version": "993d57d8f30f"
+  },
+  {
+   "id": "FFT-01",
+   "path": "food-for-thought/monty-hall/index.html",
+   "title": "The Monty Hall problem",
+   "checks": "rcw",
+   "question": "Does Archibald always show a goat behind an unchosen door? Try both decisions, then check that the two win counts add up to the number of simulated games.",
+   "version": "d705c0be0bab"
   }
  ],
  "labels": {

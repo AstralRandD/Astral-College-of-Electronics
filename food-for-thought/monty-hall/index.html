@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Monty Hall problem · Food for Thought | Astral College</title>
+<link rel="stylesheet" href="studio.css"><script defer src="game.js"></script><!-- review:start --><link rel="stylesheet" href="../../reviews/invite.css"><!-- review:end --></head>
+<body><a class="skip" href="#studio">Skip to the game</a>
+<header><div><a href="../../">Astral College of Electronics</a><a href="../">Food for Thought</a></div></header>
+<main>
+<div class="kicker">Food for Thought &nbsp; / &nbsp; FFT-01 &nbsp; / &nbsp; December 2026</div>
+<h1>The Monty Hall problem</h1>
+<p class="intro">There’s a motor car behind one door and a goat behind each of the others. You’d rather have the car. At least, that’s what we’ll assume for the purposes of this experiment.</p>
+<section id="studio" aria-labelledby="title">
+<div class="sign"><span aria-hidden="true">✦</span><h2 id="title">Stick or switch?</h2><span aria-hidden="true">✦</span></div>
+<div class="host"><img alt="" width="72" height="72" src="https://avatars.githubusercontent.com/u/366160830?v=4&amp;s=400"><div><strong>Professor Archibald Aardvark</strong><div id="prompt" role="status">Welcome to the studio. Which door takes your fancy?</div></div></div>
+<noscript>This game needs JavaScript. You can still try the puzzle on paper and reveal the explanation below.</noscript>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="goat" viewBox="0 0 160 130">
+<g stroke="#352d29" stroke-width="3" stroke-linejoin="round" fill="#fff3d2">
+<path fill="#b78a56" d="M55 45Q32 24 45 5Q46 26 68 35M105 45Q128 24 115 5Q114 26 92 35"/>
+<path d="M60 49Q36 30 10 46Q23 75 54 61M100 49Q124 30 150 46Q137 75 106 61"/>
+<path fill="#bf915d" d="M69 98L73 124L81 118L86 126L92 98"/>
+<path d="M45 55Q43 27 80 27Q117 27 115 55L102 93Q80 119 58 93Z"/>
+<path fill="#deb07b" d="M46 52Q49 28 70 32L55 74ZM114 52Q111 28 90 32L105 74Z"/>
+<ellipse cx="80" cy="91" rx="21" ry="14" fill="#e7b799"/>
+<path d="M72 85l4 3m12-3-4 3M71 96q9 6 18 0" fill="none" stroke-linecap="round"/>
+</g><g fill="#25212a"><rect x="53" y="54" width="13" height="6" rx="3"/><rect x="94" y="54" width="13" height="6" rx="3"/></g>
+</symbol>
+<symbol id="car" viewBox="0 0 160 130">
+<ellipse cx="80" cy="105" rx="74" ry="5" fill="#c2ad84"/>
+<g stroke="#152d45" stroke-width="3" stroke-linejoin="round">
+<path d="M9 86V64L38 57L56 34Q81 28 100 34L121 57Q147 58 152 73V89H9Z" fill="#b33235"/>
+<path d="M47 57L60 38H76V57ZM82 38H98L113 57H82Z" fill="#c4eced"/>
+<path d="M5 83H155M79 58V83M85 64h9"/><path fill="#ffdf80" d="M139 64H148L152 75H139Z"/>
+<g fill="#172431"><circle cx="37" cy="89" r="16"/><circle cx="124" cy="89" r="16"/></g>
+<g fill="#fff4dd"><circle cx="37" cy="89" r="9"/><circle cx="124" cy="89" r="9"/></g></g>
+</symbol></defs></svg>
+<div class="doors" aria-label="Three prize doors">
+<div class="bay"><button class="door" type="button" aria-label="Choose door 1"><svg viewBox="0 0 160 130" aria-hidden="true"><use/></svg><span class="panel"><b>1</b></span></button><span class="label">Door 1</span></div>
+<div class="bay"><button class="door" type="button" aria-label="Choose door 2"><svg viewBox="0 0 160 130" aria-hidden="true"><use/></svg><span class="panel"><b>2</b></span></button><span class="label">Door 2</span></div>
+<div class="bay"><button class="door" type="button" aria-label="Choose door 3"><svg viewBox="0 0 160 130" aria-hidden="true"><use/></svg><span class="panel"><b>3</b></span></button><span class="label">Door 3</span></div>
+</div>
+<div id="options" hidden><button id="stick">Stick</button><button id="switch">Switch</button></div>
+<button id="again" hidden>Play again</button>
+<div class="score"><span id="score">Your score · 0 cars · 0 goats</span><button id="clear">Clear score</button></div>
+</section>
+<p><strong>Archibald’s rules.</strong> The car is placed at random. Archibald knows where it is. He always opens a door you didn’t pick, always shows a goat and always offers a switch. If he can show either goat, he tosses a fair coin to decide.</p>
+<section class="experiment"><div class="kicker">The experiment</div><h2>Would you make the same choice 10,000 times?</h2>
+<p>Predict which strategy will win more cars. Each run deals a fresh set of games and tries both strategies on every deal. Your own score stays as it was.</p>
+<div class="runs"><button data-count="100">Run 100 games</button><button data-count="1000">Run 1,000 games</button><button data-count="10000">Run 10,000 games</button></div>
+<div id="report" role="status" aria-atomic="true">
+<p id="total">Choose a run to compare the two strategies.</p>
+<div class="stat"><b>Always stick</b><span id="value0">—</span></div><div class="bar" aria-hidden="true"><div id="bar0"></div></div><div class="stat"><b>Always switch</b><span id="value1">—</span></div><div class="bar" aria-hidden="true"><div id="bar1"></div></div>
+</div></section>
+<details class="answer"><summary>Why does it work? Reveal the answer</summary>
+<h2>What did you pick first?</h2>
+<p>If you picked the car, switching loses it. If you picked either goat, the host has to show you the other goat. Switching then wins the car. So the question becomes <em>how often did you pick a goat in the first place?</em></p>
+<table><caption>Suppose you always start with door 1.</caption><thead><tr><th>Car behind</th><th>Host opens</th><th>Stick</th><th>Switch</th></tr></thead><tbody>
+<tr><th>Door 1</th><td>2 or 3</td><td>Car</td><td>Goat</td></tr>
+<tr><th>Door 2</th><td>3</td><td>Goat</td><td>Car</td></tr>
+<tr><th>Door 3</th><td>2</td><td>Goat</td><td>Car</td></tr></tbody></table>
+<p>Each row starts with the same chance. Sticking wins in one of the three rows and switching wins in two. That’s <strong>⅓ for sticking and ⅔ for switching</strong>. Two doors remain, but Archibald used his knowledge to decide which door to open. The two doors have different histories.</p>
+<p>The percentages in a short run can wander quite a way from those figures. Try several runs of 100, then several of 10,000. Which results tend to cluster more tightly?</p>
+<h3>Still unconvinced?</h3><p>Imagine 100 doors. Pick one. Archibald opens 98 others, all goats. Would you keep your original door or take the one he left closed? Switching wins whenever you missed the car on your first pick. That happens 99 times in 100 on average.</p>
+</details>
+<p><a href="../">← Food for Thought archive</a> · <a href="../../">College homepage</a></p>
+<!-- review:start --><div class="ar-invite" role="region" aria-label="Volunteer reviews"><strong class="ar-kicker">Astral College · Volunteer reviews</strong><p>One observation is enough. Tell us where you got stuck or what you measured. Beginners are welcome.</p><a class="ar-ask" href="../../reviews/report/?lesson=FFT-01&amp;v=d705c0be0bab" target="_blank" rel="noopener">Could YOU help test FFT-01? ↗</a><details><summary>Review record · FFT-01 · d705c0be0bab</summary><div class="ar-checks"><span>Explanation · Awaiting review</span><span>Calculations · Awaiting review</span><span>Browser experiment · Awaiting review</span></div></details><a class="ar-more" href="../../reviews/">All lessons awaiting review →</a></div><!-- review:end --></main></body></html>
