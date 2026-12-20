@@ -8,6 +8,12 @@
 <div class="kicker">Food for Thought &nbsp; / &nbsp; FFT-01 &nbsp; / &nbsp; December 2026</div>
 <h1>The Monty Hall problem</h1>
 <p class="intro">There’s a motor car behind one door and a goat behind each of the others. You’d rather have the car. At least, that’s what we’ll assume for the purposes of this experiment.</p>
+<section class="experiment" aria-labelledby="background"><h2 id="background">A problem that defies intuition</h2>
+<p>The problem takes its name from Monty Hall, presenter of the American television game show <em>Let's Make a Deal</em>. In 1990 a version appeared in Marilyn vos Savant's column in <em>Parade</em> magazine. Thousands of readers challenged her answer, including people with advanced mathematical qualifications. Yet under the stated rules her answer was correct.</p>
+<h3>Imagine yourself as the contestant</h3><p>You choose one of three closed doors. The presenter knows where the car is hidden. He always opens an unchosen door to reveal a goat and always offers you the opportunity to switch. Should you stick or switch?</p>
+<h3>What is so extraordinary about the result?</h3><p>Two closed doors remain. Surely the odds are now 50:50? In fact, they are not.</p>
+<table><thead><tr><th>Strategy</th><th>Probability of winning</th></tr></thead><tbody><tr><td>Stick</td><td>33⅓%</td></tr><tr><td>Switch</td><td>66⅔%</td></tr></tbody></table>
+<p><strong>By switching, you double your chances of winning the car.</strong> Nothing has been moved behind the doors. The presenter has merely opened one of them. How can switching make such a difference?</p><p>Try the game and then run thousands of simulated games before revealing the explanation below. If you still find the result difficult to believe, you are in very good company.</p></section>
 <section id="studio" aria-labelledby="title">
 <div class="sign"><span aria-hidden="true">✦</span><h2 id="title">Stick or switch?</h2><span aria-hidden="true">✦</span></div>
 <div class="host"><img alt="" width="72" height="72" src="https://avatars.githubusercontent.com/u/366160830?v=4&amp;s=400"><div><strong>Professor Archibald Aardvark</strong><div id="prompt" role="status">Welcome to the studio. Which door takes your fancy?</div></div></div>
@@ -52,7 +58,7 @@
 <div class="stat"><b>Always stick</b><span id="value0">—</span></div><div class="bar" aria-hidden="true"><div id="bar0"></div></div><div class="stat"><b>Always switch</b><span id="value1">—</span></div><div class="bar" aria-hidden="true"><div id="bar1"></div></div>
 </div></section>
 <details class="answer"><summary>Why does it work? Reveal the answer</summary>
-<h2>What did you pick first?</h2>
+<h2>An attempt to explain it</h2><p>Your original choice has a one-in-three chance of being correct. There is therefore a two-in-three chance that the car is behind one of the other two doors. The presenter does not open a door at random: he knows where the car is and deliberately avoids revealing it. Switching wins whenever your original choice was wrong.</p><h3>What did you pick first?</h3>
 <p>If you picked the car, switching loses it. If you picked either goat, the host has to show you the other goat. Switching then wins the car. So the question becomes <em>how often did you pick a goat in the first place?</em></p>
 <table><caption>Suppose you always start with door 1.</caption><thead><tr><th>Car behind</th><th>Host opens</th><th>Stick</th><th>Switch</th></tr></thead><tbody>
 <tr><th>Door 1</th><td>2 or 3</td><td>Car</td><td>Goat</td></tr>
@@ -60,7 +66,7 @@
 <tr><th>Door 3</th><td>2</td><td>Goat</td><td>Car</td></tr></tbody></table>
 <p>Each row starts with the same chance. Sticking wins in one of the three rows and switching wins in two. That’s <strong>⅓ for sticking and ⅔ for switching</strong>. Two doors remain, but Archibald used his knowledge to decide which door to open. The two doors have different histories.</p>
 <p>The percentages in a short run can wander quite a way from those figures. Try several runs of 100, then several of 10,000. Which results tend to cluster more tightly?</p>
-<h3>Still unconvinced?</h3><p>Imagine 100 doors. Pick one. Archibald opens 98 others, all goats. Would you keep your original door or take the one he left closed? Switching wins whenever you missed the car on your first pick. That happens 99 times in 100 on average.</p>
+<h3>Still unconvinced?</h3><p>Imagine 100 doors. Pick one. Archibald opens 98 others, all goats. Would you keep your original door or take the one he left closed? Switching wins whenever you missed the car on your first pick. That happens 99 times in 100 on average. Your original choice has a 1% chance of being correct; switching gives you a 99% chance. The principle is exactly the same as with three doors.</p><h3>Food for further thought</h3><p><strong>Our intuition, however convincing it may seem, is not always a reliable guide to reality.</strong> Sometimes we need mathematics, experimentation and simulation to persuade ourselves that something apparently unreasonable is nevertheless true.</p>
 </details>
 <p><a href="../">← Food for Thought archive</a> · <a href="../../">College homepage</a></p>
 <!-- review:start --><div class="ar-invite" role="region" aria-label="Volunteer reviews"><strong class="ar-kicker">Astral College · Volunteer reviews</strong><p>One observation is enough. Tell us where you got stuck or what you measured. Beginners are welcome.</p><a class="ar-ask" href="../../reviews/report/?lesson=FFT-01&amp;v=d705c0be0bab" target="_blank" rel="noopener">Could YOU help test FFT-01? ↗</a><details><summary>Review record · FFT-01 · d705c0be0bab</summary><div class="ar-checks"><span>Explanation · Awaiting review</span><span>Calculations · Awaiting review</span><span>Browser experiment · Awaiting review</span></div></details><a class="ar-more" href="../../reviews/">All lessons awaiting review →</a></div><!-- review:end --></main></body></html>
