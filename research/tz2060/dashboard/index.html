@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TZ2060 · Engineering Development Dashboard | Astral College</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f2e5;color:#14283f;font:18px/1.53 Georgia,serif}
+main,header>div,nav>div,footer{width:min(1100px,92%);margin:auto}
+header{color:#fffaf0;background:#14283f;border-bottom:5px solid #b99a59}
+header>div{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:30px 0}
+header a,header .label{color:#efd59e}h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.15}
+h1{font-size:clamp(36px,5vw,58px);margin:12px 0 6px;font-weight:normal}
+h2{color:#782e40;font-size:29px;margin-bottom:14px}h3{font-size:21px;margin-bottom:6px}
+a{color:#782e40;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #b77f25;outline-offset:3px}
+p+p,ol,ul{margin:12px 0 0}li+li{margin-top:9px}ol,ul{padding-left:1.2em}
+small,nav,.label,figcaption,button,.btn,footer,summary,textarea,label,.status,.steps{font:15px/1.5 system-ui,sans-serif}
+.label{font-weight:bold;text-transform:uppercase;font-size:12px;letter-spacing:1.6px;margin-bottom:8px;color:#805b24}
+nav{background:#fffaf0;border-bottom:1px solid #cebb98}nav>div,.actions{display:flex;gap:10px 20px;flex-wrap:wrap}
+nav>div{padding:13px 0}nav a,summary,.btn,button{font-weight:bold}nav a{text-decoration:none}a:hover{text-decoration:underline}
+section,aside{background:#fffaf0;border:1px solid #cfbf9f;padding:clamp(17px,3vw,28px);margin-top:22px;border-radius:5px;min-width:0}
+.split{display:grid;grid-template-columns:1.35fr 1fr;gap:22px}
+#next{border-top:5px solid #287062}aside{border-top:5px solid #b99a59}#next .label{color:#206153}
+.btn,button{display:inline-block;padding:10px 14px;background:#14283f;border:0;color:white;cursor:pointer;text-decoration:none;border-radius:4px}
+.actions{gap:10px;margin-top:20px}.primary{background:#206153}
+summary{cursor:pointer;color:#782e40;font-size:17px}details p{margin-top:10px}
+.steps{padding:0;list-style:none}.steps li{display:grid;grid-template-columns:2em 1fr auto;gap:14px;align-items:start;border-top:1px solid #dbcfb8;padding:13px 0;margin:0}
+.steps a{display:block;font-weight:bold;font-size:17px}.steps b{font:700 17px monospace;color:#805b24;padding-top:4px}
+.status{font-size:13px;background:#ece9e1;padding:4px 9px;border-radius:4px;font-weight:bold}.active{color:#185749;background:#dfefe6}
+label{display:block;font-weight:bold;margin-top:14px}input,textarea{display:block;width:100%;margin-top:4px;background:#fff;border:1px solid #958974;border-radius:3px;padding:9px;font:16px/1.45 system-ui,sans-serif;color:inherit}
+footer{padding:25px 0 44px}svg{width:100%;display:block;margin:12px 0}figcaption,small{font-size:14px}
+section:target{box-shadow:0 0 0 2px #b99a59}
+@media(max-width:780px){header>div,.split{display:block}header .meta{margin-top:14px}nav>div{gap:8px 15px}body{font-size:17px}.steps li{grid-template-columns:2em 1fr;gap:8px}.status{grid-column:2;justify-self:start}}
+@media print{nav,button,.actions{display:none}header,body,section,aside{color:black;background:white}.split,header>div{display:block}li,figure{break-inside:avoid}}
+
+img{width:100%;display:block;margin:12px 0;border-radius:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:1em}
+article{background:#f7f2e5;border:1px solid #d6c7aa;padding:18px}
+article p{margin-top:10px}article .status{display:inline-block}
+details{margin-top:12px}select{padding:9px;font:inherit;width:100%;max-width:100%;color:inherit;background:white}
+code{overflow-wrap:anywhere;font-size:.9em}
+@media(max-width:760px){.grid{display:block}article+article{margin-top:14px}}
+</style></head><body>
+<header><div><div><div class="label"><a href="../../">← Research</a> · Astral Engineering</div>
+<h1>Aarduark TZ2060</h1><p>Engineering Development Dashboard · RF modulator evaluation</p></div>
+<div class="meta"><div class="label">20 December 2026</div><strong>Four PCB designs</strong><br>MOD3 layout review</div></div></header>
+<nav aria-label="Project"><div><a href="#next">Next task</a><a href="#boards">Four boards</a><a href="#checks">KiCad checks</a><a href="#record">Design notes</a><a href="#mc44">MC44 investigation</a><a href="#lab">Commissioning</a><a href="#files">Files &amp; revisions</a></div></nav>
+<main><div class="split">
+<section id="next"><div class="label">Next task · Soldered UHF · MOD3</div>
+<h2>Start with C13 and JP1</h2>
+<p>V12 is the latest layout I could verify in GitHub. KiCad places a capacitor too close to the 5 V link. Let’s resolve that before finishing the tracks.</p>
+<ol><li>Compare the local project with the <a href="https://github.com/AstralRandD/TZ2060-Modulator/tree/b32928ec14130f74895c557e77ee1bb2949cd684/soldered-uhf/TZ2060_MOD3/">V12 project folder</a>. Keep any newer work. Open <code>TZ2060_MOD3.kicad_pro</code> in a working copy of the full repository so KiCad can find the shared libraries.</li>
+<li>In the PCB Editor, run Design Rules Checker with zone refill and schematic comparison enabled. Double-click the C13 / JP1 clearance error to locate it.</li>
+<li>Inspect both footprints. Adjust placement to give the pads at least 0.200 mm clearance and separate the component courtyards. Retain access to the shunt.</li>
+<li>Recheck the layout. Save the new reports with the revision and compare them with the figures below.</li></ol>
+<div class="actions"><a class="btn primary" href="#checks">See the findings ↓</a><a class="btn" href="#record">Record a revision</a></div>
+</section>
+<aside><div class="label">KiCad plot · V12</div><h2>Where to look</h2>
+<figure><a href="mod3-v12.png"><img src="mod3-v12.png" alt="MOD3 board viewed from above. JP1 is near the top, below C14 and left of the barrel jack."></a>
+<figcaption>Select to enlarge. Front copper, silkscreen, courtyards and board outline. Look just below the 5 V link near the top edge. Back copper is hidden.</figcaption></figure>
+<p><strong>Design in progress.</strong> No fabrication release.</p></aside></div>
+<section id="boards"><div class="label">The immediate objective</div><h2>Finish all four evaluation boards</h2>
+<p>The three remaining GitHub folders contain only a README. Local designs may be further along. Identify each working revision before starting a new layout.</p>
+<div class="grid"><article id="soldered-uhf"><h3>Soldered UHF</h3><span class="status active">MOD3 V12 · In review</span><p>Check the connector symbols and C13 clearance, then complete routing.</p><p><a href="https://github.com/AstralRandD/TZ2060-Modulator/tree/main/soldered-uhf">Project folder</a> · <a href="#record" data-board="0">Record this board</a></p></article><article id="socketed-uhf"><h3>Socketed UHF</h3><span class="status ">Design files unconfirmed</span><p>Find the local KiCad project. Check the socket drawing, pin numbering and access for swapping devices before transferring the UHF circuit.</p><p><a href="https://github.com/AstralRandD/TZ2060-Modulator/tree/main/socketed-uhf">Project folder</a> · <a href="#record" data-board="1">Record this board</a></p></article><article id="soldered-vhf"><h3>Soldered VHF</h3><span class="status ">Design files unconfirmed</span><p>Locate the VHF schematic. Identify the vision and sound paths and establish which parts of MOD3 can be shared.</p><p><a href="https://github.com/AstralRandD/TZ2060-Modulator/tree/main/soldered-vhf">Project folder</a> · <a href="#record" data-board="2">Record this board</a></p></article><article id="socketed-vhf"><h3>Socketed VHF</h3><span class="status ">Design files unconfirmed</span><p>Locate the socketed layout. Compare the VHF circuit with its soldered partner and check the actual socket footprint.</p><p><a href="https://github.com/AstralRandD/TZ2060-Modulator/tree/main/socketed-vhf">Project folder</a> · <a href="#record" data-board="3">Record this board</a></p></article></div>
+<p>For each board, check the circuit, parts and footprints, placement, routing and final reports. Review the exported manufacturing files against the approved revision before ordering.</p></section>
+<section id="checks"><div class="label">Engineering journal · 20 December 2026</div><h2>What KiCad found in V12</h2>
+<p>KiCad 10.0.8 checked a copy of <a href="https://github.com/AstralRandD/TZ2060-Modulator/tree/b32928ec14130f74895c557e77ee1bb2949cd684">b32928e</a> with zones refilled in memory. The old V07 reports belong to a different layout.</p>
+<ul>
+<li><strong>Two layout errors.</strong> Pad 1 of C13 and pad 1 of JP1 are 0.125 mm apart. The rule requires 0.200 mm. Their courtyards also overlap.</li>
+<li><strong>24 missing connections.</strong> Eight involve ground. The others include power, audio, video, RF, control and the LOP indicator. Inspect the ground fill before deciding where new tracks are needed.</li>
+<li><strong>13 layout warnings.</strong> Four track ends are dangling on +5V_MOD, SCL, SDA and RF_OUT. Nine warnings concern silkscreen placement.</li>
+<li><strong>Four schematic warnings, zero ERC errors.</strong> J2, J3, J5 and J6 differ from the local symbol library. The separate board comparison also reports four value differences for these connectors. Check the contact numbers and physical parts before synchronising the files.</li>
+</ul><div class="actions"><a class="btn" href="https://github.com/AstralRandD/TZ2060-Modulator/blob/aebc9057182efb43f10456894aea30ae12ae2e5f/documentation/mod3-v12/drc.txt">Full DRC and comparison</a><a class="btn" href="https://github.com/AstralRandD/TZ2060-Modulator/blob/aebc9057182efb43f10456894aea30ae12ae2e5f/documentation/mod3-v12/erc.txt">Full ERC report</a></div></section>
+<section id="record"><div class="label">Design notebook</div><h2>Where did I leave this board?</h2>
+<p>Each board has its own notes while this page stays open. Download a copy before leaving. The form does not publish anything or change the project files.</p>
+<label for="board">Evaluation board</label><select id="board"><option value="0">Soldered UHF</option><option value="1">Socketed UHF</option><option value="2">Soldered VHF</option><option value="3">Socketed VHF</option></select>
+<div class="sheet" ><label>Soldered UHF · review record<textarea rows="9">Date and revision
+Project folder
+Schematic and symbol checks
+Parts, footprints and connector fit
+Placement and routing
+ERC, DRC and missing connections
+Manufacturing review
+Assembly and test evidence
+Next task</textarea></label></div><div class="sheet" hidden><label>Socketed UHF · review record<textarea rows="9">Date and revision
+Project folder
+Schematic and symbol checks
+Parts, footprints and connector fit
+Placement and routing
+ERC, DRC and missing connections
+Manufacturing review
+Assembly and test evidence
+Next task</textarea></label></div><div class="sheet" hidden><label>Soldered VHF · review record<textarea rows="9">Date and revision
+Project folder
+Schematic and symbol checks
+Parts, footprints and connector fit
+Placement and routing
+ERC, DRC and missing connections
+Manufacturing review
+Assembly and test evidence
+Next task</textarea></label></div><div class="sheet" hidden><label>Socketed VHF · review record<textarea rows="9">Date and revision
+Project folder
+Schematic and symbol checks
+Parts, footprints and connector fit
+Placement and routing
+ERC, DRC and missing connections
+Manufacturing review
+Assembly and test evidence
+Next task</textarea></label></div>
+<div class="actions"><button id="save">Download this board’s notes</button></div></section>
+<div class="split"><section id="mc44"><div class="label">Separate investigation</div><h2>Which MC44 devices can we trust?</h2>
+<p>The <a href="../../../conservation/hedghog-investigation/">Hedghog investigation</a> records supply shorts traced to modulator chips. That experience is a reason to track samples individually. It cannot tell us which devices in the present batch work.</p>
+<p>Give each device an ID. Keep a photograph of its markings, source, board and socket revision, test conditions and observations. Record a suspected fault separately from a confirmed failure. A known working sample in the same fixture helps distinguish a device fault from a socket fault.</p>
+<details><summary>Download a device record</summary><label>Sample notes<textarea id="chip" rows="8">Device ID, marking and source
+Photograph
+Board revision and socket
+Unpowered observations
+Comparison sample and conditions
+I²C and RF results
+Conclusion and outstanding checks</textarea></label><button id="device">Download sample notes</button></details></section>
+<aside id="lab"><div class="label">After design review</div><h2>Commissioning plan</h2>
+<ol><li>Inspect the assembly and check the unpowered supply rails.</li><li>Establish a reviewed current limit and record supply behaviour.</li><li>Verify I²C communication and check the LOP indication on MOD3.</li><li>Measure RF output, vision and sound against the intended channel settings.</li><li>Compare each socketed board with its soldered partner before integration with <a href="../../tz2050/dashboard/">TZ2050</a>.</li></ol>
+<p><small>No measured board results were found in the project’s test folder.</small></p></aside></div>
+<section id="files"><div class="label">Files &amp; revisions</div><h2>Which project should I open?</h2>
+<p>Use the <a href="https://github.com/AstralRandD/TZ2060-Modulator/tree/b32928ec14130f74895c557e77ee1bb2949cd684/soldered-uhf/TZ2060_MOD3/">consolidated MOD3 project</a> for review. Its schematic is marked V12 / REVIEW and the PCB matches the standalone V12 file byte for byte. The MOD3_V06 library name refers to the library, not the board revision.</p>
+<p><a href="https://github.com/AstralRandD/TZ2060-Modulator/tree/main/soldered-uhf">Earlier layouts and V07 backup</a> · <a href="https://github.com/AstralRandD/TZ2060-Modulator/commits/main/">Change history</a> · <a href="https://github.com/AstralRandD/TZ2060-Modulator/tree/main/software">Software</a> · <a href="https://github.com/AstralRandD/TZ2060-Modulator/tree/main/test-results">Test records</a></p>
+<p>The <a href="https://github.com/AstralRandD/TZ2060-Modulator/tree/main/combined-modulator-board">combined board</a> remains a separate proposal outside the four evaluation designs.</p></section>
+</main><footer><a href="#next">Next task ↑</a> · <a href="https://github.com/AstralRandD/TZ2060-Modulator">TZ2060 repository</a> · <a href="../../">Research</a> · <a href="../../../">Astral College</a></footer>
+<script>
+const board=document.getElementById('board'),sheets=[...document.querySelectorAll('.sheet')];
+function selectBoard(i){board.selectedIndex=i;sheets.forEach((s,n)=>s.hidden=n!==i)}
+board.onchange=()=>selectBoard(board.selectedIndex);
+document.querySelectorAll('[data-board]').forEach(a=>a.onclick=()=>selectBoard(Number(a.dataset.board)));
+selectBoard(board.selectedIndex);
+function download(name,notes){
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob(['TZ2060 · '+name+'\n\n'+notes],{type:'text/plain;charset=utf-8'}));
+ link.download='TZ2060-'+name.replaceAll(' ','-')+'.txt';link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+}
+document.getElementById('save').onclick=()=>download(board.options[board.selectedIndex].text,sheets[board.selectedIndex].querySelector('textarea').value);
+document.getElementById('device').onclick=()=>download('MC44',document.getElementById('chip').value);
+</script></body></html>
