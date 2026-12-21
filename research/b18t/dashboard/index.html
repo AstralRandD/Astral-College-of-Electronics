@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pye B18T from scratch · Research dashboard | Astral College</title>
+<link rel="stylesheet" href="bench.css"><script defer src="bench.js"></script>
+</head><body>
+<header><div class="wrap">
+<nav><a href="../../../">Astral College of Electronics</a> / <a href="../../">Research &amp; Development</a></nav>
+<div class="hero"><div><small>Experimental electronic archaeology · 405 lines</small>
+<h1>Pye B18T from scratch</h1>
+<p>Building a 1948 television in the twenty-first century</p>
+<a class="gold" href="#next">Where did we get to? ↓</a></div>
+<svg viewBox="0 0 240 180" aria-hidden="true" fill="none" stroke="#e5c584" stroke-width="1.6">
+<rect x="18" y="9" width="204" height="155" rx="9"/><rect x="25" y="16" width="190" height="141" rx="5"/>
+<path d="M33 126H207M35 35Q120 15 205 35Q213 76 205 115Q120 129 35 115Q27 76 35 35Z"/>
+<circle cx="120" cy="74" r="43"/><path stroke-width=".7" d="M34 74H206M120 28V120M35 53H205M35 95H205M78 29V119M162 29V119"/>
+<path d="M104 74H136M120 58V90M36 169H62M178 169H204" stroke-width="4"/>
+<circle cx="48" cy="141" r="10"/><circle cx="192" cy="141" r="10"/><path d="M48 141L44 133M192 141L196 133"/>
+<text x="120" y="146" font-family="Georgia" font-size="14" text-anchor="middle" fill="#e5c584" stroke="none">P Y E</text></svg></div></div></header>
+<main class="wrap">
+<nav class="tabs"><a href="#plan">15 stages</a><a href="#thermistor">Thermistor</a><a href="#parts">Find a part</a><a href="#photos">Chassis</a><a href="#manual">Drawings</a><a href="#diary">Diary</a><a href="#backup">Backup</a></nav>
+<section id="next"><small>Workshop position · 21 December 2026</small>
+<h2>Find a thermistor for the heater chain</h2>
+<p>The chassis is taking shape and the valve heaters are wired. We still need a suitable thermistor, possibly from new old stock. No electrical results have been recorded.</p>
+<p>First, identify the heater circuit on the correct Pye drawing. Record the specified part and ratings, then compare them with the markings and data for any candidate.</p>
+<a class="button" href="#thermistor">Open investigation →</a> <a href="#manual">Find the circuit drawing</a>
+<div id="latest"></div>
+<aside><strong>Power off · Commissioning pending</strong><br>The original transformerless design presents a live-chassis risk. HT, EHT and stored charge can be lethal. All electrical work requires competent assessment of the actual build, isolation, loading and test equipment. This plan is a research record, never authority to energise the set. <a href="https://www.hse.gov.uk/pubns/eis36.htm">HSE guidance for TV servicing</a></aside>
+</section>
+<section><small>Project brief · Jon Butt &amp; Matt Hibberd</small><h2>Why build a B18T from scratch?</h2>
+<p>The motivation behind this project is, quite simply, curiosity. Could we build a Pye B18T today, using new components wherever possible and new old stock where necessary? In 1948 Pye dispensed with the bulky mains transformer, bringing down the cost of manufacture. Here was a nine-inch table set that helped bring television into British homes in the years leading up to the televised Coronation of Queen Elizabeth II in 1953. There is a wartime connection too. Pye’s earlier television work with the EF50 valve had found an important application in airborne radar.</p>
+<p>We might describe this as an exercise in <em>experimental electronic archaeology</em>. Building the receiver a stage at a time gives us a chance to ask why its designers chose each circuit and to see for ourselves how well it works. We’ll keep a record of our measurements, discoveries, difficulties and occasional mistakes. There is no commercial objective, no deadline and no particular hurry. The pleasure lies as much in the journey of discovery as in the prospect of eventually seeing a picture on the screen.</p>
+<p>Looking for the original set with the missing sound? <a href="../../../conservation/pye-b18t/dashboard/">Visit the separate B18T restoration →</a></p></section>
+<div id="backup"><small>Personal workshop notebook</small>
+<p>Entries and reduced-size photographs stay in this browser profile. Anyone sharing it can read them. They do not update the public page or follow you to another computer. Keep original photographs separately. Download a backup after each session.</p>
+<button id="export">Download notebook</button> <label class="file">Load backup<input id="import" type="file" accept=".json"></label> <button id="print">Print records</button>
+<p role="status" id="status"></p></div>
+<noscript>Enable JavaScript to use the workshop records and plots.</noscript>
+<section id="plan"><small>Construction &amp; commissioning</small><h2>From bare chassis to sound and vision</h2>
+<p>Provisional order, subject to the circuit and variant notes. The two oscillators follow the HT investigation in our plan. Check their dependence on output stages, feedback and supply loading before deciding whether they can be assessed separately.</p>
+<p>Open a stage to record the date, instrument, expected value, measurement and conclusion. The stage labels describe the published plan. Your observations appear inside each stage.</p><div id="stages"></div></section>
+<section id="thermistor"><small>Investigation 02 · Heater protection</small><h2>What happens as the thermistor warms up?</h2>
+<p>Two parts can have the same cold resistance and behave quite differently when warm. We want to compare the current over time, the settled resistance and the maker’s limits with the requirements of this particular heater chain.</p>
+<p>The CZ2 Brimistor is a research lead only. Suitability, including any associated parallel resistor, remains unverified. No substitute has been selected.</p>
+<div id="candidates"></div><div id="samples"></div>
+<p>Choose one run to plot. Give each candidate and test condition a distinct run name. Enter the resistance of the thermistor itself and identify the current path in the run notes.</p>
+<label>Run <select id="run"></select></label><div id="plots"></div></section>
+<section id="parts"><small>Component location register</small><h2>Which drawer did we put it in?</h2>
+<p>Start with the heater-chain thermistor, valves, HT components, timebase parts and wound components. Blank locations mean the stock has yet to be checked.</p>
+<label>Search parts and locations <input id="search" type="search" placeholder="e.g. North, drawer 7 or EF50"></label><div id="inventory"></div></section>
+<section id="photos"><small>Construction audit</small><h2>The chassis as it stands</h2><p>Photographs awaited. Start with the top of the chassis, the underside and a close view of the heater wiring. Keep this record separate from photographs of the original set.</p><div id="gallery"></div></section>
+<section id="manual"><small>Technical library</small><h2>Drawings and references</h2>
+<p>The workshop page guide refers to the 39-page Pye <cite>B18T / D18T Plus Fringe Models</cite> scan, b18t.pdf. Confirm the variant and check pagination against your copy. Choosing a local PDF activates the page links for this session.</p>
+<label>Select workshop PDF <input type="file" id="pdf" accept="application/pdf"></label>
+<ul id="pages"><li data-p="8">8–9 · Chassis photographs</li><li data-p="13">13–15 · Circuit and variations</li><li data-p="16">16–17 · Valve and component positions</li><li data-p="21">21 · Winding resistances</li><li data-p="22">22–23 · Reference measurements</li></ul>
+<ul><li><a href="https://www.pyemuseum.org/divisions/consumer/radio-tv_history.php">Pye Museum · Post-war receiver design</a></li>
+<li><a href="https://collection.sciencemuseumgroup.org.uk/objects/co8356204/pye-television-receiver">Science Museum Group · Pye table television</a></li>
+<li><a href="https://www.pyemuseum.org/divisions/communications/pye_telecom/ukhistory/ukhistory_pt1.php">Pye Museum · The EF50 and wartime radar</a></li></ul></section>
+<section id="diary"><small>Workshop diary</small><h2>What did we learn?</h2><p><b>21 December 2026 · Project opened</b><br>Jon reports the heater chain wired. The first question is where to find a suitable thermistor and how to establish its characteristics. The rest of the commissioning programme remains open for discussion.</p>
+<div id="journal"></div></section>
+<footer><a href="#next">↑ Where did we get to?</a> · <a href="../../">Research &amp; Development</a> · <a href="../../../">College homepage</a></footer>
+</main></body></html>
