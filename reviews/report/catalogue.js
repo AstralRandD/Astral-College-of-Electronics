@@ -411,7 +411,7 @@ const catalogue = {
    "title": "Meet Your Microcontroller",
    "checks": "ru",
    "question": "Could you identify the board and port, upload Blink and predict the new flash rate after editing the delays?",
-   "version": "515d092425de"
+   "version": "68ca4f48e12d"
   },
   {
    "id": "ARD-11",
