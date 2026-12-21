@@ -1,0 +1,487 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Astral Display Laboratory · Tang Nano 9K</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eee9dc;color:#142e35;font:16px/1.5 system-ui,sans-serif}a{color:inherit;text-underline-offset:4px}
+header{background:#112d35;color:#f8edd8;border-bottom:4px solid #cf913f}header div,main{max-width:1150px;margin:auto;padding:16px 4%}header div,.row,nav,.strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{font-size:14px}header strong,.push{margin-right:auto}header strong,.kicker,.strip,.tag,label{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+h1,h2,p{margin:0}h1{font:normal clamp(34px,5vw,58px)/1.1 Georgia;margin:6px 0}h2{font:26px Georgia}.intro{margin:13px 0 20px}.kicker{color:#8a4917}
+button,select{font:600 14px system-ui;cursor:pointer;color:#132e35;background:#fffdf6;border:1px solid #a5a99e;padding:10px 12px;border-radius:5px}button:hover,select:hover{border-color:#0b635b;box-shadow:0 2px 0 #0b635b}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #db8020;outline-offset:3px}.primary{background:#0c625c;border-color:#0c625c;color:white}.deck{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:18px}
+article{min-width:0;border:1px solid #c5bcaa;border-radius:12px;background:#fffcf3;box-shadow:0 4px 0 #dbd3c3;overflow:hidden}
+.monitor{background:linear-gradient(115deg,#263c40,#122529);padding:14px 6% 15px;color:#f8ecd0;border-bottom:4px solid #b5783c}
+.strip{justify-content:space-between;color:#e8ddc5}.strip b{color:#ffd499}.screen{max-width:390px;margin:12px auto;background:#06100f;border:7px solid #0c191b;border-radius:22px;overflow:hidden;box-shadow:0 2px 1px #627473,0 -2px 0 #0a1414;position:relative}
+canvas{width:100%;display:block;aspect-ratio:4/3;image-rendering:pixelated}.screen:after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,#ffffff10,transparent 41%),repeating-linear-gradient(transparent 0 2px,#0001 2px 3px);pointer-events:none}
+.strip button{background:#243a3e;color:#f9efd8;border-color:#71807d;padding:5px 9px;font-size:13px}.controls{padding:14px 5% 16px}.choices{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 15px}.choices button{padding:7px 9px;font-size:13px}.choices [aria-pressed=true]{color:white;background:#125c57;border-color:#125c57}
+.settings{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}label{min-width:0;color:#475a59}select{display:block;width:100%;margin-top:4px;padding:7px 4px}select:disabled,button:disabled{opacity:.56;cursor:default;box-shadow:none}.hint{font-size:14px;margin:12px 0;color:#385358;min-height:3em}.download{background:#17333b;color:#fff8e8;padding:18px;border-radius:8px;margin:20px 0}.download button{background:#ffd283;border:0}.download p{font-size:14px;color:#e3e3d6}.panel{background:#fffaf0;margin:10px 0;border:1px solid #d1cbbd;padding:14px 18px;border-radius:6px}summary{cursor:pointer;font-weight:bold}.panel p,li{max-width:85ch;margin:10px 0}.panel select{display:inline-block;width:auto;margin:10px 0}pre{background:#112c32;color:#d8f3e1;padding:15px;max-height:55vh;overflow:auto;font:13px/1.55 monospace;tab-size:2}.tag{color:#754319}footer{padding:12px 0 30px;font-size:14px}
+@media(min-width:1250px){header div,main{padding-inline:16px}}
+@media(max-width:740px){.deck{grid-template-columns:1fr}.settings{gap:5px}.row{gap:7px}.monitor{padding-inline:4%}.controls{padding-inline:4%}.hint{min-height:0}}
+</style>
+<header><div><strong>Astral College of Electronics</strong><nav><a href="../">College home</a><a href="./">Department VII</a><a href="panel.html">Panel designer</a></nav></div></header>
+<main><div class="intro"><div class="kicker">CE–02 &nbsp; / &nbsp; Creative Electronics &nbsp; · &nbsp; Tang Nano 9K</div>
+<div class="row"><h1 class="push">Display Laboratory</h1><button id="pause">Pause previews</button></div>
+<p>Choose a display for each monitor. Click a selected scene to remove it. Select more than one for an automatic sequence. Each board runs independently.</p></div>
+<div class="deck" id="deck"></div>
+<div class="download row"><div class="push"><h2>Take it to the bench</h2><p>Two separate source folders · Verilog, pin assignments, timing, simulation and build notes</p></div><button id="both">Download both boards ↓ ZIP</button></div>
+<p id="status" role="status"></p>
+<p><strong>Experimental source · awaiting synthesis and hardware tests.</strong> Each Nano sends silent 640 × 480 video at 60 Hz through its HDMI connector. Check your monitor accepts that mode. The generated designs and previews simulate signals and data. The glass effect is for the browser only.</p>
+<details class="panel" open><summary>First experiment · get a picture</summary>
+<ol><li>Choose <b>Alignment card</b> and deselect the other scenes on board A. Download its ZIP and extract the folder.</li>
+<li>In Gowin IDE, create a project for your exact Nano 9K device. Check the pin assignments against your board revision.</li>
+<li>Add <b>display.v</b>, <b>nano.v</b>, <b>nano.cst</b> and <b>clock.sdc</b>. Set <b>astral_top</b> as top. Keep the simulation folder out of the synthesis project.</li>
+<li>Follow README.txt to check timing and try SRAM programming first. Look for a complete border, circular centre and six brightness steps. If the circle looks oval, try the monitor’s 4:3 setting.</li></ol>
+<p>Use a separate project for board B. The browser generates source files locally. It cannot compile a bitstream or program a board.</p></details>
+<details class="panel" id="source"><summary>Inspect the generated Verilog</summary><div class="row">
+<select id="which" aria-label="Choose output"><option value="0">Board A</option><option value="1">Board B</option></select>
+<select id="file" aria-label="Source file"></select><button id="single">Save this file ↓</button></div><pre tabindex="0" id="code"></pre></details>
+<details class="panel"><summary>How the display works</summary>
+<p>The FPGA counts 800 pixel clocks per line and 525 lines per frame. At 25.2 MHz that gives exactly 60 frames per second. The visible picture uses 640 × 480 pixels. A 320 × 240 drawing is doubled in both directions.</p>
+<p>Each selected scene computes brightness from position and time. A six-level palette supplies the colour. A separate module encodes video and synchronisation for the differential outputs. An on-board PLL and divider derive both clocks from 27 MHz.</p>
+<p>Sequence order follows your clicks. Next changes the preview only. Motion affects animation, not dwell time. Start with one scene if you run out of logic or miss timing. These designs run unaided. There is no Arduino or I²C input in this edition.</p>
+<p>Already have a working video pipeline? Use display.v alone. The astral_pixels module takes logical X, Y, phase (0–255) and scene index. The ZIP includes an optional simulation test with expected colours from this preview.</p></details>
+<footer><a href="automatic-brain.html">The Astral Automatic Brain</a> &nbsp; · &nbsp; <a href="https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html">Sipeed board reference ↗</a></footer></main>
+<script>
+const wrapper="// Astral College CE-02 | Tang Nano 9K | video only (DVI over HDMI)\n// Experimental Gowin wrapper. 27 MHz reference -> 126 MHz -> 25.2 MHz.\n// Select astral_top as top. Do not include the simulation testbench.\nmodule astral_top(input wire clk27,\n output wire tmds_clk_p, tmds_clk_n,\n output wire [2:0] tmds_d_p, tmds_d_n);\n wire fast, pix, locked;\n rPLL #(.FCLKIN(\"27\"),.IDIV_SEL(2),.FBDIV_SEL(13),.ODIV_SEL(4),\n        .DEVICE(\"GW1NR-9C\")) pll(\n   .CLKIN(clk27),.CLKOUT(fast),.LOCK(locked),.RESET(1'b0),.RESET_P(1'b0),\n   .CLKFB(1'b0),.FBDSEL(6'b0),.IDSEL(6'b0),.ODSEL(6'b0),\n   .PSDA(4'b0),.DUTYDA(4'b0),.FDLY(4'b0));\n CLKDIV #(.DIV_MODE(\"5\"),.GSREN(\"false\")) div5(\n   .HCLKIN(fast),.RESETN(locked),.CALIB(1'b0),.CLKOUT(pix));\n reg [7:0] ready;\n always @(posedge pix or negedge locked)\n   if(!locked) ready<=0; else ready<={ready[6:0],1'b1};\n wire rst=~ready[7];\n wire [23:0] rgb;\n wire hs,vs,de;\n astral_video video(pix,rst,rgb,hs,vs,de);\n wire [9:0] blue,green,red;\n astral_encoder enc0(pix,rst,de,{vs,hs},rgb[7:0],blue);\n astral_encoder enc1(pix,rst,de,2'b0,rgb[15:8],green);\n astral_encoder enc2(pix,rst,de,2'b0,rgb[23:16],red);\n astral_pair pair0(pix,fast,rst,blue,tmds_d_p[0],tmds_d_n[0]);\n astral_pair pair1(pix,fast,rst,green,tmds_d_p[1],tmds_d_n[1]);\n astral_pair pair2(pix,fast,rst,red,tmds_d_p[2],tmds_d_n[2]);\n astral_pair clock_pair(pix,fast,rst,10'b0000011111,tmds_clk_p,tmds_clk_n);\nendmodule\n\nmodule astral_pair(input wire pix,fast,rst,input wire [9:0] symbol,\n output wire pos,neg);\n wire serial;\n OSER10 ser(.Q(serial),.PCLK(pix),.FCLK(fast),.RESET(rst),\n .D0(symbol[0]),.D1(symbol[1]),.D2(symbol[2]),.D3(symbol[3]),.D4(symbol[4]),\n .D5(symbol[5]),.D6(symbol[6]),.D7(symbol[7]),.D8(symbol[8]),.D9(symbol[9]));\n ELVDS_OBUF driver(.I(serial),.O(pos),.OB(neg));\nendmodule\n\nmodule astral_encoder(input wire clk,rst,de,input wire [1:0] ctrl,\n input wire [7:0] data,output reg [9:0] symbol);\n function [3:0] ones;\n   input [7:0] value;\n   integer j;\n   begin\n     ones=0;\n     for(j=0;j<8;j=j+1) ones=ones+value[j];\n   end\n endfunction\n wire [3:0] count=ones(data);\n wire use_xnor=count>4 || (count==4 && !data[0]);\n wire [7:0] q;\n assign q[0]=data[0];\n genvar i;\n generate for(i=1;i<8;i=i+1) begin: chain\n   assign q[i]=q[i-1]^data[i]^use_xnor;\n end endgenerate\n // Running disparity in half-bit pairs. Bit 9 requests inversion.\n reg signed [5:0] rd;\n wire signed [5:0] delta=$signed({2'b00,ones(q)})-6'sd4;\n wire inv=(rd==0 || delta==0) ? use_xnor : (rd[5]==delta[5]);\n always @(posedge clk) begin\n   if(rst) begin rd<=0;symbol<=10'b1101010100;end\n   else if(!de) begin\n     rd<=0;\n     case(ctrl)\n       0:symbol<=10'b1101010100;\n       1:symbol<=10'b0010101011;\n       2:symbol<=10'b0101010100;\n       3:symbol<=10'b1010101011;\n     endcase\n   end else begin\n     symbol<={inv,~use_xnor,inv ? ~q : q};\n     if(inv) rd<=rd-delta+(use_xnor ? 6'sd0 : 6'sd1);\n     else rd<=rd+delta-(use_xnor ? 6'sd1 : 6'sd0);\n   end\n end\nendmodule\n",constraints="// Tang Nano 9K only. Check your board revision before programming.\nIO_LOC \"clk27\" 52;\nIO_PORT \"clk27\" IO_TYPE=LVCMOS33 PULL_MODE=NONE;\nIO_LOC \"tmds_clk_p\" 69,68;\nIO_LOC \"tmds_d_p[0]\" 71,70;\nIO_LOC \"tmds_d_p[1]\" 73,72;\nIO_LOC \"tmds_d_p[2]\" 75,74;\nIO_PORT \"tmds_clk_p\" PULL_MODE=NONE DRIVE=8;\nIO_PORT \"tmds_d_p[0]\" PULL_MODE=NONE DRIVE=8;\nIO_PORT \"tmds_d_p[1]\" PULL_MODE=NONE DRIVE=8;\nIO_PORT \"tmds_d_p[2]\" PULL_MODE=NONE DRIVE=8;\n";
+const modes=[
+{id:"scope",title:"Dual trace",note:"Two free-running signals on a calibrated graticule.",pixel(x,y,t){const u = x-160;
+const v = y-120;
+const grid = u==0 || v==0 ? 2 : (u&31)==0 || (v&31)==0 ? 1 : 0;
+const a = 68 + (wave(2*x+t) >> 1);
+const b = 171 + (wave(3*x-t) >> 2) + (wave(x+t) >> 2);
+const da = mag(y-a);
+const db = mag(y-b);
+const level = da<=1 || db<=1 ? 5 : da<=3 || db<=3 ? 2 : grid;return +level},rtl:`  wire signed [9:0] u = x-160;
+  wire signed [9:0] v = y-120;
+  wire signed [31:0] grid = u==0 || v==0 ? 2 : (u&31)==0 || (v&31)==0 ? 1 : 0;
+  wire signed [31:0] a = 68 + (wave(2*x+t) >>> 1);
+  wire signed [31:0] b = 171 + (wave(3*x-t) >>> 2) + (wave(x+t) >>> 2);
+  wire signed [31:0] da = mag(y-a);
+  wire signed [31:0] db = mag(y-b);
+  wire signed [31:0] level = da<=1 || db<=1 ? 5 : da<=3 || db<=3 ? 2 : grid;`},
+{id:"radar",title:"Radar sweep",note:"A rotating timebase with range rings, echoes and a fading sector.",pixel(x,y,t){const u = x-160;
+const v = y-120;
+const r2 = u*u + v*v;
+const sn = wave(t);
+const cs = wave(t+64);
+const dot = sn*u - cs*v;
+const lag = -cs*u - sn*v;
+const ring = mag(r2-729)<28 || mag(r2-2916)<56 || mag(r2-6561)<83 || mag(r2-11664)<115;
+const echo = (mag(u-46)+mag(v+60)<4) || (mag(u+76)+mag(v-34)<3) || (mag(u-19)+mag(v-27)<3) || (mag(u+32)+mag(v+52)<3);
+const level = r2>11881 ? 0 : echo ? (dot>0 && lag>=0 ? 5 : 3) : dot>=0 && mag(lag)<106 ? 5 : dot>0 && lag>0 && lag<(dot>>2) ? 3 : ring || u==0 || v==0 ? 2 : dot>0 && lag>0 && lag<dot ? 1 : 0;return +level},rtl:`  wire signed [9:0] u = x-160;
+  wire signed [9:0] v = y-120;
+  wire signed [31:0] r2 = u*u + v*v;
+  wire signed [8:0] sn = wave(t);
+  wire signed [8:0] cs = wave(t+64);
+  wire signed [31:0] dot = sn*u - cs*v;
+  wire signed [31:0] lag = -cs*u - sn*v;
+  wire signed [31:0] ring = mag(r2-729)<28 || mag(r2-2916)<56 || mag(r2-6561)<83 || mag(r2-11664)<115;
+  wire signed [31:0] echo = (mag(u-46)+mag(v+60)<4) || (mag(u+76)+mag(v-34)<3) || (mag(u-19)+mag(v-27)<3) || (mag(u+32)+mag(v+52)<3);
+  wire signed [31:0] level = r2>11881 ? 0 : echo ? (dot>0 && lag>=0 ? 5 : 3) : dot>=0 && mag(lag)<106 ? 5 : dot>0 && lag>0 && lag<(dot>>>2) ? 3 : ring || u==0 || v==0 ? 2 : dot>0 && lag>0 && lag<dot ? 1 : 0;`},
+{id:"xy",title:"Lissajous",note:"The changing phase of two equal-frequency signals turns an ellipse into a line.",pixel(x,y,t){const u = x-160;
+const v = y-120;
+const grid = u==0 || v==0 ? 2 : (u&31)==0 || (v&31)==0 ? 1 : 0;
+const p = u+v;
+const q = u-v;
+const cs = wave(t+64);
+const aa = 96-cs;
+const bb = 96+cs;
+const pp = p*p;
+const qq = q*q;
+const diff = mag((pp>>2)*aa+(qq>>2)*bb-48*aa*bb);
+const th = 320+((aa*bb)>>2);
+const level = mag(u)>98 || mag(v)>98 ? grid : diff<th ? 5 : diff<3*th ? 2 : grid;return +level},rtl:`  wire signed [9:0] u = x-160;
+  wire signed [9:0] v = y-120;
+  wire signed [31:0] grid = u==0 || v==0 ? 2 : (u&31)==0 || (v&31)==0 ? 1 : 0;
+  wire signed [9:0] p = u+v;
+  wire signed [9:0] q = u-v;
+  wire signed [8:0] cs = wave(t+64);
+  wire signed [9:0] aa = 96-cs;
+  wire signed [9:0] bb = 96+cs;
+  wire signed [17:0] pp = p*p;
+  wire signed [17:0] qq = q*q;
+  wire signed [31:0] diff = mag((pp>>>2)*aa+(qq>>>2)*bb-48*aa*bb);
+  wire signed [31:0] th = 320+((aa*bb)>>>2);
+  wire signed [31:0] level = mag(u)>98 || mag(v)>98 ? grid : diff<th ? 5 : diff<3*th ? 2 : grid;`},
+{id:"hex",title:"Hex terminal",note:"Scrolling hexadecimal test data in a miniature matrix typeface.",pixel(x,y,t){const u = x-160;
+const v = y-120;
+const row = ((y+t)>>4)&15;
+const col = x>>4;
+const digit = ((col*13+row*7) ^ ((col*row)>>1) ^ row)&15;
+const mask = glyph(digit);
+const bitno = (((y+t)&15)>>1)*4+((x&15)>>1);
+const lit = (x&15)<8 && ((y+t)&15)<10 && ((mask>>bitno)&1);
+const level = x<14 || x>=304 || y<12 || y>=228 ? 0 : lit ? (col<5 || y>203 ? 5 : 3) : col==5 && (x&15)==12 ? 2 : 0;return +level},rtl:`  wire signed [9:0] u = x-160;
+  wire signed [9:0] v = y-120;
+  wire signed [9:0] row = ((y+t)>>>4)&15;
+  wire signed [9:0] col = x>>>4;
+  wire signed [31:0] digit = ((col*13+row*7) ^ ((col*row)>>>1) ^ row)&15;
+  wire signed [31:0] mask = glyph(digit);
+  wire signed [31:0] bitno = (((y+t)&15)>>>1)*4+((x&15)>>>1);
+  wire signed [31:0] lit = (x&15)<8 && ((y+t)&15)<10 && ((mask>>>bitno)&1);
+  wire signed [31:0] level = x<14 || x>=304 || y<12 || y>=228 ? 0 : lit ? (col<5 || y>203 ? 5 : 3) : col==5 && (x&15)==12 ? 2 : 0;`},
+{id:"memory",title:"Core memory",note:"A moving read head scans a bank of simulated memory cells.",pixel(x,y,t){const u = x-160;
+const v = y-120;
+const row = y>>3;
+const col = x>>3;
+const addr = (row<<5)+col-4;
+const val = ((addr*37) ^ (addr>>3) ^ (t>>3) ^ (addr>>1))&7;
+const head = ((t<<2)+96)&1023;
+const level = x<32 || x>=288 || y<16 || y>=224 ? 0 : (x&7)>5 || (y&7)>5 ? 0 : mag(addr-head)<5 ? 5 : col==((t>>2)&31)+4 ? 4 : val<3 ? 1 : val<6 ? 2 : 3;return +level},rtl:`  wire signed [9:0] u = x-160;
+  wire signed [9:0] v = y-120;
+  wire signed [9:0] row = y>>>3;
+  wire signed [9:0] col = x>>>3;
+  wire signed [11:0] addr = (row<<5)+col-4;
+  wire signed [31:0] val = ((addr*37) ^ (addr>>>3) ^ (t>>>3) ^ (addr>>>1))&7;
+  wire signed [31:0] head = ((t<<2)+96)&1023;
+  wire signed [31:0] level = x<32 || x>=288 || y<16 || y>=224 ? 0 : (x&7)>5 || (y&7)>5 ? 0 : mag(addr-head)<5 ? 5 : col==((t>>>2)&31)+4 ? 4 : val<3 ? 1 : val<6 ? 2 : 3;`},
+{id:"bars",title:"Spectrum",note:"Sixteen animated level meters with peak markers. No audio input needed.",pixel(x,y,t){const u = x-160;
+const v = y-120;
+const grid = u==0 || v==0 ? 2 : (u&31)==0 || (v&31)==0 ? 1 : 0;
+const col = (x-32)>>4;
+const h = 118+(wave(t+col*23)>>1)+(wave(2*t-col*11)>>2);
+const level = x<32 || x>=288 || y<16 || y>224 ? grid : y>=220 ? 2 : (x&15)>12 ? 0 : mag(y-h+12)<2 ? 5 : y<h || (y&7)<2 ? 0 : y<85 ? 5 : y<150 ? 4 : 3;return +level},rtl:`  wire signed [9:0] u = x-160;
+  wire signed [9:0] v = y-120;
+  wire signed [31:0] grid = u==0 || v==0 ? 2 : (u&31)==0 || (v&31)==0 ? 1 : 0;
+  wire signed [9:0] col = (x-32)>>>4;
+  wire signed [31:0] h = 118+(wave(t+col*23)>>>1)+(wave(2*t-col*11)>>>2);
+  wire signed [31:0] level = x<32 || x>=288 || y<16 || y>224 ? grid : y>=220 ? 2 : (x&15)>12 ? 0 : mag(y-h+12)<2 ? 5 : y<h || (y&7)<2 ? 0 : y<85 ? 5 : y<150 ? 4 : 3;`},
+{id:"cube",title:"Wireframe",note:"A rotating cube in orthographic projection with both hidden and visible edges.",pixel(x,y,t){const u = x-160;
+const v = y-120;
+const grid = u==0 || v==0 ? 2 : (u&31)==0 || (v&31)==0 ? 1 : 0;
+const cs = wave(t+64);
+const sn = wave(t);
+const xx = cs*u - sn*(v<<1);
+const zz = sn*u + cs*(v<<1);
+const topx = mag(xx-108*sn);
+const topz = mag(zz+108*cs);
+const botx = mag(xx+108*sn);
+const botz = mag(zz-108*cs);
+const upper = (mag(topx-6144)<168 && topz<6312) || (mag(topz-6144)<168 && topx<6312);
+const lower = (mag(botx-6144)<168 && botz<6312) || (mag(botz-6144)<168 && botx<6312);
+const s = cs+sn;
+const d = cs-sn;
+const edge1 = (mag(3*u-2*s)<4 && mag(3*v-d)<165) || (mag(3*u+2*s)<4 && mag(3*v+d)<165);
+const edge2 = (mag(3*u-2*d)<4 && mag(3*v+s)<165) || (mag(3*u+2*d)<4 && mag(3*v-s)<165);
+const level = upper ? 5 : edge1 || edge2 ? 4 : lower ? 3 : grid;return +level},rtl:`  wire signed [9:0] u = x-160;
+  wire signed [9:0] v = y-120;
+  wire signed [31:0] grid = u==0 || v==0 ? 2 : (u&31)==0 || (v&31)==0 ? 1 : 0;
+  wire signed [8:0] cs = wave(t+64);
+  wire signed [8:0] sn = wave(t);
+  wire signed [31:0] xx = cs*u - sn*(v<<1);
+  wire signed [31:0] zz = sn*u + cs*(v<<1);
+  wire signed [31:0] topx = mag(xx-108*sn);
+  wire signed [31:0] topz = mag(zz+108*cs);
+  wire signed [31:0] botx = mag(xx+108*sn);
+  wire signed [31:0] botz = mag(zz-108*cs);
+  wire signed [31:0] upper = (mag(topx-6144)<168 && topz<6312) || (mag(topz-6144)<168 && topx<6312);
+  wire signed [31:0] lower = (mag(botx-6144)<168 && botz<6312) || (mag(botz-6144)<168 && botx<6312);
+  wire signed [31:0] s = cs+sn;
+  wire signed [31:0] d = cs-sn;
+  wire signed [31:0] edge1 = (mag(3*u-2*s)<4 && mag(3*v-d)<165) || (mag(3*u+2*s)<4 && mag(3*v+d)<165);
+  wire signed [31:0] edge2 = (mag(3*u-2*d)<4 && mag(3*v+s)<165) || (mag(3*u+2*d)<4 && mag(3*v-s)<165);
+  wire signed [31:0] level = upper ? 5 : edge1 || edge2 ? 4 : lower ? 3 : grid;`},
+{id:"test",title:"Alignment card",note:"Check the four edges, centre circle, square grid and brightness steps.",pixel(x,y,t){const u = x-160;
+const v = y-120;
+const grid = u==0 || v==0 ? 2 : (u&31)==0 || (v&31)==0 ? 1 : 0;
+const r2 = u*u+v*v;
+const level = x<2 || x>317 || y<2 || y>237 || mag(r2-10000)<200 || mag(u)<1 || mag(v)<1 ? 5 : y>=164 && y<188 && x>=64 && x<256 ? ((x-64)>>5) : grid;return +level},rtl:`  wire signed [9:0] u = x-160;
+  wire signed [9:0] v = y-120;
+  wire signed [31:0] grid = u==0 || v==0 ? 2 : (u&31)==0 || (v&31)==0 ? 1 : 0;
+  wire signed [31:0] r2 = u*u+v*v;
+  wire signed [31:0] level = x<2 || x>317 || y<2 || y>237 || mag(r2-10000)<200 || mag(u)<1 || mag(v)<1 ? 5 : y>=164 && y<188 && x>=64 && x<256 ? ((x-64)>>>5) : grid;`}
+];
+const waveTable=Array.from({length:256},(_,i)=>Math.round(Math.sin(i*Math.PI/128)*96))
+const wave=i=>waveTable[i&255],mag=Math.abs
+const font=['69996','26227','e168f','e161e','99f11','f8e1e','68e96','f1244','69696','69716','69f99','e9e9e','78887','e999e','f8e8f','f8e88'].map(s=>parseInt([...s].reverse().map(v=>parseInt(v,16).toString(2).padStart(4,'0').split('').reverse().join('')).join(''),2))
+const glyph=i=>font[i&15]
+const palettes={
+ Green:['041511','0b3528','146346','279660','49d184','9dffbd'],
+ Amber:['160e05','392307','714511','a56813','f5a827','ffe296'],
+ Ice:['03131c','0a2b42','125779','248aba','5ac8e8','c4faff'],
+ White:['101217','2b2e33','4d535d','858c91','c2cacd','ffffff']}
+const pick=id=>modes.find(m=>m.id===id)
+const duration=b=>b.seconds*60
+const phase=(b,f)=>(f*b.rate>>1)&255
+function block(m){
+ let lut=(name,bits,list)=>m.rtl.includes(name+'(')?
+ '  function signed [31:0] '+name+';\n    input ['+(bits-1)+':0] index_in;\n    begin\n      case(index_in)\n'+list.map((v,i)=>'        '+i+': '+name+' = '+v+';').join('\n')+'\n        default: '+name+' = 0;\n      endcase\n    end\n  endfunction\n':''
+ return `
+// ${m.title} | ${m.note}
+module scene_${m.id}(input wire signed [9:0] x,y,t, output wire [2:0] intensity);
+  function signed [31:0] mag;
+    input signed [31:0] n;
+    begin mag=(n<0) ? -n : n; end
+  endfunction
+${lut('wave',8,waveTable)}${lut('glyph',4,font)}${m.rtl}
+  assign intensity=level[2:0];
+endmodule
+`
+}
+function generate(b){
+ const list=b.ids.map(pick),n=list.length
+ return `// CE-02  Astral College of Electronics  /  Display ${b.name}
+// ${b.ids.join(' -> ')}  |  ${b.colour}  |  ${b.rate/2}x  |  ${b.seconds} seconds per scene
+// Portable Verilog-2001. One rising edge per pixel at 25.200 MHz.
+// 800 x 525 total, 640 x 480 active. Logical pixels are doubled in both axes.
+// RGB, active video and negative syncs are registered together.
+module astral_video(input wire pix,rst,output reg [23:0] rgb,
+ output reg hs,vs,de);
+ reg [9:0] h,v;
+ reg [15:0] dwell;
+ reg [2:0] scene;
+ reg [8:0] tick;
+ wire visible=h<640 && v<480;
+ wire [23:0] pixel;
+ astral_pixels source({1'b0,h[9:1]},{1'b0,v[9:1]},{2'b00,tick[8:1]},scene,pixel);
+ always @(posedge pix) begin
+   if(rst) begin
+     h<=0;v<=0;tick<=0;scene<=0;dwell<=0;
+     rgb<=0;hs<=1;vs<=1;de<=0;
+   end else begin
+     rgb<=visible ? pixel : 24'b0;
+     de<=visible;
+     hs<=!(h>=656 && h<752);
+     vs<=!(v>=490 && v<492);
+     if(h==799) begin
+       h<=0;
+       if(v==524) begin
+         v<=0;
+         tick<=tick+9'd${b.rate};
+${n>1?`         if(dwell==${duration(b)-1}) begin
+           dwell<=0;
+           scene<=(scene==${n-1}) ? 0 : scene+1'b1;
+         end else dwell<=dwell+1'b1;`:'         // Single scene runs continuously.'}
+       end else v<=v+1'b1;
+     end else h<=h+1'b1;
+   end
+ end
+endmodule
+
+// Optional integration point. Supply logical coordinates, phase and scene number.
+module astral_pixels(input wire signed [9:0] x,y,t,input wire [2:0] scene,
+ output reg [23:0] pixel);
+${list.map((m,i)=>' wire [2:0] l'+i+';\n scene_'+m.id+' unit'+i+'(x,y,t,l'+i+');').join('\n')}
+ reg [2:0] brightness;
+ always @* begin
+   case(scene)
+${list.map((m,i)=>'     '+i+': brightness=l'+i+'; // '+m.title).join('\n')}
+     default: brightness=0;
+   endcase
+   case(brightness)
+${palettes[b.colour].map((hex,i)=>"     "+i+": pixel=24'h"+hex+";").join('\n')}
+     default: pixel=0;
+   endcase
+ end
+endmodule
+${list.map(block).join('')}`
+}
+function vectors(b){
+ let out=[],seed=43
+ const rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n}
+ b.ids.forEach((id,i)=>{
+  let m=pick(id),seen=new Set()
+  for(let j=0;j<6000;j++){
+   const x=rand(320),y=rand(240),t=rand(256),lv=m.pixel(x,y,t)
+   if(j<32||!seen.has(lv)){
+    seen.add(lv)
+    out.push("    check_pixel("+[x,y,t,i].join(',')+",24'h"+palettes[b.colour][lv]+");")
+   }
+  }
+ })
+ return out.join('\n')
+}
+function bench(b){
+ return `\u0060timescale 1ns/1ps
+// Simulation only. Compile with display.v, without the Gowin wrapper.
+module tb;
+ reg clk,rst;
+ reg [9:0] x,y,t;
+ reg [2:0] scene;
+ wire [23:0] actual,rgb;
+ wire hs,vs,de;
+ integer errors,i,j;
+ astral_pixels dut(x,y,t,scene,actual);
+ astral_video timing(clk,rst,rgb,hs,vs,de);
+ task check_pixel;
+   input [9:0] xx,yy,tt;
+   input [2:0] ss;
+   input [23:0] expected;
+   begin
+     x=xx;y=yy;t=tt;scene=ss;#1;
+     if(actual!==expected) begin
+       errors=errors+1;
+       $display("Pixel mismatch scene %d x %d y %d t %d got %h expected %h",ss,xx,yy,tt,actual,expected);
+     end
+   end
+ endtask
+ initial begin
+    clk=0;rst=1;errors=0;
+${vectors(b)}
+    #1;clk=1;#1;clk=0;rst=0;
+    for(j=0;j<525;j=j+1) for(i=0;i<800;i=i+1) begin
+      #1;clk=1;#1;clk=0;
+      if(de!==(i<640 && j<480) || hs!==(!(i>=656 && i<752)) ||
+         vs!==(!(j>=490 && j<492)) || (!de && rgb!==0)) errors=errors+1;
+    end
+    if(timing.h!==0 || timing.v!==0 || timing.tick!==${b.rate}) errors=errors+1;
+    if(errors==0) $display("PASS: pixels and one raster");
+    else $display("FAIL: %d errors",errors);
+    $finish;
+ end
+endmodule
+`
+}
+function files(b){
+ return {'display.v':generate(b),'nano.v':wrapper,'nano.cst':constraints,
+ 'clock.sdc':'create_clock -name clk27 -period 37.037 [get_ports {clk27}]\n',
+ 'sim/tb.v':bench(b),
+ 'README.txt':`ASTRAL COLLEGE OF ELECTRONICS   /   CE-02   /   DISPLAY ${b.name}
+Tang Nano 9K     |     640 x 480p60     |     DVI video over HDMI, silent
+${b.colour} phosphor, ${b.rate/2}x motion, ${b.ids.length>1?b.seconds+' seconds per scene':'continuous'}
+${b.ids.map((id,i)=>i+'  '+pick(id).title).join('\n')}
+
+Prototype source. No bitstream supplied. Not verified on hardware.
+Use one separate project per board. Never mix the A and B sources.
+
+1. Start with Alignment card alone. Check that the monitor accepts
+   640 x 480 at 60 Hz over HDMI. Use 4:3 or original aspect if available.
+2. In Gowin IDE create a project for the exact part marked on your Nano 9K
+   (target GW1NR-LV9QN88PC6/I5, GW1NR-9C). Check the board pinout against
+   nano.cst. These constraints are not intended for the Primer or other boards.
+3. Add display.v and nano.v as Verilog, nano.cst as physical constraints
+   and clock.sdc as timing constraints. Set astral_top as top.
+   Do NOT add sim/tb.v to synthesis. No separate IP files required.
+4. Run synthesis and place & route. Check pin assignments and review all
+   warnings, resource use and timing. clock.sdc specifies the reference only.
+   Confirm the tool recognises 126 MHz fast and 25.2 MHz pixel clocks.
+   Constrain any missing generated clocks in the timing editor before
+   relying on timing reports. Reduce the playlist if resources are tight.
+5. Try SRAM programming first. Inspect the test border, circle and levels.
+   If blank, check input mode, PLL lock, device revision, cable and pin map.
+   Use a known-good HDMI example to establish a working hardware baseline.
+
+PORTABLE SIMULATION (optional, Icarus Verilog from this folder)
+iverilog -g2005 -s tb -o check display.v sim/tb.v
+vvp check
+Look for PASS. This tests sample pixels and a full timing frame. It does
+not test Gowin PLLs, the TMDS encoder, serial outputs or the monitor.
+
+HOW IT WORKS
+The pixel counter draws each logical 320 x 240 cell twice in each axis.
+The modules use generated test data, not sampled audio, RF or live RAM.
+No frame buffer, external memory, computer or Arduino is required at run time.
+Scene selection is automatic. To add an external selector later, feed a
+synchronised scene number to astral_pixels at a frame boundary. Phase 0..255.
+In an existing pipeline, use astral_video with active-high reset, or
+astral_pixels for combinational colour only. nano.v handles the physical link.
+
+Board reference: https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html
+`}
+}
+// Uncompressed ZIP32. All filenames are ASCII and payloads are UTF-8.
+function zip(entries){
+ const enc=new TextEncoder(),chunks=[],central=[]
+ let offset=0,size=0
+ const w=n=>[n&255,(n>>>8)&255],l=n=>[...w(n),...w(n>>>16)]
+ for(let [file,body] of Object.entries(entries)){
+  const name=enc.encode(file),data=enc.encode(body)
+  let crc=-1
+  for(let v of data){crc^=v;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  let info=[...w(20),...w(0x800),0,0,0,0,...w(33),...l(~crc),...l(data.length),...l(data.length),...w(name.length),0,0]
+  let head=Uint8Array.of(...l(0x04034b50),...info,...name)
+  let dir=Uint8Array.of(...l(0x02014b50),...w(20),...info,...w(0),...w(0),...w(0),...l(0),...l(offset),...name)
+  chunks.push(head,data);central.push(dir);offset+=head.length+data.length;size+=dir.length
+ }
+ return new Blob([...chunks,...central,Uint8Array.of(...l(0x06054b50),0,0,0,0,...w(central.length),...w(central.length),...l(size),...l(offset),0,0)],{type:'application/zip'})
+}
+const $=id=>document.getElementById(id)
+const boards=[{name:'A',ids:['radar'],rate:2,seconds:10,colour:'Green'},{name:'B',ids:['hex'],rate:2,seconds:10,colour:'Amber'}]
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+const opts=(vals,sel)=>Object.entries(vals).map(([value,label])=>'<option value="'+value+'" '+(value==sel?'selected':'')+'>'+label+'</option>').join('')
+const renderers=boards.map(b=>{
+ const root=document.createElement('article')
+ root.setAttribute('aria-label','Board '+b.name)
+ root.innerHTML=`<div class="monitor">
+ <div class="strip"><b>● &nbsp; Board ${b.name}</b><span>640 × 480 &nbsp; / &nbsp; 60 Hz</span></div>
+ <div class="screen"><canvas width="320" height="240" aria-label="Simulated monitor ${b.name}"></canvas></div>
+ <div class="strip"><span class="now"></span><button class="next">Next ▸</button></div></div>
+ <div class="controls"><div class="tag">Select scenes in order</div><div class="choices"></div>
+ <div class="settings">
+ <label>Phosphor<select class="colour">${opts(Object.fromEntries(Object.keys(palettes).map(c=>[c,c])),b.colour)}</select></label>
+ <label>Motion<select class="rate">${opts({1:'½×',2:'1×',4:'2×',8:'4×'},b.rate)}</select></label>
+ <label>Per scene<select class="seconds">${opts({5:'5 sec',10:'10 sec',20:'20 sec',30:'30 sec',60:'60 sec'},b.seconds)}</select></label></div>
+ <p class="hint"></p>
+ <div class="row"><button class="primary pack">Board ${b.name} ↓ ZIP</button><button class="rtl">Verilog only ↓</button></div></div>`
+ $('deck').append(root)
+ const get=s=>root.querySelector(s),ctx=get('canvas').getContext('2d'),frame=ctx.createImageData(320,240)
+ let elapsed=0,prev=-1,current=-1
+ function render(ms,force=false){
+   elapsed+=ms
+   const f=Math.floor(elapsed*.06),index=Math.floor(f/duration(b))%b.ids.length
+   const m=pick(b.ids[index]),t=phase(b,f)
+   if(!force&&current===index&&(prev===t||m.id==='test'))return
+   if(current!==index||force){
+    get('.now').textContent=(index+1)+' / '+b.ids.length+' · '+m.title
+    get('.hint').textContent=m.note
+   }
+   current=index;prev=t
+   let colors=palettes[b.colour].map(c=>parseInt(c,16)),p=0
+   const data=frame.data
+   for(let y=0;y<240;y++)for(let x=0;x<320;x++){
+     let rgb=colors[m.pixel(x,y,t)]
+     data[p++]=rgb>>16;data[p++]=(rgb>>8)&255;data[p++]=rgb&255;data[p++]=255
+   }
+   ctx.putImageData(frame,0,0)
+ }
+ const buttons=modes.map(m=>{
+   let btn=document.createElement('button')
+   btn.title=m.note
+   btn.onclick=()=>{
+    if(!b.ids.includes(m.id))b.ids.push(m.id)
+    else if(b.ids.length>1)b.ids.splice(b.ids.indexOf(m.id),1)
+    else return
+    elapsed=Math.max(0,b.ids.indexOf(m.id))*b.seconds*1000;update()
+   }
+   get('.choices').append(btn);return btn
+ })
+ function update(){
+  buttons.forEach((btn,i)=>{
+   let m=modes[i],idx=b.ids.indexOf(m.id)
+   btn.setAttribute('aria-pressed',String(idx>=0))
+   btn.textContent=(idx>=0?(idx+1)+' · ':'')+m.title
+  })
+  get('.next').disabled=get('.seconds').disabled=b.ids.length===1
+  render(0,true);showSource()
+ }
+ for(let key of ['rate','seconds','colour'])get('.'+key).onchange=e=>{
+  b[key]=key==='colour'?e.target.value:Number(e.target.value);update()
+ }
+ get('.next').onclick=()=>{elapsed=((current+1)%b.ids.length)*b.seconds*1000;render(0,true)}
+ get('.pack').onclick=()=>save(zip(files(b)),'Astral-Nano-'+b.name+'.zip')
+ get('.rtl').onclick=()=>save(generate(b),'display-'+b.name+'.v')
+ update();return render
+})
+function save(value,name){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(typeof value==='string'?new Blob([value],{type:'text/plain;charset=utf-8'}):value)
+ a.download=name;document.body.append(a);a.click();a.remove()
+ $('status').textContent='Prepared '+name+(name.endsWith('.v')?' · For the board wrapper and constraints choose ZIP.':'')
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('both').onclick=()=>{
+ let out={}
+ for(let b of boards)for(let [key,value] of Object.entries(files(b)))out['Board-'+b.name+'/'+key]=value
+ save(zip(out),'Astral-Nano-pair.zip')
+}
+$('file').innerHTML=opts(Object.fromEntries(Object.keys(files(boards[0])).map(k=>[k,k])),'display.v')
+function showSource(){
+ if($('source').open&&$('file').value)$('code').textContent=files(boards[+$('which').value])[$('file').value]
+}
+$('source').ontoggle=$('which').onchange=$('file').onchange=showSource
+$('single').onclick=()=>save($('code').textContent,$('file').value.split('/').pop())
+function label(){$('pause').textContent=paused?'Run previews':'Pause previews'}
+$('pause').onclick=()=>{paused=!paused;label()}
+label();let last=performance.now()
+function animate(now){
+ if(now-last>=32){if(!paused)for(const render of renderers)render(Math.min(now-last,250));last=now}
+ requestAnimationFrame(animate)
+}
+requestAnimationFrame(animate)
+
+</script></html>
