@@ -1,25 +1,95 @@
-<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CD-01 • Astral Front Panel Designer</title>
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CD-01 V2 • Astral Front Panel Designer</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui;color:#192f38;background:#f5f3eb}header,nav,.row,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{background:#142e3b;color:white;padding:14px 2%;border-bottom:3px solid #ce994b}a{color:inherit}header a{color:#ffdb97;margin-right:12px}h1{font:26px Georgia;margin:0 auto 0 0}small,h2{font:bold 12px system-ui;letter-spacing:1px;text-transform:uppercase}h2{margin:14px 0 9px;color:#865122}nav,footer{padding:10px 2%;background:white}button,input,select{font:inherit;color:inherit;background:#fff;border:1px solid #bac4c2;border-radius:5px;min-width:0;padding:7px}button,select{cursor:pointer}button:hover,button.active{background:#ffe7b6;border-color:#a56927}button:disabled{opacity:.42;cursor:default}.primary{background:#11605d;color:white}.primary:hover{background:#194644}main{display:grid;grid-template-columns:186px minmax(0,1fr) 246px}aside{padding:0 14px 15px}section{background:#203c46;color:white;min-width:0;padding:14px}section button,section select{color:#17313b}section .row{justify-content:center}#box{overflow:auto;max-height:65vh;margin:15px 0;background:radial-gradient(#54717a 1px,transparent 1px) 0 0/16px 16px,#172f39}#art{display:block;width:100%;touch-action:none;user-select:none}g[data-i]{cursor:move}#parts button{display:flex;width:100%;align-items:center;gap:8px;margin:4px 0;padding:5px;text-align:left;font-size:13px}#parts svg{width:43px;height:33px;pointer-events:none;flex:none}#fields,.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}aside label{display:block;font-size:13px;min-width:0}aside input:not([type=checkbox]),aside select{display:block;width:100%}.wide{grid-column:1/-1}#warn{color:#ffe1a3;margin:10px 0}details{padding:10px 2%;background:white}summary{cursor:pointer;font-weight:bold}#paper{display:none}p{max-width:80ch}input[type=checkbox]{accent-color:#007367}#list{max-width:100%}button:focus-visible{outline:3px solid orange}
 @media(max-width:950px){main{grid-template-columns:1fr 230px}aside:first-child{grid-column:1/-1}#parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:3px}}
 @media(max-width:660px){main{display:block}h1{width:100%}section{padding:7px}}
 @page{size:A4 landscape;margin:10mm}@media print{body>*:not(#paper){display:none}#paper{display:block}body{background:white}.sheet{break-after:page;font:10pt Arial}.sheet:last-child{break-after:auto}.sheet svg{display:block;margin:3mm 0;outline:.15mm solid black}.rule{width:100mm;border:solid;border-width:0 .2mm .2mm;text-align:center}}
+#make{background:#ffd18b;color:#192f38;font-weight:bold;border-color:#c3893c}
+#make[aria-pressed=true]{box-shadow:inset 0 -4px #a86313}
+#shop{background:#fbf7ed;color:#17323d;border-top:4px solid #cb964b;border-radius:5px;padding:12px;margin-top:12px}
+#shop h2{margin:0 0 8px}#shop p{margin:6px 0;font-size:13px}
+#settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:6px}
+#settings label{font-size:12px;font-weight:bold;min-width:0}#settings input,#settings select{display:block;width:100%;font-size:14px}
+#shop .row{justify-content:flex-start;margin:9px 0}#shop .primary{color:white}
+#checks{background:#e1eee7;padding:8px;border-left:4px solid #267260;max-height:150px;overflow:auto;margin:10px 0}
+#checks.bad{background:#fff0df;border-color:#ad4321}#checks ul{margin:4px 0;padding-left:20px}
+#shop details{padding:7px}#shop summary{font-size:13px}
+#example2{color:#065852;font-weight:600}
+@media(max-width:950px){main{grid-template-columns:minmax(0,1fr) 230px}}
+@media(max-width:660px){main{display:block}}
 </style>
-<header><h1>Front Panel Designer</h1><small>CD–01 / Version 1</small><a href="./">Department VII</a><a href="automatic-brain.html">Automatic Brain</a><a href="../">College home</a></header>
-<nav><button id="blank">New panel</button><button id="example">Load example</button><button id="undo">↶ Undo</button><button id="redo">↷ Redo</button><button id="save" class="primary">Save design</button><button id="open">Open design</button><input hidden type=file id="file" accept=".json"><button id="export">Export SVG</button><button id="print">Print 1:1</button></nav>
+<header><h1>Front Panel Designer</h1><small>CD–01 / Version 2</small><a href="panel-v1.html" target="_blank" rel="noopener">Version 1 ↗</a><a href="./">Department VII</a><a href="automatic-brain.html">Automatic Brain</a><a href="../">College home</a></header>
+<nav><button id="blank">New panel</button><button id="example">Load example</button><button id="undo">↶ Undo</button><button id="redo">↷ Redo</button><button id="save" class="primary">Save design</button><button id="open">Open design</button><input hidden type=file id="file" accept=".json"><button title="Load the 320 × 110 mm amplifier example. Undo restores your design." id="example2">Try amplifier</button><button id="export">View SVG</button><button id="print">Print 1:1</button></nav>
 <main><aside><h2>Components</h2>Click or drag to add<div id="parts"></div></aside>
-<section><div class="row"><button id="face">Appearance</button><button id="cuts">Cut-outs</button><label><input id="grid" type=checkbox checked> Grid</label><select id="step" aria-label="Grid spacing"><option value="1" >1 mm</option><option value="2" >2 mm</option><option value="5" selected>5 mm</option><option value="10" >10 mm</option><option value="20" >20 mm</option><option value="25" >25 mm</option></select><label><input id="snap" type=checkbox checked> Snap</label></div>
+<section><div class="row"><button id="face">Appearance</button><button id="cuts">Cut-outs</button><button title="Preview laminate, set clearances and download workshop files" id="make" aria-pressed="false">Manufacturing</button><label><input id="grid" type=checkbox checked> Grid</label><select id="step" aria-label="Grid spacing"><option value="1" >1 mm</option><option value="2" >2 mm</option><option value="5" selected>5 mm</option><option value="10" >10 mm</option><option value="20" >20 mm</option><option value="25" >25 mm</option></select><label><input id="snap" type=checkbox checked> Snap</label></div>
 <div id="box"><svg id="art" xmlns="http://www.w3.org/2000/svg"></svg></div>
 <div class="row"><button id="minus">−</button><button id="fit">Fit</button><button id="plus">+</button><span id="measure"></span></div>
+<div hidden id="shop">
+<h2>Traffolyte · front face</h2>
+<div id="settings"></div>
+<p>Dimensions in mm. Set border inset to 0 to omit it. Use Lettering for engraved legends. Select a knob or selector to add a scale.</p>
+<div id="checks" role="status"></div>
+<div class="row"><button id="outline">Cut SVG</button><button id="cad">Cut DXF</button><button id="mark">Engrave SVG</button><button id="drawing">Drawing SVG</button><button id="spec" class="primary">Specification ↓</button></div>
+<details><summary>Before ordering · file guide</summary>
+<p>For quotation and supplier review only. Cut files contain finished edges without tool compensation. DXF uses mm, origin bottom left, Y up. SVGs share a top-left origin, Y down. Register on the full page, never crop the engraving. Black filled paths are engraved areas. Plate and Lettering use a fixed outlined workshop alphabet here. Printed component markings, timber and hardware are excluded.</p>
+<p>Check actual mounting sizes, tolerance, cutter radius, material, fine lettering and rear space with your supplier. Web means material between openings. Edge is clearance to the outside profile. The edge and web limits apply to openings only. Scale steps run from zero to the number chosen. For a full circle the last number is omitted. Inspect lettering, borders and scales visually for clashes. View SVG and Print 1:1 are reference views only. Open the downloaded HTML specification in a browser to print or save as PDF.</p></details></div>
 <p id="warn"></p><p>Drag to move. Shift-click to select several, or use Multi-select to add to the selection. Arrow keys move 1 mm, Shift + arrow moves 0.1 mm. Exact entries ignore snap.</p>
 <h3>Arrange selection</h3><div class="row" id="align"><label><input type=checkbox id="multi"> Multi-select</label></div>
 <p>Cut-outs are provisional. Check actual hardware, mounting holes, rear clearances and print scale before cutting. Wooden cheeks sit outside the panel.</p></section>
 <aside><h2>Panel · mm</h2><div id="panel" class="pair"></div><h2>Inspector · mm</h2><select id="list" aria-label="Select component"></select><div id="fields"></div><p id="note"></p><div class="row"><button id="copy">Duplicate</button><button id="remove">Delete</button></div></aside></main>
 <details><summary>Workshop notes · saving, machining and printing</summary><p>Coordinates locate the centre of each part from the upper left, with Y increasing downwards. Width and height describe the visible face. Cut-outs are separate, centred openings. Choose None for surface mounting. The check compares rectangular face bounds only. Allow extra space for fixings, text and wiring.</p><p>Save design downloads an editable JSON file. Reopen it with Open design. SVG and print follow the selected view without the grid. Appearance includes decorative cheeks. Cut-outs shows the bare panel with centre marks. Print at 100% on landscape A4 with headers off. Check the 100 mm line and trim to the frame. Match adjacent sheets with 10 mm overlap.</p></details>
-<footer>ASTRAL COLLEGE · Instrument &amp; Cabinet Design</footer><div id="paper"></div>
+<details><summary>Workshop alphabet · font licence</summary><pre style="white-space:pre-wrap">
+Copyright: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. 
+ Bitstream Vera is a trademark of Bitstream, Inc.
+ DejaVu changes are in public domain.
+License: bitstream-vera
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of the fonts accompanying this license (&quot;Fonts&quot;) and associated
+ documentation files (the &quot;Font Software&quot;), to reproduce and distribute the
+ Font Software, including without limitation the rights to use, copy, merge,
+ publish, distribute, and/or sell copies of the Font Software, and to permit
+ persons to whom the Font Software is furnished to do so, subject to the
+ following conditions:
+
+ The above copyright and trademark notices and this permission notice shall
+ be included in all copies of one or more of the Font Software typefaces.
+
+ The Font Software may be modified, altered, or added to, and in particular
+ the designs of glyphs or characters in the Fonts may be modified and
+ additional glyphs or characters may be added to the Fonts, only if the fonts
+ are renamed to names not containing either the words &quot;Bitstream&quot; or the word
+ &quot;Vera&quot;.
+
+ This License becomes null and void to the extent applicable to Fonts or Font
+ Software that has been modified and is distributed under the &quot;Bitstream
+ Vera&quot; names.
+
+ The Font Software may be sold as part of a larger software package but no
+ copy of one or more of the Font Software typefaces may be sold by itself.
+
+ THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT,
+ TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME
+ FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING
+ ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
+ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+ THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE
+ FONT SOFTWARE.
+
+ Except as contained in this notice, the names of Gnome, the Gnome
+ Foundation, and Bitstream Inc., shall not be used in advertising or
+ otherwise to promote the sale, use or other dealings in this Font Software
+ without prior written authorization from the Gnome Foundation or Bitstream
+ Inc., respectively. For further information, contact: fonts at gnome dot
+ org.
+
+</pre></details><footer>ASTRAL COLLEGE · Instrument &amp; Cabinet Design</footer><div id="paper"></div>
 <script>
 const $=id=>document.getElementById(id),art=$('art'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let shop=false
 const types={
+fix:['Fixing hole',4,4,'Round',4],slot:['Aperture',24,14,'Rectangle',24,14],
 screen:['7″ monitor',180,110,'Rectangle',155,87],key:['Pushbutton',24,19,'Round',16],lamp:['Lamp',13,13,'Round',10],meter:['Meter',75,56,'Rectangle',64,44],knob:['Knob',36,36,'Round',8],selector:['Selector',38,38,'Round',10],toggle:['Toggle',18,24,'Round',6],speaker:['Grille',65,65,'Round',52],stop:['Emergency stop',42,42,'Round',22],plate:['Nameplate',96,16,'None'],text:['Lettering',90,10,'None']}
 const colours={Amber:'#ffb832',Red:'#ef4431',Green:'#5cdb88',Ivory:'#fffae4',Blue:'#64c7ff',Black:'#202629'}, finishes={Cream:'#e8dfc7',Grey:'#9ba7a7',Black:'#262b30','Brushed aluminium':'url(#metal)'},fonts=['Arial','Georgia','Courier New']
 let d,sel=[],historyBack=[],forward=[],cut=false,zoom=1,drag
@@ -37,6 +107,7 @@ function icon(o,i,mach=false){
  if(mach)return hole=='None'?'':'<g fill="none" stroke="black" stroke-width=".2">'+(hole=='Round'?circle(a/2,'none'):rect(a,b,'none',0))+path('M-3 0H3 M0 -3V3','black',.15)+'</g>'
  const rim='url(#rim)',metal='url(#steel)'
  switch(t){
+ case 'fix':case 'slot':return opening(o,0,0,'#172f39','#92a7a6')
  case 'text':return txt(0,ink)
  case 'plate':return rect(w,h,metal)+rect(w*.98,h*.87,'#183139')+txt(0,'#fff6d7')
  case 'key':return rect(w,h,rim,2)+rect(w*.84,h*.8,c)+rect(w*.7,h*.63,'#ffffff40')+txt(0,color=='Black'?'white':'#222')
@@ -47,7 +118,7 @@ function icon(o,i,mach=false){
  case 'screen':return rect(w,h,rim,5)+rect(w*.91,h*.85,'url(#glass)',6)+`<g transform="scale(${w/180} ${h/110})" stroke="#65ffb1" fill="none">`+Array.from({length:15},(_,j)=>path('M'+(j*10-70)+' -40v80'+(j<9?'M-70 '+(j*10-40)+'h140':''),'#28564c',.35)).join('')+path(Array.from({length:281},(_,j)=>{let x=j/2-70;return (j?'L':'M')+x+' '+(i%2?25*Math.sin(x*.19)*Math.cos(x*.054):20*Math.sin(x*.105)+6*Math.sin(x*.31))}).join(''),'#85ffaf',1.2)+'</g>'
  default:return circle(r,metal)+circle(r*.89,rim)+circle(r*.69,'#242729')+(t=='selector'?rect(.52*r,1.6*r,'#111'):'')+path('M0 0V-'+r*.83,'ivory',1.6)
  }}
-const round=n=>Math.round(n*1000)/1000,side=()=>!cut&&d.wood?15:0
+const round=n=>Math.round(n*1000)/1000,side=()=>!shop&&!cut&&d.wood?15:0
 function gridLines(W,H,step){
  // Draw open lines in panel millimetres. Keep strokes fine at every zoom.
  const major=Math.max(10,2*step), paths=['','']
@@ -58,8 +129,9 @@ function gridLines(W,H,step){
    paths.map((path,i)=>path?`<path d="${path}" vector-effect="non-scaling-stroke" stroke-width="1" stroke-opacity="${i ? .28 : .14}"/>`:'').join('')+'</g>'
 }
 function picture(edit){
+ if(shop)return proof(edit)
  let {W,H,items}=d,s=side(),step=+$('step').value
- return defs+(s?[ -s,W].map(x=>`<rect x="${x}" width="15" height="${H}" fill="url(#wood)" rx="2"/>`).join(''):'')+`<rect width="${W}" height="${H}" fill="${cut?'white':finishes[d.finish]}" stroke="#111" stroke-width=".35"/>`+
+ return defs+(s?[ -s,W].map(x=>`<rect x="${x}" width="15" height="${H}" fill="url(#wood)" rx="2"/>`).join(''):'')+`<rect width="${W}" height="${H}" rx="${radius()}" fill="${cut?'white':finishes[d.finish]}" stroke="#111" stroke-width=".35"/>`+
  (edit&&$('grid').checked?gridLines(W,H,step):'')+
  items.map((o,i)=>{let chosen=edit&&sel.includes(i)
  return `<g transform="translate(${o.x} ${o.y})" ${edit?'data-i="'+i+'"':''}>`+(edit?`<rect x="${-o.w/2}" y="${-o.h/2}" width="${o.w}" height="${o.h}" fill="transparent"/>`:'')+icon(o,i,cut)+(chosen?`<rect x="${-o.w/2-1}" y="${-o.h/2-1}" width="${o.w+2}" height="${o.h+2}" stroke="#0089ff" stroke-width="1.3" stroke-dasharray="4 1" fill="none"/>`:'')+'</g>'}).join('')
@@ -70,13 +142,17 @@ function paint(){
  $('measure').textContent=W+' × '+H+' mm · '+items.length+' parts'
  items.forEach((o,i)=>{
  let n='#'+(i+1)
+ if(['fix','slot'].includes(o.t))return
  if(o.x<o.w/2||o.y<o.h/2||o.x+o.w/2>W||o.y+o.h/2>H)warnings.push(n+' outside panel')
  if(o.hole!='None'&&(o.a>o.w||(o.hole=='Round'?o.a:o.b)>o.h))warnings.push(n+' opening exceeds face')
- for(let j=0;j<i;j++){let p=items[j];if(2*Math.abs(o.x-p.x)<o.w+p.w&&2*Math.abs(o.y-p.y)<o.h+p.h)warnings.push(n+' overlaps #'+(j+1))}
+ for(let j=0;j<i;j++){let p=items[j];if(["fix","slot"].includes(p.t))continue;if(2*Math.abs(o.x-p.x)<o.w+p.w&&2*Math.abs(o.y-p.y)<o.h+p.h)warnings.push(n+' overlaps #'+(j+1))}
  })
  $('warn').textContent=warnings.slice(0,5).join(' · ')+(warnings.length>5?' … '+warnings.length+' warnings':'')||'✓ Face bounds clear'
  $('undo').disabled=!historyBack.length;$('redo').disabled=!forward.length
- $('face').classList.toggle('active',!cut);$('cuts').classList.toggle('active',cut)
+ $('make').setAttribute('aria-pressed',String(shop))
+ $('shop').hidden=!shop
+ if(shop)inspect()
+ $('face').classList.toggle('active',!cut&&!shop);$('cuts').classList.toggle('active',cut)
 }
 function remember(){historyBack.push(JSON.stringify(d));if(historyBack.length>80)historyBack.shift();forward=[]}
 function change(fn){remember();fn();refresh()}
@@ -92,24 +168,31 @@ function field(parent,obj,key,title,opts,wide=false){
  input.setAttribute("aria-label",title);if(typeof v=="boolean")input.checked=v;else input.value=v
  input.onchange=()=>{
  let value=typeof v=='boolean'?input.checked:typeof v=='number'?round(+input.value):input.value
- if(typeof v=='number'&&(!input.value||Math.abs(value)>5000||(!['x','y'].includes(key)&&value<=0)||(['W','H'].includes(key)&&value<20))){input.value=v;alert('Use positive dimensions up to 5000 mm. Minimum panel size is 20 mm.');return}
- change(()=>obj[key]=value)}
+ if(typeof v=='number'&&(!input.value||Math.abs(value)>5000||(!['x','y','radius','inset','divisions'].includes(key)&&value<=0)||(['W','H'].includes(key)&&value<20))){input.value=v;alert('Use positive dimensions up to 5000 mm. Minimum panel size is 20 mm.');return}
+ if(['radius','inset','divisions'].includes(key)&&value<0||key=='divisions'&&(!Number.isInteger(value)||value>60)||key=='sweep'&&value>360){input.value=v;alert('Use non-negative radii and insets, 0–60 whole divisions and a sweep up to 360 degrees.');return}
+ change(()=>{obj[key]=value;if(['fix','slot'].includes(obj.t)){obj.w=obj.a;obj.h=obj.hole=='Round'?obj.a:obj.b}})}
  l.append(input);$(parent).append(l)
 }
 function refresh(){
- $('panel').replaceChildren();field('panel',d,'W','Width');field('panel',d,'H','Height');field('panel',d,'finish','Finish',Object.keys(finishes),true);field('panel',d,'wood','15 mm wooden cheeks ',null,true)
+ defaults(d)
+ $('settings').replaceChildren()
+ for(let [key,name] of Object.entries(captions))field('settings',d,key,name,key=='stock'?Object.keys(stocks):null)
+ $('panel').replaceChildren();field('panel',d,'W','Width');field('panel',d,'H','Height');if(!shop)field('panel',d,'finish','Finish',Object.keys(finishes),true);if(!shop)field('panel',d,'wood','15 mm wooden cheeks ',null,true)
  let list=$('list');list.replaceChildren(new Option(sel.length>1?sel.length+' selected':'Select a part',''))
  d.items.forEach((o,i)=>list.add(new Option('#'+(i+1)+' '+types[o.t][0]+' '+o.label,i)))
  list.value=sel.length==1?sel[0]:''
  $('fields').replaceChildren();$('remove').disabled=$('copy').disabled=!sel.length
- $('note').textContent='X and Y locate the centre from the top left.'
+ $('note').textContent=shop?'X and Y from top left. Use the list for hidden parts. Only Lettering and Nameplate legends are engraved.':'X and Y locate the centre from the top left.'
  for(let b of $('align').querySelectorAll('button'))b.disabled=sel.length<(b.dataset.space?3:2)
  if(sel.length==1){
  let o=d.items[sel[0]],f=(...args)=>field('fields',o,...args)
- f('x','X');f('y','Y');f('w','Face width');f('h','Face height')
+ f('x','X');f('y','Y');if(!['fix','slot'].includes(o.t)){f('w','Face width');f('h','Face height')}
  if(['key','lamp'].includes(o.t))f('color','Colour',Object.keys(colours),true)
- if(['plate','text','key','meter'].includes(o.t)){f('label','Legend',null,true);f('font','Typeface',fonts,true);f('size','Type size',null,true)}
- f('hole','Cut-out',['None','Round','Rectangle'],true)
+ if(['plate','text','key','meter'].includes(o.t)){f('label','Legend',null,true);if(!shop)f('font','Typeface',fonts,true);f('size','Type size',null,true)}
+ if(shop&&['knob','selector'].includes(o.t)){
+ f('divisions','Scale steps · 0 off',null,true)
+ if(o.divisions){f('dial','Tick radius');f('sweep','Sweep °');f('numbers','Numbered',null,true)}}
+ if(!['fix','slot'].includes(o.t))f('hole','Cut-out',['None','Round','Rectangle'],true)
  if(o.hole!='None')f('a',o.hole=='Round'?'Diameter':'Cut width')
  if(o.hole=='Rectangle')f('b','Cut height')
  }
@@ -118,6 +201,207 @@ function refresh(){
 function point(e){let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(art.getScreenCTM().inverse());return p}
 function snap(v){let n=$('snap').checked?+$('step').value:.1;return round(Math.round(v/n)*n)}
 function add(t,p){change(()=>{sel=[d.items.length];d.items.push(part(t,snap(p.x),snap(p.y),t=='text'||t=='plate'?'LEGEND':''))})}
+// Workshop geometry is in finished millimetres, viewed from the front.
+const stocks={'Black / white':['#202427','#fffdf4'],'Ivory / black':['#f7f2df','#13191c'],'Red / white':['#962432','#fff'],'Navy / white':['#163d57','#fff'],'Green / white':['#135343','#fff'],'Yellow / black':['#fdca45','#121818']}
+const captions={stock:'Face / engraving',thickness:'Thickness',radius:'Corner radius',inset:'Border inset',line:'Line width',edge:'Min. edge',web:'Min. web'}
+const preset={stock:'Black / white',thickness:1.6,radius:3,inset:0,line:.5,edge:3,web:3}
+function defaults(v){
+ for(let k of Object.keys(preset))v[k]??=k==='radius'?0:preset[k]
+ for(let o of v.items)if(['knob','selector'].includes(o.t)){
+ o.divisions??=0;o.sweep??=270;o.dial??=Math.ceil(Math.max(o.w,o.h)/2)+3;o.numbers??=true}
+}
+function validate(v){
+ defaults(v)
+ const good=(n,min,max=5000)=>Number.isFinite(n)&&n>=min&&n<=max
+ if(!Object.hasOwn(stocks,v.stock)||typeof v.stock!=='string'||Object.keys(preset).some(k=>k!='stock'&&!good(v[k],['radius','inset'].includes(k)?0:.001)))throw Error()
+ for(let o of v.items){
+ if(o.t=='fix'&&o.hole!='Round'||o.t=='slot'&&o.hole!='Rectangle')throw Error()
+ if(['knob','selector'].includes(o.t)&&(!Number.isInteger(o.divisions)||!good(o.divisions,0,60)||!good(o.sweep,.001,360)||!good(o.dial,.001)||typeof o.numbers!='boolean'))throw Error()
+ }
+}
+function amplifier(){
+ let items=[]
+ for(let x of [9,311])for(let y of [9,101])items.push(part('fix',x,y))
+ function legend(x,y,label,w,size){items.push({...part('text',x,y,label),w,h:size*1.4,size})}
+ legend(160,15,'ASTRAL   •   STEREO AMPLIFIER',190,7)
+ for(let [x,title] of [[74,'VOLUME'],[160,'BALANCE'],[246,'TONE']]){
+ items.push({...part('knob',x,57),dial:21,divisions:11,sweep:270,numbers:true})
+ legend(x,93,title,55,5)}
+ items.push(part('toggle',28,57),part('lamp',292,57,'','Red'))
+ legend(28,36,'POWER',31,4);legend(292,36,'ON',25,4)
+ return {...preset,W:320,H:110,wood:false,finish:'Black',radius:5,inset:3,items}
+}
+$('make').onclick=()=>{shop=true;cut=false;refresh()}
+$('example2').onclick=()=>{replace(amplifier());$('make').onclick()}
+function radius(){return Math.min(d.radius||0,d.W/2,d.H/2)}
+function openings(){
+ return d.items.flatMap((o,i)=>o.hole=='None'?[]:[{...o,id:i+1,dx:o.a/2,dy:(o.hole=='Round'?o.a:o.b)/2}])
+}
+function opening(o,x,y,fill='none',stroke='black'){
+ const style=' fill="'+fill+'" stroke="'+stroke+'" stroke-width=".1"/>'
+ return (o.hole=='Round'?'<circle cx="'+x+'" cy="'+y+'" r="'+o.a/2+'"':'<rect x="'+(x-o.a/2)+'" y="'+(y-o.b/2)+'" width="'+o.a+'" height="'+o.b+'"')+style
+}
+function outer(fill='none',stroke='black'){
+ return '<rect width="'+d.W+'" height="'+d.H+'" rx="'+radius()+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".1"/>'
+}
+function lettering(str,x,y,size){
+ let chars=Array.from(str,c=>glyphs[c]||glyphs['?']),pos=-chars.reduce((s,g)=>s+g[0],0)/2
+ let paths=chars.map(([width,path])=>{let left=pos;pos+=width;return path?'<path transform="translate('+left+' 0)" d="'+path+'"/>':''}).join('')
+ return '<g transform="translate('+x+' '+y+') scale('+size/2048+' '+(-size/2048)+') translate(0 -746)">'+paths+'</g>'
+}
+function legend(o){
+ if(['text','plate'].includes(o.t))return lettering(o.label,0,0,o.size)
+ if(!['knob','selector'].includes(o.t)||!o.divisions)return ''
+ let body='',n=o.divisions,r=o.dial
+ for(let i=0;i<=n;i++){
+ if(i==n&&o.sweep===360)break
+ let deg=(i/n-.5)*o.sweep,a=deg*Math.PI/180
+ body+='<rect transform="rotate('+deg+')" x="'+(-d.line/2)+'" y="'+(-r-3)+'" width="'+d.line+'" height="3"/>'
+ if(o.numbers)body+=lettering(String(i),Math.sin(a)*(r+6),-Math.cos(a)*(r+6),4)
+ }
+ return body
+}
+function frame(){
+ let t=d.inset,l=d.line/2
+ if(!t||t+l>=Math.min(d.W,d.H)/2)return ''
+ function ring(i){
+ let r=Math.max(0,radius()-i),x=d.W-i,y=d.H-i
+ return 'M'+(i+r)+' '+i+' H'+(x-r)+' a'+r+' '+r+' 0 0 1 '+r+' '+r+' V'+(y-r)+' a'+r+' '+r+' 0 0 1 '+(-r)+' '+r+' H'+(i+r)+' a'+r+' '+r+' 0 0 1 '+(-r)+' '+(-r)+' V'+(i+r)+' a'+r+' '+r+' 0 0 1 '+r+' '+(-r)+'Z'
+ }
+ return '<path fill-rule="evenodd" d="'+ring(t-l)+ring(t+l)+'"/>'
+}
+function placed(o,body){return '<g transform="translate('+o.x+' '+o.y+')">'+body+'</g>'}
+function proof(edit){
+ let [face,ink]=stocks[d.stock]
+ let body=outer(face,'#999')+'<g fill="'+ink+'">'+frame()+d.items.map(o=>placed(o,legend(o))).join('')+'</g>'
+ if(edit&&$('grid').checked)body+=gridLines(d.W,d.H,+$('step').value).replace(/stroke="[^"]+"/,'stroke="'+ink+'"')
+ body+=openings().map(o=>opening(o,o.x,o.y,'#0b161c','#9aa8aa')).join('')
+ if(edit)body+=d.items.map((o,i)=>{
+ let w=Math.max(o.w,o.hole=='None'?0:o.a),h=Math.max(o.h,o.hole=='None'?0:o.hole=='Round'?o.a:o.b)
+ return '<g data-i="'+i+'"><rect x="'+(o.x-w/2)+'" y="'+(o.y-h/2)+'" width="'+w+'" height="'+h+'" fill="none" pointer-events="all" stroke="'+(sel.includes(i)?'#00caff':'none')+'" stroke-dasharray="2 1"/></g>'
+ }).join('')
+ return body
+}
+// Distance to a rounded outside profile, including the corner arcs.
+function margin(o){
+ let r=radius(),circle=o.hole=='Round'
+ let x=Math.abs(o.x-d.W/2)-d.W/2+r+(circle?0:o.dx),y=Math.abs(o.y-d.H/2)-d.H/2+r+(circle?0:o.dy)
+ return r-Math.hypot(Math.max(0,x),Math.max(0,y))-Math.min(0,Math.max(x,y))-(circle?o.dx:0)
+}
+function gap(a,b){
+ let x=Math.abs(a.x-b.x),y=Math.abs(a.y-b.y),r=0
+ for(let o of [a,b])if(o.hole=='Round')r+=o.dx;else{x-=o.dx;y-=o.dy}
+ return Math.hypot(Math.max(x,0),Math.max(y,0))+Math.min(0,Math.max(x,y))-r
+}
+function issues(){
+ let list=[],holes=openings(),short=Math.min(d.W,d.H)/2
+ if(d.radius>short)list.push('Corner radius exceeds half the shorter side. Preview limited.')
+ if(d.inset&&(d.inset<=d.line/2||d.inset+d.line/2>=short))list.push('Border does not fit. Change inset or line width.')
+ holes.forEach((o,i)=>{
+ let e=margin(o)
+ if(e<d.edge-1e-8)list.push('#'+o.id+(e<=0?' reaches or crosses the edge':' edge clearance '+round(e)+' mm'))
+ for(let j=0;j<i;j++){
+ let g=gap(o,holes[j])
+ if(g<d.web-1e-8)list.push('#'+holes[j].id+' and #'+o.id+(g<=0?' touch or overlap':' web '+round(g)+' mm'))
+ }})
+ d.items.forEach((o,i)=>{
+ let prefix='#'+(i+1)+' '
+ if(['plate','text'].includes(o.t)){
+ let chars=Array.from(o.label)
+ if(chars.some(c=>!glyphs[c]))list.push(prefix+'has unsupported characters shown as ?. Replace them.')
+ let hw=chars.reduce((n,c)=>n+(glyphs[c]||glyphs['?'])[0],0)*o.size/4096
+ if(margin({x:o.x,y:o.y,dx:hw,dy:o.size*.65})<0)list.push(prefix+'legend may extend outside panel')
+ }
+ if(['knob','selector'].includes(o.t)&&o.divisions){
+ if(o.dial<=Math.max(o.w,o.h)/2)list.push(prefix+'scale may be hidden by control')
+ if(margin({...o,hole:'Round',dx:o.dial+(o.numbers?9:3)+d.line/2})<0)list.push(prefix+'scale may run off panel')
+ if(o.numbers&&o.sweep*Math.PI/180*(o.dial+6)/o.divisions<5.5)list.push(prefix+'numbers may overlap. Reduce steps or increase radius.')
+ }})
+ return list
+}
+function inspect(){
+ let problems=issues(),el=$('checks')
+ el.classList.toggle('bad',!!problems.length)
+ el.innerHTML='<b>'+openings().length+' openings · '+(problems.length?problems.length+' to check':'Edge and web checks clear')+'</b>'+(problems.length?'<ul>'+problems.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>':'')+' · Review artwork and hardware before ordering.'
+ for(let id of ['outline','cad','mark'])$(id).disabled=!!problems.length
+ $('mark').disabled||=!(d.inset||d.items.some(o=>legend(o).includes('<path')||o.divisions&&['knob','selector'].includes(o.t)))
+}
+function cutting(){
+ return svg(0,0,d.W,d.H,'<g id="CUT_INNER">'+openings().map(o=>opening(o,o.x,o.y)).join('')+'</g><g id="CUT_OUTER">'+outer()+'</g>')
+}
+function engraving(){
+ return svg(0,0,d.W,d.H,'<g id="ENGRAVE" fill="#000">'+frame()+d.items.map(o=>placed(o,legend(o))).join('')+'</g>')
+}
+function dxf(){
+ const a=[],emit=(...values)=>a.push(...values)
+ emit(0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1015',9,'$INSUNITS',70,4,9,'$MEASUREMENT',70,1,0,'ENDSEC')
+ emit(0,'SECTION',2,'TABLES',0,'TABLE',2,'LAYER',100,'AcDbSymbolTable',70,3)
+ for(let layer of ['0','CUT_INNER','CUT_OUTER'])emit(0,'LAYER',100,'AcDbSymbolTableRecord',100,'AcDbLayerTableRecord',2,layer,70,0,62,7,6,'CONTINUOUS')
+ emit(0,'ENDTAB',0,'ENDSEC',0,'SECTION',2,'ENTITIES')
+ function entity(type,layer,sub){emit(0,type,100,'AcDbEntity',8,layer,100,sub)}
+ function box(x,y,w,h,r=0,layer='CUT_INNER'){
+ const bulge=Math.tan(Math.PI/8)
+ let pts=r?[[x+r,y,0],[x+w-r,y,bulge],[x+w,y+r,0],[x+w,y+h-r,bulge],[x+w-r,y+h,0],[x+r,y+h,bulge],[x,y+h-r,0],[x,y+r,bulge]]:[[x,y,0],[x+w,y,0],[x+w,y+h,0],[x,y+h,0]]
+ pts=pts.filter(([x,y,b],i)=>b||Math.hypot(x-pts[(i+1)%pts.length][0],y-pts[(i+1)%pts.length][1])>1e-9)
+ entity('LWPOLYLINE',layer,'AcDbPolyline');emit(90,pts.length,70,1)
+ for(let [x,y,b] of pts)emit(10,x,20,y,42,b)
+ }
+ for(let o of openings()){
+ if(o.hole=='Round'){entity('CIRCLE','CUT_INNER','AcDbCircle');emit(10,o.x,20,d.H-o.y,30,0,40,o.dx)}
+ else box(o.x-o.dx,d.H-o.y-o.dy,o.a,o.b)
+ }
+ box(0,0,d.W,d.H,radius(),'CUT_OUTER')
+ emit(0,'ENDSEC',0,'EOF')
+ return a.map(v=>typeof v=='number'?Number(v.toFixed(12)):v).join('\r\n')+'\r\n'
+}
+function schedule(o){
+ return ['#'+o.id,types[o.t][0],round(o.x),round(o.y),o.hole=='Round'?'Ø '+o.a:o.a+' × '+o.b]
+}
+function drawing(){
+ const {W,H}=d,holes=openings(),u=Math.max(1,W/360,H/230),w=Math.max(220,W/u+44),h=H/u+61+holes.length*6
+ let out='<rect width="100%" height="100%" fill="white"/>'
+ function text(x,y,label,size=3.4,anchor='start'){out+='<text font-family="Arial,sans-serif" font-size="'+size+'" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="#142e3b">'+esc(label)+'</text>'}
+ function line(path){out+='<path stroke="#276567" stroke-width=".22" fill="none" d="'+path+'"/>'}
+ text(6,7,'ASTRAL   /   CD–01     •     FRONT VIEW     /     mm     •     FOR REVIEW ONLY',4)
+ text(6,13,'Corner R'+radius()+'   ·   '+d.stock+'   ·   '+d.thickness+' mm   ·   Centres from top left, X right, Y down')
+ let x=25,y=27,b=x+W/u,c=y+H/u
+ line('M'+x+' 25V18M'+b+' 25V18M'+x+' 22H'+b+' M16 27H23M16 '+c+'H23M19 27V'+c)
+ text((x+b)/2,20,W,3.6,'middle');text(17,(y+c)/2,H,3.6,'end')
+ out+='<g transform="translate(25 27) scale('+(1/u)+')">'+outer('#f5f5ef')+holes.map(o=>opening(o,o.x,o.y,'white')).join('')+'</g>'
+ for(let o of holes){
+ let X=x+o.x/u,Y=y+o.y/u
+ line('M'+(X-1.5)+' '+Y+'h3M'+X+' '+(Y-1.5)+'v3')
+ text(X+1.4,Y-1.2,'#'+o.id,2.8)}
+ const row=(values,j)=>values.forEach((v,i)=>text([7,25,91,123,154][i],c+12+j*6,v))
+ row(['ID','Opening','X','Y','Ø or W × H'],0)
+ holes.forEach((o,i)=>row(schedule(o),i+1))
+ text(7,h-6,'Use stated dimensions. Do not scale. See specification for checks and engraving.')
+ return svg(0,0,w,h,out)
+}
+function specification(){
+ let warnings=issues()
+ return `<!doctype html><html lang="en"><meta charset="utf-8"><title>Astral · panel specification</title>
+ <style>body{font:15px/1.5 system-ui;color:#17323d;margin:4% auto;width:90%;max-width:1050px}h1{font:32px Georgia;border-bottom:3px solid #b78640}svg{width:100%;height:auto;max-height:45vh}th,td{padding:4px 12px;border-bottom:1px solid #b7c7c7;text-align:left}table{border-collapse:collapse;width:100%}tr{break-inside:avoid}strong{color:#92421c}@media print{button{display:none}body{font-size:10pt}}</style>
+ <button onclick="window.print()">Print / Save PDF</button><h1>Astral College · Front panel specification</h1>
+ <strong>Quotation only · ${warnings.length?warnings.length+' checks outstanding':'supplier approval required'}</strong>
+ <p>Engraving laminate (Traffolyte) · ${d.stock} (face / legend) · ${d.thickness} mm thick<br>
+ Finished size ${d.W} × ${d.H} mm · outside corner radius ${d.radius} mm · ${openings().length} openings<br>
+ Minimum edge ${d.edge} mm · minimum web ${d.web} mm · border ${d.inset?d.inset+' mm inset':'off'} · rule width ${d.line} mm</p>
+ ${svg(0,0,d.W,d.H,proof(false))}
+ <p>Front view · cut finished profiles from one cut file. Engrave black areas from the separate SVG. Register using the full panel bounds. No tool offset applied. Agree material grade, thickness, inside corner radii, tolerances, machining method and minimum lettering with the supplier. Verify hardware and artwork before release.</p>
+ ${warnings.map(w=>'<p><strong>'+esc(w)+'</strong></p>').join('')}
+ <h2>Opening centres · mm from top left, X right, Y down</h2>
+ <table><thead><tr><th>ID</th><th>Part</th><th>X</th><th>Y</th><th>Ø or width × height</th></tr></thead><tbody>${openings().map(o=>'<tr>'+schedule(o).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')}</tbody></table>
+ <p>Check all legends, tick marks, fixings and rear clearances manually. Preview colours are indicative. Drawing and specification are not machining files.</p></html>`
+}
+for(let [id,makeFile,suffix,mime] of [
+ ['outline',cutting,'-cut.svg'],['cad',dxf,'-cut.dxf','application/dxf'],
+ ['mark',engraving,'-engrave.svg'],['drawing',drawing,'-drawing.svg'],
+ ['spec',specification,'-specification.html','text/html;charset=utf-8']]){
+ $(id).onclick=()=>download(makeFile(),suffix,mime||'image/svg+xml')
+}
+
+const glyphs={" ":[651,""],"!":[821,"M309 254H512V0H309ZM309 1493H512V838L492 481H330L309 838Z"],"\"":[942,"M367 1493V938H197V1493ZM745 1493V938H575V1493Z"],"#":[1716,"M1047 901H756L672 567H965ZM897 1470 793 1055H1085L1190 1470H1350L1247 1055H1559V901H1208L1126 567H1444V414H1087L983 0H823L926 414H633L530 0H369L473 414H158V567H510L594 901H272V1055H633L735 1470Z"],"$":[1303,"M692 -301H592L591 0Q486 2 381 24Q276 47 170 92V272Q272 208 376 176Q481 143 592 142V598Q371 634 270 720Q170 806 170 956Q170 1119 279 1213Q388 1307 592 1321V1556H692V1324Q785 1320 872 1304Q959 1289 1042 1262V1087Q959 1129 872 1152Q784 1175 692 1179V752Q919 717 1026 627Q1133 537 1133 381Q1133 212 1020 114Q906 17 692 2ZM592 770V1180Q476 1167 415 1114Q354 1061 354 973Q354 887 410 839Q467 791 592 770ZM692 578V145Q819 162 884 217Q948 272 948 362Q948 450 886 502Q825 554 692 578Z"],"%":[1946,"M1489 657Q1402 657 1352 583Q1303 509 1303 377Q1303 247 1352 172Q1402 98 1489 98Q1574 98 1624 172Q1673 247 1673 377Q1673 508 1624 582Q1574 657 1489 657ZM1489 784Q1647 784 1740 674Q1833 564 1833 377Q1833 190 1740 80Q1646 -29 1489 -29Q1329 -29 1236 80Q1143 190 1143 377Q1143 565 1236 674Q1330 784 1489 784ZM457 1393Q371 1393 322 1318Q272 1244 272 1114Q272 982 321 908Q370 834 457 834Q544 834 594 908Q643 982 643 1114Q643 1243 593 1318Q543 1393 457 1393ZM1360 1520H1520L586 -29H426ZM457 1520Q615 1520 709 1410Q803 1301 803 1114Q803 925 710 816Q616 707 457 707Q298 707 206 816Q113 926 113 1114Q113 1300 206 1410Q299 1520 457 1520Z"],"&":[1597,"M498 803Q407 722 364 642Q322 561 322 473Q322 327 428 230Q534 133 694 133Q789 133 872 164Q955 196 1028 260ZM639 915 1147 395Q1206 484 1239 586Q1272 687 1278 801H1464Q1452 669 1400 540Q1348 411 1255 285L1534 0H1282L1139 147Q1035 58 921 14Q807 -29 676 -29Q435 -29 282 108Q129 246 129 461Q129 589 196 702Q263 814 397 913Q349 976 324 1038Q299 1101 299 1161Q299 1323 410 1422Q521 1520 705 1520Q788 1520 870 1502Q953 1484 1038 1448V1266Q951 1313 872 1338Q793 1362 725 1362Q620 1362 554 1306Q489 1251 489 1163Q489 1112 518 1060Q548 1009 639 915Z"],"'":[563,"M367 1493V938H197V1493Z"],"(":[799,"M635 1554Q501 1324 436 1099Q371 874 371 643Q371 412 436 186Q502 -41 635 -270H475Q325 -35 250 192Q176 419 176 643Q176 866 250 1092Q324 1318 475 1554Z"],")":[799,"M164 1554H324Q474 1318 548 1092Q623 866 623 643Q623 419 548 192Q474 -35 324 -270H164Q297 -41 362 186Q428 412 428 643Q428 874 362 1099Q297 1324 164 1554Z"],"*":[1024,"M963 1247 604 1053 963 858 905 760 569 963V586H455V963L119 760L61 858L420 1053L61 1247L119 1346L455 1143V1520H569V1143L905 1346Z"],"+":[1716,"M942 1284V727H1499V557H942V0H774V557H217V727H774V1284Z"],",":[651,"M240 254H451V82L287 -238H158L240 82Z"],"-":[739,"M100 643H639V479H100Z"],".":[651,"M219 254H430V0H219Z"],"/":[690,"M520 1493H690L170 -190H0Z"],"0":[1303,"M651 1360Q495 1360 416 1206Q338 1053 338 745Q338 438 416 284Q495 131 651 131Q808 131 886 284Q965 438 965 745Q965 1053 886 1206Q808 1360 651 1360ZM651 1520Q902 1520 1034 1322Q1167 1123 1167 745Q1167 368 1034 170Q902 -29 651 -29Q400 -29 268 170Q135 368 135 745Q135 1123 268 1322Q400 1520 651 1520Z"],"1":[1303,"M254 170H584V1309L225 1237V1421L582 1493H784V170H1114V0H254Z"],"2":[1303,"M393 170H1098V0H150V170Q265 289 464 490Q662 690 713 748Q810 857 848 932Q887 1008 887 1081Q887 1200 804 1275Q720 1350 586 1350Q491 1350 386 1317Q280 1284 160 1217V1421Q282 1470 388 1495Q494 1520 582 1520Q814 1520 952 1404Q1090 1288 1090 1094Q1090 1002 1056 920Q1021 837 930 725Q905 696 771 558Q637 419 393 170Z"],"3":[1303,"M831 805Q976 774 1058 676Q1139 578 1139 434Q1139 213 987 92Q835 -29 555 -29Q461 -29 362 -10Q262 8 156 45V240Q240 191 340 166Q440 141 549 141Q739 141 838 216Q938 291 938 434Q938 566 846 640Q753 715 588 715H414V881H596Q745 881 824 940Q903 1000 903 1112Q903 1227 822 1288Q740 1350 588 1350Q505 1350 410 1332Q315 1314 201 1276V1456Q316 1488 416 1504Q517 1520 606 1520Q836 1520 970 1416Q1104 1311 1104 1133Q1104 1009 1033 924Q962 838 831 805Z"],"4":[1303,"M774 1317 264 520H774ZM721 1493H975V520H1188V352H975V0H774V352H100V547Z"],"5":[1303,"M221 1493H1014V1323H406V957Q450 972 494 980Q538 987 582 987Q832 987 978 850Q1124 713 1124 479Q1124 238 974 104Q824 -29 551 -29Q457 -29 360 -13Q262 3 158 35V238Q248 189 344 165Q440 141 547 141Q720 141 821 232Q922 323 922 479Q922 635 821 726Q720 817 547 817Q466 817 386 799Q305 781 221 743Z"],"6":[1303,"M676 827Q540 827 460 734Q381 641 381 479Q381 318 460 224Q540 131 676 131Q812 131 892 224Q971 318 971 479Q971 641 892 734Q812 827 676 827ZM1077 1460V1276Q1001 1312 924 1331Q846 1350 770 1350Q570 1350 464 1215Q359 1080 344 807Q403 894 492 940Q581 987 688 987Q913 987 1044 850Q1174 714 1174 479Q1174 249 1038 110Q902 -29 676 -29Q417 -29 280 170Q143 368 143 745Q143 1099 311 1310Q479 1520 762 1520Q838 1520 916 1505Q993 1490 1077 1460Z"],"7":[1303,"M168 1493H1128V1407L586 0H375L885 1323H168Z"],"8":[1303,"M651 709Q507 709 424 632Q342 555 342 420Q342 285 424 208Q507 131 651 131Q795 131 878 208Q961 286 961 420Q961 555 878 632Q796 709 651 709ZM449 795Q319 827 246 916Q174 1005 174 1133Q174 1312 302 1416Q429 1520 651 1520Q874 1520 1001 1416Q1128 1312 1128 1133Q1128 1005 1056 916Q983 827 854 795Q1000 761 1082 662Q1163 563 1163 420Q1163 203 1030 87Q898 -29 651 -29Q404 -29 272 87Q139 203 139 420Q139 563 221 662Q303 761 449 795ZM375 1114Q375 998 448 933Q520 868 651 868Q781 868 854 933Q928 998 928 1114Q928 1230 854 1295Q781 1360 651 1360Q520 1360 448 1295Q375 1230 375 1114Z"],"9":[1303,"M225 31V215Q301 179 379 160Q457 141 532 141Q732 141 838 276Q943 410 958 684Q900 598 811 552Q722 506 614 506Q390 506 260 642Q129 777 129 1012Q129 1242 265 1381Q401 1520 627 1520Q886 1520 1022 1322Q1159 1123 1159 745Q1159 392 992 182Q824 -29 541 -29Q465 -29 387 -14Q309 1 225 31ZM627 664Q763 664 842 757Q922 850 922 1012Q922 1173 842 1266Q763 1360 627 1360Q491 1360 412 1266Q332 1173 332 1012Q332 850 412 757Q491 664 627 664Z"],":":[690,"M240 254H451V0H240ZM240 1059H451V805H240Z"],";":[690,"M240 1059H451V805H240ZM240 254H451V82L287 -238H158L240 82Z"],"\u003c":[1716,"M1499 1008 467 641 1499 276V94L217 559V725L1499 1190Z"],"=":[1716,"M217 930H1499V762H217ZM217 522H1499V352H217Z"],">":[1716,"M217 1008V1190L1499 725V559L217 94V276L1247 641Z"],"?":[1087,"M391 254H594V0H391ZM588 401H397V555Q397 656 425 721Q453 786 543 872L633 961Q690 1014 716 1061Q741 1108 741 1157Q741 1246 676 1301Q610 1356 502 1356Q423 1356 334 1321Q244 1286 147 1219V1407Q241 1464 338 1492Q434 1520 537 1520Q721 1520 832 1423Q944 1326 944 1167Q944 1091 908 1022Q872 954 782 868L694 782Q647 735 628 708Q608 682 600 657Q594 636 591 606Q588 576 588 524Z"],"@":[2048,"M762 537Q762 394 833 312Q904 231 1028 231Q1151 231 1222 313Q1292 395 1292 537Q1292 677 1220 760Q1148 842 1026 842Q905 842 834 760Q762 678 762 537ZM1307 238Q1247 161 1170 124Q1092 88 989 88Q817 88 710 212Q602 337 602 537Q602 737 710 862Q818 987 989 987Q1092 987 1170 950Q1248 912 1307 836V967H1450V231Q1596 253 1678 364Q1761 476 1761 653Q1761 760 1730 854Q1698 948 1634 1028Q1530 1159 1380 1228Q1231 1298 1055 1298Q932 1298 819 1266Q706 1233 610 1169Q453 1067 364 902Q276 736 276 543Q276 384 334 245Q391 106 500 0Q605 -104 743 -158Q881 -213 1038 -213Q1167 -213 1292 -170Q1416 -126 1520 -45L1610 -156Q1485 -253 1338 -304Q1190 -356 1038 -356Q853 -356 689 -290Q525 -225 397 -100Q269 25 202 190Q135 354 135 543Q135 725 203 890Q271 1055 397 1180Q526 1307 695 1374Q864 1442 1053 1442Q1265 1442 1446 1355Q1628 1268 1751 1108Q1826 1010 1866 895Q1905 780 1905 657Q1905 394 1746 242Q1587 90 1307 84Z"],"A":[1401,"M700 1294 426 551H975ZM586 1493H815L1384 0H1174L1038 383H365L229 0H16Z"],"B":[1405,"M403 713V166H727Q890 166 968 234Q1047 301 1047 440Q1047 580 968 646Q890 713 727 713ZM403 1327V877H702Q850 877 922 932Q995 988 995 1102Q995 1215 922 1271Q850 1327 702 1327ZM201 1493H717Q948 1493 1073 1397Q1198 1301 1198 1124Q1198 987 1134 906Q1070 825 946 805Q1095 773 1178 672Q1260 570 1260 418Q1260 218 1124 109Q988 0 737 0H201Z"],"C":[1430,"M1319 1378V1165Q1217 1260 1102 1307Q986 1354 856 1354Q600 1354 464 1198Q328 1041 328 745Q328 450 464 294Q600 137 856 137Q986 137 1102 184Q1217 231 1319 326V115Q1213 43 1094 7Q976 -29 844 -29Q505 -29 310 178Q115 386 115 745Q115 1105 310 1312Q505 1520 844 1520Q978 1520 1096 1484Q1215 1449 1319 1378Z"],"D":[1577,"M403 1327V166H647Q956 166 1100 306Q1243 446 1243 748Q1243 1048 1100 1188Q956 1327 647 1327ZM201 1493H616Q1050 1493 1253 1312Q1456 1132 1456 748Q1456 362 1252 181Q1048 0 616 0H201Z"],"E":[1294,"M201 1493H1145V1323H403V881H1114V711H403V170H1163V0H201Z"],"F":[1178,"M201 1493H1059V1323H403V883H995V713H403V0H201Z"],"G":[1587,"M1219 213V614H889V780H1419V139Q1302 56 1161 14Q1020 -29 860 -29Q510 -29 312 176Q115 380 115 745Q115 1111 312 1316Q510 1520 860 1520Q1006 1520 1138 1484Q1269 1448 1380 1378V1163Q1268 1258 1142 1306Q1016 1354 877 1354Q603 1354 466 1201Q328 1048 328 745Q328 443 466 290Q603 137 877 137Q984 137 1068 156Q1152 174 1219 213Z"],"H":[1540,"M201 1493H403V881H1137V1493H1339V0H1137V711H403V0H201Z"],"I":[604,"M201 1493H403V0H201Z"],"J":[604,"M201 1493H403V104Q403 -166 300 -288Q198 -410 -29 -410H-106V-240H-43Q91 -240 146 -165Q201 -90 201 104Z"],"K":[1343,"M201 1493H403V862L1073 1493H1333L592 797L1386 0H1120L403 719V0H201Z"],"L":[1141,"M201 1493H403V170H1130V0H201Z"],"M":[1767,"M201 1493H502L883 477L1266 1493H1567V0H1370V1311L985 287H782L397 1311V0H201Z"],"N":[1532,"M201 1493H473L1135 244V1493H1331V0H1059L397 1249V0H201Z"],"O":[1612,"M807 1356Q587 1356 458 1192Q328 1028 328 745Q328 463 458 299Q587 135 807 135Q1027 135 1156 299Q1284 463 1284 745Q1284 1028 1156 1192Q1027 1356 807 1356ZM807 1520Q1121 1520 1309 1310Q1497 1099 1497 745Q1497 392 1309 182Q1121 -29 807 -29Q492 -29 304 181Q115 391 115 745Q115 1099 304 1310Q492 1520 807 1520Z"],"P":[1235,"M403 1327V766H657Q798 766 875 839Q952 912 952 1047Q952 1181 875 1254Q798 1327 657 1327ZM201 1493H657Q908 1493 1036 1380Q1165 1266 1165 1047Q1165 826 1036 713Q908 600 657 600H403V0H201Z"],"Q":[1612,"M807 1356Q587 1356 458 1192Q328 1028 328 745Q328 463 458 299Q587 135 807 135Q1027 135 1156 299Q1284 463 1284 745Q1284 1028 1156 1192Q1027 1356 807 1356ZM1090 27 1356 -264H1112L891 -25Q858 -27 840 -28Q823 -29 807 -29Q492 -29 304 182Q115 392 115 745Q115 1099 304 1310Q492 1520 807 1520Q1121 1520 1309 1310Q1497 1099 1497 745Q1497 485 1392 300Q1288 115 1090 27Z"],"R":[1423,"M909 700Q974 678 1036 606Q1097 534 1159 408L1364 0H1147L956 383Q882 533 812 582Q743 631 623 631H403V0H201V1493H657Q913 1493 1039 1386Q1165 1279 1165 1063Q1165 922 1100 829Q1034 736 909 700ZM403 1327V797H657Q803 797 878 864Q952 932 952 1063Q952 1194 878 1260Q803 1327 657 1327Z"],"S":[1300,"M1096 1444V1247Q981 1302 879 1329Q777 1356 682 1356Q517 1356 428 1292Q338 1228 338 1110Q338 1011 398 960Q457 910 623 879L745 854Q971 811 1078 702Q1186 594 1186 412Q1186 195 1040 83Q895 -29 614 -29Q508 -29 388 -5Q269 19 141 66V274Q264 205 382 170Q500 135 614 135Q787 135 881 203Q975 271 975 397Q975 507 908 569Q840 631 686 662L563 686Q337 731 236 827Q135 923 135 1094Q135 1292 274 1406Q414 1520 659 1520Q764 1520 873 1501Q982 1482 1096 1444Z"],"T":[1251,"M-6 1493H1257V1323H727V0H524V1323H-6Z"],"U":[1499,"M178 1493H381V586Q381 346 468 240Q555 135 750 135Q944 135 1031 240Q1118 346 1118 586V1493H1321V561Q1321 269 1176 120Q1032 -29 750 -29Q467 -29 322 120Q178 269 178 561Z"],"V":[1401,"M586 0 16 1493H227L700 236L1174 1493H1384L815 0Z"],"W":[2025,"M68 1493H272L586 231L899 1493H1126L1440 231L1753 1493H1958L1583 0H1329L1014 1296L696 0H442Z"],"X":[1403,"M129 1493H346L717 938L1090 1493H1307L827 776L1339 0H1122L702 635L279 0H61L594 797Z"],"Y":[1251,"M-4 1493H213L627 879L1038 1493H1255L727 711V0H524V711Z"],"Z":[1403,"M115 1493H1288V1339L344 170H1311V0H92V154L1036 1323H115Z"],"[":[799,"M176 1556H600V1413H360V-127H600V-270H176Z"],"\\":[690,"M170 1493 690 -190H520L0 1493Z"],"]":[799,"M623 1556V-270H199V-127H438V1413H199V1556Z"],"^":[1716,"M956 1493 1499 936H1298L858 1331L418 936H217L760 1493Z"],"_":[1024,"M1044 -340V-483H-20V-340Z"],"`":[1024,"M367 1638 649 1264H496L170 1638Z"],"a":[1255,"M702 563Q479 563 393 512Q307 461 307 338Q307 240 372 182Q436 125 547 125Q700 125 792 234Q885 342 885 522V563ZM1069 639V0H885V170Q822 68 728 20Q634 -29 498 -29Q326 -29 224 68Q123 164 123 326Q123 515 250 611Q376 707 627 707H885V725Q885 852 802 922Q718 991 567 991Q471 991 380 968Q289 945 205 899V1069Q306 1108 401 1128Q496 1147 586 1147Q829 1147 949 1021Q1069 895 1069 639Z"],"b":[1300,"M997 559Q997 762 914 878Q830 993 684 993Q538 993 454 878Q371 762 371 559Q371 356 454 240Q538 125 684 125Q830 125 914 240Q997 356 997 559ZM371 950Q429 1050 518 1098Q606 1147 729 1147Q933 1147 1060 985Q1188 823 1188 559Q1188 295 1060 133Q933 -29 729 -29Q606 -29 518 20Q429 68 371 168V0H186V1556H371Z"],"c":[1126,"M999 1077V905Q921 948 842 970Q764 991 684 991Q505 991 406 878Q307 764 307 559Q307 354 406 240Q505 127 684 127Q764 127 842 148Q921 170 999 213V43Q922 7 840 -11Q757 -29 664 -29Q411 -29 262 130Q113 289 113 559Q113 833 264 990Q414 1147 676 1147Q761 1147 842 1130Q923 1112 999 1077Z"],"d":[1300,"M930 950V1556H1114V0H930V168Q872 68 784 20Q695 -29 571 -29Q368 -29 240 133Q113 295 113 559Q113 823 240 985Q368 1147 571 1147Q695 1147 784 1098Q872 1050 930 950ZM303 559Q303 356 386 240Q470 125 616 125Q762 125 846 240Q930 356 930 559Q930 762 846 878Q762 993 616 993Q470 993 386 878Q303 762 303 559Z"],"e":[1260,"M1151 606V516H305Q317 326 420 226Q522 127 705 127Q811 127 910 153Q1010 179 1108 231V57Q1009 15 905 -7Q801 -29 694 -29Q426 -29 270 127Q113 283 113 549Q113 824 262 986Q410 1147 662 1147Q888 1147 1020 1002Q1151 856 1151 606ZM967 660Q965 811 882 901Q800 991 664 991Q510 991 418 904Q325 817 311 659Z"],"f":[721,"M760 1556V1403H584Q485 1403 446 1363Q408 1323 408 1219V1120H711V977H408V0H223V977H47V1120H223V1198Q223 1385 310 1470Q397 1556 586 1556Z"],"g":[1300,"M930 573Q930 773 848 883Q765 993 616 993Q468 993 386 883Q303 773 303 573Q303 374 386 264Q468 154 616 154Q765 154 848 264Q930 374 930 573ZM1114 139Q1114 -147 987 -286Q860 -426 598 -426Q501 -426 415 -412Q329 -397 248 -367V-188Q329 -232 408 -253Q487 -274 569 -274Q750 -274 840 -180Q930 -85 930 106V197Q873 98 784 49Q695 0 571 0Q365 0 239 157Q113 314 113 573Q113 833 239 990Q365 1147 571 1147Q695 1147 784 1098Q873 1049 930 950V1120H1114Z"],"h":[1298,"M1124 676V0H940V670Q940 829 878 908Q816 987 692 987Q543 987 457 892Q371 797 371 633V0H186V1556H371V946Q437 1047 526 1097Q616 1147 733 1147Q926 1147 1025 1028Q1124 908 1124 676Z"],"i":[569,"M193 1120H377V0H193ZM193 1556H377V1323H193Z"],"j":[569,"M193 1120H377V-20Q377 -234 296 -330Q214 -426 33 -426H-37V-270H12Q117 -270 155 -222Q193 -173 193 -20ZM193 1556H377V1323H193Z"],"k":[1186,"M186 1556H371V637L920 1120H1155L561 596L1180 0H940L371 547V0H186Z"],"l":[569,"M193 1556H377V0H193Z"],"m":[1995,"M1065 905Q1134 1029 1230 1088Q1326 1147 1456 1147Q1631 1147 1726 1024Q1821 902 1821 676V0H1636V670Q1636 831 1579 909Q1522 987 1405 987Q1262 987 1179 892Q1096 797 1096 633V0H911V670Q911 832 854 910Q797 987 678 987Q537 987 454 892Q371 796 371 633V0H186V1120H371V946Q434 1049 522 1098Q610 1147 731 1147Q853 1147 938 1085Q1024 1023 1065 905Z"],"n":[1298,"M1124 676V0H940V670Q940 829 878 908Q816 987 692 987Q543 987 457 892Q371 797 371 633V0H186V1120H371V946Q437 1047 526 1097Q616 1147 733 1147Q926 1147 1025 1028Q1124 908 1124 676Z"],"o":[1253,"M627 991Q479 991 393 876Q307 760 307 559Q307 358 392 242Q478 127 627 127Q774 127 860 243Q946 359 946 559Q946 758 860 874Q774 991 627 991ZM627 1147Q867 1147 1004 991Q1141 835 1141 559Q1141 284 1004 128Q867 -29 627 -29Q386 -29 250 128Q113 284 113 559Q113 835 250 991Q386 1147 627 1147Z"],"p":[1300,"M371 168V-426H186V1120H371V950Q429 1050 518 1098Q606 1147 729 1147Q933 1147 1060 985Q1188 823 1188 559Q1188 295 1060 133Q933 -29 729 -29Q606 -29 518 20Q429 68 371 168ZM997 559Q997 762 914 878Q830 993 684 993Q538 993 454 878Q371 762 371 559Q371 356 454 240Q538 125 684 125Q830 125 914 240Q997 356 997 559Z"],"q":[1300,"M303 559Q303 356 386 240Q470 125 616 125Q762 125 846 240Q930 356 930 559Q930 762 846 878Q762 993 616 993Q470 993 386 878Q303 762 303 559ZM930 168Q872 68 784 20Q695 -29 571 -29Q368 -29 240 133Q113 295 113 559Q113 823 240 985Q368 1147 571 1147Q695 1147 784 1098Q872 1050 930 950V1120H1114V-426H930Z"],"r":[842,"M842 948Q811 966 774 974Q738 983 694 983Q538 983 454 882Q371 780 371 590V0H186V1120H371V946Q429 1048 522 1098Q615 1147 748 1147Q767 1147 790 1144Q813 1142 841 1137Z"],"s":[1067,"M907 1087V913Q829 953 745 973Q661 993 571 993Q434 993 366 951Q297 909 297 825Q297 761 346 724Q395 688 543 655L606 641Q802 599 884 522Q967 446 967 309Q967 153 844 62Q720 -29 504 -29Q414 -29 316 -12Q219 6 111 41V231Q213 178 312 152Q411 125 508 125Q638 125 708 170Q778 214 778 295Q778 370 728 410Q677 450 506 487L442 502Q271 538 195 612Q119 687 119 817Q119 975 231 1061Q343 1147 549 1147Q651 1147 741 1132Q831 1117 907 1087Z"],"t":[803,"M375 1438V1120H754V977H375V369Q375 232 412 193Q450 154 565 154H754V0H565Q352 0 271 80Q190 159 190 369V977H55V1120H190V1438Z"],"u":[1298,"M174 442V1120H358V449Q358 290 420 210Q482 131 606 131Q755 131 842 226Q928 321 928 485V1120H1112V0H928V172Q861 70 772 20Q684 -29 567 -29Q374 -29 274 91Q174 211 174 442ZM637 1147Z"],"v":[1212,"M61 1120H256L606 180L956 1120H1151L731 0H481Z"],"w":[1675,"M86 1120H270L500 246L729 1120H946L1176 246L1405 1120H1589L1296 0H1079L838 918L596 0H379Z"],"x":[1212,"M1124 1120 719 575 1145 0H928L602 440L276 0H59L494 586L96 1120H313L610 721L907 1120Z"],"y":[1212,"M659 -104Q581 -304 507 -365Q433 -426 309 -426H162V-272H270Q346 -272 388 -236Q430 -200 481 -66L514 18L61 1120H256L606 244L956 1120H1151Z"],"z":[1075,"M113 1120H987V952L295 147H987V0H88V168L780 973H113Z"],"{":[1303,"M1047 -190V-334H985Q736 -334 652 -260Q567 -186 567 35V274Q567 425 513 483Q459 541 317 541H256V684H317Q460 684 514 742Q567 799 567 948V1188Q567 1409 652 1482Q736 1556 985 1556H1047V1413H979Q838 1413 795 1369Q752 1325 752 1184V936Q752 779 706 708Q661 637 551 612Q662 585 707 514Q752 443 752 287V39Q752 -102 795 -146Q838 -190 979 -190Z"],"|":[690,"M430 1565V-483H260V1565Z"],"}":[1303,"M256 -190H326Q466 -190 508 -147Q551 -104 551 39V287Q551 443 596 514Q641 585 752 612Q641 637 596 708Q551 779 551 936V1184Q551 1326 508 1370Q466 1413 326 1413H256V1556H319Q568 1556 652 1482Q735 1409 735 1188V948Q735 799 789 742Q843 684 985 684H1047V541H985Q843 541 789 483Q735 425 735 274V35Q735 -186 652 -260Q568 -334 319 -334H256Z"],"~":[1716,"M1499 817V639Q1394 560 1304 526Q1215 492 1118 492Q1008 492 862 551Q851 555 846 557Q839 560 824 565Q669 627 575 627Q487 627 401 588Q315 550 217 467V645Q322 724 412 758Q501 793 598 793Q708 793 855 733Q865 729 870 727Q878 724 892 719Q1047 657 1141 657Q1227 657 1312 695Q1396 733 1499 817Z"],"\u00b0":[1024,"M512 1391Q432 1391 377 1336Q322 1280 322 1200Q322 1121 377 1066Q432 1012 512 1012Q592 1012 647 1066Q702 1121 702 1200Q702 1279 646 1335Q591 1391 512 1391ZM512 1520Q576 1520 635 1496Q694 1471 737 1425Q783 1380 806 1323Q829 1266 829 1200Q829 1068 736 976Q644 885 510 885Q375 885 285 975Q195 1065 195 1200Q195 1334 287 1427Q379 1520 512 1520Z"],"\u00b1":[1716,"M942 1284V897H1499V727H942V340H774V727H217V897H774V1284ZM217 170H1499V0H217Z"],"\u00b5":[1303,"M174 -426V1120H358V424Q358 279 427 205Q496 131 631 131Q779 131 854 215Q928 299 928 467V1120H1112V258Q1112 198 1130 170Q1147 141 1184 141Q1193 141 1209 146Q1225 152 1253 164V16Q1212 -7 1176 -18Q1139 -29 1104 -29Q1035 -29 994 10Q953 49 938 129Q888 50 816 10Q743 -29 645 -29Q543 -29 472 10Q400 49 358 127V-426Z"],"\u03a9":[1565,"M1487 178V0H887V178Q1064 275 1163 441Q1262 607 1262 809Q1262 1049 1130 1194Q998 1339 782 1339Q566 1339 434 1194Q301 1048 301 809Q301 607 400 441Q500 275 678 178V0H78V178H397Q239 317 166 466Q94 615 94 799Q94 1117 286 1314Q477 1511 782 1511Q1085 1511 1278 1314Q1470 1118 1470 809Q1470 615 1399 467Q1328 319 1167 178Z"],"\u00d7":[1716,"M1436 1100 979 641 1436 184 1317 63 858 522 399 63 281 184 737 641 281 1100 399 1221 858 762 1317 1221Z"],"\u00f7":[1716,"M735 1135H981V889H735ZM735 395H981V150H735ZM217 727H1499V557H217Z"],"\u00d8":[1612,"M1206 1112 489 266Q551 202 632 168Q712 135 807 135Q1027 135 1156 299Q1284 463 1284 745Q1284 857 1264 949Q1245 1041 1206 1112ZM1124 1225Q1063 1289 982 1322Q902 1356 807 1356Q587 1356 458 1192Q328 1028 328 745Q328 633 348 539Q367 445 406 377ZM272 219Q194 321 154 453Q115 585 115 745Q115 1099 304 1310Q492 1520 807 1520Q937 1520 1048 1482Q1158 1443 1245 1368L1407 1559L1509 1470L1339 1272Q1417 1169 1457 1036Q1497 903 1497 745Q1497 392 1309 182Q1121 -29 807 -29Q679 -29 568 8Q458 46 367 121L205 -70L102 18Z"],"\u00f8":[1253,"M905 801 418 209Q459 167 510 147Q562 127 627 127Q774 127 860 243Q946 359 946 559Q946 638 936 696Q926 755 905 801ZM834 909Q792 950 740 970Q689 991 627 991Q476 991 392 874Q307 756 307 545Q307 473 316 418Q326 363 346 317ZM221 166Q167 243 140 342Q113 440 113 559Q113 835 250 991Q386 1147 627 1147Q720 1147 800 1122Q879 1096 946 1044L1085 1212L1180 1133L1034 954Q1087 877 1114 778Q1141 679 1141 559Q1141 284 1004 128Q867 -29 627 -29Q531 -29 450 -3Q370 23 307 74L168 -94L72 -16Z"],"\u2300":[1233,"M616 1047Q802 1047 945 934L1062 1052L1161 953L1043 835Q1153 694 1153 508Q1153 287 995 129Q837 -29 616 -29Q432 -29 291 82L173 -36L74 63L191 181Q80 322 80 508Q80 731 238 889Q396 1047 616 1047ZM844 834Q744 906 616 906Q454 906 338 790Q221 673 221 508Q221 380 292 281ZM391 183Q490 112 616 112Q779 112 896 228Q1012 345 1012 508Q1012 636 943 734Z"],"\u2013":[1024,"M100 633H924V489H100Z"],"\u2014":[2048,"M100 633H1948V489H100Z"],"\u00b7":[651,"M219 838H430V584H219Z"],"\u2022":[1208,"M307 762Q307 886 394 972Q480 1057 606 1057Q730 1057 816 972Q901 886 901 762Q901 637 815 551Q729 465 604 465Q479 465 393 551Q307 637 307 762Z"],"\u00a3":[1303,"M1102 1460V1278Q1026 1319 958 1340Q890 1360 829 1360Q681 1360 623 1282Q565 1205 565 993V778H956V635H565V170H1122V0H129V170H365V635H166V778H365V1016Q365 1277 472 1398Q579 1520 811 1520Q872 1520 948 1504Q1023 1489 1102 1460Z"],"\u2192":[1716,"M1616 687V597L1223 204L1103 324L1336 557H117V727H1336L1103 960L1223 1080Z"],"\u2190":[1716,"M100 597V687L493 1080L613 960L380 727H1599V557H380L613 324L493 204Z"],"\u2191":[1716,"M813 1500H903L1295 1106L1175 986L943 1220V0H773V1220L539 986L419 1106Z"],"\u2193":[1716,"M903 -7H813L419 387L539 507L773 273V1493H943V273L1175 507L1295 387Z"],"\u00b2":[821,"M268 782H692V668H94V778Q128 809 191 865Q535 1170 535 1264Q535 1330 483 1370Q431 1411 346 1411Q294 1411 233 1394Q172 1376 100 1341V1464Q177 1492 244 1506Q310 1520 367 1520Q512 1520 599 1454Q686 1388 686 1280Q686 1141 355 857Q299 809 268 782Z"],"\u00b3":[821,"M524 1120Q616 1102 666 1048Q717 993 717 911Q717 787 622 720Q527 653 350 653Q293 653 230 664Q168 674 98 694V815Q150 788 210 775Q269 762 336 762Q445 762 505 802Q565 841 565 911Q565 985 510 1023Q454 1061 346 1061H260V1169H354Q448 1169 496 1200Q545 1232 545 1292Q545 1350 495 1380Q445 1411 350 1411Q310 1411 259 1402Q208 1393 127 1370V1485Q200 1502 264 1511Q328 1520 383 1520Q527 1520 612 1461Q696 1402 696 1303Q696 1234 651 1186Q606 1138 524 1120Z"],"\u0394":[1401,"M700 1294 290 168H1111ZM16 0 586 1493H815L1384 0Z"],"\u03c0":[1233,"M74 1120H1147V936H1006V248Q1006 176 1030 144Q1055 113 1110 113Q1125 113 1147 116Q1169 118 1176 119V-14Q1141 -27 1104 -33Q1067 -39 1030 -39Q910 -39 864 26Q818 92 818 268V936H405V0H217V936H74Z"],"\u03a6":[1612,"M706 1166Q556 1145 458 1058Q328 943 328 745Q328 548 458 433Q556 346 706 325ZM908 325Q1058 346 1156 433Q1284 548 1284 745Q1284 943 1156 1058Q1058 1145 908 1166ZM706 158Q462 180 304 314Q115 474 115 745Q115 1016 304 1177Q461 1312 706 1334V1493H908V1334Q1152 1311 1309 1177Q1497 1016 1497 745Q1497 475 1309 314Q1152 180 908 157V0H706Z"],"\u221e":[1706,"M933 349Q902 385 853 469Q786 349 727 296Q653 232 538 232Q403 232 314 333Q220 439 220 614Q220 782 314 896Q398 997 540 997Q613 997 667 967Q730 934 773 877Q813 826 853 757Q920 877 979 930Q1053 994 1168 994Q1303 994 1392 893Q1486 787 1486 612Q1486 444 1392 330Q1308 229 1166 229Q1093 229 1039 259Q985 286 933 349ZM527 363Q692 363 791 603Q664 865 527 865Q427 865 376 793Q321 716 321 614Q321 502 376 433Q432 363 527 363ZM1179 863Q1030 863 915 623Q1041 361 1179 361Q1279 361 1330 433Q1385 510 1385 612Q1385 724 1330 793Q1274 863 1179 863Z"],"\u00e9":[1260,"M1151 606V516H305Q317 326 420 226Q522 127 705 127Q811 127 910 153Q1010 179 1108 231V57Q1009 15 905 -7Q801 -29 694 -29Q426 -29 270 127Q113 283 113 549Q113 824 262 986Q410 1147 662 1147Q888 1147 1020 1002Q1151 856 1151 606ZM967 660Q965 811 882 901Q800 991 664 991Q510 991 418 904Q325 817 311 659ZM790 1638H989L663 1262H510Z"],"\u00c9":[1294,"M201 1493H1145V1323H403V881H1114V711H403V170H1163V0H201ZM725 1899H910L682 1635H529Z"],"\u00e4":[1255,"M702 563Q479 563 393 512Q307 461 307 338Q307 240 372 182Q436 125 547 125Q700 125 792 234Q885 342 885 522V563ZM1069 639V0H885V170Q822 68 728 20Q634 -29 498 -29Q326 -29 224 68Q123 164 123 326Q123 515 250 611Q376 707 627 707H885V725Q885 852 802 922Q718 991 567 991Q471 991 380 968Q289 945 205 899V1069Q306 1108 401 1128Q496 1147 586 1147Q829 1147 949 1021Q1069 895 1069 639ZM688 1552H891V1350H688ZM297 1552H500V1350H297Z"],"\u00f6":[1253,"M627 991Q479 991 393 876Q307 760 307 559Q307 358 392 242Q478 127 627 127Q774 127 860 243Q946 359 946 559Q946 758 860 874Q774 991 627 991ZM627 1147Q867 1147 1004 991Q1141 835 1141 559Q1141 284 1004 128Q867 -29 627 -29Q386 -29 250 128Q113 284 113 559Q113 835 250 991Q386 1147 627 1147ZM721 1552H924V1350H721ZM330 1552H533V1350H330Z"],"\u00fc":[1298,"M174 442V1120H358V449Q358 290 420 210Q482 131 606 131Q755 131 842 226Q928 321 928 485V1120H1112V0H928V172Q861 70 772 20Q684 -29 567 -29Q374 -29 274 91Q174 211 174 442ZM637 1147ZM729 1552H932V1350H729ZM338 1552H541V1350H338Z"]}
 d=sample()
 for(let [t,[name,w,h]] of Object.entries(types)){
  let b=document.createElement('button');b.draggable=true;b.innerHTML='<svg viewBox="'+[-w*.55,-h*.55,w*1.1,h*1.1].join(' ')+'">'+icon(part(t,0,0,t=='text'?'Aa':'ASTRAL'),0)+'</svg>'+name
@@ -148,7 +432,7 @@ $('copy').onclick=()=>change(()=>sel=sel.map(i=>{let o=d.items[i];return d.items
 $('remove').onclick=()=>change(()=>{d.items=d.items.filter((_,i)=>!sel.includes(i));sel=[]})
 $('undo').onclick=()=>restore(historyBack,forward);$('redo').onclick=()=>restore(forward,historyBack)
 document.onkeydown=e=>{
- if(e.target.matches('input,select')||drag)return
+ if(e.target.matches('input,select,textarea')||drag)return
  if(e.key=='Delete')$('remove').click()
  if(e.ctrlKey&&e.key=='z'){e.preventDefault();$('undo').click()}
  if(e.key=='Escape'){sel=[];refresh()}
@@ -156,8 +440,8 @@ document.onkeydown=e=>{
 function scale(z){zoom=Math.max(1,Math.min(8,z));art.style.width=zoom*100+'%'}
 $('plus').onclick=()=>scale(zoom*1.4);$('minus').onclick=()=>scale(zoom/1.4);$('fit').onclick=()=>scale(1)
 $('grid').onchange=$('step').onchange=paint
-$('cuts').onclick=()=>{cut=true;paint()};$('face').onclick=()=>{cut=false;paint()}
-function replace(v){change(()=>{d=v;sel=[];cut=false;scale(1)})}
+$('cuts').onclick=()=>{shop=false;cut=true;refresh()};$('face').onclick=()=>{shop=false;cut=false;refresh()}
+function replace(v){change(()=>{d=v;sel=[];shop=false;cut=false;scale(1)})}
 $('blank').onclick=()=>replace({...d,items:[]});$('example').onclick=()=>replace(sample())
 function download(data,suffix,type){let l=document.createElement('a');l.download='Astral-'+d.W+'x'+d.H+suffix;l.href=URL.createObjectURL(new Blob([data],{type}));l.click();setTimeout(()=>URL.revokeObjectURL(l.href),30000)}
 $('save').onclick=()=>download(JSON.stringify(d,null,2),'.json','application/json')
@@ -165,16 +449,18 @@ $('open').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
  try{let v=JSON.parse(await e.target.files[0].text()),num=(n,min=.001)=>Number.isFinite(n)&&n>=min&&n<=5000,has=(o,k)=>typeof k=='string'&&Object.hasOwn(o,k)
  if(!num(v.W,20)||!num(v.H,20)||!has(finishes,v.finish)||typeof v.wood!='boolean'||!Array.isArray(v.items)||v.items.some(o=>!has(types,o.t)||!num(o.x,-5000)||!num(o.y,-5000)||![o.w,o.h,o.a,o.b,o.size].every(n=>num(n))||!has(colours,o.color)||!fonts.includes(o.font)||!['Round','None','Rectangle'].includes(o.hole)||typeof o.label!='string'))throw Error()
- replace(v)}catch{alert('Please select a valid Astral design JSON file.')}e.target.value=''}
+ validate(v);replace(v)}catch{alert('Please select a valid Astral design JSON file.')}e.target.value=''}
 function svg(x,y,w,h,body){return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="${x} ${y} ${w} ${h}" overflow="hidden">${body}</svg>`}
-$('export').onclick=()=>download(svg(-side(),0,d.W+2*side(),d.H,picture(false)),cut?'-cuts.svg':'-face.svg','image/svg+xml')
+$('export').onclick=()=>download(svg(-side(),0,d.W+2*side(),d.H,picture(false)),shop?'-proof.svg':cut?'-cuts.svg':'-face.svg','image/svg+xml')
 function tiles(){
  let html='',body=picture(false),W=d.W+2*side(),cols=Math.max(1,Math.ceil((W-10)/250)),rows=Math.max(1,Math.ceil((d.H-10)/150))
  if(cols*rows>20&&!confirm('Prepare '+cols*rows+' sheets?'))return false
  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
  let x=i*250,y=j*150
- html+='<div class="sheet">CD–01 · '+(cut?'Provisional openings':'Appearance')+' · Row '+(j+1)+'/'+rows+' · Column '+(i+1)+'/'+cols+' · 10 mm overlap · Print at 100%'+svg(x-side(),y,Math.min(260,W-x),Math.min(160,d.H-y),body.replace(/id="/g,'id="p'+j+'_'+i+'_').replaceAll('url(#','url(#p'+j+'_'+i+'_'))+'<div class="rule">100 mm</div></div>'}
+ html+='<div class="sheet">CD–01 · '+(shop?'Engraving proof':cut?'Provisional openings':'Appearance')+' · Row '+(j+1)+'/'+rows+' · Column '+(i+1)+'/'+cols+' · 10 mm overlap · Print at 100%'+svg(x-side(),y,Math.min(260,W-x),Math.min(160,d.H-y),body.replace(/id="/g,'id="p'+j+'_'+i+'_').replaceAll('url(#','url(#p'+j+'_'+i+'_'))+'<div class="rule">100 mm</div></div>'}
  $('paper').innerHTML=html;return true}
 $('print').onclick=()=>{if(tiles())window.print()};window.onbeforeprint=()=>{if(!$('paper').children.length)tiles()};window.onafterprint=()=>$('paper').replaceChildren()
+if(window.location?.hash==='#amplifier'){d=amplifier();shop=true}
 refresh()
 </script></html>
+

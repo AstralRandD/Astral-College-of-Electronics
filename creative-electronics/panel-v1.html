@@ -1,0 +1,180 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CD-01 • Astral Front Panel Designer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui;color:#192f38;background:#f5f3eb}header,nav,.row,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{background:#142e3b;color:white;padding:14px 2%;border-bottom:3px solid #ce994b}a{color:inherit}header a{color:#ffdb97;margin-right:12px}h1{font:26px Georgia;margin:0 auto 0 0}small,h2{font:bold 12px system-ui;letter-spacing:1px;text-transform:uppercase}h2{margin:14px 0 9px;color:#865122}nav,footer{padding:10px 2%;background:white}button,input,select{font:inherit;color:inherit;background:#fff;border:1px solid #bac4c2;border-radius:5px;min-width:0;padding:7px}button,select{cursor:pointer}button:hover,button.active{background:#ffe7b6;border-color:#a56927}button:disabled{opacity:.42;cursor:default}.primary{background:#11605d;color:white}.primary:hover{background:#194644}main{display:grid;grid-template-columns:186px minmax(0,1fr) 246px}aside{padding:0 14px 15px}section{background:#203c46;color:white;min-width:0;padding:14px}section button,section select{color:#17313b}section .row{justify-content:center}#box{overflow:auto;max-height:65vh;margin:15px 0;background:radial-gradient(#54717a 1px,transparent 1px) 0 0/16px 16px,#172f39}#art{display:block;width:100%;touch-action:none;user-select:none}g[data-i]{cursor:move}#parts button{display:flex;width:100%;align-items:center;gap:8px;margin:4px 0;padding:5px;text-align:left;font-size:13px}#parts svg{width:43px;height:33px;pointer-events:none;flex:none}#fields,.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}aside label{display:block;font-size:13px;min-width:0}aside input:not([type=checkbox]),aside select{display:block;width:100%}.wide{grid-column:1/-1}#warn{color:#ffe1a3;margin:10px 0}details{padding:10px 2%;background:white}summary{cursor:pointer;font-weight:bold}#paper{display:none}p{max-width:80ch}input[type=checkbox]{accent-color:#007367}#list{max-width:100%}button:focus-visible{outline:3px solid orange}
+@media(max-width:950px){main{grid-template-columns:1fr 230px}aside:first-child{grid-column:1/-1}#parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:3px}}
+@media(max-width:660px){main{display:block}h1{width:100%}section{padding:7px}}
+@page{size:A4 landscape;margin:10mm}@media print{body>*:not(#paper){display:none}#paper{display:block}body{background:white}.sheet{break-after:page;font:10pt Arial}.sheet:last-child{break-after:auto}.sheet svg{display:block;margin:3mm 0;outline:.15mm solid black}.rule{width:100mm;border:solid;border-width:0 .2mm .2mm;text-align:center}}
+</style>
+<header><h1>Front Panel Designer</h1><small>CD–01 / Version 1</small><a href="./">Department VII</a><a href="automatic-brain.html">Automatic Brain</a><a href="../">College home</a></header>
+<nav><button id="blank">New panel</button><button id="example">Load example</button><button id="undo">↶ Undo</button><button id="redo">↷ Redo</button><button id="save" class="primary">Save design</button><button id="open">Open design</button><input hidden type=file id="file" accept=".json"><button id="export">Export SVG</button><button id="print">Print 1:1</button></nav>
+<main><aside><h2>Components</h2>Click or drag to add<div id="parts"></div></aside>
+<section><div class="row"><button id="face">Appearance</button><button id="cuts">Cut-outs</button><label><input id="grid" type=checkbox checked> Grid</label><select id="step" aria-label="Grid spacing"><option value="1" >1 mm</option><option value="2" >2 mm</option><option value="5" selected>5 mm</option><option value="10" >10 mm</option><option value="20" >20 mm</option><option value="25" >25 mm</option></select><label><input id="snap" type=checkbox checked> Snap</label></div>
+<div id="box"><svg id="art" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div class="row"><button id="minus">−</button><button id="fit">Fit</button><button id="plus">+</button><span id="measure"></span></div>
+<p id="warn"></p><p>Drag to move. Shift-click to select several, or use Multi-select to add to the selection. Arrow keys move 1 mm, Shift + arrow moves 0.1 mm. Exact entries ignore snap.</p>
+<h3>Arrange selection</h3><div class="row" id="align"><label><input type=checkbox id="multi"> Multi-select</label></div>
+<p>Cut-outs are provisional. Check actual hardware, mounting holes, rear clearances and print scale before cutting. Wooden cheeks sit outside the panel.</p></section>
+<aside><h2>Panel · mm</h2><div id="panel" class="pair"></div><h2>Inspector · mm</h2><select id="list" aria-label="Select component"></select><div id="fields"></div><p id="note"></p><div class="row"><button id="copy">Duplicate</button><button id="remove">Delete</button></div></aside></main>
+<details><summary>Workshop notes · saving, machining and printing</summary><p>Coordinates locate the centre of each part from the upper left, with Y increasing downwards. Width and height describe the visible face. Cut-outs are separate, centred openings. Choose None for surface mounting. The check compares rectangular face bounds only. Allow extra space for fixings, text and wiring.</p><p>Save design downloads an editable JSON file. Reopen it with Open design. SVG and print follow the selected view without the grid. Appearance includes decorative cheeks. Cut-outs shows the bare panel with centre marks. Print at 100% on landscape A4 with headers off. Check the 100 mm line and trim to the frame. Match adjacent sheets with 10 mm overlap.</p></details>
+<footer>ASTRAL COLLEGE · Instrument &amp; Cabinet Design</footer><div id="paper"></div>
+<script>
+const $=id=>document.getElementById(id),art=$('art'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const types={
+screen:['7″ monitor',180,110,'Rectangle',155,87],key:['Pushbutton',24,19,'Round',16],lamp:['Lamp',13,13,'Round',10],meter:['Meter',75,56,'Rectangle',64,44],knob:['Knob',36,36,'Round',8],selector:['Selector',38,38,'Round',10],toggle:['Toggle',18,24,'Round',6],speaker:['Grille',65,65,'Round',52],stop:['Emergency stop',42,42,'Round',22],plate:['Nameplate',96,16,'None'],text:['Lettering',90,10,'None']}
+const colours={Amber:'#ffb832',Red:'#ef4431',Green:'#5cdb88',Ivory:'#fffae4',Blue:'#64c7ff',Black:'#202629'}, finishes={Cream:'#e8dfc7',Grey:'#9ba7a7',Black:'#262b30','Brushed aluminium':'url(#metal)'},fonts=['Arial','Georgia','Courier New']
+let d,sel=[],historyBack=[],forward=[],cut=false,zoom=1,drag
+function part(t,x,y,label='',color='Amber'){
+ let [,w,h,hole,a=1,b=a]=types[t];return {t,x,y,w,h,hole,a,b,label,color,font:'Arial',size:t=='plate'?6:4}}
+function sample(){
+ let items=[part('screen',115,95),part('screen',325,95),part('meter',497,68,'LOAD'),part('speaker',497,139),part('plate',220,18,'ASTRAL   •   AUTOMATIC BRAIN'),part('text',497,19,'CE–01     /     ASTRAL COLLEGE'),part('knob',67,210),part('selector',377,210),part('stop',500,212),part('text',500,244,'DO NOT PRESS'),part('text',67,244,'GAIN'),part('text',377,244,'PROGRAMME')]
+ items[4].w=220;items[4].size=9
+ for(let i=0;i<8;i++){let x=115+i*30;items.push(part('lamp',x,170,'',['Green','Amber','Ivory'][i%3]),part('key',x,200,String(i+1),['Amber','Ivory','Red','Green'][i%4]),part('key',x,228,'',['Ivory','Green','Amber'][i%3]))}
+ return {W:560,H:260,finish:'Cream',wood:true,items}}
+const defs='<defs>'+Object.entries({steel:['#fff','#777','#dadada','#45494c'],rim:['#595d5a','#101314','#424444'],glass:['#183e37','#071814','#13362d'],wood:['#59331c','#ac7140','#744022','#4c2715']}).map(([id,c])=>'<linearGradient id="'+id+'" x2="0" y2="1">'+c.map((v,i)=>'<stop offset="'+i/(c.length-1)+'" stop-color="'+v+'"/>').join('')+'</linearGradient>').join('')+'<pattern id="metal" width="2" height="1" patternUnits="userSpaceOnUse"><rect width="2" height="1" fill="#ced2d4"/><path d="M0 .5H2" stroke="#b6babb" stroke-width=".25"/></pattern></defs>'
+function icon(o,i,mach=false){
+ let {w,h,t,label,font,size,color,hole,a,b}=o,r=Math.min(w,h)/2,c=colours[color],ink=d.finish=='Black'?'white':'#202628'
+ const rect=(x,y,f,k=1)=>`<rect x="${-x/2}" y="${-y/2}" width="${x}" height="${y}" fill="${f}" rx="${k}"/>`,circle=(r,f)=>`<circle r="${r}" fill="${f}"/>`,path=(p,f,s=.65)=>`<path d="${p}" stroke="${f}" stroke-width="${s}" fill="none"/>`,txt=(y,f)=>`<text text-anchor="middle" y="${y+size*.34}" font-family="${font}" font-weight="bold" font-size="${size}" fill="${f}">${esc(label)}</text>`
+ if(mach)return hole=='None'?'':'<g fill="none" stroke="black" stroke-width=".2">'+(hole=='Round'?circle(a/2,'none'):rect(a,b,'none',0))+path('M-3 0H3 M0 -3V3','black',.15)+'</g>'
+ const rim='url(#rim)',metal='url(#steel)'
+ switch(t){
+ case 'text':return txt(0,ink)
+ case 'plate':return rect(w,h,metal)+rect(w*.98,h*.87,'#183139')+txt(0,'#fff6d7')
+ case 'key':return rect(w,h,rim,2)+rect(w*.84,h*.8,c)+rect(w*.7,h*.63,'#ffffff40')+txt(0,color=='Black'?'white':'#222')
+ case 'lamp':case 'stop':return circle(r,t=='stop'?'#ffc432':metal)+circle(.83*r,'#151817')+circle(.69*r,t=='stop'?'#d2291b':c)+`<ellipse cy="${-r*.32}" rx="${r*.4}" ry="${r*.18}" fill="#ffffff80"/>`
+ case 'toggle':return circle(r,metal)+circle(.65*r,'#171a1c')+rect(w*.42,h*.96,metal,3)
+ case 'meter':return rect(w,h,rim,3)+rect(.9*w,.86*h,'#fff5d6')+`<g transform="scale(${w/75} ${h/56})">`+path('M-28 -8Q0 -31 28 -8','#232423')+Array.from({length:13},(_,j)=>`<path transform="translate(0 18) rotate(${j*7-42})" d="M0 -38v4" stroke="black"/>`).join('')+path('M0 18L14 -17','#b32418',1.2)+'</g>'+txt(h*.26,'black')
+ case 'speaker':return circle(r,metal)+circle(r*.94,'#1f2223')+Array.from({length:15},(_,j)=>{let y=(j-7)*r*.12,x=Math.sqrt(.84*r*r-y*y);return path('M-'+x+' '+y+'H'+x,'#838583',r*.055)}).join('')
+ case 'screen':return rect(w,h,rim,5)+rect(w*.91,h*.85,'url(#glass)',6)+`<g transform="scale(${w/180} ${h/110})" stroke="#65ffb1" fill="none">`+Array.from({length:15},(_,j)=>path('M'+(j*10-70)+' -40v80'+(j<9?'M-70 '+(j*10-40)+'h140':''),'#28564c',.35)).join('')+path(Array.from({length:281},(_,j)=>{let x=j/2-70;return (j?'L':'M')+x+' '+(i%2?25*Math.sin(x*.19)*Math.cos(x*.054):20*Math.sin(x*.105)+6*Math.sin(x*.31))}).join(''),'#85ffaf',1.2)+'</g>'
+ default:return circle(r,metal)+circle(r*.89,rim)+circle(r*.69,'#242729')+(t=='selector'?rect(.52*r,1.6*r,'#111'):'')+path('M0 0V-'+r*.83,'ivory',1.6)
+ }}
+const round=n=>Math.round(n*1000)/1000,side=()=>!cut&&d.wood?15:0
+function gridLines(W,H,step){
+ // Draw open lines in panel millimetres. Keep strokes fine at every zoom.
+ const major=Math.max(10,2*step), paths=['','']
+ for(let x=step;x<W;x+=step)paths[+(x%major===0)]+=`M${x} 0V${H}`
+ for(let y=step;y<H;y+=step)paths[+(y%major===0)]+=`M0 ${y}H${W}`
+ const ink=!cut&&d.finish==='Black'?'#fff':'#172936'
+ return `<g id="mesh" pointer-events="none" aria-hidden="true" fill="none" stroke="${ink}">`+
+   paths.map((path,i)=>path?`<path d="${path}" vector-effect="non-scaling-stroke" stroke-width="1" stroke-opacity="${i ? .28 : .14}"/>`:'').join('')+'</g>'
+}
+function picture(edit){
+ let {W,H,items}=d,s=side(),step=+$('step').value
+ return defs+(s?[ -s,W].map(x=>`<rect x="${x}" width="15" height="${H}" fill="url(#wood)" rx="2"/>`).join(''):'')+`<rect width="${W}" height="${H}" fill="${cut?'white':finishes[d.finish]}" stroke="#111" stroke-width=".35"/>`+
+ (edit&&$('grid').checked?gridLines(W,H,step):'')+
+ items.map((o,i)=>{let chosen=edit&&sel.includes(i)
+ return `<g transform="translate(${o.x} ${o.y})" ${edit?'data-i="'+i+'"':''}>`+(edit?`<rect x="${-o.w/2}" y="${-o.h/2}" width="${o.w}" height="${o.h}" fill="transparent"/>`:'')+icon(o,i,cut)+(chosen?`<rect x="${-o.w/2-1}" y="${-o.h/2-1}" width="${o.w+2}" height="${o.h+2}" stroke="#0089ff" stroke-width="1.3" stroke-dasharray="4 1" fill="none"/>`:'')+'</g>'}).join('')
+}
+function paint(){
+ let {W,H,items}=d,s=side(),warnings=[]
+ art.setAttribute('viewBox',[-s-6,-6,W+2*s+12,H+12].join(' '));art.innerHTML=picture(true)
+ $('measure').textContent=W+' × '+H+' mm · '+items.length+' parts'
+ items.forEach((o,i)=>{
+ let n='#'+(i+1)
+ if(o.x<o.w/2||o.y<o.h/2||o.x+o.w/2>W||o.y+o.h/2>H)warnings.push(n+' outside panel')
+ if(o.hole!='None'&&(o.a>o.w||(o.hole=='Round'?o.a:o.b)>o.h))warnings.push(n+' opening exceeds face')
+ for(let j=0;j<i;j++){let p=items[j];if(2*Math.abs(o.x-p.x)<o.w+p.w&&2*Math.abs(o.y-p.y)<o.h+p.h)warnings.push(n+' overlaps #'+(j+1))}
+ })
+ $('warn').textContent=warnings.slice(0,5).join(' · ')+(warnings.length>5?' … '+warnings.length+' warnings':'')||'✓ Face bounds clear'
+ $('undo').disabled=!historyBack.length;$('redo').disabled=!forward.length
+ $('face').classList.toggle('active',!cut);$('cuts').classList.toggle('active',cut)
+}
+function remember(){historyBack.push(JSON.stringify(d));if(historyBack.length>80)historyBack.shift();forward=[]}
+function change(fn){remember();fn();refresh()}
+function restore(a,b){if(!a.length)return;b.push(JSON.stringify(d));d=JSON.parse(a.pop());sel=[];refresh()}
+function field(parent,obj,key,title,opts,wide=false){
+ let l=document.createElement('label'),v=obj[key],input=document.createElement(opts?'select':'input')
+ if(wide)l.className='wide'
+ l.textContent=title;input.id='v'+key
+ if(opts)opts.forEach(x=>input.add(new Option(x,x)))
+ else if(typeof v=='number'){input.type='number';input.step='any'}
+ else if(typeof v=='boolean')input.type='checkbox'
+ else input.maxLength=100
+ input.setAttribute("aria-label",title);if(typeof v=="boolean")input.checked=v;else input.value=v
+ input.onchange=()=>{
+ let value=typeof v=='boolean'?input.checked:typeof v=='number'?round(+input.value):input.value
+ if(typeof v=='number'&&(!input.value||Math.abs(value)>5000||(!['x','y'].includes(key)&&value<=0)||(['W','H'].includes(key)&&value<20))){input.value=v;alert('Use positive dimensions up to 5000 mm. Minimum panel size is 20 mm.');return}
+ change(()=>obj[key]=value)}
+ l.append(input);$(parent).append(l)
+}
+function refresh(){
+ $('panel').replaceChildren();field('panel',d,'W','Width');field('panel',d,'H','Height');field('panel',d,'finish','Finish',Object.keys(finishes),true);field('panel',d,'wood','15 mm wooden cheeks ',null,true)
+ let list=$('list');list.replaceChildren(new Option(sel.length>1?sel.length+' selected':'Select a part',''))
+ d.items.forEach((o,i)=>list.add(new Option('#'+(i+1)+' '+types[o.t][0]+' '+o.label,i)))
+ list.value=sel.length==1?sel[0]:''
+ $('fields').replaceChildren();$('remove').disabled=$('copy').disabled=!sel.length
+ $('note').textContent='X and Y locate the centre from the top left.'
+ for(let b of $('align').querySelectorAll('button'))b.disabled=sel.length<(b.dataset.space?3:2)
+ if(sel.length==1){
+ let o=d.items[sel[0]],f=(...args)=>field('fields',o,...args)
+ f('x','X');f('y','Y');f('w','Face width');f('h','Face height')
+ if(['key','lamp'].includes(o.t))f('color','Colour',Object.keys(colours),true)
+ if(['plate','text','key','meter'].includes(o.t)){f('label','Legend',null,true);f('font','Typeface',fonts,true);f('size','Type size',null,true)}
+ f('hole','Cut-out',['None','Round','Rectangle'],true)
+ if(o.hole!='None')f('a',o.hole=='Round'?'Diameter':'Cut width')
+ if(o.hole=='Rectangle')f('b','Cut height')
+ }
+ paint()
+}
+function point(e){let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(art.getScreenCTM().inverse());return p}
+function snap(v){let n=$('snap').checked?+$('step').value:.1;return round(Math.round(v/n)*n)}
+function add(t,p){change(()=>{sel=[d.items.length];d.items.push(part(t,snap(p.x),snap(p.y),t=='text'||t=='plate'?'LEGEND':''))})}
+d=sample()
+for(let [t,[name,w,h]] of Object.entries(types)){
+ let b=document.createElement('button');b.draggable=true;b.innerHTML='<svg viewBox="'+[-w*.55,-h*.55,w*1.1,h*1.1].join(' ')+'">'+icon(part(t,0,0,t=='text'?'Aa':'ASTRAL'),0)+'</svg>'+name
+ b.onclick=()=>add(t,{x:d.W/2,y:d.H/2});b.ondragstart=e=>e.dataTransfer.setData('text/plain',t);$('parts').append(b)}
+art.ondragover=e=>e.preventDefault();art.ondrop=e=>{e.preventDefault();let t=e.dataTransfer.getData('text/plain');if(Object.hasOwn(types,t))add(t,point(e))}
+art.onpointerdown=e=>{
+ if(e.button!==0)return
+ let g=e.target.closest('[data-i]');if(!g){sel=[];refresh();return}
+ let i=+g.dataset.i
+ if(e.shiftKey||($("multi").checked&&!sel.includes(i))){sel=sel.includes(i)?sel.filter(j=>j!=i):[...sel,i];refresh();return}
+ if(!sel.includes(i))sel=[i]
+ drag={i,p:point(e),orig:structuredClone(d.items),id:e.pointerId};art.setPointerCapture(e.pointerId);refresh()}
+art.onpointermove=e=>{
+ if(!drag||e.pointerId!=drag.id)return
+ let p=point(e),{orig,i}=drag,a=orig[i],dx=p.x-drag.p.x,dy=p.y-drag.p.y
+ if(!drag.moved){if(Math.hypot(dx,dy)<.2)return;remember();drag.moved=true}
+ for(let j of sel)for(let k of ['x','y'])d.items[j][k]=round(orig[j][k]+snap(a[k]+(k=='x'?dx:dy))-a[k])
+ paint();if(sel.length==1){$('vx').value=d.items[i].x;$('vy').value=d.items[i].y}}
+art.onlostpointercapture=()=>{drag=null;refresh()}
+$('list').onchange=e=>{sel=e.target.value===''?[]:[+e.target.value];refresh()}
+for(let [title,k,factor] of [['Left','x',-.5],['Right','x',.5],['Top','y',-.5],['Bottom','y',.5],['Same X','x',0],['Same Y','y',0],['Space X','x'],['Space Y','y']]){
+ let b=document.createElement('button');b.textContent=title;if(factor==null)b.dataset.space='1'
+ b.onclick=()=>change(()=>{let arr=sel.map(i=>d.items[i]),wh=k=='x'?'w':'h'
+ if(factor==null){arr.sort((a,b)=>a[k]-b[k]);let delta=(arr.at(-1)[k]-arr[0][k])/(arr.length-1);arr.forEach((o,i)=>o[k]=round(arr[0][k]+delta*i))}
+ else arr.forEach(o=>o[k]=round(arr[0][k]+factor*(arr[0][wh]-o[wh])))})
+ $('align').append(b)}
+$('copy').onclick=()=>change(()=>sel=sel.map(i=>{let o=d.items[i];return d.items.push({...o,x:o.x+10,y:o.y+10})-1}))
+$('remove').onclick=()=>change(()=>{d.items=d.items.filter((_,i)=>!sel.includes(i));sel=[]})
+$('undo').onclick=()=>restore(historyBack,forward);$('redo').onclick=()=>restore(forward,historyBack)
+document.onkeydown=e=>{
+ if(e.target.matches('input,select')||drag)return
+ if(e.key=='Delete')$('remove').click()
+ if(e.ctrlKey&&e.key=='z'){e.preventDefault();$('undo').click()}
+ if(e.key=='Escape'){sel=[];refresh()}
+ if(sel.length&&e.key.startsWith('Arrow')){e.preventDefault();change(()=>sel.forEach(i=>{let k=/Left|Right/.test(e.key)?'x':'y';d.items[i][k]=round(d.items[i][k]+(e.shiftKey?.1:1)*(/Left|Up/.test(e.key)?-1:1))}))}}
+function scale(z){zoom=Math.max(1,Math.min(8,z));art.style.width=zoom*100+'%'}
+$('plus').onclick=()=>scale(zoom*1.4);$('minus').onclick=()=>scale(zoom/1.4);$('fit').onclick=()=>scale(1)
+$('grid').onchange=$('step').onchange=paint
+$('cuts').onclick=()=>{cut=true;paint()};$('face').onclick=()=>{cut=false;paint()}
+function replace(v){change(()=>{d=v;sel=[];cut=false;scale(1)})}
+$('blank').onclick=()=>replace({...d,items:[]});$('example').onclick=()=>replace(sample())
+function download(data,suffix,type){let l=document.createElement('a');l.download='Astral-'+d.W+'x'+d.H+suffix;l.href=URL.createObjectURL(new Blob([data],{type}));l.click();setTimeout(()=>URL.revokeObjectURL(l.href),30000)}
+$('save').onclick=()=>download(JSON.stringify(d,null,2),'.json','application/json')
+$('open').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ try{let v=JSON.parse(await e.target.files[0].text()),num=(n,min=.001)=>Number.isFinite(n)&&n>=min&&n<=5000,has=(o,k)=>typeof k=='string'&&Object.hasOwn(o,k)
+ if(!num(v.W,20)||!num(v.H,20)||!has(finishes,v.finish)||typeof v.wood!='boolean'||!Array.isArray(v.items)||v.items.some(o=>!has(types,o.t)||!num(o.x,-5000)||!num(o.y,-5000)||![o.w,o.h,o.a,o.b,o.size].every(n=>num(n))||!has(colours,o.color)||!fonts.includes(o.font)||!['Round','None','Rectangle'].includes(o.hole)||typeof o.label!='string'))throw Error()
+ replace(v)}catch{alert('Please select a valid Astral design JSON file.')}e.target.value=''}
+function svg(x,y,w,h,body){return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="${x} ${y} ${w} ${h}" overflow="hidden">${body}</svg>`}
+$('export').onclick=()=>download(svg(-side(),0,d.W+2*side(),d.H,picture(false)),cut?'-cuts.svg':'-face.svg','image/svg+xml')
+function tiles(){
+ let html='',body=picture(false),W=d.W+2*side(),cols=Math.max(1,Math.ceil((W-10)/250)),rows=Math.max(1,Math.ceil((d.H-10)/150))
+ if(cols*rows>20&&!confirm('Prepare '+cols*rows+' sheets?'))return false
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+ let x=i*250,y=j*150
+ html+='<div class="sheet">CD–01 · '+(cut?'Provisional openings':'Appearance')+' · Row '+(j+1)+'/'+rows+' · Column '+(i+1)+'/'+cols+' · 10 mm overlap · Print at 100%'+svg(x-side(),y,Math.min(260,W-x),Math.min(160,d.H-y),body.replace(/id="/g,'id="p'+j+'_'+i+'_').replaceAll('url(#','url(#p'+j+'_'+i+'_'))+'<div class="rule">100 mm</div></div>'}
+ $('paper').innerHTML=html;return true}
+$('print').onclick=()=>{if(tiles())window.print()};window.onbeforeprint=()=>{if(!$('paper').children.length)tiles()};window.onafterprint=()=>$('paper').replaceChildren()
+refresh()
+</script></html>
