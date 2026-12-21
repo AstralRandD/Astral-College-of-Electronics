@@ -1,0 +1,589 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FPGA Instrument Designer · Astral College</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eee9db;color:#172e3e;font:16px/1.45 system-ui,sans-serif}main,header>div{width:min(1220px,95%);margin:auto}header{background:#142d3e;color:#fff8e5;border-bottom:4px solid #c2934a;padding:15px 0}header div,.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:9px}nav{gap:18px}header a{color:inherit}a{color:#175e60;text-underline-offset:4px}.push{margin-right:auto}h1,h2,p{margin:0}h1,h2{font:normal clamp(30px,4vw,46px)/1.15 Georgia,serif}h2{font-size:24px}small,.note{font-size:14px;display:block}.intro{padding:21px 0 16px}.tag,label,summary{font-size:13px;font-weight:720}.tag{letter-spacing:.12em;text-transform:uppercase;color:#843940;margin-bottom:5px}.desk{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(325px,1fr);gap:16px;align-items:start}.monitor{background:linear-gradient(125deg,#3f4d50,#172328 76%);padding:12px clamp(12px,3vw,32px);border-radius:14px;border:2px solid #11232c;box-shadow:0 4px 0 #0c1c23,0 9px 14px #13282d22;color:#e4e7df}.plate{font:600 12px/1.5 monospace;letter-spacing:.1em;padding:3px 0 11px}.screen{position:relative;outline:6px solid #10191c;margin:5px auto 16px;background:#061720}canvas{width:100%;height:auto;image-rendering:pixelated;display:block}.zone{position:absolute;background:transparent;border:1px solid transparent;border-radius:2px;cursor:grab;padding:0}.zone.sel{outline:2px dashed #ffdb85;outline-offset:2px}.zone:hover,.zone.over{background:#ffffff14;outline:2px solid #fff}.lamp{display:inline-block;background:#8bebaa;box-shadow:0 0 9px #58ed95;border-radius:50%;width:9px;height:9px;margin-right:7px}.plate button{font:600 13px system-ui;letter-spacing:0;padding:6px 10px;background:#1c303a;color:white;border-color:#728486}.panel,details{padding:16px;border:1px solid #cdc4b0;border-radius:9px;background:#fffcf3;margin-bottom:12px}.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.tools button:last-child{grid-column:span 3}.tools button{font-size:13px;padding:7px 2px;cursor:grab}button,input,select{font:600 14px system-ui;color:#1d3443;border:1px solid #b4af9e;padding:9px;border-radius:5px;background:#fffdf7;max-width:100%}button,select,summary{cursor:pointer}button:hover,button.on{background:#e2f0e8;border-color:#0f6d63}button.on{box-shadow:inset 0 -3px #0f6d63}.primary{background:#146358;border-color:#146358;color:white}.primary:hover{background:#18473f}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}label input,label select{display:block;width:100%;margin-top:4px}input[type=range]{padding:0;accent-color:#116859}input[type=checkbox]{display:inline;width:auto;accent-color:#116859}output{float:right;font:700 14px monospace;color:#146358}.sub{border-top:1px solid #d6d0c1;margin:12px 0;padding-top:12px}.hint{color:#51605f;margin:10px 0;font-size:14px}.warning{background:#87343d;color:white}.warning:hover{background:#662b32}.export{margin-top:16px}.export p,details p{margin:10px 0}pre{font-size:12px;padding:14px;background:#102733;color:#c2e9e3;overflow:auto;max-height:380px}.meter{background:#ddd6c8;height:7px;margin:10px 0}.meter i{display:block;background:#1a7668;height:100%}summary{font-size:16px}footer{padding:20px 0 35px}button:disabled{opacity:.55;cursor:default}#feedback{color:#7d313c;font-weight:600}.top{margin-bottom:13px}#status{letter-spacing:0}
+@media(max-width:850px){.desk{grid-template-columns:1fr}.monitor{padding:11px 16px}.panel{padding:12px}.desk>div:first-child{display:contents}.monitor{order:0}.editor{order:1}.export{order:2;margin-top:0}.plate{letter-spacing:0}.intro{padding:14px 0}.tools button{font-size:12px}}
+canvas:fullscreen{object-fit:contain;background:black;width:100vw;height:100vh}[hidden]{display:none!important}</style></head><body><header><div><b class="push">Astral College of Electronics</b><nav><a href="../">College home</a><a href="./">Department VII</a><a href="display.html">Display Laboratory</a><a href="panel.html">Panel designer</a></nav></div></header>
+<main><div class="row intro"><div class="push"><div class="tag">CE–03 &nbsp; / &nbsp; Creative Electronics &amp; Electronic Arts</div><h1>FPGA Instrument Designer</h1></div><button id="save">Save design</button><button id="load">Open design</button><input id="input" type="file" accept=".json" hidden><button id="undo">Undo</button></div>
+<div class="row top"><label for="examples">Workbench</label><select id="examples"></select><button id="recall">Load example</button><button id="clear">Blank screen</button><span class="push"></span><small id="feedback" role="status"></small></div>
+<div class="desk"><div>
+<div class="monitor"><div class="plate row"><span class="push"><span class="lamp" id="lamp"></span>ASTRAL &nbsp; / &nbsp; MONITOR 03</span><span>640 × 480 &nbsp; 60 Hz</span></div>
+<div class="screen" id="screen"><canvas width="320" height="240" id="view" aria-label="Instrument layout preview"></canvas></div>
+<div class="plate row"><span id="status" class="push" aria-live="polite"></span><button id="pause">Freeze</button><button id="restart">Restart</button><button id="alarm">Test warning</button><button id="full">Full screen</button><button id="png">PNG ↓</button></div></div>
+<div class="panel export"><div class="tag">Tang Nano 9K &nbsp; / &nbsp; Experimental</div><h2>Take it to the bench</h2>
+<p id="budget" class="note"></p><div class="meter"><i id="usage"></i></div><small id="estimate"></small>
+<label>Signal source for export<select id="source"><option value="demo">Animated demonstration</option><option value="fixed">Freeze current values and traces</option><option value="ports">External readings · integration module</option></select></label>
+<p class="note" id="explain"></p><div class="row"><button class="primary" id="download">Generate Verilog · ZIP ↓</button><button id="inspect">View source</button></div>
+<small class="hint">Includes artwork ROM, timing, testbench, build notes and editable design. Synthesis, timing closure and hardware tests are outstanding.</small></div></div>
+<div class="editor"><div class="panel">
+<div class="row"><h2 class="push">Instrument rack</h2><select id="slot" aria-label="Selected position"></select></div>
+<p class="hint">Select a position to edit its controls. Choose an instrument below to replace it. Drag an instrument onto the screen or drag two positions to swap them.</p>
+<div class="tools" id="tools"></div>
+<div class="sub"><div class="row"><b id="kind" class="push"></b><button id="left" aria-label="Move earlier">←</button><button id="right" aria-label="Move later">→</button><button id="remove">Remove</button></div>
+<div id="settings">
+<div class="grid"><label>Caption · 15 characters<input id="label" maxlength="15"></label><label>Accent<select id="colour"></select></label></div>
+<label id="tvChoice">Television standard<select id="tvMode"><option value="0">405 lines · 50 fields</option><option value="1">625 lines · 50 fields</option></select></label><div id="values"><label><span id="meaning"></span><output id="reading"></output><input id="value" type="range" min="0" max="99"></label>
+<div class="grid"><label><input type="checkbox" id="auto"> Animate reading</label><label>High alarm · 100 disables<input type="number" id="limit" min="1" max="100"></label></div></div></div>
+<small id="desc" class="hint"></small></div>
+<div class="sub"><h2>Screen lettering</h2><div class="grid"><label>Station name<input id="title" maxlength="24"></label><label>Warning banner<input id="warning" maxlength="24"></label></div>
+<small>Use A–Z, digits, spaces and - . / : ! &nbsp; The dashed outline is an editing guide. High alarms turn the affected frame and bottom banner red.</small></div></div>
+<details><summary>Why am I doing this?</summary><p>Imagine the TZ2050 loses sync. Which readings would help distinguish a missing input from an output fault? Start with the converter example. Move the input trace next to the status lamps, then lower the temperature alarm until it trips.</p><p>Each position owns one 0–99 reading. The TV standard indicator turns a single binary choice into 405 or 625. Put units in the caption and scale your data before it reaches the display. A limit of 100 disables that position’s alarm. Select position 2 in the converter example to switch between 405 and 625 lines. The test button exercises the banner without changing your design.</p></details>
+</div></div>
+<details id="codebox"><summary>Generated Verilog · instrument.v</summary><button id="refresh">Refresh source</button><pre id="code"></pre></details>
+<details><summary>How does the FPGA draw the instruments?</summary><p>The 320 × 240 drawing is doubled in both directions. A three-bit background ROM holds the lettering, scales and graticules. The FPGA reads eight logical pixels per word and adds the changing instruments as it scans. There is no external frame store.</p><p>Use the demonstration ZIP first. Put the memory file beside the Verilog sources and verify its initialisation in Gowin. The included testbench checks reference pixels against the browser renderer. The resource estimate counts stored bits and selected drawing functions. Only synthesis can tell us actual block RAM, logic and timing.</p><p>External mode is for connecting logic in your own project. Readings are sampled once per frame. Scope, logic, spectrum, radar, test bars and start-up artwork use generated patterns. No ADC, FFT, sync detector or protection circuit is supplied. The warning display is for indication only.</p></details>
+<footer><a href="display.html">← Return to the Display Laboratory</a> · <a href="./">Creative Electronics</a></footer></main><script>
+'use strict'
+const wrapper="// Astral College CE-03 | Tang Nano 9K | video only (DVI over HDMI)\n// Experimental Gowin wrapper. 27 MHz reference -> 126 MHz -> 25.2 MHz.\n// Select astral_top as top. Do not include the simulation testbench.\nmodule astral_top(input wire clk27,\n output wire tmds_clk_p, tmds_clk_n,\n output wire [2:0] tmds_d_p, tmds_d_n);\n wire fast, pix, locked;\n rPLL #(.FCLKIN(\"27\"),.IDIV_SEL(2),.FBDIV_SEL(13),.ODIV_SEL(4),\n        .DEVICE(\"GW1NR-9C\")) pll(\n   .CLKIN(clk27),.CLKOUT(fast),.LOCK(locked),.RESET(1'b0),.RESET_P(1'b0),\n   .CLKFB(1'b0),.FBDSEL(6'b0),.IDSEL(6'b0),.ODSEL(6'b0),\n   .PSDA(4'b0),.DUTYDA(4'b0),.FDLY(4'b0));\n CLKDIV #(.DIV_MODE(\"5\"),.GSREN(\"false\")) div5(\n   .HCLKIN(fast),.RESETN(locked),.CALIB(1'b0),.CLKOUT(pix));\n reg [7:0] ready;\n always @(posedge pix or negedge locked)\n   if(!locked) ready<=0; else ready<={ready[6:0],1'b1};\n wire rst=~ready[7];\n wire [23:0] rgb;\n wire hs,vs,de;\n astral_video video(pix,rst,rgb,hs,vs,de);\n wire [9:0] blue,green,red;\n astral_encoder enc0(pix,rst,de,{vs,hs},rgb[7:0],blue);\n astral_encoder enc1(pix,rst,de,2'b0,rgb[15:8],green);\n astral_encoder enc2(pix,rst,de,2'b0,rgb[23:16],red);\n astral_pair pair0(pix,fast,rst,blue,tmds_d_p[0],tmds_d_n[0]);\n astral_pair pair1(pix,fast,rst,green,tmds_d_p[1],tmds_d_n[1]);\n astral_pair pair2(pix,fast,rst,red,tmds_d_p[2],tmds_d_n[2]);\n astral_pair clock_pair(pix,fast,rst,10'b0000011111,tmds_clk_p,tmds_clk_n);\nendmodule\n\nmodule astral_pair(input wire pix,fast,rst,input wire [9:0] symbol,\n output wire pos,neg);\n wire serial;\n OSER10 ser(.Q(serial),.PCLK(pix),.FCLK(fast),.RESET(rst),\n .D0(symbol[0]),.D1(symbol[1]),.D2(symbol[2]),.D3(symbol[3]),.D4(symbol[4]),\n .D5(symbol[5]),.D6(symbol[6]),.D7(symbol[7]),.D8(symbol[8]),.D9(symbol[9]));\n ELVDS_OBUF driver(.I(serial),.O(pos),.OB(neg));\nendmodule\n\nmodule astral_encoder(input wire clk,rst,de,input wire [1:0] ctrl,\n input wire [7:0] data,output reg [9:0] symbol);\n function [3:0] ones;\n   input [7:0] value;\n   integer j;\n   begin\n     ones=0;\n     for(j=0;j<8;j=j+1) ones=ones+value[j];\n   end\n endfunction\n wire [3:0] count=ones(data);\n wire use_xnor=count>4 || (count==4 && !data[0]);\n wire [7:0] q;\n assign q[0]=data[0];\n genvar i;\n generate for(i=1;i<8;i=i+1) begin: chain\n   assign q[i]=q[i-1]^data[i]^use_xnor;\n end endgenerate\n // Running disparity in half-bit pairs. Bit 9 requests inversion.\n reg signed [5:0] rd;\n wire signed [5:0] delta=$signed({2'b00,ones(q)})-6'sd4;\n wire inv=(rd==0 || delta==0) ? use_xnor : (rd[5]==delta[5]);\n always @(posedge clk) begin\n   if(rst) begin rd<=0;symbol<=10'b1101010100;end\n   else if(!de) begin\n     rd<=0;\n     case(ctrl)\n       0:symbol<=10'b1101010100;\n       1:symbol<=10'b0010101011;\n       2:symbol<=10'b0101010100;\n       3:symbol<=10'b1010101011;\n     endcase\n   end else begin\n     symbol<={inv,~use_xnor,inv ? ~q : q};\n     if(inv) rd<=rd-delta+(use_xnor ? 6'sd0 : 6'sd1);\n     else rd<=rd+delta-(use_xnor ? 6'sd1 : 6'sd0);\n   end\n end\nendmodule\n",constraints="// Tang Nano 9K only. Check your board revision before programming.\nIO_LOC \"clk27\" 52;\nIO_PORT \"clk27\" IO_TYPE=LVCMOS33 PULL_MODE=NONE;\nIO_LOC \"tmds_clk_p\" 69,68;\nIO_LOC \"tmds_d_p[0]\" 71,70;\nIO_LOC \"tmds_d_p[1]\" 73,72;\nIO_LOC \"tmds_d_p[2]\" 75,74;\nIO_PORT \"tmds_clk_p\" PULL_MODE=NONE DRIVE=8;\nIO_PORT \"tmds_d_p[0]\" PULL_MODE=NONE DRIVE=8;\nIO_PORT \"tmds_d_p[1]\" PULL_MODE=NONE DRIVE=8;\nIO_PORT \"tmds_d_p[2]\" PULL_MODE=NONE DRIVE=8;\n";
+const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -./:!'
+const strokes='7e1111117e 7f49494936 3e41414122 7f4141221c 7f49494941 7f09090901 3e41495172 7f0808087f 00417f4100 2040413f01 7f08142241 7f40404040 7f020c027f 7f0408107f 3e4141413e 7f09090906 3e4151215e 7f09192946 4649494931 01017f0101 3f4040403f 1f2040201f 3f4038403f 6314081463 0708700807 6151494543 3e5149453e 00427f4000 4261514946 2141454b31 1814127f10 2745454539 3c4a494930 0171090503 3649494936 064949291e 0000000000 0808080808 0060600000 2010080402 0036360000 00005f0000'.split(' ')
+function zip(entries){
+ const enc=new TextEncoder(),chunks=[],central=[]
+ let offset=0,size=0
+ const w=n=>[n&255,(n>>>8)&255],l=n=>[...w(n),...w(n>>>16)]
+ for(let [file,body] of Object.entries(entries)){
+  const name=enc.encode(file),data=enc.encode(body)
+  let crc=-1
+  for(let v of data){crc^=v;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  let info=[...w(20),...w(0x800),0,0,0,0,...w(33),...l(~crc),...l(data.length),...l(data.length),...w(name.length),0,0]
+  let head=Uint8Array.of(...l(0x04034b50),...info,...name)
+  let dir=Uint8Array.of(...l(0x02014b50),...w(20),...info,...w(0),...w(0),...w(0),...l(0),...l(offset),...name)
+  chunks.push(head,data);central.push(dir);offset+=head.length+data.length;size+=dir.length
+ }
+ return new Blob([...chunks,...central,Uint8Array.of(...l(0x06054b50),0,0,0,0,...w(central.length),...w(central.length),...l(size),...l(offset),0,0)],{type:'application/zip'})
+}
+
+const $=id=>document.getElementById(id)
+const colours=['Mint','Gold','Ice','Coral','Ivory']
+const palette=['081822','1e3946','365565','f4f1dc','62e6b7','f8bd55','67c8fa','ff7163']
+const rgb=palette.map(x=>parseInt(x,16)),ink=i=>[4,5,6,7,3][i]
+const types=[
+ ['Empty','Choose an instrument above. Empty positions have a zero reading.'],
+ ['Analogue','The pointer covers 0–99. The scale runs from left to right.'],
+ ['Digital','Two seven-segment digits show the unsigned reading. Put the unit in the caption.'],
+ ['Oscilloscope','Generated sine trace. The reading sets the amplitude.'],
+ ['Logic analyser','Four synthetic timing traces. The reading sets their horizontal offset.'],
+ ['Stereo VU','Two segmented bars. Left uses this reading. Right uses the next position, wrapping to 1. Use an occupied next position for the right reading. Peak markers hold for up to one second.'],
+ ['Spectrum','Twelve illustrative bands. The reading controls their overall level.'],
+ ['Status lamps','Four lamps show bits 0–3 of the reading, least significant at the top.'],
+ ['Process','Flow through a pipe. Zero stops the flow. The tank level follows the reading.'],
+ ['Countdown','Starts at the chosen seconds and holds at zero. Reload the example or press Restart. External mode displays supplied seconds.'],
+ ['Test card','Colour bars, greyscale steps and alignment marks. Static reference pattern.'],
+ ['Radar','Rotating sweep with a fixed reference echo. The reading controls target distance.'],
+ ['Start-up','Simulated self-test progress. A full bar indicates the end of the cycle.'],
+ ['TV standard','A logic-level input selects the format. Zero shows 405 lines. Any non-zero value shows 625 lines.']]
+const examples=[
+ ['TZ2050 CONVERTER','CHECK VIDEO INPUT',[[3,'INPUT VIDEO',75,0],[13,'OUTPUT LINES',0,2,false],[7,'SYNC FLAGS',15,0,false],[1,'TEMP C',52,1,true,75],[4,'TIMING BUS',45,2],[8,'BUFFER FILL',60,0]]],
+ ['W/F 35 AUDIO','OUTPUT OVERLOAD',[[5,'STEREO PEAK',67,0,true,95],[1,'RIGHT LEVEL',55,1],[3,'OUTPUT',68,0],[1,'LEFT LEVEL',61,1],[6,'SPECTRUM',75,2],[2,'TEMP C',43,3,true,78]]],
+ ['ASTRAL CONTROL','CHECK COOLING',[[11,'TRACKING',72,0],[9,'SECONDS',45,1,false],[12,'SELF TEST',65,2],[8,'COOLANT',74,2],[1,'TEMP C',64,1,true,80],[7,'INTERLOCKS',13,0,false]]],
+ ['VIDEO WORKSHOP','CHECK SIGNAL',[[10,'REFERENCE',0,0,false],[3,'LINE SYNC',65,2],[4,'CONTROL BUS',30,0],[2,'INPUT HZ',50,1,false],[7,'STATUS',11,0,false],[6,'VIDEO BANDS',74,2]]]]
+function tile(k=0,label=k?types[k][0].toUpperCase():'',v=50,c=0,auto=true,limit=100){return {k,label:label.slice(0,15),v,c,auto:auto&&![0,9,10,13].includes(k),limit}}
+function example(i){const [title,warning,list]=examples[i];return {title,warning,slots:list.map(a=>tile(...a))}}
+const ctx=$('view').getContext('2d'),image=ctx.createImageData(320,240),pixels=image.data
+const X=i=>4+i%3*106,Y=i=>22+Math.floor(i/3)*98
+let design=example(0),selected=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,manual=false,frame=0,undo=[],last=0
+const bg=new Uint8Array(76800)
+function rect(x,y,w,h,c){for(let j=y;j<y+h;j++)bg.fill(c,j*320+x,j*320+x+w)}
+function text(x,y,str,c,scale=1){
+ for(const ch of str){
+  const word=strokes[letters.indexOf(ch)]||strokes[36]
+  for(let i=0;i<5;i++)for(let j=0;j<7;j++)if(parseInt(word.slice(i*2,i*2+2),16)&1<<j)rect(x+i*scale,y+j*scale,scale,scale,c)
+  x+=6*scale
+ }
+}
+function face(){
+ bg.fill(0);rect(0,0,320,18,1);text(5,6,design.title,3);text(248,6,'ASTRAL / 03',5)
+ rect(0,218,320,22,1);text(5,225,'ALARM',3);text(54,225,design.warning||'WARNING',3);text(265,225,'CE-03',3)
+ design.slots.forEach(({k,c,label},i)=>{
+  const x=X(i),y=Y(i),a=ink(c)
+  const box=(u,v,w,h,col=2)=>rect(x+u,y+v,w,h,col),mark=(u,v,s,col=3)=>text(x+u,y+v,s,col)
+  if(!k)return
+  box(0,0,100,94,2);box(1,1,98,92,0);box(1,1,98,14,1);box(1,1,2,14,a);mark(6,5,label)
+  if(k===1){
+   for(let j=0;j<=20;j++){
+    const t=(j-10)*.106
+    for(let r=j%5?40:36;r<=43;r++)box(50+Math.round(Math.sin(t)*r),74-Math.round(Math.cos(t)*r),1,1,j>16?7:a)
+   }
+   mark(4,61,'0');mark(85,61,'99');mark(45,20,'50');box(46,72,9,5,3);box(28,82,45,2)
+  }
+  if(k===13){box(5,24,90,52,1);box(7,26,86,48,0);mark(23,80,'50 FIELDS')}
+  if(k===2||k===9){box(14,23,72,61,1);box(16,25,68,57,0);if(k===9)mark(90,72,'S')}
+  if(k===3||k===4||k===6){
+   for(let j=10;j<=90;j+=10)box(j,20,1,66,1)
+   for(let j=22;j<=86;j+=8)box(5,j,90,1,1)
+   if(k===3){box(5,53,90,1);box(50,20,1,66)}
+   if(k===4)for(let j=0;j<4;j++)mark(4,25+j*16,String(j))
+  }
+  if(k===5){mark(5,32,'L');mark(5,60,'R');mark(15,78,'0    50    99');for(let j=0;j<20;j++)for(const v of [29,57])box(14+4*j,v,3,14,1)}
+  if(k===7)for(let j=0;j<4;j++){box(10,23+17*j,12,10,2);mark(31,25+17*j,'BIT '+j);box(67,27+j*17,22,2,1)}
+  if(k===8){box(8,45,59,14);box(8,47,59,10,1);box(62,26,28,54);box(64,28,24,50,0);mark(9,31,'FLOW');mark(8,67,'INLET')}
+  if(k===10){for(let j=0;j<7;j++)box(8+12*j,23,12,36,[3,5,6,4,7,2,1][j]);for(let j=0;j<4;j++)box(8+j*21,61,21,16,3-j);box(49,17,2,70,0);box(50,17,1,70,3);box(4,52,92,1,3)}
+  if(k===11){for(let j=0;j<360;j++)for(let r of [11,22,33])box(50+Math.round(Math.cos(j*Math.PI/180)*r),54+Math.round(Math.sin(j*Math.PI/180)*r),1,1,2);box(50,19,1,71,1);box(15,54,71,1,1)}
+  if(k===12){mark(15,30,'ASTRAL  INIT',a);mark(15,46,'SYSTEM CHECK');box(9,63,82,13);box(10,64,80,11,0)}
+ })
+}
+const sine=Array.from({length:64},(_,i)=>Math.round(32+32*Math.sin(i*Math.PI/32)))
+const masks=[63,6,91,79,102,109,125,7,127,111]
+// Expressions use unsigned integer arithmetic shared by the JS and Verilog renderers.
+const shapes=types.map(()=>[])
+function rule(k,expr,col='accent'){shapes[k].push([expr,col])}
+rule(1,'x>=12 && x<=88 && y>=34 && y<=74 && x*x+y*y+7976<=1600+100*x+148*y && x*100+150*(74-y)+155>=5000+3*d*(74-y) && x*100+150*(74-y)<=5155+3*d*(74-y)')
+rule(1,'y>=82 && y<=83 && x>=28 && x<=28+((d*57)>>7)')
+const segments=[[4,0,17,4],[21,4,4,18],[21,25,4,18],[4,43,17,4],[0,25,4,18],[0,4,4,18],[4,21,17,4]]
+for(const side of [0,1])segments.forEach(([u,v,w,h],j)=>{
+ const l=u+20+side*34,t=v+30
+ rule(2,'x>='+l+' && x<'+(l+w)+' && y>='+t+' && y<'+(t+h)+' && ('+(side?'ones':'tens')+' & '+(1<<j)+')!=0')
+})
+shapes[9]=shapes[2]
+for(let n=0;n<3;n++)segments.forEach(([u,v,w,h],j)=>{
+ const l=10+27*n+u,t=27+v
+ const low=masks[[4,0,5][n]]&(1<<j),high=masks[[6,2,5][n]]&(1<<j)
+ if(low||high)rule(13,'x>='+l+' && x<'+(l+w)+' && y>='+t+' && y<'+(t+h)+(low&&high?'':low?' && d==0':' && d!=0'))
+})
+rule(3,'x>=5 && x<=94 && y>=19 && y<88 && y*128+32*d+139>=6784+wave*d && y*128+32*d<=6923+wave*d')
+for(let j=0;j<4;j++){
+ const hi=23+j*16,lo=hi+10,bit=1<<(j+2)
+ rule(4,'x>=13 && x<=94 && y>='+hi+' && y<='+lo+' && (y==(((x+t+d)&'+bit+')!=0?'+hi+':'+lo+') || ((x+t+d)&'+(bit-1)+')==0)')
+}
+for(const [v,n,p] of [[29,'d','pk'],[57,'other','pk2']]){
+ let inside='x>=14 && x<94 && y>='+v+' && y<'+(v+14)
+ rule(5,inside+' && (x&3)!=1 && (x-14)*5<'+n+'*4','(x>=82?7:x>=70?5:accent)')
+ rule(5,inside+' && x==14+(('+p+'*103)>>7) && '+p+'>0','3')
+}
+rule(6,'x>=8 && x<92 && ((x-8)%7)<5 && y>=21 && y<85 && (y&3)!=0 && (85-y)*128<=band*d','(y<34?7:y<48?5:accent)')
+for(let j=0;j<4;j++)rule(7,'(d&'+(1<<j)+')!=0 && x>=11 && x<=20 && y>='+(24+17*j)+' && y<='+(31+17*j))
+rule(8,'(x>=65 && x<=86 && y>=29 && y<=77 && (78-y)*2<=d) || (d>0 && x>=9 && x<62 && y>=49 && y<=54 && ((x+64-t)&15)<7)')
+rule(11,'x>=17 && x<=83 && y>=21 && y<=87 && (x*x+y*y+5416<=1089+100*x+108*y) && x*sn+54*cs+50*32+y*32+26>=y*cs+50*sn+54*32+x*32 && x*sn+54*cs+50*32+y*32<=y*cs+50*sn+54*32+x*32+26 && x*cs+y*sn+104*32>=50*cs+54*sn+x*32+y*32')
+rule(11,'x>=49+(d>>2) && x<=51+(d>>2) && y>=39 && y<=41','3')
+rule(12,'x>=11 && x<89 && y>=65 && y<=73 && (x-11)*100<d*79')
+// Only the fixed expressions above are compiled. User data never enters the function source.
+const renderFns=shapes.map(list=>new Function('x,y,d,other,t,accent,pk,pk2,wave,band,sn,cs,tens,ones',list.slice().reverse().map(([test,c])=>'if('+test+')return '+c+';').join('')+'return -1'))
+function readings(f){
+ return design.slots.map(({k,v,auto},i)=>{
+  if(k===0)return 0
+  if(k===9)return Math.max(0,v-Math.floor(f/60))
+  if(!auto)return v
+  if(k===12)return Math.min(99,Math.floor(f/3)%128)
+  let phase=(Math.floor(f/2)+i*19)&127
+  return Math.min(99,Math.max(0,v+((phase<64?phase:127-phase)>>1)-16))
+ })
+}
+function state(f){
+ const d=readings(f),peak=d.slice()
+ for(let j=f-f%60;j<f;j++)readings(j).forEach((n,i)=>peak[i]=Math.max(peak[i],n))
+ return {d,peak,t:(f>>1)&63,flags:d.map((v,i)=>design.slots[i].k!==0&&v>=design.slots[i].limit)}
+}
+function draw(){
+ const {d,t,peak,flags}=state(frame),alarm=manual||flags.some(Boolean)
+ const status=alarm?(design.warning||'WARNING')+' · '+(manual?'TEST':flags.map((v,i)=>v?i+1:'').filter(Boolean).join('/')):'SIMULATION   /   '+(paused?'FROZEN':'RUNNING')
+ if($('status').textContent!==status)$('status').textContent=status
+ $('lamp').style.background=alarm?'#ff6952':'#8bebaa'
+ $('reading').textContent=d[selected]+' / 99'
+ const sn=sine[t],cs=sine[(t+16)&63]
+ const buf=bg.slice()
+ for(let i=0;i<6;i++){
+  const {k,c}=design.slots[i],n=d[i],b=(i+1)%6
+  const fn=renderFns[k],accent=ink(c),tens=masks[Math.floor(n/10)],ones=masks[n%10]
+  for(let y=0;y<94;y++)for(let x=0;x<100;x++){
+   const p=(y+Y(i))*320+x+X(i)
+   if(!k){if(x===49&&y>=43&&y<=51||y===47&&x>=45&&x<=53)buf[p]=2;continue}
+   if(flags[i]&&(x===0||x===99||y===0||y===93))buf[p]=7
+   else if(y>=15){
+    const a=fn(x,y,n,d[b],t,accent,peak[i],peak[b],sine[(x+t)&63],sine[(Math.floor(x/7)*13+t)&63],sn,cs,tens,ones)
+    if(a>=0)buf[p]=a
+   }
+  }
+ }
+ for(let y=218;y<240;y++)for(let x=0;x<320;x++){
+  let p=y*320+x
+  buf[p]=alarm?(bg[p]===3?3:7):(x>=265?bg[p]:x>=6&&x<14&&y>=225&&y<232?4:1)
+ }
+ for(let i=0;i<buf.length;i++){const n=rgb[buf[i]],a=i*4;pixels[a]=n>>16;pixels[a+1]=(n>>8)&255;pixels[a+2]=n&255;pixels[a+3]=255}
+ ctx.putImageData(image,0,0)
+ return buf
+}
+const external=()=>$('source').value==='ports'
+const fixed=()=>$('source').value==='fixed'
+function rom(){
+ let s=''
+ for(let i=0;i<76800;i+=8){
+  let w=0
+  for(let j=7;j>=0;j--)w=w*8+bg[i+j]
+  s+=w.toString(16).padStart(6,'0')+'\n'
+ }
+ return s
+}
+function verilog(){
+ const slots=design.slots,now=state(frame),ext=external(),still=fixed(),uses=n=>slots.some(b=>b.k===n)
+ const join=fn=>slots.map(fn).join('\n')
+ const values=join(({k,v,auto},i)=>{
+  let input=!k?0:ext?'clip99(readings['+(7*i+6)+':'+(7*i)+'])':still?now.d[i]:k===9?'(seconds>='+v+' ? 0 : '+v+'-seconds)':!auto?v:k===12?'(progress>99 ? 99 : progress)':'swing('+v+',phase+'+(i*19)+')'
+  return ` wire [6:0] next${i}=${input};
+ reg [6:0] val${i},peak${i};`
+ })
+ const init=join(({v},i)=>`     val${i}<=${ext?0:still?now.d[i]:readings(0)[i]};peak${i}<=${ext?0:still?now.peak[i]:readings(0)[i]};`)
+ const assign=join((_,i)=>`     val${i}<=next${i};
+     peak${i}<=${still?now.peak[i]:'(subsec==59 || next'+i+'>peak'+i+') ? next'+i+' : peak'+i};`)
+ const loc=join(({k,c},i)=>{
+  const b=(i+1)%6,l=X(i),u=Y(i)
+  return `   if(px>=${l} && px<${l+100} && py>=${u} && py<${u+94}) begin
+     x=px-${l}; y=py-${u}; kind=${k}; accent=${ink(c)}; in_slot=1;
+     d=val${i}; other=val${b}; pk=peak${i}; pk2=peak${b}; trip=faults[${i}];
+   end`
+ })
+ const paint=shapes.map((list,k)=>!list.length||!uses(k)?'':`       ${k}: begin
+${list.map(([test,col])=>'         if('+test+') colour='+col+';').join('\n')}
+       end`).filter(Boolean).join('\n')
+ return `// Astral CE-03 | ${design.title} | ${$('source').value}
+// Put artwork.hex in the simulator and synthesis working directory.
+// All input readings are unsigned 0..99, synchronous to pix. Slot 1 is LSB.
+// Trace patterns are synthetic. Indication only.
+module astral_video(input wire pix,rst,${ext?'input wire [41:0] readings,input wire alarm_in,':''}
+ output reg [23:0] rgb,output reg hs,vs,de);
+ reg [9:0] h,v;
+ reg [8:0] px;
+ reg [7:0] py;
+ reg active,hs1,vs1;
+ reg [23:0] art [0:9599];
+ initial $readmemh("artwork.hex",art);
+ reg [23:0] word_q;
+ wire [13:0] addr=(v>>1)*40+(h>>4);
+ wire [2:0] background=word_q >> (px[2:0]*3);
+ wire end_frame=(h==799 && v==524);
+ function [6:0] clip99;
+  input [6:0] z;
+  begin clip99=z>99 ? 99 : z;end
+ endfunction
+ function [6:0] swing;
+  input [6:0] center,p;
+  reg [7:0] n;
+  begin
+    n=center+((p<64 ? p : 127-p)>>1);
+    swing=n<16 ? 0 : n>115 ? 99 : n-16;
+  end
+ endfunction
+ reg [7:0] count;
+ reg [5:0] subsec;
+ reg [6:0] elapsed,progress_q;
+ reg [1:0] third;
+ reg manual_q;
+ wire [7:0] nf=count+1'b1;
+ wire [6:0] phase=nf[7:1];
+ wire [6:0] seconds=elapsed+((subsec==59 && elapsed<99) ? 1'b1 : 1'b0);
+ wire [6:0] progress=progress_q+(third==2);
+ wire [5:0] t=${still?now.t:'count[6:1]'};
+${values}
+ wire [5:0] faults={${slots.map(({k,limit},i)=>k?'(val'+i+'>='+limit+')':"1'b0").reverse().join(',')}};
+ wire warning=manual_q || (|faults);
+ always @(posedge pix) begin
+   if(rst) begin
+     count<=0;subsec<=0;elapsed<=0;third<=0;progress_q<=0;manual_q<=0;
+${init}
+   end else if(end_frame) begin
+     count<=nf;subsec<=subsec==59 ? 0 : subsec+1'b1;elapsed<=seconds;
+     third<=third==2 ? 0 : third+1'b1;progress_q<=progress;
+     manual_q<=${ext?'alarm_in':"1'b0"};
+${assign}
+   end
+ end
+
+ reg [6:0] x,y,d,other,pk,pk2;
+ reg [3:0] kind;
+ reg [2:0] accent,colour;
+ reg in_slot,trip;
+ always @* begin
+   x=0;y=0;d=0;other=0;pk=0;pk2=0;kind=0;accent=0;in_slot=0;trip=0;
+${loc}
+ end
+ function [6:0] sine;
+  input [5:0] pos;
+  begin
+   case(pos)
+${sine.map((n,i)=>'    '+i+': sine='+n+';').join('\n')}
+    default: sine=0;
+   endcase
+  end
+ endfunction
+ function [6:0] digit;
+  input [3:0] n;
+  begin
+   case(n)
+${masks.map((m,i)=>'    '+i+': digit='+m+';').join('\n')}
+    default: digit=0;
+   endcase
+  end
+ endfunction
+ wire [6:0] wave=sine(x+t),band=sine((x/7)*13+t),sn=sine(t),cs=sine(t+16);
+ wire [6:0] tens=digit(d/10),ones=digit(d%10);
+ always @* begin
+   colour=background;
+   if(py>=218) begin
+     if(warning) colour=background==3 ? 3 : 7;
+     else if(px<265) colour=(px>=6 && px<14 && py>=225 && py<232) ? 4 : 1;
+   end else if(in_slot) begin
+     if(kind==0) begin
+       if((x==49 && y>=43 && y<=51)||(y==47 && x>=45 && x<=53)) colour=2;
+     end else if(trip && (x==0 || x==99 || y==0 || y==93)) colour=7;
+     else if(y>=15) begin
+       case(kind)
+${paint}
+         default: colour=background;
+       endcase
+     end
+   end
+ end
+ reg [23:0] pixel;
+ always @* begin
+   case(colour)
+${palette.map((h,i)=>'    '+i+": pixel=24'h"+h+';').join('\n')}
+    default: pixel=0;
+   endcase
+ end
+ always @(posedge pix) begin
+   if(h<640 && v<480) word_q<=art[addr];
+   if(rst) begin
+     h<=0;v<=0;px<=0;py<=0;active<=0;de<=0;hs1<=1;vs1<=1;hs<=1;vs<=1;rgb<=0;
+   end else begin
+     px<=h>>1;py<=v>>1;active<=h<640 && v<480;
+     hs1<=!(h>=656 && h<752);vs1<=!(v>=490 && v<492);
+     de<=active;hs<=hs1;vs<=vs1;rgb<=active ? pixel : 0;
+     if(h==799) begin h<=0;v<=v==524 ? 0 : v+1'b1;end
+     else h<=h+1'b1;
+   end
+ end
+endmodule
+`
+}
+function bench(){
+ const prev=frame,flag=manual
+ manual=false
+ if(!fixed())frame=0
+ const first=draw()
+ if(!fixed())frame=1
+ const second=draw()
+ frame=prev;manual=flag;draw()
+ function samples(buf){
+  let lines=[]
+  for(let i=0;i<6;i++){
+   for(const c of [0,1,2,3,4,5,6,7]){
+    let hits=[]
+    for(let y=0;y<94;y++)for(let x=0;x<100;x++){
+     let pos=(Y(i)+y)*320+X(i)+x
+     if(buf[pos]===c)hits.push(pos)
+    }
+    if(hits.length)for(const p of new Set([hits[0],hits[hits.length>>1],hits[hits.length-1]]))lines.push(p)
+   }
+  }
+  return [...lines,0,319,72100,73550,76799].map(p=>'        '+(Math.floor(p/320)*1600+p%320*2)+": if(rgb!==24'h"+palette[buf[p]]+") errors=errors+1;").join('\n')
+ }
+ return `\x60timescale 1ns/1ps
+module tb;
+ reg pix,rst;
+ wire [23:0] rgb;
+ wire hs,vs,de;
+ integer i,j,f,errors;
+ astral_video dut(pix,rst,${external()?"42'd0,1'b0,":''}rgb,hs,vs,de);
+ task tick;
+ begin #5;pix=1;#5;pix=0;end
+ endtask
+ initial begin
+   pix=0;rst=1;errors=0;tick;rst=0;tick;
+   for(f=0;f<2;f=f+1) for(j=0;j<525;j=j+1) for(i=0;i<800;i=i+1) begin
+     tick;
+     if(de!==(i<640 && j<480) || hs!==(!(i>=656 && i<752)) || vs!==(!(j>=490 && j<492)) || (!de && rgb!==0)) errors=errors+1;
+${external()?'     // External integration uses zero data for the raster check.':`     if(f==0) begin
+       case(j*800+i)
+${samples(first)}
+       endcase
+     end else begin
+       case(j*800+i)
+${samples(second)}
+       endcase
+     end`}
+   end
+   if(errors==0) $display("PASS: two rasters");else $display("FAIL: %d errors",errors);
+   $finish;
+ end
+endmodule
+`
+}
+function files(){
+ const ext=external()
+ return {'instrument.v':verilog(),'artwork.hex':rom(),'design.json':JSON.stringify(design,null,2),'tb.v':bench(),
+ 'nano.v':wrapper.replace('CE-02','CE-03').replace('video(pix,rst,rgb',ext?"video(pix,rst,42'd0,1'b0,rgb":'video(pix,rst,rgb'),
+ 'nano.cst':constraints,'clock.sdc':'create_clock -name clk27 -period 37.037 [get_ports {clk27}]\n',
+ 'README.txt':`ASTRAL COLLEGE / CE-03 / ${design.title}
+${$('source').value} | 640 x 480 at 60 Hz | 25.2 MHz pixels | silent DVI over HDMI
+${design.slots.map(({k,label,limit},i)=>(i+1)+'  '+types[k][0]+'  '+label+'  limit '+limit).join('\n')}
+Limit 100 disables a high alarm. Test warning and editing guides are preview only.
+Selected warning: ${design.warning}
+
+Experimental Tang Nano 9K source. Verify device revision and all pins first.
+Create a Gowin project for your exact part. Add instrument.v, nano.v,
+nano.cst and clock.sdc. Set astral_top as top. Supply artwork.hex to
+$readmemh in the synthesis working directory. Check the log for successful
+memory initialisation and inferred block RAM. No other HDL is required.
+Exclude tb.v from synthesis. Confirm generated clocks 126 MHz and 25.2 MHz,
+resource fit and timing after place and route. Try SRAM programming first.
+The editor estimates raw memory bits only. Packing, LUTs and clock routing
+depend on synthesis. No bitstream supplied. Indication only.
+
+${ext?`EXTERNAL MODE. The included example wrapper ties all inputs low.
+Replace the constants at astral_video in nano.v with your own logic.
+readings[41:0] contains six 7-bit unsigned values, least significant
+slot first, clamped to 99. Use synchronous data stable at the last
+pixel of each raster. Synchronise signals outside this module.
+alarm_in is active high and overrides the banner. No external pins assigned.
+TV standard uses zero for 405 lines and nonzero for 625.
+Countdown expects seconds from your logic. Stereo VU takes the next
+slot as its right channel, wrapping at six. Use zero readings for unused
+channels. Testbench checks timing only in this mode.`:'Testbench checks raster timing and selected reference pixels for two frames.'}
+Patterns are illustrative. There is no sensor interface, ADC, FFT or real
+logic acquisition. In demo mode time starts at reset. Peak markers track
+the maximum within each 60-frame interval. External mode uses the same
+intervals. In fixed mode the captured artwork includes the current readings
+and phase, but not the manual test alarm.
+
+Simulation from the folder containing artwork.hex
+iverilog -g2005 -s tb -o test instrument.v tb.v
+vvp test
+The simulator omits PLL, serialiser and physical outputs.
+Open design.json in the CE-03 editor to make changes.
+`}
+}
+function notify(s){$('feedback').textContent=s}
+function remember(){
+ const data=JSON.stringify(design)
+ if(undo.at(-1)!==data)undo.push(data)
+ if(undo.length>50)undo.shift()
+ $('undo').disabled=false
+}
+function tidy(s,n){return [...s.toUpperCase()].filter(c=>letters.includes(c)).join('').slice(0,n)}
+function validate(obj){
+ if(!obj||!Array.isArray(obj.slots)||obj.slots.length!==6)throw Error()
+ const num=(v,l,h)=>{if(!Number.isInteger(v)||v<l||v>h)throw Error();return v}
+ return {title:tidy(obj.title,24),warning:tidy(obj.warning,24),slots:obj.slots.map(b=>tile(num(b.k,0,13),tidy(b.label,15),num(b.v,0,99),num(b.c,0,4),b.auto===true,[10,13].includes(b.k)?100:num(b.limit,1,100)))}
+}
+function info(){
+ const active=design.slots.filter(b=>b.k),groups=new Set(active.map(b=>b.k)),bits=bg.length*3
+ $('budget').textContent='Artwork ROM · '+bits.toLocaleString('en-GB')+' bits / 479,232 bits nominal block RAM'
+ $('usage').style.width=100*bits/479232+'%'
+ $('estimate').textContent='48.1% raw storage · '+active.length+' occupied positions · '+groups.size+' drawing functions. '+(groups.has(11)||groups.has(6)?'Radar and spectrum arithmetic may add substantial logic.':'Actual RAM packing and logic usage depend on synthesis.')
+ $('explain').textContent=external()?'The wrapper ties six reading inputs and the alarm low. Connect your own synchronous signals in nano.v. This preview still uses simulated readings.':fixed()?'Captures the instant you export. Freeze first to choose your frame. Manual warning tests stay in the browser.':'Starts at frame zero and runs independently. No additional inputs. Freeze only affects the preview.'
+}
+function sync(){
+ const b=design.slots[selected]
+ $('slot').value=selected
+ for(let i=0;i<6;i++){
+  const zone=$('zone'+i),a=design.slots[i]
+  zone.className='zone'+(selected===i?' sel':'')
+  zone.title='Position '+(i+1)+' · '+types[a.k][0]+' · '+a.label
+  zone.setAttribute('aria-label',zone.title)
+  zone.setAttribute('aria-pressed',String(selected===i))
+ }
+ for(let j=1;j<types.length;j++)$('tool'+j).className=b.k===j?'on':''
+ $('kind').textContent=types[b.k][0];$('desc').textContent=types[b.k][1]
+ $('settings').hidden=!b.k;$('values').hidden=b.k===10||b.k===13;$('tvChoice').hidden=b.k!==13;$('tvMode').value=b.v?'1':'0'
+ $('label').value=b.label;$('value').value=b.v;$('colour').value=b.c;$('limit').value=b.limit
+ $('auto').checked=b.auto;$('auto').disabled=b.k===9||b.k===13
+ $('meaning').textContent=b.k===13?'0 = 405 / 1–99 = 625':b.k===9?'Starting seconds':b.k===12&&b.auto?'Automatic progress':b.auto?'Centre reading':'Reading'
+ $('value').disabled=b.k===12&&b.auto
+ $('title').value=design.title;$('warning').value=design.warning
+ $('pause').textContent=paused?'Run':'Freeze'
+ $('alarm').textContent=manual?'End test':'Test warning'
+ $('undo').disabled=!undo.length
+ face();info();draw()
+ if($('codebox').open)$('code').textContent=verilog()
+}
+function replace(obj){
+ remember();design=obj;frame=0;selected=0;manual=false;sync()
+}
+function place(k,i){
+ remember();design.slots[i]=k===13?tile(13,'OUTPUT LINES',0,2,false):tile(k);selected=i;frame=0;sync()
+}
+function move(i,j){
+ if(i!==j){remember();[design.slots[i],design.slots[j]]=[design.slots[j],design.slots[i]]}
+ selected=j;sync()
+}
+function option(parent,s,v){
+ const el=document.createElement('option');el.value=v;el.textContent=s;$(parent).append(el)
+}
+examples.forEach(([s],i)=>option('examples',s,i))
+colours.forEach((s,i)=>option('colour',s,i))
+for(let i=0;i<6;i++){
+ option('slot','Position '+(i+1),i)
+ const z=document.createElement('button');z.id='zone'+i
+ z.style.cssText='left:'+100*X(i)/320+'%;top:'+100*Y(i)/240+'%;width:31.25%;height:'+100*94/240+'%'
+ z.draggable=true
+ z.ondragstart=e=>e.dataTransfer.setData('text/plain','from'+i)
+ z.ondragover=e=>{e.preventDefault();z.classList.add('over')}
+ z.ondragleave=()=>z.classList.remove('over')
+ z.ondrop=e=>{
+  e.preventDefault();z.classList.remove('over')
+  const s=e.dataTransfer.getData('text/plain')
+  if(/^from[0-5]$/.test(s))move(+s.slice(4),i)
+  if(/^tool([1-9]|1[0-3])$/.test(s))place(+s.slice(4),i)
+ }
+ z.onclick=()=>{selected=i;sync()}
+ $('screen').append(z)
+}
+types.forEach(([name,desc],k)=>{
+ if(!k)return
+ const btn=document.createElement('button');btn.id='tool'+k;btn.textContent=name;btn.title=desc
+ btn.draggable=true;btn.ondragstart=e=>e.dataTransfer.setData('text/plain','tool'+k)
+ btn.onclick=()=>place(k,selected);$('tools').append(btn)
+})
+$('slot').onchange=e=>{selected=+e.target.value;sync()}
+$('left').onclick=()=>move(selected,(selected+5)%6)
+$('right').onclick=()=>move(selected,(selected+1)%6)
+$('remove').onclick=()=>place(0,selected)
+$('recall').onclick=()=>replace(example(+$('examples').value))
+$('clear').onclick=()=>replace({title:'ASTRAL WORKSHOP',warning:'CHECK EQUIPMENT',slots:Array.from({length:6},()=>tile(0,''))})
+$('undo').onclick=()=>{if(undo.length){design=JSON.parse(undo.pop());manual=false;sync()}}
+for(const key of ['title','warning','label']){
+ const el=$(key)
+ el.oninput=()=>{
+  const pos=el.selectionStart;remember()
+  const target=key==='label'?design.slots[selected]:design
+  target[key]=tidy(el.value,key==='label'?15:24)
+  sync();el.setSelectionRange(pos,pos)
+ }
+}
+$('tvMode').onchange=e=>{remember();design.slots[selected].v=+e.target.value;sync()}
+$('value').oninput=e=>{remember();let b=design.slots[selected];b.v=+e.target.value;if(b.k===9)frame=0;sync()}
+$('colour').onchange=e=>{remember();design.slots[selected].c=+e.target.value;sync()}
+$('limit').onchange=e=>{remember();design.slots[selected].limit=Math.max(1,Math.min(100,Math.round(+e.target.value||100)));sync()}
+$('auto').onchange=e=>{remember();design.slots[selected].auto=e.target.checked;sync()}
+$('pause').onclick=()=>{paused=!paused;sync()}
+$('restart').onclick=()=>{frame=0;sync()}
+$('alarm').onclick=()=>{manual=!manual;sync()}
+$('source').onchange=sync
+$('refresh').onclick=()=>{$('code').textContent=verilog()}
+$('codebox').ontoggle=()=>{if($('codebox').open)$('refresh').onclick()}
+$('inspect').onclick=()=>{$('codebox').open=true;$('refresh').onclick();$('codebox').scrollIntoView({block:'start'})}
+function save(body,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(body);a.download=name;document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000);notify('Prepared '+name)
+}
+$('save').onclick=()=>save(new Blob([JSON.stringify(design,null,2)],{type:'application/json'}),'Astral-CE03.json')
+$('load').onclick=()=>$('input').click()
+$('input').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ try{if(file.size>32768)throw Error();replace(validate(JSON.parse(await file.text())));notify('Design opened')}
+ catch{notify('Choose a valid six-position CE-03 JSON design.')}
+ e.target.value=''
+}
+$('download').onclick=()=>save(zip(files()),'Astral-CE03-'+$('source').value+'.zip')
+$('full').onclick=async()=>{try{await $('view').requestFullscreen()}catch{notify('Full screen unavailable in this view. Open in a browser.')}} 
+$('png').onclick=()=>{
+ const c=document.createElement('canvas');c.width=640;c.height=480
+ const cx=c.getContext('2d');cx.imageSmoothingEnabled=false;cx.drawImage($('view'),0,0,640,480)
+ c.toBlob(blob=>save(blob,'Astral-CE03.png'))
+}
+function animate(ms){
+ if(!last)last=ms
+ const n=Math.floor((ms-last)*.06)
+ if(n>=2){last+=n/.06;if(!paused){frame+=n;draw()}}
+ requestAnimationFrame(animate)
+}
+sync();requestAnimationFrame(animate)
+</script></body></html>
