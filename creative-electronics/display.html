@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Astral Display Laboratory V2 · Tang Nano 9K</title>
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Astral Display Laboratory V3 · Tang Nano 9K</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eee9dc;color:#142e35;font:16px/1.5 system-ui,sans-serif}a{color:inherit;text-underline-offset:4px}
 header{background:#112d35;color:#f8edd8;border-bottom:4px solid #cf913f}header div,main{max-width:1150px;margin:auto;padding:16px 4%}header div,.row,nav,.strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{font-size:14px}header strong,.push{margin-right:auto}header strong,.kicker,.strip,.tag,label{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
@@ -23,11 +23,17 @@ article{align-self:start}.xybox{border-block:1px solid #ccc2ac;padding:12px 0;ma
 .hint{min-height:0}.xybox[hidden]{display:none}input:focus-visible{outline:2px solid #ad6b1d}
 @media(max-width:440px){.xybox .axis{gap:5px}.xybox label{font-size:11px}}
 @media(max-height:850px){.screen{max-width:285px;margin-block:6px}.monitor{padding-block:9px}.controls{padding-block:10px}.choices{margin-bottom:8px}.xybox{margin:7px 0;padding:8px 0}}
+.alarms{border:1px solid #c9bfa9;padding:12px;background:#fff9eb;margin:12px 0;border-radius:8px}
+.alarms label{display:block;margin-top:8px}.alarms input{width:100%;padding:8px;border:1px solid #acaa96;border-radius:4px;font:bold 15px monospace;color:#19283b;background:white}
+.alarms .settings{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));margin:6px 0}
+.alarms .row{gap:6px}.alarms button{font-size:13px;padding:8px}.alarms .examples{margin-top:10px}
+.alarms p,.alarms small{font-size:14px;line-height:1.4}.al-status{font-weight:bold;color:#791c32}
+.choices .warn{border-color:#972d24;color:#972d24}.choices .warn[aria-pressed=true]{background:#922a23;color:white}
 </style>
 <header><div><strong>Astral College of Electronics</strong><nav><a href="../">College home</a><a href="./">Department VII</a><a href="panel.html">Panel designer</a></nav></div></header>
-<main><div class="intro"><div class="kicker">CE–02 · VERSION 2 &nbsp; / &nbsp; Creative Electronics &nbsp; · &nbsp; Tang Nano 9K</div>
+<main><div class="intro"><div class="kicker">CE–02 · VERSION 3 &nbsp; / &nbsp; Creative Electronics &nbsp; · &nbsp; Tang Nano 9K</div>
 <div class="row"><h1 class="push">Display Laboratory</h1><button id="pause">Pause previews</button></div>
-<p>Try the X–Y controls below monitor A or select Lissajous on either board. Click a selected scene to remove it. Select more than one for an automatic sequence. Each board runs independently.</p></div>
+<p>Select <b>⚠ Warnings</b> on either board to interrupt its display. Try <b>Acknowledge</b>, then <b>Clear input</b> to reveal the running sequence. Click a selected ordinary scene to remove it. Select more than one for an automatic sequence. Each board runs independently.</p></div>
 <div class="deck" id="deck"></div>
 <div class="download row"><div class="push"><h2>Take it to the bench</h2><p>Two separate source folders · Verilog, pin assignments, timing, simulation and build notes</p></div><button id="both">Download both boards ↓ ZIP</button></div>
 <p id="status" role="status"></p>
@@ -369,6 +375,176 @@ ${lut('wave',8,waveTable)}${lut('glyph',4,font)}${m.rtl}
 endmodule
 `
 }
+const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -./:!'
+const strokes='7e1111117e 7f49494936 3e41414122 7f4141221c 7f49494941 7f09090901 3e41495172 7f0808087f 00417f4100 2040413f01 7f08142241 7f40404040 7f020c027f 7f0408107f 3e4141413e 7f09090906 3e4151215e 7f09192946 4649494931 01017f0101 3f4040403f 1f2040201f 3f4038403f 6314081463 0708700807 6151494543 3e5149453e 00427f4000 4261514946 2141454b31 1814127f10 2745454539 3c4a494930 0171090503 3649494936 064949291e 0000000000 0808080808 0060600000 2010080402 0036360000 00005f0000'.split(' ')
+const clean=s=>[...s.toUpperCase()].filter(c=>letters.includes(c)).join('').slice(0,22)
+const alarmPresets=[
+ ['Advisory','NO VIDEO INPUT','CHECK HDMI SOURCE','I','Blue','Steady'],
+ ['Caution','SYNC LOST','CHECK REFERENCE','?','Amber','Pulse'],
+ ['Critical','OVERHEAT','SWITCH OFF EQUIPMENT','!','Red','Flash']]
+const inks={Red:['ff523f','ab3026','641f20'],Amber:['ffbd39','c68b24','765220'],Blue:['62ccff','3084b6','204769']}
+function artwork(a){
+ const [light,mid,dark]=inks[a.ink],white='fff7e6',bg='09121c'
+ // Ordered opaque rectangles and transparent character strips shared by both renderers.
+ const layers=[]
+ function rect(x,y,w,h,col){layers.push({x,y,w,h,col})}
+ function line(s,y,k,col){
+  const bits=[...s].flatMap(c=>[...strokes[letters.indexOf(c)].match(/../g).map(h=>parseInt(h,16)),0])
+  bits.pop()
+  layers.push({x:Math.floor(160-bits.length*k/2),y,w:bits.length*k,h:7*k,col,bits,k})
+ }
+ rect(0,0,320,240,'edge');rect(5,5,310,230,bg)
+ rect(12,12,296,32,light)
+ line(a.level.toUpperCase(),21,2,bg)
+ const symbol={'!':['00100','01110','01110','01110','00100','00000','00100'],I:['01110','00100','00100','00100','00100','00100','01110'],'?':['01110','10001','00001','00010','00100','00000','00100']}[a.icon]
+ for(let i=0;i<12;i++){
+  rect(158-i*3,53+i*4,4+i*6,4,light)
+ }
+ symbol.forEach((row,j)=>[...row].forEach((bit,i)=>{if(bit==='1')rect(150+i*4,66+j*4,4,4,bg)}))
+ const title=a.title.trim()||'ALERT',k=title.length<=12?4:2
+ line(title,125-7*k/2,k,white)
+ line(a.action.trim()||'CHECK EQUIPMENT',155,2,light)
+ rect(16,187,288,1,dark)
+ line('INPUT ACTIVE',204,2,white)
+ const ack=layers.length
+ line('ACKNOWLEDGED',204,2,light)
+ return {layers,ack,light,mid,dark}
+}
+function alertPixels(a,f){
+ const {layers,ack,light,mid,dark}=a.art
+ const edge=a.acked||a.motion==='Steady'?light:a.motion==='Flash'?(f%64<32?light:dark):[dark,mid,light,mid][(f>>5)&3]
+ const pixels=a.buffer
+ layers.forEach(({x,y,w,h,col,bits,k},i)=>{
+  if(i===(a.acked?ack-1:ack))return
+  const rgb=parseInt(col==='edge'?edge:col,16)
+  for(let j=0;j<h;j++){
+   const p=(y+j)*320+x
+   if(!bits)pixels.fill(rgb,p,p+w)
+   else for(let u=0;u<w;u+=k)if(bits[u/k]&(1<<Math.floor(j/k)))pixels.fill(rgb,p+u,p+u+k)
+  }
+ })
+ return pixels
+}
+const enabled=b=>b.alarm.mode!=='Off'
+const ports=b=>enabled(b)?'input wire alarm_in,ack_in,':''
+function alarmRTL(a){
+ const {layers,ack,light,mid,dark}=a.art
+ const colour=c=>"24'h"+c
+ let declarations='',draw=''
+ layers.forEach(({x,y,w,h,col,bits,k},i)=>{
+  let cond='x>='+x+' && x<'+(x+w)+' && y>='+y+' && y<'+(y+h)
+  if(bits){
+   const shift=k===4?2:1
+   declarations+=` wire [9:0] col${i}=(x-${x})>>${shift}, row${i}=(y-${y})>>${shift};
+ reg [6:0] data${i};
+ always @* begin
+   case(col${i})
+${bits.map((v,j)=>v?'     '+j+': data'+i+"=7'd"+v+';':'').filter(Boolean).join('\n')}
+     default: data${i}=0;
+   endcase
+ end
+`
+   cond+=' && data'+i+'[row'+i+'[2:0]]'
+  }
+  if(i===ack-1)cond+=' && !accepted'
+  if(i===ack)cond+=' && accepted'
+  draw+='   if('+cond+') paint='+(col==='edge'?'rim':colour(col))+';\n'
+ })
+ return `
+// ${a.level} / ${a.title} / ${a.action}
+// Indication only. Active-high level inputs. Acknowledge on a fresh rising edge.
+module astral_alarm(input wire pix,rst,alarm_in,ack_in,input wire [9:0] h,v,
+ input wire [23:0] normal,output wire [23:0] result);
+ reg [1:0] fault,ack_sync;
+ reg previous,accepted;
+ reg [6:0] frames;
+ always @(posedge pix) begin
+   if(rst) begin
+     fault<=0;ack_sync<=0;previous<=0;accepted<=0;frames<=0;
+   end else begin
+     fault<={fault[0],alarm_in};
+     ack_sync<={ack_sync[0],ack_in};
+     previous<=ack_sync[1];
+     if(!fault[1]) begin accepted<=0;frames<=0;end
+     else begin
+       if(ack_sync[1] && !previous) accepted<=1;
+       if(h==799 && v==524) frames<=frames+1'b1;
+     end
+   end
+ end
+ wire [9:0] x=h>>1,y=v>>1;
+ wire [23:0] rim=accepted ? ${colour(light)} : ${a.motion==='Steady'?colour(light):a.motion==='Flash'?'frames[5] ? '+colour(dark)+' : '+colour(light):'frames[5] ? '+colour(mid)+' : frames[6] ? '+colour(light)+' : '+colour(dark)};
+ reg [23:0] paint;
+${declarations}
+ always @* begin
+   paint=0;
+${draw} end
+ assign result=fault[1] ? paint : normal;
+endmodule
+`
+}
+function alarmWrapper(b){
+ if(!enabled(b))return wrapper
+ const ext=b.alarm.mode==='External'
+ return wrapper.replace('clk27,',ext?'clk27, input wire alarm_in,ack_in,':'clk27,')
+ .replace('video(pix,rst,','video(pix,rst,'+(ext?'alarm_in,ack_in,':"1'b1,1'b0,"))
+}
+const alarmTest=`
+    alarm_in=1;
+    repeat(4) begin #1;clk=1;#1;clk=0;end
+    if(timing.panel.fault[1]!==1 || timing.final_rgb!==timing.panel.paint) errors=errors+1;
+    ack_in=1;
+    repeat(4) begin #1;clk=1;#1;clk=0;end
+    if(timing.panel.accepted!==1) errors=errors+1;
+    alarm_in=0;ack_in=0;
+    repeat(4) begin #1;clk=1;#1;clk=0;end
+    if(timing.panel.accepted!==0 || timing.final_rgb!==timing.pixel) errors=errors+1;`
+function alertUI(b,get,refresh){
+ const a=b.alarm,box=get('.alarms')
+ const fields=['level','title','action','icon','ink','motion']
+ const select=(key,label,items)=>'<label>'+label+'<select class="al-'+key+'">'+items.map(i=>'<option>'+i+'</option>').join('')+'</select></label>'
+ box.innerHTML=`<div class="row"><b class="push">Warning override</b><button class="closeAlarm">Disable</button></div>
+ <div class="row examples">${alarmPresets.map((p,i)=>'<button data-p="'+i+'">'+p[1]+'</button>').join('')}</div>
+ <div class="settings">${select('level','Severity',alarmPresets.map(p=>p[0]))}${select('ink','Colour',Object.keys(inks))}${select('icon','Symbol',['!','I','?'])}</div>
+ <label>Headline<input maxlength="22" class="al-title"></label>
+ <label>Instruction<input maxlength="22" class="al-action"></label>
+ <small>22 characters per line · A–Z, 0–9, spaces and - . / : !</small>
+ <div class="settings">${select('motion','Border',['Steady','Pulse','Flash'])}${select('mode','FPGA input',['Demo','External'])}</div>
+ <p class="al-note"></p>
+ <div class="row"><button class="trip">Trigger</button><button class="ack">Acknowledge</button><button class="clear">Clear input</button></div>
+ <p class="al-status" role="status"></p><small>Preview buttons simulate inputs. Only the border changes with acknowledgement. The message stays until the fault clears. Indication only. Use independent protection.</small>`
+ function sync(){
+  box.hidden=!enabled(b)
+  get('.warn').setAttribute('aria-pressed',String(enabled(b)))
+  get('.warn').textContent=enabled(b)?'Warnings · '+a.mode:'⚠ Warnings'
+  if(enabled(b)){
+   for(const key of [...fields,'mode'])get('.al-'+key).value=a[key]
+   get('.al-note').textContent=a.mode==='Demo'?'Demo holds the warning on in nano.v. No extra pins.':'External adds active-high alarm_in and ack_in. Assign both pins in nano.cst before building.'
+   get('.al-status').textContent=a.active?(a.acked?'Acknowledged · input still active':'Warning active'):'Input clear · scenes running'
+   get('.ack').disabled=!a.active||a.acked
+   get('.clear').disabled=!a.active
+   get('.trip').disabled=a.active
+  }
+  a.art=artwork(a)
+  refresh()
+ }
+ function trigger(){a.active=true;a.acked=false;a.frame=0;sync()}
+ get('.warn').onclick=()=>{if(enabled(b)){box.scrollIntoView({block:'nearest'});get('.al-level').focus()}else{a.mode='Demo';trigger()}}
+ get('.closeAlarm').onclick=()=>{a.mode='Off';a.active=false;sync()}
+ get('.trip').onclick=trigger
+ get('.ack').onclick=()=>{a.acked=true;sync()}
+ get('.clear').onclick=()=>{a.active=false;a.acked=false;sync()}
+ function preset(i){fields.forEach((key,j)=>a[key]=alarmPresets[i][j]);trigger()}
+ box.querySelectorAll('[data-p]').forEach(btn=>btn.onclick=()=>preset(+btn.dataset.p))
+ for(const key of [...fields,'mode'])get('.al-'+key).oninput=e=>{
+  if(key==='level'){const p=alarmPresets[e.target.selectedIndex];a.ink=p[4];a.motion=p[5];a.icon=p[3]}
+  const el=e.target,pos=el.selectionStart
+  a[key]=el.tagName==='INPUT'?clean(el.value):el.value
+  trigger()
+  if(pos!=null)el.setSelectionRange(pos,pos)
+ }
+}
+
 function generate(b){
  const list=b.ids.map(pick),n=list.length,xy=b.ids.includes("xy")
  return `// CE-02  Astral College of Electronics  /  Display ${b.name}
@@ -376,7 +552,7 @@ function generate(b){
 // Portable Verilog-2001. One rising edge per pixel at 25.200 MHz.
 // 800 x 525 total, 640 x 480 active. Logical pixels are doubled in both axes.
 // RGB, active video and negative syncs are registered together.
-module astral_video(input wire pix,rst,output reg [23:0] rgb,
+module astral_video(input wire pix,rst,${ports(b)}output reg [23:0] rgb,
  output reg hs,vs,de);
  reg [9:0] h,v;
  reg [15:0] dwell;
@@ -384,6 +560,7 @@ module astral_video(input wire pix,rst,output reg [23:0] rgb,
  reg [8:0] tick;
  wire visible=h<640 && v<480;
  wire [23:0] pixel;
+ ${enabled(b)?'wire [23:0] final_rgb;\n astral_alarm panel(pix,rst,alarm_in,ack_in,h,v,pixel,final_rgb);':''}
  ${xy?"wire [2:0] xy_light;\n scene_xy tube(pix,rst,h,v,xy_light);":""}
  astral_pixels source({1'b0,h[9:1]},{1'b0,v[9:1]},{2'b00,tick[8:1]},scene,${xy?"xy_light,":""}pixel);
  always @(posedge pix) begin
@@ -391,7 +568,7 @@ module astral_video(input wire pix,rst,output reg [23:0] rgb,
      h<=0;v<=0;tick<=0;scene<=0;dwell<=0;
      rgb<=0;hs<=1;vs<=1;de<=0;
    end else begin
-     rgb<=visible ? pixel : 24'b0;
+     rgb<=visible ? ${enabled(b)?"final_rgb":"pixel"} : 24'b0;
      de<=visible;
      hs<=!(h>=656 && h<752);
      vs<=!(v>=490 && v<492);
@@ -426,7 +603,7 @@ ${palettes[b.colour].map((hex,i)=>"     "+i+": pixel=24'h"+hex+";").join('\n')}
    endcase
  end
 endmodule
-${list.map(m=>m.id==='xy'?xyRTL(b):block(m)).join('')}`
+${list.map(m=>m.id==='xy'?xyRTL(b):block(m)).join('')}${enabled(b)?alarmRTL(b.alarm):''}`
 }
 function vectors(b){
  let out=[],seed=43
@@ -456,7 +633,8 @@ module tb;
  integer errors,i,j,peaks;
  reg [31:0] total;
  astral_pixels dut(x,y,t,scene,${b.ids.includes("xy")?"3'd0,":""}actual);
- astral_video timing(clk,rst,rgb,hs,vs,de);
+ reg alarm_in,ack_in;
+ astral_video timing(clk,rst,${enabled(b)?'alarm_in,ack_in,':''}rgb,hs,vs,de);
  task check_pixel;
    input [9:0] xx,yy,tt;
    input [2:0] ss;
@@ -470,7 +648,7 @@ module tb;
    end
  endtask
  initial begin
-    clk=0;rst=1;errors=0;
+    clk=0;rst=1;errors=0;alarm_in=0;ack_in=0;
 ${vectors(b)}
     #1;clk=1;#1;clk=0;rst=0;
     for(j=0;j<525;j=j+1) for(i=0;i<800;i=i+1) begin
@@ -480,6 +658,7 @@ ${vectors(b)}
     end
     if(timing.h!==0 || timing.v!==0 || timing.tick!==${b.rate}) errors=errors+1;
 ${b.ids.includes("xy")?xyCheck(b):""}
+${enabled(b)?alarmTest:''}
     if(errors==0) $display("PASS: pixels and one raster");
     else $display("FAIL: %d errors",errors);
     $finish;
@@ -488,7 +667,7 @@ endmodule
 `
 }
 function files(b){
- return {'display.v':generate(b),'nano.v':wrapper,'nano.cst':constraints,
+ return {'display.v':generate(b),'nano.v':alarmWrapper(b),'nano.cst':constraints,
  'clock.sdc':'create_clock -name clk27 -period 37.037 [get_ports {clk27}]\n',
  'sim/tb.v':bench(b),
  'README.txt':`ASTRAL COLLEGE OF ELECTRONICS   /   CE-02   /   DISPLAY ${b.name}
@@ -496,6 +675,16 @@ Tang Nano 9K     |     640 x 480p60     |     DVI video over HDMI, silent
 ${b.colour} phosphor, ${b.rate/2}x motion, ${b.ids.length>1?b.seconds+' seconds per scene':'continuous'}
 ${b.ids.map((id,i)=>i+'  '+pick(id).title).join('\n')}
 
+${enabled(b)?`WARNING OVERRIDE / ${b.alarm.mode} / ${b.alarm.level}
+${b.alarm.title || 'ALERT'} - ${b.alarm.action || 'CHECK EQUIPMENT'}
+${b.alarm.mode==='Demo'?'nano.v ties alarm_in high and ack_in low. The message stays on.':'Assign BOTH alarm_in and ack_in to suitable spare pins with the correct I/O standard in nano.cst before building. No pins are mapped for these inputs.'}
+astral_video takes active-high alarm_in and ack_in after rst. Hold alarm_in
+high for the duration of the fault. A rising ack_in while active steadies
+the border. Clearing alarm_in restores the continuing sequence and resets
+acknowledgement. Both inputs use two pixel-clock synchroniser stages.
+Use conditioned, debounced logic signals. Short events can be missed.
+Indication only. Use independent protection. Browser buttons are simulations.
+`:''}
 Prototype source awaiting compilation and bench testing. No bitstream supplied. Not verified on hardware.
 Use one separate project per board. Never mix the A and B sources.
 
@@ -562,7 +751,10 @@ function zip(entries){
 }
 const $=id=>document.getElementById(id)
 const boards=[{name:'A',ids:['xy'],rate:2,seconds:10,colour:'Green'},{name:'B',ids:['hex'],rate:2,seconds:10,colour:'Amber'}]
-for(let b of boards)b.xy=initialXY()
+for(let b of boards){
+ b.xy=initialXY()
+ b.alarm={mode:'Off',active:false,acked:false,frame:0,buffer:new Uint32Array(76800),...Object.fromEntries(['level','title','action','icon','ink','motion'].map((k,i)=>[k,alarmPresets[2][i]]))}
+}
 pick('xy').note='Two independent oscillators steer the beam horizontally and vertically.'
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
 const opts=(vals,sel)=>Object.entries(vals).map(([value,label])=>'<option value="'+value+'" '+(value==sel?'selected':'')+'>'+label+'</option>').join('')
@@ -586,7 +778,7 @@ const renderers=boards.map(b=>{
  <div class="strip"><b>● &nbsp; Board ${b.name}</b><span>640 × 480 &nbsp; / &nbsp; 60 Hz</span></div>
  <div class="screen"><canvas width="320" height="240" aria-label="Simulated monitor ${b.name}"></canvas></div>
  <div class="live"></div><div class="strip"><span class="now"></span><button class="next">Next ▸</button></div></div>
- <div class="controls"><div class="tag">Select scenes in order</div><div class="choices"></div>
+ <div class="controls"><div class="tag">Select scenes in order</div><div class="choices"><button class="warn" aria-pressed="false">⚠ Warnings</button></div><div class="alarms" hidden></div>
  <div class="settings">
  <label>Phosphor<select class="colour">${opts(Object.fromEntries(Object.keys(palettes).map(c=>[c,c])),b.colour)}</select></label>
  <label>Motion<select class="rate">${opts({1:'½×',2:'1×',4:'2×',8:'4×'},b.rate)}</select></label>
@@ -598,6 +790,20 @@ const renderers=boards.map(b=>{
  let elapsed=0,prev=-1,current=-1,engine=xyEngine(b),lastFrame=-1
  function render(ms,force=false){
    elapsed+=ms
+   const a=b.alarm
+   if(a.active){
+    const before=Math.floor(a.frame/32)
+    a.frame+=ms*.06
+    if(!force&&(a.acked||a.motion==='Steady'||before===Math.floor(a.frame/32)))return
+    get('.live').textContent=a.acked?'ACKNOWLEDGED · INPUT ACTIVE':'SIMULATED INPUT · '+a.level.toUpperCase()
+    get('.now').textContent='Warning override · '+a.mode
+    get('.hint').textContent='Clear the simulated input to return to your scenes.'
+    const pixels=alertPixels(a,Math.floor(a.frame)),data=frame.data
+    let offset=0
+    for(const rgb of pixels){data[offset++]=rgb>>16;data[offset++]=(rgb>>8)&255;data[offset++]=rgb&255;data[offset++]=255}
+    ctx.putImageData(frame,0,0)
+    return
+   }
    const f=Math.floor(elapsed*.06),index=Math.floor(f/duration(b))%b.ids.length
    const m=pick(b.ids[index]),t=phase(b,f)
    const isXY=m.id==='xy'
@@ -676,7 +882,7 @@ const renderers=boards.map(b=>{
    btn.setAttribute('aria-pressed',String(idx>=0))
    btn.textContent=(idx>=0?(idx+1)+' · ':'')+m.title
   })
-  get('.next').disabled=get('.seconds').disabled=b.ids.length===1
+  get('.next').disabled=b.alarm.active||b.ids.length===1;get('.seconds').disabled=b.ids.length===1
   render(0,true);showSource()
  }
  for(let key of ['rate','seconds','colour'])get('.'+key).onchange=e=>{
@@ -685,6 +891,7 @@ const renderers=boards.map(b=>{
  get('.next').onclick=()=>{elapsed=((current+1)%b.ids.length)*b.seconds*1000;render(0,true)}
  get('.pack').onclick=()=>save(zip(files(b)),'Astral-Nano-'+b.name+'.zip')
  get('.rtl').onclick=()=>save(generate(b),'display-'+b.name+'.v')
+ alertUI(b,get,update)
  update();return render
 })
 function save(value,name){
