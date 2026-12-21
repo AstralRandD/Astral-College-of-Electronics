@@ -4,7 +4,12 @@
 <p id="warning" role="status"></p><div id="work" hidden>
 <p class="lead">What did you notice?</p><p>A single unclear sentence is a useful finding. Choose only the checks you tried. Please report practical work only if you have already done it safely.</p>
 <aside class="callout"><strong>One thing to try</strong><p id="question"></p></aside>
-<form id="form">
+<div class="paper">
+<label><input id="remember" type="checkbox" autocomplete="off" aria-describedby="privacy"> Save my progress in this browser</label>
+<p class="fine" id="privacy">Reopen this edition’s form to continue. Anyone using this browser profile could read your notes. Your public name and permission are excluded. Untick to delete the saved copy and keep working.</p>
+<span class="fine" id="storageStatus" role="status"></span>
+</div>
+<form id="form" autocomplete="off">
 <fieldset><legend>1 · What did you check?</legend><p class="fine">Choose a result for anything you tried, or go straight to the diagram questions below.</p><div id="checks"></div>
 <label>Are the diagrams clear, accurate and easy to understand? (optional)
 <select id="diagrams">
@@ -26,10 +31,10 @@
 <label hidden id="nameLabel">Name as you’d like it to appear<input id="name" maxlength="70" autocomplete="off" disabled></label>
 <p class="fine">The Principal checks each report before publishing a result or credit. You can ask to change or remove a credit by email. Your report is not posted on the site.</p></fieldset>
 <p id="error" role="alert"></p><button class="primary" type="submit">Preview my report</button>
-<p class="fine">Nothing is sent here. This page keeps your draft only while it is open. Save a copy before leaving.</p></form>
+<p class="fine">Previewing sends nothing. You decide when to send your email.</p></form>
 <section hidden id="draft" class="paper"><h2 tabindex="-1" id="draftHeading">Your report</h2>
 <p>To <strong>principal@astralcollege.org.uk</strong></p><pre id="preview"></pre>
 <p id="instructions"></p><div class="actions"><a class="button primary" id="mail">Open email draft</a><button id="copy">Copy report</button><button id="save">Save text file</button><button id="edit">Edit report</button></div><p id="feedback" role="status"></p>
 <p class="fine">If no email app opens, copy the report into your webmail or attach the saved text file. Check your message and press Send in your email app. The College website cannot confirm delivery.</p></section></div>
 <p>Questions or corrections? Email <a href="mailto:principal@astralcollege.org.uk">principal@astralcollege.org.uk</a>.</p></div></main>
-<script src="catalogue.js"></script><script src="report.js?v=2"></script></body></html>
+<script src="catalogue.js"></script><script src="report.js?v=3"></script></body></html>

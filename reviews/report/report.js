@@ -42,9 +42,51 @@ function initialise(l){
   name.required=consent.checked;
   if(!consent.checked)name.value='';
  }
- consent.onchange=sync;sync();
+ consent.checked=false;consent.onchange=sync;sync();
  const field=id=>el(id).value.trim();
  const form=el('form');
+ const remember=el('remember'),status=el('storageStatus');
+ const key='astral.review.v1.'+l.id+'.'+l.version;
+ const fields=[...controls.map(([,select])=>select),...['diagrams','diagramNotes','where','notes','idea','gear','level'].map(el)];
+ let previous;
+ function saveProgress(){
+  try{
+   if(localStorage.getItem(key)!==previous){
+    remember.checked=false;
+    status.textContent='The saved copy changed in another window. Saving paused. Keep a text copy of your work.';
+    return;
+   }
+   if(remember.checked){
+    const data=JSON.stringify(Object.fromEntries(fields.map(f=>[f.id,f.value])));
+    if(data===previous)return;
+    localStorage.setItem(key,data);
+    previous=data;
+    status.textContent='Progress saved for this edition.';
+   }else{
+    localStorage.removeItem(key);
+    previous=null;
+    status.textContent='Saved copy deleted. Your answers are still here until you leave.';
+   }
+  }catch{
+   remember.checked=previous!=null;
+   status.textContent='Could not update browser storage. An older copy may remain. Save a text copy before leaving.';
+  }
+ }
+ remember.checked=false;
+ try{
+  previous=localStorage.getItem(key);
+  if(previous!==null){
+   const data=JSON.parse(previous);
+   for(const f of fields)if(typeof data?.[f.id]==='string')f.value=data[f.id];
+   remember.checked=true;
+   status.textContent='Saved answers restored. Choose public credit again if you wish.';
+  }
+ }catch{
+  status.textContent='Could not read saved answers. Save a text copy before leaving.';
+  if(previous===undefined)remember.disabled=true;
+ }
+ remember.onchange=saveProgress;
+ for(const f of fields)for(const type of ['input','change'])f.addEventListener(type,()=>{if(remember.checked)saveProgress()});
  function fail(msg,target){el('error').textContent=msg;target.focus()}
  function edit(){
   el('draft').hidden=true;form.hidden=false;

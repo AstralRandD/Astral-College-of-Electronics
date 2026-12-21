@@ -38,7 +38,7 @@ for(const [p,src] of pages){
  const ls=lessons.filter(l=>l.path===p);
  const wrap=s=>'<!-- review:start -->'+s+'<!-- review:end -->';
  let html=src;
- const css='<link rel="stylesheet" href="'+rel+'invite.css">';
+ const css='<link rel="stylesheet" href="'+rel+'invite.css"><script defer src="'+rel+'window.js"></script>';
  const target=html.includes('</head>')?'</head>':html.includes('<header>')?'<header>':'<main';
  if(!html.includes(target)||!html.includes('</main>'))throw Error(p);
  html=html.replace(target,wrap(css)+target);
@@ -51,9 +51,9 @@ for(const [p,src] of pages){
  html=html.slice(0,idx)+wrap(prompt(l))+html.slice(idx);
  }}
  if(ls.length===1&&html.includes('</nav>')&&html.indexOf('</nav>')>html.indexOf('<main')&&html.indexOf('</nav>')<html.indexOf('<main')+1800){
- html=html.replace('</nav>','</nav>'+wrap('<div class="ar-short"><a href="'+rel+link(ls[0])+'" target="_blank" rel="noopener">Volunteer to review this lesson ↗</a></div>'));
+ html=html.replace('</nav>','</nav>'+wrap('<div class="ar-short"><a href="'+rel+link(ls[0])+'" target="_blank" rel="noopener">Review this lesson in a new window or tab ↗</a></div>'));
  }
- const record='<div class="ar-invite" role="region" aria-label="Volunteer reviews"><strong class="ar-kicker">Astral College · Volunteer reviews</strong><p>One observation is enough. Tell us where you got stuck or what you measured. Beginners are welcome.</p>'+ls.map(l=>prompt(l)+'<details><summary>Review record · '+l.id+' · '+l.version+'</summary><div class="ar-checks">'+status(l)+'</div>'+credit(l)+'</details>').join('')+'<a class="ar-more" href="'+rel+'">All lessons awaiting review →</a></div>';
+ const record='<div class="ar-invite" role="region" aria-label="Volunteer reviews"><strong class="ar-kicker">Astral College · Volunteer reviews</strong><p>One observation is enough. Tell us where you got stuck or what you measured. Beginners are welcome. The review form opens in a separate window or tab so you can make notes as you work through the lesson.</p>'+ls.map(l=>prompt(l)+'<details><summary>Review record · '+l.id+' · '+l.version+'</summary><div class="ar-checks">'+status(l)+'</div>'+credit(l)+'</details>').join('')+'<a class="ar-more" href="'+rel+'">All lessons awaiting review →</a></div>';
  const place=html.indexOf('<footer')>=0&&html.indexOf('<footer')<html.indexOf('</main>')?'<footer':'</main>';
  html=html.replace(place,wrap(record)+place);
  if(clean(html)!==src)throw Error(p);
@@ -62,7 +62,7 @@ for(const [p,src] of pages){
 const list=lessons.map(l=>{
  const url=l.path?'../'+l.path.replace(/index.html$/,''):'';
  const pending=[...l.checks].filter(k=>approved.filter(a=>a.id===l.id&&a.version===l.version&&a.check===k).sort((a,b)=>a.date.localeCompare(b.date)).at(-1)?.status!=='checked').join('');
- return '<article data-pending="'+pending+'"><div class="ref">'+l.id+' · '+l.version+'</div><h2>'+(url?'<a href="'+url+'">'+escape(l.title)+'</a>':escape(l.title))+'</h2><p>'+escape(l.question)+'</p><div class="ar-checks">'+status(l)+'</div>'+credit(l,true)+'<a class="review-link" href="'+link(l)+'">Review '+l.id+' →</a></article>';
+ return '<article data-pending="'+pending+'"><div class="ref">'+l.id+' · '+l.version+'</div><h2>'+(url?'<a href="'+url+'">'+escape(l.title)+'</a>':escape(l.title))+'</h2><p>'+escape(l.question)+'</p><div class="ar-checks">'+status(l)+'</div>'+credit(l,true)+'<a class="review-link" target="_blank" rel="noopener" href="'+link(l)+'">Review '+l.id+' →</a></article>';
 }).join('\n');
 const opts=Object.entries(labels).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
 save('reviews/index.html',read('maintenance/register.template').replace('@@LIST@@',list).replace('@@OPTIONS@@',opts).replaceAll('@@COUNT@@',lessons.length));
