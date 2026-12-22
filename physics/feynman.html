@@ -1,0 +1,163 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PHY-01 · Understanding Feynman diagrams | Astral College</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#15343f;background:#f6f3e9;font:17px/1.5 system-ui,sans-serif}header{background:#102f3d;color:#fffdf2;border-bottom:4px solid #d4a553}header div,main{width:min(1180px,94%);margin:auto}header div,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header div{padding:15px 0;font-size:15px;gap:18px}header b{margin-right:auto}a{color:inherit;text-underline-offset:4px}main{padding:25px 0}h1,h2,h3{font:normal 30px/1.13 Georgia,serif;margin:8px 0 14px}h1{font-size:clamp(36px,5vw,61px);letter-spacing:-.035em}h3{font-size:23px}p{margin:.55em 0 1em}small,.tag{color:#865123;font:bold 13px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase}button,select,input{border:1px solid #abbcb9;border-radius:7px;background:#fffefa;color:inherit;font:600 15px/1.3 system-ui;min-height:44px;padding:9px 13px;max-width:100%;cursor:pointer}button:hover{border-color:#006557;background:#e3f1e9}button[aria-pressed=true],.go,.go:hover{background:#116356;color:white;border-color:#116356}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c77b20;outline-offset:3px}nav{gap:6px;margin-top:18px}nav button{flex:auto}article,details,.paper{border:1px solid #d6d4c6;background:#fffef8;border-radius:13px;padding:clamp(14px,2vw,24px);margin:12px 0}summary{cursor:pointer;font-weight:bold}details{padding:13px 18px}aside,.note{background:#e6f1ec;border-left:4px solid #177262;padding:12px 15px;margin:14px 0;border-radius:3px}.note{background:#fcf1d9;border-color:#c18a39}.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start;margin-top:14px}.grid>*{min-width:0;margin:0}.scope{background:#0c2a39;color:#fcfbec;border-radius:14px;overflow:hidden}.scope svg{width:100%;display:block}.legend{padding:12px 17px;border-top:1px solid #33525f;color:#d4e7eb;font-size:14px}.eq{font:normal clamp(23px,3vw,32px) Georgia;text-align:center;padding:16px 4px;color:#ffe3a1;background:#153948}.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:7px;margin:12px 0}.pick button{font-size:20px}.choices button{display:block;margin:8px 0;text-align:left;width:100%}table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:7px 3px;border-bottom:1px solid #dcded4}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:bold}.ok{color:#076653}.bad{color:#973b27}.muted,footer{color:#48606a;font-size:15px}footer{padding:20px 0}input[type=range]{width:100%;accent-color:#116356}#feedback:empty{display:none}.panel[hidden]{display:none}label{font-weight:600}#process{flex:auto}#readout{font:normal 28px Georgia} @media(max-width:800px){.grid{grid-template-columns:1fr}header div{gap:10px}header b{width:100%}nav button{flex:1 1 30%;padding:6px;font-size:14px}body{font-size:16px}.pick{grid-template-columns:repeat(3,1fr)}.row button{flex:auto}#process{width:100%}}@media print{header,nav,button{display:none}.scope{print-color-adjust:exact}}
+</style><!-- review:start --><link rel="stylesheet" href="../reviews/invite.css"><script defer src="../reviews/window.js"></script><!-- review:end --></head>
+<body><header><div><b>Astral College of Electronics</b><a href="../">College home</a><a href="./">Physics home</a><a href="../research/ideas.html#IR-003">Ideas Register</a></div></header>
+<main><div class="tag">Department X &nbsp; / &nbsp; Physics &nbsp; · &nbsp; PHY–01</div>
+<h1>Understanding Feynman diagrams</h1>
+<p>A neutron has no charge. How can a positively charged proton come out of it? Follow the charge through two vertices and see where the missing minus sign goes.</p>
+<nav id="nav" aria-label="Investigations"></nav><!-- review:start --><div class="ar-short"><a href="../reviews/report/?lesson=PHY-01&amp;v=a910464d2b74" target="_blank" rel="noopener">Review this lesson in a new window or tab ↗</a></div><!-- review:end -->
+<noscript>Please enable JavaScript to use the diagram bench.</noscript>
+<section class="panel">
+<details><summary>Why am I doing this?</summary><p>A reaction equation gives you the ingredients and products. A diagram adds another question. What passes between the two places where particles interact? Each meeting point is called a <b>vertex</b>. Cover the line between the vertices and you can often work out its label from charge alone.</p><p>Start with β⁻. Read A, then B. Choose Build it and reconstruct the same interaction. Finally try β⁺ without looking at the answer.</p></details>
+<details><summary>First time here? How to read the symbols</summary><p>Start on the left. Follow the line marked n (neutron) until you reach the gold dot A. Two lines leave it. One represents a proton, p. The wavy one joins A to B. It represents an exchanged particle, which is internal to this process. At B, follow the two solid lines out to the right.</p><p>The superscript is the charge. An electron is e⁻ and a positron is e⁺. The Greek letter ν means neutrino. The little e in νₑ gives its family. A bar over the ν changes it to an antineutrino, ν̅ₑ. Both have zero charge. If the bar is hard to see, open Particles and select the symbol to read its name.</p><p>In β⁻ the minus sign refers to the emitted electron. In β⁺ the plus sign refers to the emitted positron. For nuclear reactions the diagram shows just the participating nucleon and leptons.</p></details>
+<div class="row"><label for="process">Interaction</label><select id="process"></select><button id="read">Read it</button><button id="build">Build it</button></div>
+<div class="grid"><div><div class="scope"><div class="eq" id="eq"></div><div id="drawing"></div><div class="legend">Solid lines · matter and antimatter &nbsp; / &nbsp; Wavy line · virtual exchange &nbsp; / &nbsp; Gold dots · vertices</div></div>
+<p class="muted">Read external lines from left to right. The small gold arrow marks the direction chosen for charge transfer from A to B. These are simplified interaction diagrams. Line angles, lengths and spacing do not show trajectories, speeds or lifetimes.</p></div>
+<article><small id="step"></small><h2 id="headline"></h2><div id="guide"></div><div id="choices" class="pick"></div><div id="feedback" role="status" class="note"></div><div id="moves" class="row"></div></article></div>
+<article><h2>Do the numbers balance?</h2><div id="balance"></div><p class="muted">Q is charge in units of the proton charge. B counts baryons. Lₑ counts electron-family leptons. The exchange is internal, so leave it out of the overall totals. All particles here have zero strangeness and zero muon-family number.</p></article>
+<details><summary>Four interactions and a choice of diagram</summary><p>Gravity acts on mass and energy. Electromagnetism acts on electric charge. The strong interaction binds quarks and its residual effect binds nuclei. At this level pion exchange can describe the force between nucleons. Weak interactions can change a quark’s flavour.</p><p>For a collision you can reverse the chosen direction of exchange if you also reverse the W charge. Here the upper line always supplies the exchange. The two ways of drawing electron capture and electron–proton scattering below describe the same external particle balance. The physical starting conditions differ.</p></details>
+</section>
+<section class="panel" hidden><article><small>Particle catalogue</small><h2>What changes when you swap matter for antimatter?</h2><p>Choose a symbol. Read the charge and quantum numbers, then compare its antiparticle.</p><div class="pick" id="particles"></div><div id="facts"></div></article>
+<article><h2>Inside a nucleon</h2><div class="row"><button id="minus">β⁻ decay</button><button id="plus">β⁺ decay</button></div><aside id="quarks"></aside><p>A quark has baryon number ⅓. Three quarks make a baryon. In either change, two quarks keep their flavour and the third changes between up and down.</p></article></section>
+<section class="panel" hidden><article><small>Conservation laboratory</small><h2>Which particle is missing?</h2><p>Try both neutral leptons. Charge alone cannot tell them apart. Find the row that decides the question.</p><div class="row"><label for="case">Reaction</label><select id="case"><option>Neutron decay</option><option>Positive beta decay in a nucleus</option><option>Muon decay</option><option>Associated strange particle production</option></select></div><div class="eq" id="reaction"></div><div class="pick" id="trial"></div><div id="sums" aria-live="polite"></div><p>For strong interactions, strangeness must balance. In the AQA weak processes it may change by 0 or ±1. Always check energy and momentum too. Matching a few quantum numbers cannot prove that a reaction happens.</p></article></section>
+<section class="panel" hidden><article><small>Energy laboratory</small><h2>From light to matter and back</h2><div class="row"><button id="pair">Pair production</button><button id="ann">Annihilation</button></div><p id="energyIntro"></p><div class="scope"><div id="light"></div><div class="eq" id="lightEq"></div></div><label for="energy" id="energyLabel">Incident photon energy</label><input id="energy" type="range" min="0" max="3000" step="1" value="1500"><div id="readout"></div><div class="row" id="presets"></div><aside id="energyResult" aria-live="polite"></aside><p>Use 0.511 MeV for each electron or positron rest energy. For photons E = hf, with h ≈ 4.136 × 10⁻²¹ MeV s. The sketches show energy accounting, not internal interaction lines.</p></article></section>
+<section class="panel" hidden><article><small>Original practice · AQA A-level</small><h2>Try it without the diagram</h2><div id="quiz"></div><button id="again">Try again</button></article>
+<article><h2>Draw it on paper · 4 marks</h2><p>Draw electron capture, placing the proton above the electron. Indicate the time direction and label the exchanged particle. Explain why the outgoing lepton cannot be an electron antineutrino.</p><details><summary>Mark your drawing</summary><p>Award one mark for each of these four features.</p><ol><li>Incoming p and e⁻, with an unambiguous time direction.</li><li>Outgoing n and νₑ on the appropriate lines.</li><li>W⁺ from the proton line to the electron line, or W⁻ in the opposite direction.</li><li>The incoming electron has Lₑ = +1. A ν̅ₑ would give −1, whereas νₑ gives +1.</li></ol><p>Compare your sketch with Electron capture on the diagram bench. This marking guide is for practice only.</p></details></article></section>
+<section class="panel" hidden><article><small>Undergraduate extension · beyond AQA</small><h2>What does an internal line mean?</h2><p>In perturbation theory a diagram represents a contribution to a probability amplitude. At each vertex four-momentum is conserved. An internal line carries four-momentum fixed by the rest of a tree diagram, but need not obey the real particle’s mass relation. This is what “off shell” means.</p><p>Consider elastic scattering with equal incoming and outgoing electron energies in the centre-of-momentum frame. Keep the electron momentum magnitude at 1 MeV/c. Choose a scattering angle for one assignment of the outgoing electrons.</p><label for="angle">Scattering angle</label><input type="range" id="angle" min="0" max="180" value="90"><div id="transfer" class="eq"></div><aside id="why"></aside><p>Using c = 1 and the (+ − − −) metric, q = pᵢ − p𝒻. Equal energies give q⁰ = 0. The cosine rule gives q² = −2p²(1 − cos θ). A real photon has q² = 0.</p><details><summary>Where have the arrows gone?</summary><p>In a full Feynman diagram a fermion arrow denotes fermion flow. For an outgoing positron it points towards the vertex, opposite to the time direction. Our introductory diagrams use positions and explicit particle labels instead. The gold arrow only identifies the chosen exchange direction.</p><p>For identical electrons both assignments of the final particles contribute. Their amplitudes must be combined with a relative minus sign before taking the squared magnitude. A single sketch is only part of that calculation.</p></details></article></section>
+<!-- review:start --><div class="ar-invite" role="region" aria-label="Volunteer reviews"><strong class="ar-kicker">Astral College · Volunteer reviews</strong><p>One observation is enough. Tell us where you got stuck or what you measured. Beginners are welcome. The review form opens in a separate window or tab so you can make notes as you work through the lesson.</p><a class="ar-ask" href="../reviews/report/?lesson=PHY-01&amp;v=a910464d2b74" target="_blank" rel="noopener">Could YOU help test PHY-01? ↗</a><details><summary>Review record · PHY-01 · a910464d2b74</summary><div class="ar-checks"><span>Explanation · Awaiting review</span><span>Calculations · Awaiting review</span><span>Browser experiment · Awaiting review</span></div></details><a class="ar-more" href="../reviews/">All lessons awaiting review →</a></div><!-- review:end --><footer><b>Scope and sources</b><p>Independent teaching material for selected parts of <a href="https://www.aqa.org.uk/subjects/physics/a-level/physics-7408/specification/subject-content/particles-and-radiation">AQA Physics 7408, §§3.2.1.3–7</a>. The diagram bench covers §3.2.1.4. The final tab goes beyond the specification. These are original practice questions. No examination board endorsement is implied.</p><a href="./">Physics home</a> · <a href="../">College home</a> · Development edition 1</footer></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+function btn(host,label,fn,active){let b=document.createElement('button');b.textContent=label;b.onclick=fn;if(active!==undefined)b.setAttribute('aria-pressed',active);host.append(b);return b}
+function mark(id,a){$(id).setAttribute('aria-pressed',a)}
+let panels=[...document.querySelectorAll('.panel')]
+;['Diagram bench','Particles','Conservation','Light & matter','Exam practice','Undergraduate'].forEach((t,i)=>btn($('nav'),t,()=>{panels.forEach((p,j)=>{p.hidden=i!==j;$('nav').children[j].setAttribute('aria-pressed',i===j)})},!i))
+const P={},anti={}
+function add(a,b,name,q,B=0,e=0,m=0,s=0,info=''){
+ P[a]=[q,B,e,m,s,name,info];anti[a]=b;anti[b]=a
+ if(a!==b)P[b]=[-q,-B,-e,-m,-s,({'e⁻':'Positron','W⁻':'Positive W boson','π⁺':'Negative pion','K⁺':'Negative kaon'})[a]||'Antiparticle of '+name.toLowerCase(),'Same mass as '+a+'. Its additive quantum numbers have opposite signs.']
+}
+add('n','n̅','Neutron',0,1,0,0,0,'Quarks udd. Neutral does not mean identical to its antiparticle.')
+add('p','p̅','Proton',1,1,0,0,0,'Quarks uud. The proton and neutron are nucleons.')
+add('e⁻','e⁺','Electron',-1,0,1,0,0,'A negatively charged lepton. Its antiparticle is the positron.')
+add('νₑ','ν̅ₑ','Electron neutrino',0,0,1,0,0,'Neutral, with the same electron-family number as an electron.')
+add('μ⁻','μ⁺','Negative muon',-1,0,0,1,0,'A heavier charged lepton in a different family.')
+add('νμ','ν̅μ','Muon neutrino',0,0,0,1,0,'Look at the muon-family number to distinguish it from an electron neutrino.')
+add('γ','γ','Photon',0,0,0,0,0,'The electromagnetic exchange particle is a virtual photon. A real photon can reach a detector.')
+add('W⁻','W⁺','Negative W boson',-1,0,0,0,0,'A charged mediator of the weak interaction.')
+add('π⁺','π⁻','Positive pion',1,0,0,0,0,'A meson made of u and anti-d.')
+add('K⁺','K⁻','Positive kaon',1,0,0,0,1,'A meson made of u and anti-s. The anti-s gives strangeness +1.')
+add('Λ','Λ̅','Lambda baryon',0,1,0,0,-1,'Quarks uds. This example supplies its own data.')
+const labels=['Charge Q/e','Baryon B','Electron Lₑ','Muon Lμ','Strangeness']
+const fmt=x=>x>0?'+'+x:String(x)
+function particle(x){
+ $('particles').replaceChildren();Object.keys(P).forEach(k=>btn($('particles'),k,()=>particle(k),k===x))
+ let a=P[x];$('facts').innerHTML='<h3>'+x+' · '+a[5]+'</h3><p>'+a[6]+'</p><table>'+labels.map((l,i)=>'<tr><th>'+l+'</th><td>'+fmt(a[i])+'</td></tr>').join('')+'</table>'
+ if(x===anti[x])$('facts').insertAdjacentHTML('beforeend','<p>The photon is its own antiparticle.</p>');else btn($('facts'),'Compare with '+anti[x],()=>particle(anti[x]))
+}
+particle('n')
+function quark(m){mark('minus',m);mark('plus',!m);$('quarks').textContent=m?'n (udd) → p (uud). One d becomes u and emits W⁻. Check −⅓ = +⅔ − 1.':'p (uud) → n (udd). One u becomes d and emits W⁺. Check +⅔ = −⅓ + 1.'}
+$('minus').onclick=()=>quark(true);$('plus').onclick=()=>quark(false);quark(true)
+function sum(xs,i){return xs.reduce((a,k)=>a+P[k][i],0)}
+function table(a,b,n=5){return '<table><tr><th>Quantity</th><th>In</th><th>Out</th><th>Check</th></tr>'+labels.slice(0,n).map((l,i)=>{let u=sum(a,i),v=sum(b,i);return '<tr><td>'+l+'</td><td>'+fmt(u)+'</td><td>'+fmt(v)+'</td><td>'+(u===v?'<span class="ok">Equal</span>':'<span class="bad">Mismatch</span>')+'</td></tr>'}).join('')+'</table>'}
+const R=[
+ ['β⁻ decay','n','p','W⁻','','e⁻','ν̅ₑ','A down quark changes into an up quark. The neutron becomes a proton.','The electron carries Lₑ = +1. Its partner must supply −1, so it is an electron antineutrino.'],
+ ['β⁺ decay','p','n','W⁺','','e⁺','νₑ','In a suitable nucleus a proton changes into a neutron. A free proton lacks enough rest energy for this decay.','The positron carries Lₑ = −1. The electron neutrino supplies +1. The parent nucleus must have enough energy.'],
+ ['Electron capture','p','n','W⁺','e⁻','νₑ','','A proton in a nucleus interacts with a bound electron. The proton line loses one unit of charge.','The electron absorbs the W⁺ and becomes a neutrino. Its electron-family number stays +1.'],
+ ['Electron–proton collision','e⁻','νₑ','W⁻','p','n','','A sufficiently energetic incident electron becomes an electron neutrino. It transfers negative charge to the proton.','The proton becomes a neutron. Compare electron capture. Here we draw the electron on top and choose W⁻ travelling to the proton line.'],
+ ['Electromagnetic scattering','e⁻','e⁻','γ','e⁻','e⁻','','Two electrons exchange momentum. Neither electron changes identity or charge.','A virtual photon carries momentum between the electrons. A neutral exchange is consistent with the unchanged charge on each line.']]
+R.forEach(a=>$('process').add(new Option(a[0])))
+const col=['#73decd','#ffcc79','#fbf6e8']
+const txt=(x,y,t,c=col[2],size=26)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="'+size+'" font-family="system-ui">'+t+'</text>'
+const line=(x,y,X,Y,c=col[0])=>'<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+c+'" stroke-width="3" fill="none"/>'
+const dot=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="7" fill="#ffcc79"/>'
+const wave=(x,y,X,Y)=>'<polyline stroke="#ffcc79" fill="none" stroke-width="3" points="'+Array.from({length:161},(_,i)=>{let t=i/160,d=Math.hypot(X-x,Y-y),h=6*Math.sin(16*Math.PI*t);return [x+t*(X-x)-h*(Y-y)/d,y+t*(Y-y)+h*(X-x)/d].join(',')}).join(' ')+'"/>'
+function svg(desc,content,h=310){return '<svg role="img" aria-label="'+desc+'" viewBox="0 0 540 '+h+'"><defs><pattern id="mesh'+h+'" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M27 0H0V27" fill="none" stroke="#214354"/></pattern></defs><rect width="540" height="'+h+'" fill="url(#mesh'+h+')"/>'+content+'</svg>'}
+let building=false,stage=0
+function render(){
+ const r=R[$('process').selectedIndex], [,a,b,w,d,e,f,first,last]=r,dec=!d,A=dec?193:265,B=dec?320:265
+ const tasks=dec?[2,3,5,6]:[2,3,5],done=stage>=tasks.length
+ const val=i=>building&&tasks.indexOf(i)>=stage?'?':r[i]
+ const eq=a+(d?' + '+d:'')+' → '+val(2)+' + '+val(5)+(f?' + '+val(6):'')
+ $('eq').textContent=eq
+ let sketch=line(68,43,A,90)+txt(39,50,a)+line(A,90,470,43)+txt(501,50,val(2))+wave(A,90,B,216)+txt((A+B)/2+53,155,val(3),col[1])+line(B,216,470,dec?174:260)+txt(501,dec?180:267,val(5))
+ sketch+=dec?line(B,216,470,260)+txt(501,267,val(6)):line(68,260,B,216)+txt(39,267,d)
+ sketch+=dot(A,90)+dot(B,216)+txt(A-20,117,'A',col[1],18)+txt(B-22,210,'B',col[1],18)
+ sketch+='<g transform="translate('+((A+B)/2-28)+' 157) rotate('+(dec?-45:0)+')"><path d="M0 -16V12m-6 -6 6 6 6 -6" stroke="#ffcc79" fill="none" stroke-width="2"/></g>'+txt(270,298,'TIME  →','#a1c4cf',16)
+ $('drawing').innerHTML=svg(eq+' · exchange '+val(3)+' from A to B',sketch)
+ mark('read',!building);mark('build',building)
+ let q=P[a][0]-P[b][0],k=tasks[stage]
+ $('choices').replaceChildren();$('moves').replaceChildren();$('feedback').textContent=''
+ $('balance').innerHTML=building&&!done?'Complete the external lines to see the totals.':table([a,d].filter(Boolean),[b,e,f].filter(Boolean),3)
+ const qa=first+'<aside>'+a+' → '+b+' + '+w+'<br>Charge sent = '+fmt(P[a][0])+' − ('+fmt(P[b][0])+') = '+fmt(q)+'</aside>'
+ const qb=last+'<aside>'+(d?d+' + ':'')+w+' → '+e+(f?' + '+f:'')+'<br>Charge in = '+fmt(q+(d?P[d][0]:0))+' = charge out.</aside>'
+ if(!building||done){
+ $('step').textContent=building?'Complete · '+r[0]:'Worked example · '+r[0]
+ $('headline').textContent=building?'Both vertices balance':'A · What leaves the upper line?'
+ $('guide').innerHTML=qa+'<h3>B · What comes out?</h3>'+qb
+ btn($('moves'),building?'Build again':'Build it yourself',()=>start(true)).className='go'
+ btn($('moves'),'Next interaction →',()=>{$('process').selectedIndex=($('process').selectedIndex+1)%R.length;start(building)})
+ return}
+ $('step').textContent='Build · '+(stage+1)+' of '+tasks.length
+ $('headline').textContent=({2:'A · Upper outgoing particle?',3:'A → B · Which exchange?',5:dec?'B · Which charged lepton?':'B · Lower outgoing particle?',6:'B · Which neutral partner?'})[k]
+ $('guide').textContent=({2:[ 'A neutron undergoes beta minus decay. Which nucleon replaces it?', 'A proton undergoes beta plus decay in a nucleus. Which nucleon replaces it?', 'A proton captures a bound electron. Which nucleon remains?', 'An electron transfers its negative charge in a weak collision. Which neutral lepton remains?', 'The two electrons scatter electromagnetically. Does the upper electron change identity?'][$('process').selectedIndex],3:'Subtract the outgoing charge at A from the incoming charge. What must the wavy line carry?',5:dec?'The neutral partner carries no charge. Match the charge on the W.':'Add the incoming charge at B to the exchange charge. Check the particle family too.',6:'There were no leptons before the decay. The two lepton numbers must add to zero.'})[k]
+ let opts=k===3?['W⁺','γ','W⁻']:k===6?['νₑ','ν̅ₑ','νμ']:k===5&&dec?['e⁻','e⁺']:['p','n','e⁻','νₑ','ν̅ₑ']
+ opts.forEach(x=>btn($('choices'),x,()=>{
+ if(x===r[k]){stage++;render();$('feedback').textContent='Correct · '+x+'. '+(k===3?'The exchange carries '+fmt(q)+' unit(s) of charge.':k===6?'The electron-family numbers cancel.':'The label is now on the diagram.');return}
+ let expected=P[r[k]],actual=P[x],i=labels.findIndex((_,j)=>actual[j]!==expected[j])
+ $('feedback').textContent=x+' · '+(k===6&&x==='νₑ'?'An electron and an electron neutrino would give Lₑ = +2. You need −1 to cancel the electron’s +1.':k===3?'A must send '+fmt(P[a][0])+' − ('+fmt(P[b][0])+') = '+fmt(q)+'. You chose '+fmt(actual[0])+'.':i>=0?labels[i]+' would be '+fmt(actual[i])+'. This line needs '+fmt(expected[i])+'.':'Check the particle family.')+' Try again.'
+ }))
+ if(stage)btn($('moves'),'← Back one step',()=>{stage--;render()})
+ btn($('moves'),'Show worked example',()=>start(false))
+}
+function start(b){building=b;stage=0;render()}
+$('process').onchange=()=>start(building);$('read').onclick=()=>start(false);$('build').onclick=()=>start(true);start(false)
+const cases=[[['n'],['p','e⁻'],'ν̅ₑ'],[['p'],['n','e⁺'],'νₑ'],[['μ⁻'],['e⁻','ν̅ₑ'],'νμ'],[['p','p'],['p','Λ'],'K⁺']]
+function trial(x){
+ let [a,b,key]=cases[$('case').selectedIndex]
+ $('reaction').textContent=a.join(' + ')+' → '+b.join(' + ')+' + '+(x||'?')
+ $('trial').replaceChildren()
+ ;(key==='K⁺'?['π⁺','K⁺','K⁻']:['νₑ','ν̅ₑ','νμ','ν̅μ']).forEach(t=>btn($('trial'),t,()=>trial(t),x===t))
+ $('sums').innerHTML=(key==='K⁺'?'<p>Strong collision at sufficient energy. The Λ has Q = 0, B = 1 and strangeness −1. Compare the kaon and pion in Particles.</p>':'')+(x?table(a,[...b,x])+'<aside>'+(x===key?'All five quantities balance.':'Check the mismatched rows and try another particle.')+'</aside>':'Choose a particle to test.')
+}
+$('case').onchange=()=>trial();trial()
+let pairing=true
+function energy(){
+ let u=+$('energy').value,E=u/1000,T=E-1.022,g=(1.022+E)/2
+ $('readout').textContent=E.toFixed(3)+' MeV'
+ let shape=pairing?wave(78,94,249,94)+txt(49,100,'γ')+dot(249,94)+txt(244,149,'nucleus recoils',col[1],17):line(78,30,270,94)+line(78,158,270,94)+txt(48,38,'e⁻')+txt(48,165,'e⁺')+dot(270,94)
+ if(pairing&&u>1022)shape+=line(249,94,457,29)+line(249,94,457,158)+txt(488,38,'e⁻')+txt(488,165,'e⁺')
+ if(pairing&&u<=1022)shape=wave(78,94,249,94)+txt(49,100,'γ')+txt(390,100,'No pair',col[1])
+ if(!pairing)shape+=wave(270,94,270,31)+wave(270,94,270,157)+txt(300,38,'γ')+txt(300,168,'γ')
+ $('lightEq').textContent=pairing?'γ + nucleus → e⁻ + e⁺ + nucleus':'e⁻ + e⁺ → γ + γ'
+ $('light').innerHTML=svg(pairing?'Photon incident near a nucleus':'Two gamma photons with opposite momenta',shape,190)
+ $('energyResult').textContent=pairing?(u<1022?'Short by '+(-T).toFixed(3)+' MeV even before recoil.':u===1022?'Exactly the two rest energies. A finite nucleus needs a little extra energy to recoil.':'Above the rest-energy sum by '+T.toFixed(3)+' MeV. This is shared as kinetic energy, including recoil. We assume a heavy nucleus.'):'Each photon gets (1.022 + '+E.toFixed(3)+') / 2 = '+g.toFixed(4)+' MeV. Each frequency is '+(g/4.136e-21).toExponential(3)+' Hz. Equal and opposite photon momenta give zero total momentum.'
+}
+function mode(p){
+ pairing=p;mark('pair',p);mark('ann',!p)
+ $('energyIntro').textContent=p?'A lone photon in empty space cannot make a pair and conserve both energy and momentum. A nearby nucleus can take up recoil. Move the energy through 1.022 MeV.':'An electron and positron meet with zero total momentum. For this two-photon final state, what changes if they bring kinetic energy?'
+ $('energyLabel').textContent=p?'Incident photon energy':'Total kinetic energy of the pair'
+ $('energy').value=p?1500:0;$('presets').replaceChildren()
+ ;(p?[900,1022,1500]:[0,500,1000]).forEach(n=>btn($('presets'),n/1000+' MeV',()=>{$('energy').value=n;energy()}));energy()
+}
+$('pair').onclick=()=>mode(true);$('ann').onclick=()=>mode(false);$('energy').oninput=energy;mode(true)
+const questions=[
+ ['In β⁻ decay, the neutron line becomes a proton. Which particle leaves that vertex?',['W⁺','W⁻','γ'],1,'Zero equals +1 plus −1. The W must carry −1.'],
+ ['A proton emits a W⁺ that a bound electron absorbs. Which lepton leaves?',['νₑ','ν̅ₑ','e⁺'],0,'The charge is zero and the electron-family number remains +1.'],
+ ['A proton changes to a neutron in β⁺ decay. What changes inside it?',['d → u','u → s','u → d'],2,'uud becomes udd. The changing quark loses one unit of charge.'],
+ ['Two electrons scatter by electromagnetic exchange. Which label belongs inside?',['W⁻','Virtual photon','Electron neutrino'],1,'The exchange transfers momentum without changing either charge.'],
+ ['A slow positron and electron annihilate at rest. What energy has each of two photons?',['1.022 MeV','0.2555 MeV','0.511 MeV'],2,'The pair has 1.022 MeV to share equally because the photon momenta cancel.'],
+ ['A 1.50 MeV photon produces an electron–positron pair near a heavy nucleus. How much kinetic energy is available including recoil?',['0.478 MeV','0.989 MeV','1.022 MeV'],0,'Subtract both rest energies. 1.50 − 2 × 0.511 = 0.478 MeV.']]
+function quiz(){
+ let host=$('quiz');host.replaceChildren();let score=document.createElement('p'),count=0,right=0;host.append(score)
+ function update(){score.textContent=count+' of '+questions.length+' answered · '+right+' correct on the first attempt'}update()
+ questions.forEach(([q,opts,k,hint],i)=>{
+ let d=document.createElement('div');d.className='choices';d.innerHTML='<b>'+(i+1)+'. '+q+'</b>';host.append(d)
+ let result=document.createElement('aside');result.hidden=true;result.role='status'
+ opts.forEach((t,j)=>btn(d,t,()=>{count++;right+=Number(k===j);update();result.hidden=false;result.textContent=(j===k?'Correct. ':'Answer · '+opts[k]+'. ')+hint;d.querySelectorAll('button').forEach((b,z)=>{b.disabled=true;b.setAttribute('aria-pressed',z===k)})}))
+ d.append(result)
+ })} $('again').onclick=quiz;quiz()
+function angle(){let t=+$('angle').value;$('transfer').textContent=t+'°   ·   q² = '+(-2*(1-Math.cos(t*Math.PI/180))).toFixed(4)+' MeV²';$('why').textContent=t?'The transfer is spacelike. The virtual photon transfers momentum even though it transfers no energy in this frame.':'Forward limit. Both energy and momentum transfer vanish. This does not represent emission of a real photon.'}
+$('angle').oninput=angle;angle()
+</script></body></html>

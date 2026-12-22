@@ -620,6 +620,14 @@ const catalogue = {
    "checks": "rcws",
    "question": "Try 2 V and 5 V peak at 8 Ω. Compare the zero crossings and THD readings. Does the explanation make sense?",
    "version": "eabc8d537dfb"
+  },
+  {
+   "id": "PHY-01",
+   "path": "physics/feynman.html",
+   "title": "Understanding Feynman diagrams",
+   "checks": "rcw",
+   "question": "Build beta minus decay. Try the wrong neutral lepton. Does the feedback help you see why an antineutrino is needed?",
+   "version": "a910464d2b74"
   }
  ],
  "labels": {
