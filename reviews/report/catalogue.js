@@ -644,6 +644,14 @@ const catalogue = {
    "checks": "rw",
    "question": "Try bars 3–4 of Ode to Joy. Can you take over the melody after the count-in? Please mention your browser and whether you used MIDI.",
    "version": "80bfb83f70f1"
+  },
+  {
+   "id": "MUS-02",
+   "path": "music/bass.html",
+   "title": "The Astral Bass Guitar Tutor",
+   "checks": "rw",
+   "question": "Try the shuffle at half speed and take over the bass. Did the fretboard, timing and suggested fingers help? Please include the lesson and bar number.",
+   "version": "2dc0dcdbb334"
   }
  ],
  "labels": {
