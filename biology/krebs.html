@@ -1,0 +1,287 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIO-02 · The Virtual Mitochondrion Laboratory</title><style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,sans-serif;color:#163838;background:#f7f4e9}main,header>div{width:min(1160px,94%);margin:auto}header{background:#102e32;color:#fff9e7;border-bottom:4px solid #caa45f}header>div,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header>div{padding:16px 0;font-size:15px;gap:22px}a{color:inherit;text-underline-offset:4px}.grow{margin-right:auto}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 34px/1.14 Georgia,serif}h1{font-size:clamp(37px,4.4vw,62px);letter-spacing:-.035em}h3{font-size:24px}p+p{margin-top:12px}.tag,small{font:700 12px/1.45 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#865128}.intro{padding:28px 0 20px}.intro p{margin-top:9px}.tag{margin-bottom:7px}button,select,textarea{font:inherit;color:inherit}button,select{font-size:15px;font-weight:600;border:1px solid #bfcac0;background:#fffdf7;border-radius:7px;padding:9px 13px;cursor:pointer}button:hover,select:hover{border-color:#136b61;background:#e0f3e9}button[aria-pressed=true],.go{background:#11695e;color:white;border-color:#11695e}.go:hover{background:#184740}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #cf802e;outline-offset:3px}nav{gap:5px;margin-bottom:15px}nav button{flex:auto;padding:12px 9px}nav button[aria-current=step]{background:#163d40;color:white;border-color:#163d40}
+#study{background:#fffdf6;border:1px solid #cecbb9;border-radius:14px;overflow:hidden;box-shadow:0 4px 0 #e2dece}.pair{display:grid;grid-template-columns:1.36fr 1fr}.plate{background:radial-gradient(ellipse at center,#19494b,#09242c);color:#e8f9eb;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:18px}.plate small{color:#a3d7c9}.plate svg{display:block;width:100%;margin:auto;overflow:visible}.plate .row{justify-content:center}.plate button{background:#153f43;color:#d8f3eb;border-color:#50847b}.plate button[aria-pressed=true]{background:#ffda92;color:#183338;border-color:#ffda92}.copy{padding:clamp(18px,3vw,34px)}.copy p,.copy .row{margin-top:15px}.copy h3{margin-top:20px}.note,.feedback{border-left:4px solid #bf7b3a;background:#f5edda;padding:12px 15px;margin:16px 0 0}.feedback:empty{display:none}.feedback.good{background:#e3f2e8;border-color:#167257}details{padding:13px 0;border-top:1px solid #d6d5c8}summary{cursor:pointer;font-weight:650}details p{padding-top:9px}.help{padding:0 clamp(18px,3vw,34px)}.timeline{padding:20px 24px;border-radius:10px;background:#e6eee4;margin:20px 0}.timeline input{width:100%;margin:14px 0 0;accent-color:#166c61;cursor:pointer}.timeline button{font-size:14px;padding:5px 9px}.timeline output{font-weight:700}.timeline p{margin-top:12px}.ends{display:flex;justify-content:space-between;font-size:13px}.choices{display:grid;gap:8px;margin-top:16px}.choices button{text-align:left}.foot{padding:22px 0 50px;font-size:15px}textarea{width:100%;padding:12px;background:white;border:1px solid #94aa9d;border-radius:6px;min-height:135px}fieldset{margin:16px 0;border:1px solid #b4c8bc;border-radius:8px}legend{font-weight:bold}fieldset label{display:block;margin:7px 0}input{accent-color:#156c60}li{margin:7px 0}.darktext{font:16px system-ui;fill:#eef8dc;text-anchor:middle}.target{cursor:pointer}.target:hover text,.target:focus text{fill:#ffe08c}.target:focus{outline:none}.target:focus rect{stroke:#ffe08c;stroke-width:3}.under{border-color:#4e7996;background:#e9f1f6}.muted{font-size:14px;color:#446965}.bottom{margin-top:16px}.plate p{font-size:15px;text-align:center;color:#b6dcd1}
+@media(max-width:800px){.pair{grid-template-columns:1fr}nav{display:grid;grid-template-columns:repeat(2,1fr)}nav button{font-size:14px}.plate{padding:12px}.intro{padding:18px 0}header>div{gap:10px}.timeline{padding:15px}h2{font-size:29px}}@media print{header,nav,button,.timeline,.foot,.bottom{display:none}.pair{display:block}.plate{print-color-adjust:exact}.plate svg{max-height:300px}details{break-inside:avoid}}
+@media(prefers-reduced-motion:no-preference){
+.drift{animation:drift 5s ease-in-out infinite alternate}.cargo{animation:carry 2.6s ease-in-out infinite}.leftCell{animation:split 3s ease-out both;--dx:33px}.rightCell{animation:split 3s ease-out both;--dx:-33px}.stage{animation:appear .7s ease-out}
+@keyframes drift{from{transform:translate(28px,-12px)}to{transform:translate(-24px,12px)}}
+@keyframes carry{0%{opacity:0;transform:translate(0,0)}15%,90%{opacity:1}100%{opacity:0;transform:translate(39px,-17px)}}
+@keyframes split{from{transform:translateX(var(--dx))}to{transform:translateX(0)}}
+@keyframes appear{from{opacity:.2}to{opacity:1}}}
+
+.plate{min-height:370px}.plate svg{max-height:480px}.copy{min-width:0;padding:24px}.copy p{margin-top:10px}.copy h2{font-size:30px}.copy h3{font-size:22px}.sheet{padding:15px 20px;background:#e3efe7;border-bottom:1px solid #b7ccbf}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}.stats div{background:#fffdf6;padding:7px;border-radius:7px;line-height:1.3;font-size:14px;text-align:center}.stats b{display:block;font:30px Georgia;color:#12594f}.sheet small{letter-spacing:.05em}.plate .row{margin:7px 0}.plate button{padding:8px 11px}.plate .go{background:#ffda92;color:#163838}.formula{font:16px/1.65 monospace;overflow-wrap:anywhere;padding:12px;background:#e4f2eb;border-radius:6px}.under{font-size:16px}.help{padding-top:12px}.mini{font-size:14px}.bar{height:9px;background:#dae6df;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#157363}input[type=number]{width:76px;padding:8px;font:inherit;border:1px solid #859b93;border-radius:6px}input[type=range]{width:100%}.sheet .row{justify-content:space-between}.flow{stroke-dasharray:4 12;animation:march 1s linear infinite}@keyframes march{to{stroke-dashoffset:-32}}.pulse{animation:glow 1.6s ease-in-out infinite alternate}@keyframes glow{from{opacity:.65}to{opacity:1}}@media(prefers-reduced-motion:reduce){.flow,.pulse{animation:none}}@media(max-width:600px){.stats{grid-template-columns:repeat(3,1fr)}.plate{min-height:260px}.copy{padding:15px}.sheet{padding:12px}.stats div{font-size:13px}nav button:last-child{grid-column:span 2}.intro{padding:14px 0}.plate button{font-size:14px}}
+</style></head><body><header><div><b class="grow">Astral College of Electronics</b><a href="../">College home</a><a href="./">BIO–01 · Eukaryotes</a><a href="../research/ideas.html#IR-004">Ideas Register</a></div></header>
+<main><section class="intro"><div class="row"><div class="tag grow">Department VIII · Biology &nbsp; / &nbsp; BIO–02</div><div class="row" id="levels"><button data-act="level" data-n="0" aria-pressed="true">AQA A-level</button><button data-act="level" data-n="1" aria-pressed="false">Undergraduate</button></div></div>
+<h1>The Virtual Mitochondrion Laboratory</h1><p>Follow carbon through the Krebs cycle. Where does it go, and how does the cell capture energy along the way?</p></section>
+<nav id="tabs" aria-label="Investigations"></nav>
+<section id="study"><div id="sheet" class="sheet" hidden></div><div id="stage"></div><div class="help" id="help"></div></section>
+<div class="row bottom"><button id="back" data-act="page">← Previous</button><span class="grow muted" id="status"></span><button id="next" class="go" data-act="page">Next →</button></div>
+<section class="foot"><details><summary>Quick glossary · what do the terms mean?</summary>
+<p><b>ATP</b> transfers energy to processes such as active transport. Adding inorganic phosphate (Pᵢ) to ADP makes ATP. GTP can transfer its terminal phosphate to ADP.</p>
+<p><b>Oxidation</b> is loss of electrons. <b>Reduction</b> is gain of electrons. NAD and FAD are coenzymes that accept electrons and hydrogen during respiration. Their reduced forms are written NADH and FADH₂.</p>
+<p><b>Dehydrogenation</b> removes hydrogen from a molecule. <b>Decarboxylation</b> releases a carbon as CO₂. Both occur at steps 3 and 4.</p>
+<p><b>Substrate-level phosphorylation</b> transfers a phosphate group to ADP or GDP through a chemical reaction. <b>Oxidative phosphorylation</b> uses electron transfer to maintain a proton gradient that drives ATP synthase.</p></details><details><summary>What does AQA expect?</summary><p>This lesson supports the aerobic respiration content of AQA Biology 7402, section 3.5.2. Practise explaining changes in carbon number, reduction of coenzymes, substrate-level phosphorylation and chemiosmosis. The individual enzyme names, atom maps and numerical ATP estimates are enrichment. This is an independent teaching resource. It does not cover the whole section or replace required practical 9.</p></details>
+<details><summary>Reading room and model assumptions</summary><ul id="refs"></ul><p>We model a typical aerobic animal cell with a closed cycle and a continuing supply of acetyl-CoA. We count only the carbon skeleton being metabolised, excluding coenzyme A. The drawings are schematic. The counters show cumulative products formed, even when the reduced coenzymes are later reoxidised. An ATP equivalent here means one ATP or one GTP made directly. No fixed conversion of reduced coenzymes to ATP is assumed.</p><p>The model omits mixing between molecules, exchange with other pathways, detailed reaction kinetics and changes in pool size. Its time scale is for teaching only. Pausing oxygen supply shows the eventual steady-state effect.</p></details>
+<p><a href="./">BIO–01 · Where did eukaryotes come from?</a> &nbsp; · &nbsp; Development edition 1</p></section></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), names=['Inside','Fuel','Build the cycle','Carbon','Energy','Oxygen','Your turn']
+const refs=[["AQA · A-level Biology 7402 §3.5.2, Respiration","https://www.aqa.org.uk/files/resources.biology.specifications.AQA-7401-7402-SP-2015_PDF/975bc7a717dc208919a154cb346c82e4e3618871.pdf#page=40"],["Jakubowski and Flatt · Reactions of the citric acid cycle","https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_%28Jakubowski_and_Flatt%29/02%253A_Unit_II-_Bioenergetics_and_Metabolism/16%253A_The_Citric_Acid_Cycle/16.02%253A__Reactions_of_the_Citric_Acid_Cycle"],["Alberts et al. · Electron-transport chains and their proton pumps","https://www.ncbi.nlm.nih.gov/sites/books/NBK26904/"],["University of Wisconsin–Eau Claire · Carbon tracing in the cycle","https://www.chem.uwec.edu/Chem352_F18/pages/lecture_materials/unit_III/lecture-8/overheads/Chem352_Lecture-8_Part-III_print.pdf#page=22"],["Background reading · ATP yield estimates and P/O ratios","https://pmc.ncbi.nlm.nih.gov/articles/PMC9313354/"]]
+$('refs').innerHTML=refs.map(([s,url])=>'<li><a href="'+url+'">'+s+'</a></li>').join('')
+const gold='#ffda85',mint='#89e3c6',white='#f2f6e6',blue='#9fcdf9',orange='#ff9a77',dim='#548482',ink='#102e32'
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const tx=(x,y,s,size=19,c=white)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-family="system-ui,sans-serif" font-size="'+size+'" text-anchor="middle">'+s+'</text>'
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const rect=(x,y,w,h,c,r=8)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
+const line=(d,c=dim,w=3,flow=false)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" class="'+(flow?'flow':'')+'"/>'
+const svg=(title,content,h=420)=>'<svg viewBox="0 0 600 '+h+'" role="img" aria-label="'+title+'" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">'+circle(2,2,1,'#619a91')+'</pattern></defs><rect width="600" height="'+h+'" fill="url(#grid)" opacity=".3"/>'+content+'</svg>'
+const button=(a,n,t,on=false)=>'<button data-act="'+a+'" data-n="'+n+'" aria-pressed="'+on+'">'+t+'</button>'
+const buttons=(a,items,n)=>'<div class="row">'+items.map((s,i)=>button(a,i,s,i===n)).join('')+'</div>'
+const para=s=>'<p>'+s+'</p>',note=s=>'<p class="note">'+s+'</p>',deep=s=>ug?'<p class="note under">'+s+'</p>':''
+const pair=(left,title,body)=>'<div class="pair"><div class="plate"><small>Investigation 0'+(page+1)+' / 07</small>'+left+'</div><div class="copy"><div class="tag">'+(ug?'Undergraduate':'AQA A-level')+' · '+names[page]+'</div><h2>'+title+'</h2>'+body+'</div></div>'
+let page=0,ug=false,site=0,fuel=0,tick=0,playing=null,oxygen=true,reverse=false,marker=0,energy=0,build=0,feedback='',question=0,answer='',result='',responses={},written='',model=false
+const steps=[
+['Oxaloacetate','4C acceptor','Ready to begin','A four-carbon molecule is ready to accept a two-carbon acetyl group. Coenzyme A carries that group to the cycle.','⁻OOC–CO–CH₂–COO⁻','Oxaloacetate is regenerated each turn. If it is diverted to biosynthesis, anaplerotic reactions such as pyruvate carboxylation can replenish it.'],
+['Citrate','6C compound','Citrate synthase','The two-carbon acetyl group joins the four-carbon acceptor. Coenzyme A is released and can be reused.','⁻OOC–CH₂–C(OH)(COO⁻)–CH₂–COO⁻','Condensation forms citryl-CoA. Hydrolysis of its thioester helps drive the reaction forward.'],
+['Isocitrate','Rearranged 6C','Aconitase','The six-carbon molecule changes shape. No carbon leaves and no reduced coenzyme forms.','⁻OOC–CH(OH)–CH(COO⁻)–CH₂–COO⁻','Aconitase removes and adds water via cis-aconitate. Moving the hydroxyl group creates a secondary alcohol that can be oxidised.'],
+['α-Ketoglutarate','5C compound','Isocitrate dehydrogenase','One carbon leaves as CO₂. Hydrogen is removed and NAD is reduced.','⁻OOC–CO–CH₂–CH₂–COO⁻','NAD⁺-dependent oxidation produces oxalosuccinate, which decarboxylates. In mammalian mitochondria ADP favours activity, while a high NADH supply inhibits it.'],
+['Succinyl-CoA','4C + CoA','α-Ketoglutarate dehydrogenase','A second CO₂ leaves. Another NAD is reduced and coenzyme A binds the remaining four-carbon group.','CoA–S–CO–CH₂–CH₂–COO⁻','A multienzyme complex couples oxidative decarboxylation to formation of a thioester. Succinyl-CoA and NADH inhibit the complex.'],
+['Succinate','4C compound','Succinyl-CoA synthetase','A phosphate is transferred to ADP or GDP, making ATP or GTP. This is substrate-level phosphorylation. Coenzyme A is released.','⁻OOC–CH₂–CH₂–COO⁻','Thioester cleavage supports formation of a phosphorylated enzyme intermediate. Different isoforms use GDP or ADP. One GTP counts as one ATP equivalent here.'],
+['Fumarate','Oxidised 4C','Succinate dehydrogenase','Removing hydrogen reduces FAD. The carbon count stays at four.','⁻OOC–CH=CH–COO⁻ (trans)','This enzyme is complex II in the inner membrane. Its bound FAD transfers electrons via iron–sulfur centres to ubiquinone. The FADH₂ tally counts reduction events, not a freely diffusing pool.'],
+['Malate','Hydrated 4C','Fumarase','Water is added. No CO₂ is released and no reduced coenzyme is made.','⁻OOC–CH(OH)–CH₂–COO⁻','Stereospecific hydration of the double bond produces L-malate. This reaction is reversible.'],
+['Oxaloacetate','4C regenerated','Malate dehydrogenase','The final oxidation reduces NAD and regenerates the four-carbon acceptor. A fresh acetyl group can now enter.','⁻OOC–CO–CH₂–COO⁻','The standard transformed free-energy change is positive. In the cell, removal of oxaloacetate by citrate synthase lowers the reaction quotient Q in ΔG = ΔG°′ + RT ln Q and can make the actual ΔG negative.']]
+
+function state(n,flip=reverse){
+ const round=n?Math.ceil(n/8):1,s=n?(n-1)%8+1:0,k=round-1
+ let pool=['A','B','C','D'],lost=[],lastLoss=[]
+ for(let i=1;i<=round;i++){
+ const j=i<round?8:s,[a,b,c,d]=pool,m='M'+i,f='F'+i
+ if(j===0)break
+ pool=[d,c,b,a,m,f]
+ lastLoss=[]
+ if(j>=3){pool=[d,c,b,m,f];lastLoss.push(a)}
+ if(j>=4){pool=[c,b,m,f];lastLoss.push(d)}
+ if(j>=6&&flip)pool.reverse()
+ lost.push(...lastLoss)
+ }
+ return {s,k,round,pool,lost,lastLoss,carbon:n?round*2:0,co2:lost.length,nad:3*k+Number(s>=3)+Number(s>=4)+Number(s>=8),fad:k+Number(s>=6),atp:k+Number(s>=5)}
+}
+function sheet(label,values){
+ $('sheet').hidden=false
+ $('sheet').innerHTML='<div class="row"><b>Molecular balance sheet</b><small>'+label+'</small></div><div class="stats">'+values.map(([key,v])=>'<div><b>'+v+'</b>'+key+'</div>').join('')+'</div>'
+}
+function ledger(r){
+ sheet('Cycle only · turn '+r.round+' · step '+r.s+' of 8',[['Acetyl C in',r.carbon],['CO₂ out',r.co2],['Reduced NAD',r.nad],['Reduced FAD',r.fad],['Direct ATP equiv.',r.atp]])
+}
+function inside(){
+ const outline='M48 203C43 62 183 32 320 79C428 113 542 52 555 172C572 303 451 356 304 340C163 325 54 356 48 203Z'
+ const inner='M73 205Q68 108 139 97L146 227Q152 249 168 227L175 94Q213 89 245 102L246 196Q251 218 267 196L276 104Q313 111 354 124L351 234Q360 250 373 234L387 126Q429 121 463 122L459 191Q471 216 483 191L491 120Q551 152 523 235Q504 283 437 296L429 226Q419 207 407 225L401 306Q348 321 312 310L312 255Q303 233 291 253L286 309Q243 305 211 306L207 247Q196 221 185 248L180 306Q76 317 73 205Z'
+ const art='<path d="'+outline+'" fill="#894827" stroke="'+(site===1?white:gold)+'" stroke-width="7"/><path d="'+inner+'" fill="'+(site===2?'#287267':'#173f43')+'" stroke="'+(site===3?white:orange)+'" stroke-width="7"/>'+many(38,i=>circle(92+i*11,266+Math.sin(i*1.2)*18,2,mint))+
+ [[75,44],[355,87],[312,201],[461,171],[155,157]].map(([x,y],i)=>circle(x,y,site===i?21:15,site===i?gold:mint)+tx(x,y+6,i+1,17,ink)).join('')+tx(300,393,'A section through one mitochondrion',19)
+ const info=[
+ ['Cytoplasm','Glycolysis starts outside the mitochondrion, in the fluid part of the cytoplasm. It splits a six-carbon glucose molecule into two three-carbon pyruvates.','NADH made in the cytosol cannot cross the inner membrane directly. Shuttle systems carry its reducing equivalents.'],
+ ['Outer membrane','This boundary separates the mitochondrion from the cytoplasm. Pyruvate has to pass both mitochondrial membranes to reach the matrix.','Porins let many small solutes pass through the outer membrane. The inner membrane is much more selective.'],
+ ['Matrix','Here pyruvate is converted into acetyl-CoA. Most enzymes of the Krebs cycle work in this internal fluid.','Succinate dehydrogenase is the membrane-bound exception. Its catalytic site faces the matrix.'],
+ ['Inner membrane','Folds called cristae provide space for electron carriers and ATP synthase. This membrane separates two regions with different proton concentrations.','The mitochondrial pyruvate carrier couples pyruvate uptake to proton movement. This is secondary active transport.'],
+ ['Intermembrane space','The respiratory chain pumps protons out of the matrix into this space. Their return through ATP synthase helps make ATP.','The proton-motive force depends on both an electrical potential and a pH difference.']]
+ const d=info[site]
+ return pair(svg('Mitochondrial cross-section with five numbered regions',art)+buttons('site',['1 Cytoplasm','2 Outer membrane','3 Matrix','4 Inner membrane','5 Space between'],site),d[0],para(d[1])+deep(d[2])+note('Find where glucose splits, where the cycle runs and where ATP synthase sits. Try regions 1, 3 and 4 in that order.')+para('<a href="./">How did mitochondria get here?</a>'))
+}
+function fuelView(){
+ const rows=[['Glucose',6,1],['Triose phosphate',3,2],['Pyruvate',3,2],['Acetyl groups on CoA',2,2]]
+ const desc=['Glucose starts in the cytoplasm. ATP transfers phosphate to sugars in two investment steps.','Two ATP have been invested. The six-carbon sugar has split into two three-carbon triose phosphates.','The two trioses are oxidised. Two NAD are reduced and four ATP are formed. Subtract the two ATP invested to get a net gain of two. Glycolysis itself requires no oxygen.','Pyruvate enters the matrix by active transport. Each pyruvate loses one CO₂ and is oxidised, reducing NAD. The remaining two-carbon group joins coenzyme A. One glucose supplies two turns of the cycle.']
+ const art=rows.map(([name,n,count],i)=>{
+ let y=45+i*104,hue=i===fuel?gold:i<fuel?mint:dim
+ return tx(300,y,name,20,hue)+many(count,j=>many(n,k=>circle(300+(k-(n-1)/2)*30+(count===1?0:j?89:-89),y+31,12,hue)))+(i===3?tx(300,y+37,'+ 2 CO₂',16,hue):line('M300 '+(y+49)+'v23m-6 -6l6 6 6 -6',hue))
+ }).join('')
+ sheet('Before the cycle · one glucose',[['Carbon in fuel',fuel===3?4:6],['CO₂ out',fuel===3?2:0],['Reduced NAD',[0,0,2,4][fuel]],['ATP invested',fuel?2:0],['Net ATP',[0,-2,2,2][fuel]]])
+ return pair(svg('Six glucose carbons become two acetyl groups and two carbon dioxide molecules',art,438)+buttons('fuel',['Glucose','Split','Glycolysis ends','Link reaction'],fuel),rows[fuel][0],para(desc[fuel])+deep(['Hexokinase and phosphofructokinase use ATP. The latter is a major regulatory point.','Triose phosphate isomerase allows the two three-carbon products to enter the same payoff pathway.','Oxidation of glyceraldehyde 3-phosphate reduces NAD⁺. Phosphoglycerate kinase and pyruvate kinase each yield ATP twice per glucose.','Pyruvate dehydrogenase couples decarboxylation and oxidation to acetyl transfer. Acetate is a useful accounting description of the two-carbon unit. Free acetate need not accumulate.'][fuel])+note('Each coloured circle stands for one carbon atom. If oxygen is unavailable, converting pyruvate to lactate in muscle can regenerate NAD for glycolysis. Yeast can instead form ethanol and CO₂.'))
+}
+const eventNames=['Ready','2C added','Rearranged','CO₂ + NADH','CO₂ + NADH','ATP or GTP','FAD reduced','Water added','NADH formed']
+const events=['Start','Join 2C to 4C','Rearrange 6C','Lose CO₂ and reduce NAD','Lose CO₂ and reduce NAD','Make ATP or GTP','Reduce FAD','Add water','Reduce NAD to finish']
+function wheel(r){
+ let art=''
+ for(let i=0;i<8;i++){
+ const a=(i-2)*Math.PI/4,b=a+Math.PI/4
+ const X=t=>300+186*Math.cos(t),Y=t=>216+168*Math.sin(t)
+ const u=a+.21,v=b-.21,shade=i<r.s?mint:dim
+ art+=line('M'+X(u)+' '+Y(u)+'A186 168 0 0 1 '+X(v)+' '+Y(v),shade,4)
+ const x=X(v),y=Y(v)
+ art+='<g transform="translate('+x+' '+y+') rotate('+(v*180/Math.PI+90)+')">'+line('M-10 -6L0 0L-10 6',shade,4)+'</g>'
+ }
+ for(let i=0;i<8;i++){
+ const a=(i-2)*Math.PI/4,x=300+186*Math.cos(a),y=216+168*Math.sin(a),on=r.s%8===i,c=on?gold:i<=r.s?mint:dim
+ art+=circle(x,y,30,c)+circle(x,y,26,on?gold:ink)+tx(x,y+7,[4,6,6,5,4,4,4,4][i]+'C',20,on?ink:white)
+ const side=x>301?1:x<299?-1:0
+ art+=tx(x+side*66,y+5, i===0?'':i,15,white)
+ }
+ art+=tx(300,159,'STEP '+r.s+' / 8',16,mint)+tx(300,204,steps[r.s][ug?0:1],ug?21:23,gold)+tx(300,242,eventNames[r.s],19)+tx(300,277,'Turn '+r.round,17,mint)
+ return svg('Krebs cycle. '+steps[r.s][0]+', '+r.pool.length+' carbons',art,432)
+}
+function controls(){
+ return '<div class="row"><button data-act="reset">Reset</button><button data-act="prev" '+(!tick?'disabled':'')+'>− Step</button><button class="go" data-act="step" '+(oxygen?'':'disabled')+'>+ Step</button><button data-act="run" '+(oxygen?'':'disabled')+'>'+(playing?'Pause':'▶ Run')+'</button></div>'
+}
+function reaction(r){
+ const d=steps[r.s]
+ return para(d[3])+(!ug&&[3,4].includes(r.s)?note('Loss of CO₂ is decarboxylation. Removal of hydrogen is dehydrogenation. NADH is reduced NAD.'):'')+ (ug?'<p class="formula">'+d[4]+'</p>'+deep('<b>'+d[2]+'.</b> '+d[5]):'')
+}
+function cycle(r){
+ const j=r.s===8?1:r.s+1,options=[j,j%8+1,(j+3)%8+1].map(k=>events[k]).filter((v,i,a)=>a.indexOf(v)===i).sort()
+ return pair(wheel(r)+controls(),steps[r.s][ug?0:1],reaction(r)+
+ '<h3>Predict the next step</h3><div class="choices">'+options.map(t=>button('predict',events.indexOf(t),t)).join('')+'</div><div class="feedback" role="status">'+feedback+'</div>'+para('Use + Step for a guided tour. Run repeats the cycle. While it runs, select Oxygen to see the electron transfer chain working alongside it.'))
+}
+
+function token(x,y,id){
+ const c=id.endsWith('1')?gold:id.length===1?mint:blue
+ const mark=['','F1','M1','A'][marker]===id
+ return (mark?circle(x,y,30,orange):'')+circle(x,y,24,c)+tx(x,y+6,id,16,ink)
+}
+function carbon(r){
+ const target=['','F1','M1','A'][marker],loc=r.lost.indexOf(target)
+ const art=tx(300,38,'CURRENT CARBON SKELETON',17,mint)+tx(300,83,steps[r.s][0],26)+r.pool.map((id,i)=>token(300+(i-(r.pool.length-1)/2)*76,134,id)).join('')+
+ tx(300,203,'CO₂ released this turn',20,orange)+(r.lastLoss.length?r.lastLoss.map((id,i)=>token(300+(i-(r.lastLoss.length-1)/2)*86,246,id)).join(''):tx(300,251,'None yet',19))+
+ tx(300,314,'4 initial + '+r.carbon+' incoming = '+r.pool.length+' retained + '+r.co2+' released',18,white)+
+ tx(300,359,'A–D · starting 4C      M / F · incoming pair',18,mint)+tx(300,394,'Gold · first pair       Blue · later pairs',17,gold)
+ return pair(svg('Carbon identities '+r.pool.join(', '),art)+controls()+buttons('jump',['Start','End turn 1','End turn 2','End turn 3'],[0,8,16,24].indexOf(tick)), 'Which atoms leave?',
+ para('A to D are the four original carbons. M1 and F1 arrive together on the first turn. The numbers identify the turn they entered. The circles show identity, not bond geometry.')+
+ note(tick<3?'Predict which two atoms will leave first. Select End turn 1 to check.':'The first two CO₂ molecules carry A and D. Both fresh acetyl carbons survive the first turn. The original carbon count returns, but the identities change.')+
+ (ug?'<h3>Choose a ¹³C label</h3>'+buttons('marker',['None','F1','M1','A'],marker)+para(target?(loc>=0?target+' left as CO₂ on turn '+(Math.floor(loc/2)+1)+', step '+(loc%2?4:3)+'.':r.pool.includes(target)?target+' is in the current skeleton.':target+' has not entered yet.'):'F marks the acetyl carbonyl carbon and M the methyl carbon. A–D follow oxaloacetate C1–C4.')+buttons('flip',['Orientation 1','Orientation 2'],+reverse)+deep('Succinate is symmetrical. The two choices replay the entire trace with opposite orientations at every succinate oxidation. These illustrate two possible paths through an unmixed pool. Real molecules can take either orientation independently on each turn. Compare when M1 leaves.'):'') )
+}
+function chain(active){
+ const shade=oxygen?gold:dim
+ let art=tx(300,30,'INTERMEMBRANE SPACE',17,mint)+rect(15,147,570,64,'#356f70',12)
+ for(let i=0;i<29;i++)art+=circle(24+19.7*i,151,6,mint)+circle(24+19.7*i,207,6,mint)
+ for(const [x,label] of [[66,'I'],[158,'II'],[263,'III'],[376,'IV'],[516,'ATP']]){
+ art+=rect(x-28,130,56,98,x===516?'#bb843b':'#28608a',15)+tx(x===516?510:x,181,label,18)
+ if(x!==158){
+ const d=x===516?'M536 80V263':'M'+(x-17)+' 254V80'
+ art+=line(d,active?mint:dim,4,active)+line(x===516?'M530 253l6 10 6 -10':'M'+(x-23)+' 90l6 -10 6 10',mint,2)
+ }}
+ art+=many(oxygen?10:3,i=>tx(49+i*(active?54:234),63,'H⁺',18,shade))+
+ line('M66 273V200H280V116H393V263',shade,4,active)+line('M158 273V200',shade,4,active)+tx(214,180,'Q',17,gold)+tx(319,107,'cyt c',14)+tx(66,296,'NADH',17)+tx(167,296,'FADH₂',17)+tx(367,295,oxygen?'O₂ → H₂O':'No O₂',20,shade)+tx(518,296,oxygen?'ADP + Pᵢ → ATP':'ATP halted',16,shade)+tx(300,342,'MATRIX',18,mint)
+ return svg(oxygen?'Electron flow to oxygen and proton return through ATP synthase':'Oxygen absent. Respiratory chain stalled.',art,365)
+}
+function energyView(r){
+ const factor=[1,2,2][energy],all=energy===2
+ const items=[['CO₂',2*factor+(all?2:0)],['Reduced NAD',3*factor+(all?4:0)],['Reduced FAD',factor],['Direct ATP equiv.',factor+(all?2:0)]]
+ return pair(wheel(r)+controls(), 'Where is the energy?',
+ para('The live counters above record the cycle so far. Compare the completed yields below. Most energy captured at these stages travels as electrons on reduced coenzymes.')+
+ buttons('energy',['One turn','Two turns','Glucose total'],energy)+
+ '<p><b>'+['Cycle only · one acetyl group','Cycle only · two acetyl groups','Glycolysis + link + two turns'][energy]+'</b></p>'+items.map(([k,v])=>'<div class="row"><span class="grow">'+k+'</span><b>'+v+'</b></div><div class="bar"><i style="width:'+v*10+'%"></i></div>').join('')+
+ note(all?'The four direct ATP equivalents include two net ATP from glycolysis. ATP produced later by oxidative phosphorylation is excluded.':'One substrate-level phosphorylation occurs in each turn. The cell can also use electrons from reduced coenzymes to drive ATP synthesis.')+
+ deep('Typical estimates are about 2.5 ATP per matrix NADH and 1.5 per electron pair entering via complex II. That gives roughly 10 ATP equivalents per turn including the direct product. Shuttle choice, proton leaks and transport costs affect actual yields.'))
+}
+function oxy(r){
+ return pair(chain(oxygen&&!!playing)+para('Cycle now · '+steps[r.s][0]+' · '+eventNames[r.s])+buttons('oxygen',['Remove oxygen','Supply oxygen'],+oxygen)+controls()+
+ para(oxygen?(playing?'Running · electron and proton flow shown schematically':'Paused · press Run to animate the chain'):'Oxygen absent · sustained aerobic cycling blocked'),
+ 'Why do we breathe?',
+ para('Oxygen accepts electrons at the end of the electron transfer chain. Together with protons it forms water. As electrons pass along the chain, energy released pumps H⁺ from the matrix across the inner membrane.')+
+ para('Protons flow back through ATP synthase. This drives the formation of ATP from ADP and inorganic phosphate. Coupling this flow to ATP synthesis is called chemiosmosis.')+
+ note(oxygen?'Try Run, then Remove oxygen. No step of the cycle uses oxygen directly. Why does the cycle still depend on it?':'The chain can no longer keep reoxidising reduced coenzymes. Available NAD falls and sustained aerobic cycling stops. Glycolysis can continue if NAD is regenerated, for example by lactate formation.')+
+ deep('Complexes I, III and IV pump protons. Complex II feeds electrons to ubiquinone (Q) without pumping protons. Cytochrome c carries electrons from III to IV. The chain runs alongside the cycle. This animation illustrates direction, not stoichiometry or the exact timing of individual transfers.')+
+ '<p class="muted">Mint paths show protons. Gold paths show electrons. The animation assumes a continuing supply of substrates. Cycle counts above record formation, not remaining stock.</p>')
+}
+const tasks=[
+ ['How many CO₂ molecules come from the cycle alone for three glucose molecules?',12,'Each glucose supplies two acetyl groups. Six turns release 6 × 2 = 12 CO₂. The link reaction is excluded.'],
+ ['How many reduced NAD molecules are formed from one glucose by glycolysis, the link reaction and two turns combined?',10,'Glycolysis gives 2, the link reaction gives 2 and the cycle gives 6.'],
+ ['Five acetyl groups complete five turns. How many reduced FAD events occur?',5,'Each turn includes one oxidation of succinate, reducing FAD once.'],
+ ['How many ATP equivalents are made directly per glucose, including the net contribution from glycolysis?',4,'Two net ATP from glycolysis plus two ATP or GTP from two turns. The link reaction contributes none.'],
+ ['Both carbons in the first acetyl group are labelled. How many labelled CO₂ molecules leave in the first turn?',0,'The two CO₂ carbons on that turn come from the pre-existing four-carbon acceptor.'],
+ ['How many electron pairs are passed on by the reduced coenzymes generated in two turns alone?',8,'Six NADH and two FAD reductions account for eight pairs.'],
+ ['Using 2.5 ATP per matrix NADH and 1.5 per FAD reduction, estimate the total ATP equivalents for three complete turns, including direct products.',30,'3 × (3 × 2.5 + 1.5 + 1) = 30. This is an estimate.']]
+const sequence=['4C acceptor','6C compound','Rearranged 6C','5C compound','4C with CoA','Succinate','Fumarate','Malate','4C regenerated']
+function challenge(){
+ const total=ug?7:5
+ return '<div class="copy"><div class="tag">07 · Your turn</div><h2>Rebuild one turn</h2>'+para('Start with the four-carbon acceptor. Choose the next event until you regenerate it. The cards include the extra intermediate steps for practice.')+
+ '<p class="formula">'+sequence.slice(0,build+1).join(' → ')+'</p><div class="row">'+(build<8?[...new Set(events.slice(1))].sort().map(s=>button('build',events.indexOf(s),s)).join(''):'<b>Complete · the four-carbon acceptor is ready again.</b>')+button('clear',0,'Start again')+'</div><div class="feedback" role="status">'+feedback+'</div>'+
+ '<h3>Molecular accounting · '+Object.keys(responses).filter(k=>+k<total&&responses[k]).length+' / '+total+' correct</h3>'+buttons('question',tasks.slice(0,total).map((_,i)=>(responses[i]?'✓ ':'')+(i+1)),question)+
+ '<p><label for="answer">'+tasks[question][0]+'</label></p><div class="row"><input type="number" id="answer" min="0" step="1" value="'+answer+'"><button data-act="check" class="go">Check</button>'+button('explain',0,'Show working')+button('question',(question+1)%total,'Next question')+'</div><div class="feedback" role="status">'+result+'</div>'+
+ '<h3>Explain the connection · 4 marks</h3><p><label for="written">A cell loses its oxygen supply. Explain why the rate of the Krebs cycle falls even though oxygen is not a reactant in the cycle.</label></p><textarea id="written" placeholder="Make the link between oxygen, electrons and NAD…"></textarea><div class="row">'+button('model',0,model?'Hide marking guide':'Self-mark my explanation')+button('save',0,'Save my work (.txt)')+'</div>'+
+ (model?'<ol><li>Oxygen is the final electron acceptor.</li><li>Without it, sustained electron transfer stops.</li><li>Reduced NAD cannot be reoxidised fast enough, so less NAD is available.</li><li>Dehydrogenation in the cycle slows as NAD becomes limiting.</li></ol>':'')+
+ para('Original practice questions. Award yourself one mark per linked point. Your answers stay on this page until you leave. Save a copy to keep them.')+'</div>'
+}
+
+const help=[
+ ['Locate each process before following individual reactions.','The matrix is the fluid enclosed by the inner membrane. Cristae are folds of that membrane.','What might happen to ATP synthesis if the surface area of the inner membrane decreased?'],
+ ['Account for six carbons before the first turn.','Count the carbon markers at each stage. Two leave as CO₂ during the two link reactions.','Pyruvate may have other fates. This model assumes complete aerobic oxidation of glucose.'],
+ ['See why a repeating pathway needs a regenerated acceptor.','Each turn accepts two carbons and releases two as CO₂. A four-carbon molecule is left ready for another turn.','Fatty acids can provide acetyl-CoA and amino acids can supply intermediates. The cycle also supplies building blocks for biosynthesis.'],
+ ['Distinguish the net carbon count from the fate of individual atoms.','A stable isotope such as ¹³C can distinguish otherwise similar carbons. The model follows positions through the known reactions.','Molecules in cells mix and intermediates can leave the cycle. One simulated path does not predict the exact distribution of labels.'],
+ ['Separate ATP made directly from later ATP synthesis.','Count the reductions at steps 3, 4, 6 and 8. Direct phosphorylation occurs at step 5.','ATP yield varies with transport, coupling and cell type. The comparison shows totals for a fixed quantity of fuel.'],
+ ['Explain why one pathway depends on another.','The chain restores oxidised carriers while building a proton gradient. ATP synthase provides a return route for protons.','The model omits the delay while remaining oxidised carriers are used, and alternative metabolic pathways.'],
+ ['Test whether you can account for matter and connect causes to effects.','Check the wording first. A turn, a glucose and a whole respiratory pathway are different accounting units.','Self-marking is a guide. A written answer can express the same causal chain in different words.']]
+function draw(){
+ const r=state(tick)
+ $('sheet').hidden=true
+ if(page>=2&&page<=5)ledger(r)
+ $('stage').innerHTML=[inside,fuelView,cycle,carbon,energyView,oxy,challenge][page](r)
+ if(page===6)$('written').value=written
+ if(page>=2&&page<5&&!oxygen)$('stage').insertAdjacentHTML('afterbegin','<div class="note">Oxygen is off. <button data-act="oxygen" data-n="1">Restore oxygen</button></div>')
+ $('status').textContent=playing?'Running · turn '+r.round:'Investigation '+(page+1)+' of 7'
+}
+function show(){
+ $('tabs').innerHTML=names.map((name,i)=>'<button data-act="page" data-n="'+i+'" '+(page===i?'aria-current="step"':'')+'>'+(i+1)+' · '+name+'</button>').join('')
+ $('back').disabled=page===0;$('back').dataset.n=page-1
+ $('next').dataset.n=(page+1)%7;$('next').textContent=page===6?'Return to start':'Next → '+names[page+1]
+ $('help').innerHTML=['Why am I doing this?','How do we know?','What does the model leave out?'].map((s,i)=>'<details><summary>'+s+'</summary><p>'+help[page][i]+'</p></details>').join('')
+ Array.from($('levels').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===+ug))
+ draw()
+}
+function pause(){clearInterval(playing);playing=null}
+function run(){playing=setInterval(()=>{tick++;draw()},1850)}
+function saveCase(){
+ const a=document.createElement('a')
+ const lines=['BIO-02 · The Krebs cycle',ug?'Undergraduate':'AQA A-level','Reconstruction: '+sequence.slice(0,build+1).join(' → '),...tasks.slice(0,ug?7:5).map(([q],i)=>q+'\n'+(attempts[i]??'No submitted answer')+' · '+(responses[i]?'Correct':'Review')),'Oxygen and respiration',written]
+ a.href=URL.createObjectURL(new Blob([lines.join('\n\n')],{type:'text/plain;charset=utf-8'}));a.download='BIO-02-my-work.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500)
+}
+const attempts={}
+document.addEventListener('input',e=>{if(e.target.id==='written')written=e.target.value;if(e.target.id==='answer')answer=e.target.value})
+document.addEventListener('keydown',e=>{if(e.target.id==='answer'&&e.key==='Enter')document.querySelector('[data-act="check"]').click()})
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button[data-act]');if(!el)return
+ const a=el.dataset.act,n=Number(el.dataset.n||0),was=!!playing
+ if(a==='save'){saveCase();return}
+ pause()
+ if(a==='page'||a==='level'){
+ if(a==='page'){page=n;feedback='';if(was&&page>=2&&page<=5)run()}
+ else{ug=!!n;if(!ug&&question>4){question=0;answer=result=''}}
+ show()
+ if($('tabs').getBoundingClientRect().top<0)$('tabs').scrollIntoView({block:'start'})
+ return
+ }
+ if(page!==6)feedback=''
+ if(a==='site')site=n
+ if(a==='fuel')fuel=n
+ if(a==='energy'){energy=n;if(was)run()}
+ if(a==='marker'){marker=n;if(was)run()}
+ if(a==='flip')reverse=!!n
+ if(a==='oxygen'){oxygen=!!n;if(oxygen&&page===5)run()}
+ if(a==='reset'){tick=0;oxygen=true;reverse=false;marker=0}
+ if(a==='prev')tick=Math.max(0,tick-1)
+ if(a==='jump'){tick=8*n;oxygen=true}
+ if(a==='step'&&oxygen)tick++
+ if(a==='run'&&!was&&oxygen)run()
+ if(a==='predict'){
+ const want=events[tick%8+1]
+ if(!oxygen)feedback='Restore oxygen to continue.'
+ else if(events[n]===want){tick++;feedback='Correct. '+steps[state(tick).s][3]}
+ else feedback='Try again. Look at the present carbon count and the products already formed.'
+ }
+ if(a==='build'){
+ if(events[n]===events[build+1]){build++;feedback=steps[build][3]}
+ else feedback='Think about the next change. '+steps[build+1][3]
+ }
+ if(a==='clear'){build=0;feedback=''}
+ if(a==='question'){question=n;answer=attempts[n]??'';result=''}
+ if(a==='check'){
+ const ok=answer!==''&&Number(answer)===tasks[question][1]
+ if(answer!==''){responses[question]=ok;attempts[question]=answer}
+ result=answer===''?'Enter a number first.':ok?'Correct. '+tasks[question][2]:'Try again. Check the number of turns and which stages are included.'
+ }
+ if(a==='explain')result=tasks[question][2]
+ if(a==='model')model=!model
+ draw()
+ const target=Array.from($('stage').querySelectorAll('button')).find(x=>x.dataset.act===a&&x.dataset.n===el.dataset.n)
+ if(target)target.focus({preventScroll:true})
+})
+show()
+</script></body></html>
