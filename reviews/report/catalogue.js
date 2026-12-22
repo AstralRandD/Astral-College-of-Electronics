@@ -636,6 +636,14 @@ const catalogue = {
    "checks": "rw",
    "question": "Try the knight fork, then play a few moves against HAL. Did the hints and replay help you spot a threat?",
    "version": "4d6127a59158"
+  },
+  {
+   "id": "MUS-01",
+   "path": "music/accompanist.html",
+   "title": "The Astral Virtual Accompanist",
+   "checks": "rw",
+   "question": "Try bars 3–4 of Ode to Joy. Can you take over the melody after the count-in? Please mention your browser and whether you used MIDI.",
+   "version": "80bfb83f70f1"
   }
  ],
  "labels": {

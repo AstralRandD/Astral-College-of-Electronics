@@ -1,0 +1,40 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MUS-01 · The Astral Virtual Accompanist</title><link rel="stylesheet" href="room.css"><!-- review:start --><link rel="stylesheet" href="../reviews/invite.css"><script defer src="../reviews/window.js"></script><!-- review:end --></head>
+<body><header><div><b>Astral College · Department XII</b><a href="../">College home</a><a href="./">Music home</a></div></header>
+<main><div class="tag">MUS–01 &nbsp; / &nbsp; The rehearsal room</div><h1>The Astral Virtual Accompanist</h1>
+<p class="lead">Hear the tune first. Then choose <b>Play along</b> and take the melody yourself. The score stays visible while the other musicians play.</p>
+<nav aria-label="Lesson sections"><a href="#room">Rehearse</a><a href="#practice">Your turn</a><a href="#yamaha">Connect a Yamaha</a></nav><!-- review:start --><div class="ar-short"><a href="../reviews/report/?lesson=MUS-01&amp;v=80bfb83f70f1" target="_blank" rel="noopener">Review this lesson in a new window or tab ↗</a></div><!-- review:end -->
+<noscript>Enable JavaScript to use the accompanist.</noscript>
+<div class="layout" id="room"><section class="paper" aria-label="Music and transport">
+<div class="row"><label for="piece">Music</label><select id="piece"><option>Ode to Joy · opening theme</option><option>The Walderton Waltz</option></select>
+<label>Key <select id="key"><option>C</option><option>G</option><option>D</option><option>F</option><option>B♭</option></select></label></div>
+<div class="speed"><label for="tempo">Tempo</label><input id="tempo" type="range" min="40" max="160" value="84"><output id="speed" for="tempo"></output></div>
+<div class="transport"><div class="buttons"><button class="primary" id="listen">▶ Listen</button><button id="along">▶ Play along</button><button id="pause" disabled>Pause</button><button id="stop">■ Stop</button></div>
+<div class="row"><b id="status">Ready</b><div id="dots" aria-hidden="true"></div><span id="chord">C</span></div></div>
+<div class="row"><div class="checks"><label><input type="checkbox" id="count" checked>Count in</label><label><input type="checkbox" id="click">Metronome</label><label><input id="loop" type="checkbox">Repeat</label></div>
+<div class="row"><label>From bar <select id="first"></select></label><label>to <select id="last"></select></label><button id="all">All bars</button></div></div>
+<div id="score" class="score"></div>
+<div class="row muted"><span id="credit"></span><label><input type="checkbox" id="names" checked>Note names</label></div>
+<div id="keys"></div><div class="row keynotes"><span><b>Gold</b> · your melody &nbsp; <b>Teal</b> · accompaniment</span><span id="note"></span></div>
+<p class="muted">Choose a bar on the stave to start there, or set a range above. The keyboard follows the written notes even when you play the melody yourself. C4 is middle C.</p>
+</section>
+<aside class="partbar" aria-label="Ensemble mixer"><div><div class="tag">Your ensemble</div><h2>Who’s playing?</h2><p class="muted">Tick a part to hear it. Change its instrument or level as you rehearse.</p>
+<div id="parts"></div></div>
+<div><h3 class="panelTitle">Sound output</h3><select id="port" aria-label="Sound output"><option value="">Browser speakers</option></select>
+<button id="connect">Find MIDI outputs</button><div id="message" role="status" class="muted">Browser audio is ready. No keyboard needed.</div>
+<button id="test">Test middle C</button><p class="muted">The count-in and metronome use the computer speakers, including when MIDI is selected.</p><a href="#yamaha">YPT-200 connection guide ↓</a></div></aside></div>
+<section id="practice" class="story"><div class="tag">Your turn · First rehearsal</div><h2>Can you come back in on time?</h2>
+<p>Choose <b>Ode to Joy</b> in C. Sing or play the opening four notes, E E F G. Now try the end of the phrase. The first note of bar 4 lasts a beat and a half. The next lasts just half a beat.</p>
+<button id="slow" class="primary">Set up bars 3–4 at 60 BPM ↑</button>
+<p>Press <b>Listen</b>. Count “one and two and three and four and”. The short note comes on the <b>and</b> after two. When you are ready, press <b>Play along</b>. Try it once with the metronome, then switch it off. Can you keep your place by listening to the bass?</p>
+<details><summary>Why am I doing this?</summary><p>Keeping your place when someone else is playing takes practice. If you miss a note, let it go and aim for the next strong beat. The ensemble keeps time even when you hesitate. This edition plays at the tempo you choose and does not listen through a microphone.</p></details>
+<details><summary>How do I change key or practise a duet?</summary><p>Choose a key to move all three parts together. The score and note names are in concert pitch. Players of transposing instruments will need to adjust their own part. For a duet, turn off Chords and play the melody against the bass. Try the waltz and listen for one bass note followed by two chords.</p><p>Listen starts the selected bars with the melody on. Play along starts them with the melody off. Pause and Resume work at beat subdivisions. Changing the tune, key, bar range or output stops playback. Repeat runs continuously after the first count-in.</p></details></section>
+<section class="paper" id="yamaha"><div class="tag">Reference instrument · Yamaha YPT-200</div><h2>Why this keyboard?</h2>
+<p><b>It was free.</b> Someone clearing out their garage kindly gave it to the Founder. Then we discovered that its MIDI sockets would let a computer play the accompaniment.</p>
+<ol><li>With the keyboard off, connect a USB–MIDI interface to the computer and its <b>MIDI OUT</b> lead to the Yamaha’s <b>MIDI IN</b> socket. Follow the interface maker’s labels. You only need this one direction for playback.</li>
+<li>Turn the keyboard on with the volume low. Open this page in a browser with Web MIDI support. Try a current desktop version of Edge or Chrome.</li>
+<li>Choose <b>Find MIDI outputs</b> and allow MIDI access if prompted. Select the interface by name. The list may show the interface name rather than Yamaha.</li>
+<li>Press <b>Test middle C</b>. If you hear the Yamaha, try Listen. If it stays silent, check the port, cable direction, volume and interface driver. Select Browser speakers to carry on without it.</li></ol>
+<p>The computer sends notes and General MIDI voice selections on channels 1–3. MIDI carries instructions. Sound comes from the keyboard. The software voices are simple approximations. The physical College YPT-200 still awaits its bench test.</p>
+<a href="https://data.yamaha.com/files/download/other_assets/4/334004/psre203_en.pdf#page=51">Yamaha owner’s manual · pages 50–53 and 58–59</a> · <a href="#room">Back to the controls ↑</a></section>
+<!-- review:start --><div class="ar-invite" role="region" aria-label="Volunteer reviews"><strong class="ar-kicker">Astral College · Volunteer reviews</strong><p>One observation is enough. Tell us where you got stuck or what you measured. Beginners are welcome. The review form opens in a separate window or tab so you can make notes as you work through the lesson.</p><a class="ar-ask" href="../reviews/report/?lesson=MUS-01&amp;v=80bfb83f70f1" target="_blank" rel="noopener">Could YOU help test MUS-01? ↗</a><details><summary>Review record · MUS-01 · 80bfb83f70f1</summary><div class="ar-checks"><span>Explanation · Awaiting review</span><span>Browser experiment · Awaiting review</span></div></details><a class="ar-more" href="../reviews/">All lessons awaiting review →</a></div><!-- review:end --><footer class="spaced"><a href="./">Music Department</a><a href="../creative-electronics/sound.html">Sound Laboratory</a><a href="https://astralrandd.github.io/Astral-HiFi-Amplifier/">W&amp;F 35 amplifier</a><a href="../">College home</a></footer></main>
+<script src="accompanist.js"></script></body></html>

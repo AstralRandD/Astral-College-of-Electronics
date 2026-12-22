@@ -557,5 +557,12 @@
     "title": "The Astral Chess Tutor",
     "checks": "w",
     "question": "Try the knight fork, then play a few moves against HAL. Did the hints and replay help you spot a threat?"
+  },
+  {
+    "id": "MUS-01",
+    "path": "music/accompanist.html",
+    "title": "The Astral Virtual Accompanist",
+    "checks": "w",
+    "question": "Try bars 3–4 of Ode to Joy. Can you take over the melody after the count-in? Please mention your browser and whether you used MIDI."
   }
 ]
