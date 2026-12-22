@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where did eukaryotes come from? · Astral College Biology</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,sans-serif;color:#163838;background:#f7f4e9}main,header>div{width:min(1160px,94%);margin:auto}header{background:#102e32;color:#fff9e7;border-bottom:4px solid #caa45f}header>div,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header>div{padding:16px 0;font-size:15px;gap:22px}a{color:inherit;text-underline-offset:4px}.grow{margin-right:auto}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 34px/1.14 Georgia,serif}h1{font-size:clamp(37px,4.4vw,62px);letter-spacing:-.035em}h3{font-size:24px}p+p{margin-top:12px}.tag,small{font:700 12px/1.45 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#865128}.intro{padding:28px 0 20px}.intro p{margin-top:9px}.tag{margin-bottom:7px}button,select,textarea{font:inherit;color:inherit}button,select{font-size:15px;font-weight:600;border:1px solid #bfcac0;background:#fffdf7;border-radius:7px;padding:9px 13px;cursor:pointer}button:hover,select:hover{border-color:#136b61;background:#e0f3e9}button[aria-pressed=true],.go{background:#11695e;color:white;border-color:#11695e}.go:hover{background:#184740}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #cf802e;outline-offset:3px}nav{gap:5px;margin-bottom:15px}nav button{flex:auto;padding:12px 9px}nav button[aria-current=step]{background:#163d40;color:white;border-color:#163d40}
+#study{background:#fffdf6;border:1px solid #cecbb9;border-radius:14px;overflow:hidden;box-shadow:0 4px 0 #e2dece}.pair{display:grid;grid-template-columns:1.36fr 1fr}.plate{background:radial-gradient(ellipse at center,#19494b,#09242c);color:#e8f9eb;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:18px}.plate small{color:#a3d7c9}.plate svg{display:block;width:100%;margin:auto;overflow:visible}.plate .row{justify-content:center}.plate button{background:#153f43;color:#d8f3eb;border-color:#50847b}.plate button[aria-pressed=true]{background:#ffda92;color:#183338;border-color:#ffda92}.copy{padding:clamp(18px,3vw,34px)}.copy p,.copy .row{margin-top:15px}.copy h3{margin-top:20px}.note,.feedback{border-left:4px solid #bf7b3a;background:#f5edda;padding:12px 15px;margin:16px 0 0}.feedback:empty{display:none}.feedback.good{background:#e3f2e8;border-color:#167257}details{padding:13px 0;border-top:1px solid #d6d5c8}summary{cursor:pointer;font-weight:650}details p{padding-top:9px}.help{padding:0 clamp(18px,3vw,34px)}.timeline{padding:20px 24px;border-radius:10px;background:#e6eee4;margin:20px 0}.timeline input{width:100%;margin:14px 0 0;accent-color:#166c61;cursor:pointer}.timeline button{font-size:14px;padding:5px 9px}.timeline output{font-weight:700}.timeline p{margin-top:12px}.ends{display:flex;justify-content:space-between;font-size:13px}.choices{display:grid;gap:8px;margin-top:16px}.choices button{text-align:left}.foot{padding:22px 0 50px;font-size:15px}textarea{width:100%;padding:12px;background:white;border:1px solid #94aa9d;border-radius:6px;min-height:135px}fieldset{margin:16px 0;border:1px solid #b4c8bc;border-radius:8px}legend{font-weight:bold}fieldset label{display:block;margin:7px 0}input{accent-color:#156c60}li{margin:7px 0}.darktext{font:16px system-ui;fill:#eef8dc;text-anchor:middle}.target{cursor:pointer}.target:hover text,.target:focus text{fill:#ffe08c}.target:focus{outline:none}.target:focus rect{stroke:#ffe08c;stroke-width:3}.under{border-color:#4e7996;background:#e9f1f6}.muted{font-size:14px;color:#446965}.bottom{margin-top:16px}.plate p{font-size:15px;text-align:center;color:#b6dcd1}
+@media(max-width:800px){.pair{grid-template-columns:1fr}nav{display:grid;grid-template-columns:repeat(2,1fr)}nav button{font-size:14px}.plate{padding:12px}.intro{padding:18px 0}header>div{gap:10px}.timeline{padding:15px}h2{font-size:29px}}@media print{header,nav,button,.timeline,.foot,.bottom{display:none}.pair{display:block}.plate{print-color-adjust:exact}.plate svg{max-height:300px}details{break-inside:avoid}}
+@media(prefers-reduced-motion:no-preference){
+.drift{animation:drift 5s ease-in-out infinite alternate}.cargo{animation:carry 2.6s ease-in-out infinite}.leftCell{animation:split 3s ease-out both;--dx:33px}.rightCell{animation:split 3s ease-out both;--dx:-33px}.stage{animation:appear .7s ease-out}
+@keyframes drift{from{transform:translate(28px,-12px)}to{transform:translate(-24px,12px)}}
+@keyframes carry{0%{opacity:0;transform:translate(0,0)}15%,90%{opacity:1}100%{opacity:0;transform:translate(39px,-17px)}}
+@keyframes split{from{transform:translateX(var(--dx))}to{transform:translateX(0)}}
+@keyframes appear{from{opacity:.2}to{opacity:1}}}
+</style></head>
+<body><header><div><b class="grow">Astral College of Electronics</b><a href="../">College home</a><a href="../research/ideas.html#IR-005">Ideas Register</a></div></header>
+<main><section class="intro"><div class="row"><div class="tag grow">Department VIII &nbsp; / &nbsp; Biology &nbsp; · &nbsp; BIO–01</div><div class="row" id="levels"><button aria-pressed="true">A-level</button><button aria-pressed="false">Undergraduate</button></div></div>
+<h1>Where did eukaryotes come from?</h1>
+<p>One cell, two histories. Why does some of your DNA tell a different story from the rest?</p></section>
+<nav id="tabs" aria-label="Investigations"></nav>
+<section id="study" aria-label="Investigation"><div id="activity"></div><div class="help" id="help"></div></section>
+<div class="row bottom"><button id="back">← Previous</button><span class="grow muted" id="progress"></span><button id="next" class="go">Next →</button></div>
+<section class="timeline"><div class="row"><h3 class="grow">Explore deep time</h3><output id="date" for="age"></output></div>
+<label for="age" class="muted">Move through the rock record. The dates mark evidence, not the moment a new type of cell first appeared.</label>
+<input id="age" type="range" min="0" max="2500" step="1" value="850"><div class="ends"><span>2.5 billion years ago</span><span>Today</span></div>
+<div class="row" id="jumps"></div><p id="record"></p></section>
+<section class="foot"><details><summary>Reading room · sources and scientific limits</summary>
+<p>The drawings are simplified and use different magnifications. The partnership sequence is a reconstruction. The branching diagrams show relationships, without a time scale. All the source links below open external reading.</p><ul>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7333905/">Porter · Insights into eukaryogenesis from the fossil record</a> — dates and uncertainty about fossil identity.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/books/NBK26924/">Alberts and colleagues · The Genetic Systems of Mitochondria and Plastids</a> — organelle genes, protein import and bacterial ancestry.</li>
+<li><a href="https://www.nature.com/articles/s41586-021-03494-3">Liu and colleagues · Expanded diversity of Asgard archaea and their relationships with eukaryotes</a> — how the choice of genes affects a tree.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12550549/">Speijer · Eukaryogenesis from FECA to LECA</a> — competing models and one author's proposed sequence.</li></ul>
+<p>Development edition 1 · 22 December 2026. The two levels offer different depths of explanation. This investigation has not been assessed against an examination board specification.</p></details>
+<p>Also planned for Biology · <a href="../research/ideas.html#IR-004">The Krebs cycle</a></p></section></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), labels=['Cells','Partnership','Evidence','Family trees','What came first?','Your turn']
+let page=0,advanced=false,choice=2,part='',timer=null,answers={},visited=new Set(),draft='',checked=[],claim=-1
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const svg=(name,body)=>`<svg viewBox="0 0 600 364" role="group" aria-label="${name}" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".8" fill="#95d4bb" opacity=".22"/></pattern>
+<radialGradient id="cyto"><stop stop-color="#3c877d"/><stop offset="1" stop-color="#16575c"/></radialGradient>
+<radialGradient id="core"><stop stop-color="#967fad"/><stop offset="1" stop-color="#534569"/></radialGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffde8d"/><stop offset="1" stop-color="#cf712d"/></linearGradient></defs>
+<rect width="600" height="364" fill="url(#dots)"/>${body}</svg>`
+const path=(d,c,w=2,fill='none')=>`<path d="${d}" fill="${fill}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const group=(x,y,k,d,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${d}</g>`
+const txt=(x,y,s,col='#ebf5d9',size=18)=>`<text x="${x}" y="${y}" font-family="system-ui,sans-serif" font-size="${size}" text-anchor="middle" fill="${col}">${s}</text>`
+const dna=path('M-39 2C-62 -33 21 -38 30 -1S-12 36 -22 13S5 -44 41 -10S-28 51 -37 3S18 -4 12 16S-53 -8 -39 2','#efd2fc',3)
+const mito=path('M-53 -2C-54 -32 -14 -31 5 -21C23 -10 40 -25 51 -5C64 23 10 31 -12 21C-39 12 -51 23 -53 -2Z','#ffda84',2,'url(#gold)')+path('M-46 2Q-48 -18 -35 -17L-28 6Q-22 10 -22 -17L-13 -16Q-10 18 -3 15L1 -15Q10 -14 10 12Q18 20 20 -10L29 -10Q29 15 35 8L39 -9Q55 1 33 15Q11 24 -12 14Q-40 6 -46 2Z','#89431f',3)
+const core=dot(0,0,60,'#f1cafa')+dot(0,0,57,'#453756')+dot(0,0,54,'url(#core)')+dna+dot(14,-17,13,'#e1b5d8')+many(12,i=>dot(58*Math.cos(i*.524),58*Math.sin(i*.524),3,'#392b47'))
+const membrane=path('M-155 -10C-148 -105 -80 -132 -10 -122C80 -113 137 -90 156 -21C181 71 88 123 11 120C-80 116 -172 93 -155 -10Z','#88e3cb',5,'url(#cyto)')
+const specks=many(51,i=>{const t=i*2.4,r=103*Math.sqrt((i+1)/52);return dot(1.29*r*Math.cos(t),r*Math.sin(t),2+i%2,'#99dcca')})
+const bacterium='<rect x="-104" y="-50" width="208" height="100" rx="50" fill="#946025" stroke="#ffda8a" stroke-width="5"/><rect x="-97" y="-43" width="194" height="86" rx="43" fill="#73482a" stroke="#ec9948" stroke-width="3"/>'+many(31,i=>dot((i*37%151)-74,(i*19%63)-31,2.4,'#ffdb89'))+dna
+const er=many(4,i=>path('M-90 '+(-17-i*12)+'q27 -60 99 -22','#92cdc8',4))
+const euk=membrane+specks+er+group(-33,12,1,core)+group(84,-24,.86,mito,-35)+group(41,77,.68,mito,10)+group(-102,-47,.55,mito,-50)+many(5,i=>path('M63 '+(20+i*6)+'q25 12 54 -6','#a4d9f7',3))
+const archaeon=membrane+specks+group(0,0,1.6,dna)
+const tag=(x,y,X,Y,s)=>`<g class="target" role="button" tabindex="0" aria-label="${s}" data-part="${s}">${path('M'+X+' '+Y+'L'+x+' '+y,'#bce9d5',1.5)+dot(X,Y,4,'#ffedb3')}<rect x="${x-73}" y="${y-18}" width="146" height="36" rx="10" fill="#0a3035" stroke="#689d96"/>${txt(x,y+6,s,part===s?'#ffd379':'#e0fff1',17)}</g>`
+const chapters=[
+['Meet the inhabitants','Spot the difference between DNA in a cell and DNA enclosed in a nucleus.','Microscopy reveals compartments. Comparisons of genetic sequences distinguish bacteria from archaea even when their shapes look alike.','What did the ancestral host look like? Today’s microbes have evolved for just as long as we have.'],
+['An extraordinary partnership','Explain how a cell living inside another cell could become an organelle, a specialised part of a cell.','Mitochondria retain bacterial relatives in gene trees. Many proteins they need are now made outside them and imported.','The first contact, route inside and initial benefit to each partner remain uncertain.'],
+['Where is the evidence?','Rank clues by what they can establish. A resemblance is a starting point for testing ancestry.','Independent comparisons of proteins, genetic material and cell structures tell a consistent story of bacterial ancestry.','Ancient DNA changes over time. The closest living relatives of the mitochondrial ancestor are difficult to pin down.'],
+['Two histories in one cell','Learn to read a branch point as a shared ancestor. Ask which genes each tree follows.','Researchers align corresponding sequences and compare patterns of inherited changes across many organisms. A single gene can mislead.','The exact placement of the host among Asgard-related lineages depends on sampling and the models used.'],
+['What came first?','Distinguish a well-supported event from a proposed order of events.','Shared features across distant branches let us infer what their common ancestor probably possessed. They rarely give us a complete sequence.','The origin of the nucleus, the mechanism of entry and how much complexity preceded the partnership are still debated.'],
+['Make your case','Build a scientific argument with a claim, supporting observations and a limit to your conclusion.','For each observation, ask whether an alternative explanation also predicts it. A good case connects several independent observations.','Which discovery would change your mind about the order of events? Explain what the discovery would have to show.']]
+const notes={
+'Cell membrane':'A thin barrier controls what enters and leaves. All three kinds of cell have one.',
+'Ribosomes':'Tiny molecular machines assemble proteins. All three cells need them. Mitochondria also have their own ribosomes.',
+'DNA':'The chromosome lies in the cell without a surrounding nuclear envelope. The cell can still copy DNA and use its genes.',
+'Nucleus':'A double envelope encloses most of this cell’s DNA. Molecules pass through nuclear pores.',
+'Mitochondrion':'This organelle uses energy from fuel molecules to help make ATP. It also carries a small genome of its own. Why should a cell need DNA in two places?',
+'Inner folds':'The inner membrane folds into cristae. Proteins in this membrane use a proton gradient to help produce ATP.'}
+const pickers=items=>'<div class="row">'+items.map((s,i)=>`<button data-pick="${i}" aria-pressed="${choice===i}">${s}</button>`).join('')+'</div>'
+const pair=(left,right,caption='')=>`<div class="pair"><div class="plate"><small>Investigation 0${page+1} / 06</small>${left}<p>${caption}</p></div><div class="copy"><div class="tag">${advanced?'Undergraduate':'A-level'} · 0${page+1}</div><h2>${chapters[page][0]}</h2>${right}</div></div>`
+const extra=t=>advanced?'<p class="note under"><b>Look closer.</b> '+t+'</p>':''
+const quiz=(q,opts,right,why)=>{
+ const a=answers[page],done=a!==undefined
+ return '<h3>'+q+'</h3><div class="choices">'+opts.map((s,i)=>`<button data-answer="${i}" aria-pressed="${a===i}">${s}</button>`).join('')+'</div><div role="status" class="feedback '+(a===right?'good':'')+'">'+(done?(a===right?'Correct. ':'Try again. ')+why:'')+'</div>'
+}
+function cells(){
+ const names=['Bacterium','Archaeon','Eukaryote']
+ const models=[group(300,182,1.45,bacterium),group(300,182,.83,archaeon),group(300,182,1,euk)]
+ const labels=choice===2?tag(90,58,168,110,'Cell membrane')+tag(88,286,266,191,'Nucleus')+tag(509,65,382,159,'Mitochondrion')+tag(510,282,344,258,'Inner folds'):tag(98,65,choice?220:193,choice?105:123,'Cell membrane')+tag(504,70,choice?401:403,choice?158:175,'Ribosomes')+tag(300,307,300,185,'DNA')
+ return pair(pickers(names)+svg(names[choice],models[choice]+labels),
+ '<p>'+['This bacterium has DNA and ribosomes but lacks a nucleus. One branch of bacteria gave rise to mitochondria.','Archaea are a separate group of microbes. Like bacteria they lack a nucleus, yet some of their molecular machinery is surprisingly close to ours.','Animals, plants, fungi and many single-celled organisms are eukaryotes. This animal cell has a nucleus and mitochondria.'][choice]+'</p><p class="note" role="status">'+(part?'<b>'+part+'.</b> '+notes[part]:'Select a label on the drawing to investigate it. Switch between all three cells and look for the nucleus.')+'</p>'+
+ extra('Archaeal transcription machinery includes relatives of eukaryotic RNA polymerase and transcription factors. The shared term “prokaryote” describes the lack of a nucleus and can hide this evolutionary distinction.')+
+ quiz('Which feature distinguishes these three drawings most usefully?',['DNA is present','A nucleus encloses DNA','A cell membrane is present'],1,'All three cells contain DNA and have a membrane. Only the eukaryote shown has a nucleus.'),'Simplified examples at different magnifications')
+}
+function partnership(){
+ const stages=['Neighbours','Living inside','Integration','Inheritance']
+ const frames=[group(189,180,.88,archaeon)+'<g class="drift">'+group(461,185,.77,bacterium,22)+'</g>',group(300,177,1.14,archaeon+group(31,68,.53,bacterium,-12)),group(300,177,1.12,euk)+path('M332 146L371 129l-11 -3m11 3l-4 10','#fce7a1',3)+'<g class="cargo">'+dot(332,146,5,'#ffe396')+'</g>','<g class="leftCell">'+group(159,173,.82,euk)+'</g><g class="rightCell">'+group(442,173,.82,euk)+'</g>']
+ const words=['An archaeal relative and a bacterium lived in the same environment. Perhaps they exchanged useful chemicals. We cannot observe the original encounter.','One partner came to live inside the other. This is endosymbiosis. The drawing skips over how it got inside because that mechanism is uncertain.','Over many generations, genes were lost or transferred to the host genome. The arrow shows a protein made in the cell and imported into the evolving organelle. The nucleus is shown here for clarity. Its timing is disputed.','Descendants inherited both components. The former bacterium had become a mitochondrion, dependent on the surrounding cell. The transition took many generations.']
+ return pair(svg(stages[choice],'<g class="stage">'+frames[choice]+'</g>'+txt(300,340,(choice+1)+' / 4   ·   '+stages[choice]))+pickers(stages)+'<div class="row"><button id="play">'+(timer?'Pause sequence':'Play sequence')+'</button></div>',
+ '<p><b>'+stages[choice]+'.</b> '+words[choice]+'</p><p>In many cells today, mitochondria use oxygen during respiration to help supply ATP, the molecule that powers much of the cell’s work.</p>'+
+ extra('The bacterial partner was related to alphaproteobacteria. Moving a gene to the nucleus is only part of the story. For its product to work back inside the organelle, the cell may also need targeting signals and a protein import system.')+
+ quiz('What would make the partnership heritable?',['Both partners pass to daughter cells','The two cells meet just once'],0,'A lasting association needs to survive across generations.'),'One reconstruction · each frame skips many generations')
+}
+function evidence(){
+ const data=[
+ ['DNA','Mitochondria contain DNA. Many have circular genomes, although other arrangements exist. Genes in mitochondrial DNA resemble bacterial genes.','Shape alone cannot identify an ancestor. Shared sequence changes give a stronger test.',group(299,183,3,dna)],
+ ['Membranes','An outer and a folded inner membrane surround a mitochondrion. This is consistent with descent from a bacterium with two membranes.','Counting membranes cannot tell us how a partner entered another cell.',group(300,173,4.25,mito)],
+ ['Ribosomes','Mitochondria make some proteins on their own ribosomes. Parts of these ribosomes are more closely related to bacterial machinery than to the ribosomes in our cytoplasm.','Mitochondrial ribosomes have changed greatly. They need not match bacterial ones in size.',path('M72 210Q196 196 296 210T530 210','#f3b753',6)+many(3,i=>group(161+i*141,206,1,dot(0,-33,39,'#9ad6c6')+dot(0,18,26,'#69a6ad')+many(6,j=>dot(12*Math.sin(j),-66-j*10,6,'#f8c275'))))+txt(300,300,'Protein chains growing on ribosomes')],
+ ['Gene transfer','Most mitochondrial proteins are encoded by nuclear genes. Many are made in the cytoplasm and imported. Some nuclear genes have a bacterial ancestry.','A protein working in a mitochondrion may also come from the host or a later innovation.',group(130,176,1.25,core)+group(464,176,1.9,mito)+path('M260 176H345l-15 -12m15 12l-15 12','#ffe195',4)+dot(244,176,10,'#9ad6c6')+txt(300,146,'Protein import')+txt(248,218,'Ribosome',undefined,15)+txt(130,292,'Nucleus')+txt(465,292,'Mitochondrion')]]
+ const d=data[choice]
+ return pair(svg(d[0],d[3])+pickers(data.map(r=>r[0])),
+ '<h3>'+d[0]+'</h3><p>'+d[1]+'</p><p class="note"><b>Limit.</b> '+d[2]+'</p>'+
+ extra('Look for agreement among independent homologous genes, genes descended from a common ancestral sequence. A single bacterial-like gene in a nucleus might have arrived through a separate transfer.')+
+ quiz('Which finding most strongly identifies a relative?',['Two surrounding membranes','Similar cell size','Several gene trees agree on bacterial ancestry'],2,'Size and membranes are consistent with several explanations. Related sequences help identify a particular lineage.'),'Select a clue to weigh its evidence')
+}
+function trees(){
+ const data=[
+ ['Host genes','Other archaea','Asgard relatives','Eukaryotic host','Many genes involved in reading and copying the cell’s genetic instructions point towards an archaeal host related to Asgard archaea.','Some Asgard lineages encode relatives of proteins involved in cell shape and membrane remodelling. These genes alone do not demonstrate that their ancestors could engulf cells.'],
+ ['Mitochondrial genes','Other bacteria','Alphaproteobacterial relatives','Mitochondria','When we trace genes retained by mitochondria, the closest broad relationship is with a group of bacteria called alphaproteobacteria.','A tree of mitochondrial genes follows the organelle lineage. It cannot place the entire host organism within Bacteria. Rapid sequence change and gene loss complicate the precise placement.'],
+ ['Chloroplast genes','Other bacteria','Cyanobacterial relatives','Chloroplasts','Later, a eukaryotic lineage already carrying mitochondria acquired a photosynthetic bacterium. Its descendants include the chloroplasts of plants and algae. A leaf cell has both kinds of organelle.','This is primary plastid endosymbiosis in the lineage leading to plants and certain algae. Some other eukaryotes later acquired plastids by taking in algae.']]
+ const d=data[choice],shade=['#9ce4cb','#ffc46e','#bfec87'][choice]
+ const tree=path('M30 156H85V60H201M85 156V225H150','#81afae',4)+path('M150 225V165H201M150 225V285H201',shade,4)+dot(85,156,6,'#c1e6e0')+dot(150,225,7,shade)+[60,165,285].map((y,i)=>'<rect x="203" y="'+(y-30)+'" width="384" height="60" rx="14" fill="#123b41" stroke="'+(i?shade:'#81afae')+'"/>'+txt(395,y+7,d[i+1],i?shade:'#e4f0ef',21)).join('')+txt(300,348,'Branch points represent shared ancestors','#b0dcce',16)
+ return pair(svg(d[0],tree)+pickers(data.map(r=>r[0])),
+ '<p>Trace the bottom two branches back to their meeting point. They share a more recent ancestor with each other than with the top branch.</p><p class="note">'+d[3]+'</p><p>Living Asgard archaea are cousins of the host lineage. None is identified as our direct ancestor.</p>'+
+ extra(d[4])+
+ quiz('Why can two trees disagree?',['They trace different parts of the cell','One tree must be upside down'],0,'Endosymbiosis brought lineages with different histories together in a single cell.'),'Simplified gene relationships · selected groups only')
+}
+function order(){
+ const early=choice===0
+ const diagram=group(112,90,.55,archaeon)+group(294,90,.5,early?archaeon+group(20,68,.52,bacterium):membrane+specks+er+group(-30,8,1,core))+group(487,90,.53,euk)+path('M201 90h10l-4 -5m4 5l-4 5M380 90h14l-5 -5m5 5l-5 5','#edd09c',3)+txt(112,192,'Host lineage')+txt(294,192,early?'Partner inside':'Complex host')+txt(487,192,'Both features')+
+ txt(300,250,early?'Partnership before a nucleus?':'A nucleus before partnership?','#ffda92',23)+txt(300,292,'Two possible orders. The intermediate is hypothetical.','#c0dfd2',16)
+ return pair(svg('Possible evolutionary sequence',diagram)+pickers(['Mitochondria early','Mitochondria late']),
+ '<p>'+(early?'In an early model, the partnership began while the host still lacked many features typical of eukaryotes. The partners evolved together as internal compartments developed.':'In a late model, the host had already evolved considerable internal complexity before acquiring the bacterial partner. This version shows a nucleus already present.')+'</p><p><b>Both models lead to the same endpoint.</b> The last eukaryotic common ancestor (LECA) probably had a nucleus and mitochondria. That tells us little about which came first.</p>'+
+ extra('LECA represents an ancestral population shared by living eukaryotes. It sits at the crown of the eukaryotic tree. An older stem lineage may have had only some of those features. Gene duplication histories can constrain the sequence, but depend on how genes are grouped and trees rooted.')+
+ quiz('Would finding a fossil with both features settle their order?',['Yes, it establishes which appeared first','No, either sequence could produce it'],1,'A fossil with both features would tell us that both existed by then. We would still need evidence about earlier stages.'),'Choose a model and compare the middle cell')
+}
+const claims=['Every part of a eukaryotic cell came from a bacterium.','An archaeal host lineage and a bacterial partner contributed to eukaryotic ancestry.','A nucleus must have formed before a bacterium entered the host.']
+const clues=['Host information-processing genes have archaeal relatives.','Mitochondrial genes have bacterial relatives.','A mitochondrion has two membranes.','Modern plant cells contain chloroplasts.']
+function challenge(){
+ return '<div class="copy"><div class="tag">06 / 06 · Your turn</div><h2>Make your case</h2><p>A colleague says, “If mitochondria came from bacteria, surely humans must just be very large bacteria?” How would you answer?</p><fieldset><legend>Choose the most defensible claim</legend>'+claims.map((s,i)=>`<label><input type="radio" name="claim" value="${i}" ${claim===i?'checked':''}> ${s}</label>`).join('')+'</fieldset><fieldset><legend>Pick the two observations that best identify the partners</legend>'+clues.map((s,i)=>`<label><input type="checkbox" name="clue" value="${i}" ${checked.includes(i)?'checked':''}> ${s}</label>`).join('')+'</fieldset><label for="draft"><b>In your own words</b> · Explain how each observation supports your conclusion. Include one question that remains open.</label>'+extra('Include a limitation of one gene tree and describe the extra evidence you would seek. Distinguish organelle ancestry from the ancestry of an entire cell.')+
+ '<textarea id="draft" placeholder="My conclusion is…"></textarea><div class="row"><button class="go" id="mark">Check my choices</button><button id="save">Save my case (.txt)</button></div><p class="muted">Your text stays on this page until you leave. Save your case to keep it. Only the choices are checked automatically.</p><div role="status" class="feedback" id="result"></div><details><summary>Compare with a model explanation</summary><p>Genes used to read genetic instructions in the host resemble archaeal genes, while genes retained in mitochondria point to bacteria. Endosymbiosis explains why these histories coexist. The partnership became heritable and the two components grew dependent on each other. The trees alone cannot tell us whether a nucleus was present when the partnership began.</p>'+extra('An individual gene might have been transferred independently. I would compare several conserved genes using different sets of species and check whether the main relationship survives changes of evolutionary model.')+'</details></div>'
+}
+function bindCase(){
+ const box=$('draft');box.value=draft;box.oninput=()=>draft=box.value
+ document.querySelectorAll('fieldset input').forEach(input=>input.onchange=()=>{
+ if(input.name==='claim')claim=+input.value
+ else checked=Array.from(document.querySelectorAll('input[name=clue]:checked'),e=>+e.value)
+ $('result').textContent=''
+ })
+ $('mark').onclick=()=>{
+ const good=claim===1&&checked.length===2&&checked.includes(0)&&checked.includes(1)
+ $('result').className='feedback'+(good?' good':'')
+ $('result').textContent=good?'You have evidence for both partners. Now compare your written argument with the example below.':claim<0?'Choose a claim first.':claim===0?'Trace the host genes too. Can bacterial descent alone explain them?':claim===2?'Both timing models can explain the evidence. Choose a claim that works for either.':checked.length!==2?'Select exactly two observations.':'Which two observations name a group of relatives for each partner? Return to Family trees for a hint.'
+ }
+ $('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([['Astral College · BIO-01',advanced?'Undergraduate':'A-level',claims[claim]||'No claim selected',...checked.map(i=>clues[i]),'',draft].join('\n')],{type:'text/plain;charset=utf-8'}))
+ a.download='My-eukaryote-case.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ }
+}
+function haltSequence(){clearInterval(timer);timer=null}
+function show(){
+ visited.add(page)
+ $('tabs').innerHTML=labels.map((n,i)=>`<button data-page="${i}" ${i===page?'aria-current="step"':''}>${i+1}. ${n}</button>`).join('')
+ $('activity').innerHTML=[cells,partnership,evidence,trees,order,challenge][page]()
+ $('help').innerHTML=['Why am I doing this?','How do we know?',"What haven’t we worked out yet?"].map((q,i)=>'<details><summary>'+q+'</summary><p>'+chapters[page][i+1]+'</p></details>').join('')
+ $('back').disabled=!page;$('next').textContent=page===5?'Return to cells':'Next → '+labels[page+1]
+ $('progress').textContent=visited.size+' of 6 visited'
+ if(page===5)bindCase()
+}
+function go(i){
+ haltSequence();page=i;choice=i===0?2:0;part='';show()
+ if($('tabs').getBoundingClientRect().top<0)$('tabs').scrollIntoView({block:'start'})
+}
+$('tabs').onclick=e=>{if(e.target.dataset.page!==undefined)go(+e.target.dataset.page)}
+$('next').onclick=()=>go((page+1)%6);$('back').onclick=()=>go(page-1)
+Array.from($('levels').children).forEach((b,i)=>b.onclick=()=>{
+ advanced=!!i;Array.from($('levels').children).forEach(x=>x.setAttribute('aria-pressed',x===b));haltSequence();show()
+})
+$('activity').onclick=e=>{
+ const t=e.target.closest('[data-part],[data-pick],[data-answer],#play')
+ if(!t)return
+ const d=t.dataset
+ if(t.id==='play'){
+ if(timer)haltSequence()
+ else{if(choice===3)choice=0;timer=setInterval(()=>{choice++;if(choice===3)haltSequence();const focused=document.activeElement===$('play');show();if(focused)$('play').focus({preventScroll:true})},5500)}
+ }else if(d.pick!==undefined){haltSequence();choice=+d.pick;part=''}
+ else if(d.part)part=d.part
+ else answers[page]=+d.answer
+ show()
+ const next=t.id==='play'?'#play':d.part?'[data-part="'+part+'"]':d.pick!==undefined?'[data-pick="'+choice+'"]':'[data-answer="'+answers[page]+'"]'
+ document.querySelector(next)?.focus({preventScroll:true})
+}
+$('activity').onkeydown=e=>{if(e.target.dataset.part&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}
+const marks=[[2500,'Ancient seas','Microbial life already existed. The slider starts here to frame the question of when recognisable eukaryotes appeared.'],[1650,'Spiny fossils','Some 1.65-billion-year-old rocks preserve large, intricately ornamented microfossils widely interpreted as eukaryotic. Their walls survive much better than internal organelles.'],[1047,'Bangiomorpha','The filamentous fossil Bangiomorpha pubescens is often interpreted as a red alga. Its precise position on the tree is debated, which matters when using it to date branching events.'],[0,'Living cells','Today we can compare whole genomes. Sequences help us trace relationships that a fossil wall cannot reveal.']]
+function date(){
+ const age=2500-Number($('age').value)
+ $('date').textContent=age===0?'Today':age.toLocaleString('en-GB')+' million years ago'
+ const m=marks.reduce((a,b)=>Math.abs(age-a[0])<=Math.abs(age-b[0])?a:b)
+ $('record').textContent=(age===m[0]?'':('Nearest evidence marker · '+(m[0]?m[0]+' million years ago':'Today')+'. '))+m[2]
+ $('age').setAttribute('aria-valuetext',$('date').textContent)
+ Array.from($('jumps').children).forEach((b,i)=>b.setAttribute('aria-pressed',marks[i][0]===age))
+}
+marks.forEach(([n,title])=>{const b=document.createElement('button');b.textContent=title;b.onclick=()=>{$('age').value=2500-n;date()};$('jumps').append(b)})
+$('age').oninput=date;date();show()
+</script></body></html>
