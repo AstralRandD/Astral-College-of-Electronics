@@ -550,5 +550,12 @@
     "title": "Understanding Feynman diagrams",
     "checks": "cw",
     "question": "Build beta minus decay. Try the wrong neutral lepton. Does the feedback help you see why an antineutrino is needed?"
+  },
+  {
+    "id": "AISPORTS-01",
+    "path": "aisports/chess.html",
+    "title": "The Astral Chess Tutor",
+    "checks": "w",
+    "question": "Try the knight fork, then play a few moves against HAL. Did the hints and replay help you spot a threat?"
   }
 ]

@@ -628,6 +628,14 @@ const catalogue = {
    "checks": "rcw",
    "question": "Build beta minus decay. Try the wrong neutral lepton. Does the feedback help you see why an antineutrino is needed?",
    "version": "a910464d2b74"
+  },
+  {
+   "id": "AISPORTS-01",
+   "path": "aisports/chess.html",
+   "title": "The Astral Chess Tutor",
+   "checks": "rw",
+   "question": "Try the knight fork, then play a few moves against HAL. Did the hints and replay help you spot a threat?",
+   "version": "4d6127a59158"
   }
  ],
  "labels": {
