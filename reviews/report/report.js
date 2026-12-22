@@ -18,7 +18,7 @@ function email(subject,report){
 }
 function initialise(l){
  const source=el('source');
- if(l.path){source.href='../../'+l.path.replace(/index.html$/,'');source.hidden=false}
+ if(l.path){source.href=l.path.startsWith('https://')?l.path:'../../'+l.path.replace(/index.html$/,'');source.hidden=false}
  el('heading').textContent=l.id+' · '+l.title;
  document.title=l.id+' review | Astral College';
  el('edition').textContent='Edition '+l.version+(l.path?'':' · For readers with EE1-12-Offline.html');

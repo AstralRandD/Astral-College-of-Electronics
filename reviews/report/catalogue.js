@@ -588,6 +588,38 @@ const catalogue = {
    "checks": "rcw",
    "question": "Does Archibald always show a goat behind an unchosen door? Try both decisions, then check that the two win counts add up to the number of simulated games.",
    "version": "d705c0be0bab"
+  },
+  {
+   "id": "BIO-01",
+   "path": "biology/eukaryotes.html",
+   "title": "Where did eukaryotes come from?",
+   "checks": "rw",
+   "question": "Choose a claim and examine the evidence. Can you tell which conclusions are well supported and which are still debated?",
+   "version": "90b934e96ed6"
+  },
+  {
+   "id": "BIO-02",
+   "path": "biology/krebs.html",
+   "title": "The Virtual Mitochondrion Laboratory · Krebs cycle",
+   "checks": "rcw",
+   "question": "Reduce the oxygen supply. Does the lesson explain why the Krebs cycle slows even though it does not use oxygen directly?",
+   "version": "c61d5a1a6dc8"
+  },
+  {
+   "id": "CHEM-01",
+   "path": "chemistry/periodic-table.html",
+   "title": "Teach me about the periodic table",
+   "checks": "rcw",
+   "question": "Compare neon and sodium. Can you use their electron arrangements to explain why sodium starts a new row?",
+   "version": "06349a28e33c"
+  },
+  {
+   "id": "WF35-01",
+   "path": "https://astralrandd.github.io/Astral-HiFi-Amplifier/experiment-01.html",
+   "title": "W&F 35 · Complementary emitter follower · Version 2",
+   "checks": "rcws",
+   "question": "Try 2 V and 5 V peak at 8 Ω. Compare the zero crossings and THD readings. Does the explanation make sense?",
+   "version": "eabc8d537dfb"
   }
  ],
  "labels": {

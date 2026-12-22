@@ -12,6 +12,11 @@ for(const l of lessons){
  ids.add(l.id);
  l.checks='r'+l.checks;
  if(!l.path)continue;
+ // The amplifier course is published from its own repository. Pin its edition here.
+ if(l.path.startsWith('https://')){
+  if(!/^[0-9a-f]{12}$/.test(l.version))throw Error(l.id);
+  continue;
+ }
  if(!pages.has(l.path))pages.set(l.path,clean(read(l.path)));
  const html=pages.get(l.path);
  const hash=crypto.createHash('sha256').update(html);
@@ -70,7 +75,7 @@ for(const [p,src] of pages){
  save(p,html);
 }
 const list=lessons.map(l=>{
- const url=l.path?'../'+l.path.replace(/index.html$/,''):'';
+ const url=l.path?.startsWith('https://')?escape(l.path):l.path?'../'+l.path.replace(/index.html$/,''):'';
  const pending=[...l.checks].filter(k=>approved.filter(a=>a.id===l.id&&a.version===l.version&&a.check===k).sort((a,b)=>a.date.localeCompare(b.date)).at(-1)?.status!=='checked').join('');
  return '<article data-pending="'+pending+'"><div class="ref">'+l.id+' · '+l.version+'</div><h2>'+(url?'<a href="'+url+'">'+escape(l.title)+'</a>':escape(l.title))+'</h2><p>'+escape(l.question)+'</p><div class="ar-checks">'+status(l)+'</div>'+amendment(l)+credit(l,true)+'<a class="review-link" target="_blank" rel="noopener" href="'+link(l)+'">Review '+l.id+' →</a></article>';
 }).join('\n');

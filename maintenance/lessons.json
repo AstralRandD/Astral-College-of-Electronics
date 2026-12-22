@@ -514,5 +514,34 @@
     "title": "The Monty Hall problem",
     "checks": "cw",
     "question": "Does Archibald always show a goat behind an unchosen door? Try both decisions, then check that the two win counts add up to the number of simulated games."
+  },
+  {
+    "id": "BIO-01",
+    "path": "biology/eukaryotes.html",
+    "title": "Where did eukaryotes come from?",
+    "checks": "w",
+    "question": "Choose a claim and examine the evidence. Can you tell which conclusions are well supported and which are still debated?"
+  },
+  {
+    "id": "BIO-02",
+    "path": "biology/krebs.html",
+    "title": "The Virtual Mitochondrion Laboratory · Krebs cycle",
+    "checks": "cw",
+    "question": "Reduce the oxygen supply. Does the lesson explain why the Krebs cycle slows even though it does not use oxygen directly?"
+  },
+  {
+    "id": "CHEM-01",
+    "path": "chemistry/periodic-table.html",
+    "title": "Teach me about the periodic table",
+    "checks": "cw",
+    "question": "Compare neon and sodium. Can you use their electron arrangements to explain why sodium starts a new row?"
+  },
+  {
+    "id": "WF35-01",
+    "path": "https://astralrandd.github.io/Astral-HiFi-Amplifier/experiment-01.html",
+    "title": "W&F 35 · Complementary emitter follower · Version 2",
+    "checks": "cws",
+    "question": "Try 2 V and 5 V peak at 8 Ω. Compare the zero crossings and THD readings. Does the explanation make sense?",
+    "version": "eabc8d537dfb"
   }
 ]
