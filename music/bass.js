@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),el=(tag,host,txt)=>{let a=document.createElement(tag);a.textContent=txt;host.append(a);return a}
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n))
 const kits=['Kick','Snare','Hi-hat','Cymbals'],defaults=[9,8,7,6]
-let drumTracks=new Set(),drumBuses=new Map(),noiseBuffer
+let drumLevel=88,drumTracks=new Set(),drumBuses=new Map(),noiseBuffer
 kits.forEach((title,i)=>{
  const row=el('label',$('kitLevels'),title),slider=el('input',row),out=el('output',row)
  slider.type='range';slider.id='kit'+i;slider.min=0;slider.max=11;slider.value=defaults[i]
@@ -12,7 +12,11 @@ kits.forEach((title,i)=>{
 function kitVolume(){
  for(const buses of drumBuses.values())buses.forEach((g,i)=>g.gain.setTargetAtTime(+$('kit'+i).value/8,ctx.currentTime,.01))
 }
-$('resetKit').onclick=()=>defaults.forEach((v,i)=>{let a=$('kit'+i);a.value=v;a.oninput()})
+$('resetKit').onclick=()=>{
+ drumLevel=88
+ for(let i of drumTracks){const f=$('v'+i);f.value=drumLevel;f.oninput()}
+ defaults.forEach((v,i)=>{let a=$('kit'+i);a.value=v;a.oninput()})
+}
 let lesson=0,song,bass=[],bands=[],mode=0,imported,userSong,played=new Set(),current=0,view=-1,old=-2,place=0,chosen=-1
 let ctx,master,groups=[],voices=[],clock=0,seconds=1,base=0,cursor=0,running=false,paused=false,frame,timer,token=0,queue=[],span=0
 const first=()=>4*(+$('from').value-1),end=()=>4*+$('to').value
@@ -270,8 +274,8 @@ function loadTune(data){
  $('dots').innerHTML='<i></i>'.repeat(4)
  song.parts.forEach((part,i)=>{
  let l=el('label',$('mix'),part),input=el('input',l),out=el('output',l)
- input.type='range';input.id='v'+i;input.min=0;input.max=100;input.value=drumTracks.has(i)?88:i?64:89;out.textContent=input.value+'%'
- input.oninput=()=>{out.textContent=input.value+'%';volume()}
+ input.type='range';input.id='v'+i;input.min=0;input.max=100;input.value=drumTracks.has(i)?drumLevel:i?64:89;out.textContent=input.value+'%'
+ input.oninput=()=>{if(drumTracks.has(i)&&drumTracks.size===1)drumLevel=+input.value;out.textContent=input.value+'%';volume()}
  })
  mix(0);tempo(song.bpm)
  let bar=lesson===7?Math.floor(bass[0].t/4)+1:1
