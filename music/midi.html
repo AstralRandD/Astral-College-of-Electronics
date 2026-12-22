@@ -13,8 +13,27 @@
 <p>MIDI means Musical Instrument Digital Interface. It gives instruments from different makers a common language. Imagine sending a pianist a slip of paper saying “Play middle C now, fairly firmly”. A second slip tells them when to lift their finger. The piano makes the sound. The messages can travel just as easily to a flute synthesiser.</p>
 <p>Our laboratory keyboard was chosen because <b>it was free</b>. Someone clearing out a garage gave the Founder a Yamaha YPT-200. You can do every musical exercise below using your computer alone.</p>
 <div class="hint"><b>First experiment</b> · Press <b>Middle C</b>. Try again with Velocity set to 35. Listen to the difference and watch which byte changes. Then change the voice and repeat.</div></details>
-<details id="ports"><summary>02　 Connect the Yamaha · optional hardware</summary>
-<ol><li>Use a USB–MIDI interface with two five-pin DIN connections. Follow its driver instructions. With the instruments switched off, connect <b>Yamaha OUT → interface IN</b> and <b>interface OUT → Yamaha IN</b>. Plug the USB end into the PC.</li>
+<details id="ports" open><summary>02　 Which cable do I need for the Yamaha YPT-200?</summary>
+<div class="hint"><b>What to ask for in the shop</b><br>“I need a Windows 11 compatible USB-to-MIDI interface cable with one MIDI IN and one MIDI OUT, both on round 5-pin DIN male plugs, for a Yamaha YPT-200.”</div>
+<p>Choose an all-in-one lead with the interface electronics built in. One USB plug goes to the computer and two round plugs go to the keyboard. With this type, you need no extra MIDI leads. Yamaha illustrates this arrangement on <a href="https://data.yamaha.com/files/download/other_assets/4/334004/psre203_en.pdf#page=51">page 51 of the manual</a>.</p>
+<p><b>Check the PC end.</b> For a rectangular USB socket, choose USB-A. If you only have small oval USB-C sockets, choose a USB-C version or use a USB-C to USB-A data adaptor. A USB printer lead, a headphone lead or a plain DIN-to-DIN cable won’t connect this keyboard directly to the PC.</p>
+<svg viewBox="0 0 660 192" role="img" aria-label="PC via USB to the MIDI interface. The upper path carries notes from Yamaha OUT to interface IN. The lower path sends notes from interface OUT to Yamaha IN.">
+<rect width="660" height="192" rx="12" fill="#102f35"/>
+<g fill="#fff9e9" font-size="18" text-anchor="middle">
+<rect x="16" y="57" width="78" height="64" rx="5" fill="#25545c" stroke="#99caba" stroke-width="3"/><path stroke="#99caba" stroke-width="5" d="M55 122v12m-23 0h46"/><text x="55" y="96">PC</text>
+<path stroke="#eee4ce" stroke-width="5" d="M94 92h78"/><text x="133" y="79">USB</text>
+<rect x="172" y="33" width="128" height="120" rx="12" fill="#25545c"/><text x="236" y="22">Interface</text><text x="236" y="67">MIDI IN</text><text x="236" y="135">MIDI OUT</text>
+<rect x="514" y="33" width="130" height="120" rx="12" fill="#25545c"/><text x="579" y="22">YPT-200</text><text x="579" y="67">MIDI OUT</text><text x="579" y="135">MIDI IN</text>
+<path stroke="#97efd2" stroke-width="5" d="M514 61H306m15 -12l-15 12 15 12" fill="none"/><text x="407" y="45" fill="#97efd2">Your playing</text>
+<path stroke="#ffcf80" stroke-width="5" d="M300 129h208m-15 -12l15 12 -15 12" fill="none"/><text x="407" y="114" fill="#ffcf80">Accompaniment</text>
+<text x="330" y="178" font-size="16">Arrows show which way the messages travel</text></g></svg>
+<h3>Which round plug goes where?</h3>
+<p>If the leads are simply marked <b>IN</b> and <b>OUT</b>, read those names from the interface’s point of view.</p>
+<ul><li><b>IN → Yamaha MIDI OUT.</b> This lets the PC see the keys you play.</li>
+<li><b>OUT → Yamaha MIDI IN.</b> This lets the PC play the Yamaha’s sounds. For the Satie backing alone, this is the only DIN plug you need.</li></ul>
+<p><b>Watch for the words “CONNECT TO”.</b> Some makers print the destination on the plug. A plug marked “CONNECT TO MIDI OUT” goes straight into the Yamaha’s OUT socket. The label has already done the reversal for you.</p>
+<h3>Make the first connection</h3>
+<ol><li>Follow the interface maker’s driver instructions. With the Yamaha switched off, align the locating notches and fit the round plugs gently. Connect the USB end to the computer as directed.</li>
 <li>Turn on the Yamaha with its volume low. Leave Local Control on so you hear its keys. The lab monitors incoming messages without echoing them back. No audio travels over MIDI.</li>
 <li>In a compatible browser such as desktop Chrome or Edge, open the <a href="https://astralcollege.org.uk/music/midi.html">HTTPS lesson</a>, enable MIDI below and allow access. Your ports may show the interface maker’s name. Select an input and press a key. Look for IN in the monitor.</li>
 <li>Choose your interface under Sound output. Press Middle C below. The Yamaha should now sound through its own speakers. Selecting a hardware output sends instrument and volume settings when you use a channel. Use Stop all before disconnecting.</li></ol>
