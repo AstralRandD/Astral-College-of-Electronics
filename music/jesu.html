@@ -1,0 +1,70 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jesu, Joy of Man’s Desiring · Astral Guitar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3e9;color:#153638;font:16px/1.5 system-ui}main,nav{width:min(1100px,94%);margin:auto}header{background:#102f35;color:ivory;border-bottom:4px solid #cb9953}nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}nav{padding:14px 0;font-size:14px}a{color:inherit}nav b,.push{margin-right:auto}main{padding:24px 0}h1,h2{font:normal clamp(31px,4vw,50px)/1.12 Georgia;margin:5px 0 10px}h2{font-size:26px}small{font-weight:bold;letter-spacing:.12em;text-transform:uppercase;color:#8f5026;font-size:12px}p{margin:6px 0 14px}section,details{background:#fffef9;border:1px solid #d5d4c7;border-radius:15px;margin:14px 0;padding:16px}button,select{font:600 15px system-ui;color:inherit;background:white;border:1px solid #abbcb6;border-radius:8px;padding:10px;cursor:pointer}button:hover,button.on{background:#ffdf9f;color:#153638}#play{background:#136558;color:white;min-width:104px}input{accent-color:#146556;vertical-align:middle}input[type=checkbox]{width:18px;height:18px}label{white-space:nowrap}#tempo{width:130px}#stage{background:#11383c;color:#fff9e8;display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:18px}svg{width:100%;display:block}#note{font:32px Georgia;color:#ffcf78}#cue{color:#a3e7d0}#bars{display:flex;gap:5px;flex-wrap:wrap}#bars button{padding:7px 12px}.tab{display:grid;grid-template-columns:22px repeat(9,1fr);margin:8px 0}.tab button,.names{padding:0;border:none;background:none;font:600 16px/25px system-ui;text-align:center}.tab button:nth-child(3n+2){border-left:1px solid #b3beb8;border-radius:0}.tab i{display:block;background:linear-gradient(transparent 47%,#a2aea9 47% 52%,transparent 52%);height:25px;font-style:normal}.tab span{background:#fffef9;display:inline-block;min-width:22px;border-radius:6px}.tab button.on,.tab button:hover{background:#ffedc8}.on span{background:#125d54;color:white}.tab em{font-size:13px;color:#8b4b24;font-style:normal}.tab .low{color:#813d08;background:#ffdb99}summary{cursor:pointer;font-weight:bold}#sheet{display:none}#hint{margin:4px 0}footer{font-size:14px} @media(max-width:720px){#stage{grid-template-columns:1fr;gap:4px}section{padding:10px}#note{font-size:23px}nav{gap:8px}.row{gap:7px}button,select{font-size:14px;padding:8px}.tab i{height:21px}.tab button,.names{line-height:21px}}
+@media print{body{background:white}header,main>*:not(h1):not(#sheet){display:none}#sheet{display:block}.block{break-inside:avoid}.block:nth-of-type(5){break-before:page}.tab i{height:18px}.tab button,.names{line-height:18px}.tab i{border-bottom:1px solid #999}.tab span{background:white}main{padding:0}h1{font-size:26px}}
+</style>
+<header><nav><b>Astral College · School of Music</b><a href="https://astralcollege.org.uk/music/">Music Department</a><a href="https://astralcollege.org.uk/">College home</a></nav></header>
+<main><small>MUS–03　 /　 Acoustic guitar　 ·　 J. S. Bach　 BWV 147</small>
+<h1>Jesu, Joy of Man’s Desiring</h1>
+<p>Eight opening bars in G major · Standard tuning · No capo · Beginner melody with optional thumb part</p>
+<details open id="intro"><summary>Your first three notes</summary>Play the open third string (G). Press it just behind the second fret with your middle finger for A. Now pluck the open second string for B. Try <b>First three notes</b> below and echo what you hear. In the music, G and A lead into B on the next beat.</details>
+<section>
+<div class="row"><select id="part" aria-label="Practice passage"><option value="1,3">First three notes</option><option value="0,8">Bar 1</option><option value="0,17">Opening · 1–2</option><option value="18,35">Answer · 3–4</option><option value="36,53">Return · 5–6</option><option value="54,71">Ending · 7–8</option><option value="0,71" selected>All eight bars</option></select>
+<button id="play">▶ Play</button><button id="back" aria-label="Previous note">◀</button><button id="next" aria-label="Next note">▶</button><button id="reset">Restart</button>
+<label><input type="checkbox" id="loop"> Loop</label><label>Tempo <input type="range" id="tempo" min="18" max="90" value="36"> <b id="speed">36</b> bpm</label></div>
+<hr style="border:0;border-top:1px solid #dedbd1">
+<div class="row"><label><input id="mel" type="checkbox" checked> Melody</label><label><input id="bass" type="checkbox"> Thumb bass</label><label><input id="click" type="checkbox"> Click</label><label><input id="count" type="checkbox" checked> Count in</label><span id="status" class="push"></span></div></section>
+<section id="stage"><div id="neck"></div><div><div id="cue"></div><div id="note"></div><div id="hand"></div><div id="ahead"></div></div></section>
+<section><div class="row"><h2 class="push">Guitar tablature</h2><div id="bars"></div></div>
+<div id="tab"></div><p id="hint"></p><div class="row"><label class="push"><input type="checkbox" id="done"> I can play this bar</label><b id="progress"></b><button id="print">Print all bars</button><button id="save">Save offline</button></div></section>
+<details><summary>Reading the tab and playing in time</summary><p>The top line is the thinnest string. A number tells you which fret to press. Zero means play the string open. Tap a column to hear it. Use the arrows to move one note at a time.</p><p>Count <b>ONE and a TWO and a THREE and a</b>. Each tap of the click covers three equal notes. Leave the very first ONE silent in the melody. The count-in gives three clicks before you start.</p><p>Alternate your picking index and middle fingers. When the melody feels easy, switch on thumb bass. Pluck the amber note with your thumb at the same time as the melody above it. Try turning Melody off and playing it yourself against the bass. The finger suggestions are for the melody alone.</p><p>Practise one bar slowly three times without a stumble. Tick the box yourself, then join two bars. Progress stays in this browser where storage is available. The tutor does not listen to your guitar.</p></details>
+<footer>Student arrangement · The optional bass is a simplified accompaniment. Finish by returning to open G on string 3 and letting it ring. <a href="https://pianotype.com/sheets/jesu-joy-of-mans-desiring/">Melody reference</a></footer><div id="sheet"></div></main>
+<script>
+const $=id=>document.getElementById(id),music=['-GABDCCED','DgHgDBGAB','CDEDCBABG','efGdfACBA','BGABDCCED','DgHgDBGAB','EDCBAGdGF','GBDgDBGBD'];
+const notes={G:[3,0],A:[3,2],B:[2,0],C:[2,1],D:[2,3],E:[1,0],H:[1,2],g:[1,3],e:[4,2],f:[4,4],d:[4,0],F:[4,4],x:[6,3],y:[5,3],z:[5,0],w:[6,0]},roots=['xyd','xxx','ydw','wzz','xyd','xxx','yxz','xxx'],labels=['','e','B','G','D','A','E'],tuning=[0,64,59,55,50,45,40],nameOf=k=>('fFH'.includes(k)?'F♯':k==='-'?'Rest':k.toUpperCase()),tips=['Wait on ONE. Let G and A lead straight into the open B.','Use the first string for high G, F♯ and G. Keep your middle finger on fret 2 as the ring finger lifts.','Walk back down from open high E. Listen for the little A–B–G turn.','Move to string 4. Use your little finger for F♯ at fret 4, then release it for open G.','This time play an open B where the opening rest used to be.','You already know this bar. Try it without the melody guide.','Drop to the open fourth string for D, then cross to open G and back for F♯.','Let the open strings ring as you climb. Add a final open G after the last D.'];
+const seq=music.join(''),bassAt=i=>i%3===0?roots[Math.floor(i/9)][i%9/3]:null;
+let pos=0,start=0,end=71,playing=false,ctx,timer,marked=[],group,token=0;
+try{marked=JSON.parse(localStorage.astralJesu||'[]')}catch{}
+function board(i){
+let s='<svg viewBox="0 0 600 208" role="img" aria-label="Guitar neck, open strings at left"><rect x="84" y="29" width="510" height="168" rx="6" fill="#583429"/>';
+for(let j=0;j<5;j++){let x=84+126*j;s+='<path stroke="'+(j?'#c7b8a0':'ivory')+'" stroke-width="'+(j?4:9)+'" d="M'+x+' 29v168"/><text x="'+(j?x-63:51)+'" y="20" text-anchor="middle" fill="white" font-size="17">'+(j||'0')+'</text>'}
+s+='<circle cx="399" cy="113" r="9" fill="#cfaa80"/>';
+for(let j=1;j<=6;j++){let y=43+(j-1)*28;s+='<text x="3" y="'+(y+6)+'" fill="white" font-size="17">'+labels[j]+'</text><path stroke="#e2cfaa" stroke-width="'+(1+j*.48)+'" d="M27 '+y+'H594"/>'}
+for(let [k,c] of [[seq[i],'#94f1d0'],[$('bass').checked&&bassAt(i),'#ffd380']])if(notes[k]){let [a,b]=notes[k],x=b?84+126*b-30:51,y=43+(a-1)*28;s+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="'+c+'"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-weight="bold" font-size="17">'+b+'</text>'}
+$('neck').innerHTML=s+'</svg>'}
+function tab(b,print=false){
+let s='<div class="names">♪<br>e<br>B<br>G<br>D<br>A<br>E<br>♩</div>';
+for(let n=0;n<9;n++){let i=b*9+n,k=seq[i],a=notes[k],l=notes[bassAt(i)];s+='<button data-i="'+i+'" class="'+(!print&&i===pos?'on':'')+'">'+nameOf(k);
+for(let j=1;j<=6;j++)s+='<i>'+(a&&a[0]===j?'<span>'+a[1]+'</span>':l&&l[0]===j&&$('bass').checked?'<span class="low">'+l[1]+'</span>':'')+'</i>';
+s+='<em>'+(n%3?['','and','a'][n%3]:1+n/3)+'</em></button>'}return s}
+function draw(){
+let b=Math.floor(pos/9),k=seq[pos],a=notes[k];board(pos);
+$('cue').textContent='Bar '+(b+1)+' of 8 · Beat '+(1+Math.floor(pos%9/3))+' · '+['start','and','a'][pos%3];
+$('note').textContent=a?nameOf(k)+' · String '+a[0]+' · '+(a[1]?'Fret '+a[1]:'Open'):'Rest';
+$('hand').textContent=a?['No fretting finger','Index finger','Middle finger','Ring finger','Little finger'][a[1]]:'Let the first count pass';
+$('ahead').textContent=pos<end?'Next   →   '+nameOf(seq[pos+1]):'End of passage';
+$('tab').innerHTML=tab(b);$('hint').textContent=tips[b];$('bars').innerHTML=music.map((_,j)=>'<button aria-label="Practise bar '+(j+1)+'" data-b="'+j+'" class="'+(b===j?'on':'')+'">'+(j+1)+(marked.includes(j)?' ✓':'')+'</button>').join('');
+$('done').checked=marked.includes(b);$('progress').textContent=marked.length+' / 8 bars';$('play').textContent=playing?'Ⅱ Pause':'▶ Play'}
+function audio(){ctx??=new AudioContext();ctx.resume();group??=ctx.createGain();group.connect(ctx.destination)}
+function sound(k,vol){if(!k)return;let t=ctx.currentTime,a=notes[k],hz=a?440*2**((tuning[a[0]]+a[1]-69)/12):k==='tick'?880:1320;
+for(let h=1;h<=(a?5:1);h++){let o=ctx.createOscillator(),v=ctx.createGain(),d=a?1.3/h:.065;o.frequency.value=hz*h;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(vol/h**1.7,t+.004);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(group);o.start(t);o.stop(t+d)}}
+function hear(i){if($('mel').checked&&notes[seq[i]])sound(seq[i],.21);if($('bass').checked)sound(bassAt(i),.15);if($('click').checked&&i%3===0)sound(i%9?'tick':'accent',.08)}
+function stop(){clearTimeout(timer);token++;playing=false;group?.disconnect();group=null;$('status').textContent='';draw()}
+function play(){if(playing)return stop();audio();playing=true;draw();let c=$('count').checked?3:0,i=pos,id=++token,due=performance.now();
+function step(){if(id!==token)return;let beat=60000/+$('tempo').value;
+if(c){$('status').textContent='Count in · '+c;sound(c===3?'accent':'tick',.1);c--;due+=beat}
+else{if(i>end){if($('loop').checked)i=start;else{playing=false;pos=start;$('status').textContent='Passage complete';draw();return}}
+$('status').textContent='Playing';pos=i++;hear(pos);draw();due+=beat/3}
+timer=setTimeout(step,Math.max(0,due-performance.now()))}step()}
+function select(){stop();[start,end]=$('part').value.split(',').map(Number);pos=start;draw()}
+function jump(i){stop();pos=i;audio();hear(i);draw()}
+if($('part').length===7)for(let j=1;j<8;j++)$('part').add(new Option('Bar '+(j+1),j*9+','+(j*9+8)));
+$('part').onchange=select;$('play').onclick=play;$('next').onclick=()=>jump(pos===end?start:pos+1);$('back').onclick=()=>jump(pos===start?end:pos-1);$('reset').onclick=select;
+$('bars').onclick=e=>{let j=e.target.dataset.b;if(j!=null){$('part').value=j*9+','+(j*9+8);select()}};
+$('tab').onclick=e=>{let btn=e.target.closest('button');if(btn){let i=+btn.dataset.i;if(i<start||i>end){$('part').value='0,71';select()}jump(i)}};
+$('tempo').oninput=()=>$('speed').textContent=$('tempo').value;$('bass').onchange=draw;
+$('done').onchange=e=>{let b=Math.floor(pos/9);marked=marked.filter(x=>x!==b);if(e.target.checked)marked.push(b);try{localStorage.astralJesu=JSON.stringify(marked)}catch{}draw()};
+window.onbeforeprint=()=>{stop();$('sheet').innerHTML='G major · 9/8 · Standard tuning · '+($('bass').checked?'With thumb bass':'Melody only')+music.map((_,b)=>'<div class="block"><b>Bar '+(b+1)+'</b><div class="tab">'+tab(b,true)+'</div></div>').join('')+'Finish on open G.'};
+$('print').onclick=()=>window.print();$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html'}));a.download='Astral-Jesu-Guitar.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+draw()
+</script></html>
