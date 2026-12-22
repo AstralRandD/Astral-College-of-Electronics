@@ -1,6 +1,18 @@
 'use strict'
 const $=id=>document.getElementById(id),el=(tag,host,txt)=>{let a=document.createElement(tag);a.textContent=txt;host.append(a);return a}
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n))
+const kits=['Kick','Snare','Hi-hat','Cymbals'],defaults=[9,8,7,6]
+let drumTracks=new Set(),drumBuses=new Map(),noiseBuffer
+kits.forEach((title,i)=>{
+ const row=el('label',$('kitLevels'),title),slider=el('input',row),out=el('output',row)
+ slider.type='range';slider.id='kit'+i;slider.min=0;slider.max=11;slider.value=defaults[i]
+ slider.setAttribute('aria-label',title);out.textContent=defaults[i]
+ slider.oninput=()=>{out.textContent=slider.value;kitVolume()}
+})
+function kitVolume(){
+ for(const buses of drumBuses.values())buses.forEach((g,i)=>g.gain.setTargetAtTime(+$('kit'+i).value/8,ctx.currentTime,.01))
+}
+$('resetKit').onclick=()=>defaults.forEach((v,i)=>{let a=$('kit'+i);a.value=v;a.oninput()})
 let lesson=0,song,bass=[],bands=[],mode=0,imported,userSong,played=new Set(),current=0,view=-1,old=-2,place=0,chosen=-1
 let ctx,master,groups=[],voices=[],clock=0,seconds=1,base=0,cursor=0,running=false,paused=false,frame,timer,token=0,queue=[],span=0
 const first=()=>4*(+$('from').value-1),end=()=>4*+$('to').value
@@ -94,12 +106,12 @@ function dots(beat){
  Array.from($('dots').children).forEach((e,i)=>e.className=i===beat?'on':'')
 }
 function volume(){
- groups.forEach((g,i)=>{if(!$('v'+i))return;let muted=mode===1&&i!==0||mode===2&&!i
+ groups.forEach((g,i)=>{if(!$('v'+i))return;let muted=mode===1&&i!==0||mode===2&&!i||mode===3&&i!==0&&!drumTracks.has(i)
  g.gain.setTargetAtTime(muted?0:+$('v'+i).value/100,ctx.currentTime,.012)})
 }
 function mix(m){
  mode=m
- ;['full','solo','take'].forEach((id,i)=>$(id).setAttribute('aria-pressed',m===i))
+ ;['full','solo','take','rhythm'].forEach((id,i)=>$(id).setAttribute('aria-pressed',m===i))
  volume()
 }
 function setupAudio(){
@@ -107,30 +119,73 @@ function setupAudio(){
  ctx=new AudioContext()
  master=ctx.createDynamicsCompressor();master.connect(ctx.destination)
  }
+ if(!noiseBuffer){
+ noiseBuffer=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate)
+ const samples=noiseBuffer.getChannelData(0)
+ for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
+ }
  if(groups.length!==song.parts.length){
  groups.forEach(g=>g.disconnect());groups=song.parts.map(()=>{let g=ctx.createGain();g.connect(master);return g})
  }
+ for(let k of drumTracks)if(!drumBuses.has(k)){
+ drumBuses.set(k,kits.map((_,i)=>{
+ let bus=ctx.createGain();bus.gain.value=+$('kit'+i).value/8;bus.connect(groups[k]);return bus
+ }))
+ }
  volume();return ctx.resume()
 }
+function kitIndex(p){
+ if(p===35||p===36)return 0
+ if([42,44,46].includes(p))return 2
+ if([49,51,52,53,55,57,59].includes(p))return 3
+ return 1
+}
+function drumHit(n,t){
+ const part=kitIndex(n.p),bus=drumBuses.get(n.k)[part]
+ function layer(source,amp,duration,attack=.002,filter=null){
+  const env=ctx.createGain(),peak=Math.max(.0001,amp*n.v)
+  env.gain.setValueAtTime(0,t)
+  env.gain.linearRampToValueAtTime(peak,t+attack)
+  env.gain.exponentialRampToValueAtTime(peak*.32,t+duration*.25)
+  env.gain.exponentialRampToValueAtTime(.0001,t+duration)
+  if(filter){source.connect(filter);filter.connect(env)}else source.connect(env)
+  env.connect(bus);source.start(t);source.stop(t+duration+.005)
+  voices.push({o:source,end:t+duration+.01})
+ }
+ function body(hz,end,amp,duration){
+  const o=ctx.createOscillator()
+  o.frequency.setValueAtTime(hz,t)
+  o.frequency.exponentialRampToValueAtTime(end,t+duration*.28)
+  layer(o,amp,duration)
+ }
+ function noise(hz,amp,duration){
+  const b=ctx.createBufferSource(),f=ctx.createBiquadFilter()
+  b.buffer=noiseBuffer;f.type='highpass';f.frequency.value=Math.min(hz,ctx.sampleRate*.39);f.Q.value=.6
+  layer(b,amp,duration,.001,f)
+ }
+ if(part===0){
+  body(145,53,.46,.31);body(235,108,.18,.155);noise(1700,.12,.036)
+ }else if(part===1){
+  body(245,168,.24,.16);noise(1100,.45,.235)
+ }else if(part===2){
+  noise(6200,.27,n.p===46?.28:.09)
+ }else{
+  noise(3800,.28,.86);body(3170,3090,.037,.36);body(4750,4720,.027,.54)
+ }
+}
 function note(n,t,len,preview=false){
- const drum=n.drum||n.k<0,k=n.k,vol=(n.v||.7)*(drum?.16:!k?.24:.066)
+ if(n.drum){if(!n.fill||$('fills').checked)drumHit(n,t);return}
+ const k=n.k,click=k<0,vol=(n.v||.7)*(click?.16:!k?.24:.066)
  let g=ctx.createGain();g.connect(preview||k<0?master:groups[k])
- const hit=n.p===35||n.p===36
- len=drum?(hit?.16:.085):clamp(len,.048,6)
+ len=click?.085:clamp(len,.048,6)
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.006)
- g.gain.exponentialRampToValueAtTime(drum?.0001:Math.max(.0001,vol*.46),t+len*.8)
+ g.gain.exponentialRampToValueAtTime(click?.0001:Math.max(.0001,vol*.46),t+len*.8)
  g.gain.exponentialRampToValueAtTime(.0001,t+len)
  function sound(o,gain){
  let v=ctx.createGain();v.gain.value=gain;o.connect(v);v.connect(g);o.start(t);o.stop(t+len+.015);voices.push({o,end:t+len+.02})
  }
- if(drum&&k>=0&&!hit){
- let buf=ctx.createBuffer(1,Math.ceil(len*ctx.sampleRate),ctx.sampleRate),data=buf.getChannelData(0)
- for(let j=0;j<data.length;j++)data[j]=Math.random()*2-1
- let noise=ctx.createBufferSource();noise.buffer=buf;sound(noise,n.p===42?.34:.88)
- if(n.p===42||n.p===46)return
- }
  let o=ctx.createOscillator()
- if(drum){o.frequency.setValueAtTime(k<0?n.p:hit?135:185,t);if(hit)o.frequency.exponentialRampToValueAtTime(45,t+.11);sound(o,1);return}
+ if(click){o.frequency.value=n.p;sound(o,1);return}
  let f=440*2**((n.p-69)/12)
  o.frequency.value=f;o.type=k?'triangle':'sine';sound(o,1)
  if(!k)for(let h of [2,3,4]){let a=ctx.createOscillator();a.frequency.value=f*h;sound(a,.8/h)}
@@ -197,10 +252,16 @@ function range(a,b){
 }
 function loadTune(data){
  if(song)stop()
+ for(const buses of drumBuses.values())buses.forEach(g=>g.disconnect())
+ drumBuses.clear()
+ drumTracks=new Set(data?data.events.filter(n=>n.drum).map(n=>n.k):[])
+ $('kit').hidden=!drumTracks.size
+ $('fillLabel').hidden=!data?.events.some(n=>n.fill)
  song=data;view=-1;old=-2
  $('player').hidden=!song
  $('mix').replaceChildren()
- for(let id of ['full','take','solo'])$(id).disabled=!song
+ for(let id of ['full','take','solo','rhythm'])$(id).disabled=!song
+ $('rhythm').disabled=!drumTracks.size
  if(!song)return
  bass=song.events.filter(x=>x.k===0)
  bands=Array.from({length:song.bars},()=>[])
@@ -209,7 +270,7 @@ function loadTune(data){
  $('dots').innerHTML='<i></i>'.repeat(4)
  song.parts.forEach((part,i)=>{
  let l=el('label',$('mix'),part),input=el('input',l),out=el('output',l)
- input.type='range';input.id='v'+i;input.min=0;input.max=100;input.value=i?64:89;out.textContent=input.value+'%'
+ input.type='range';input.id='v'+i;input.min=0;input.max=100;input.value=drumTracks.has(i)?88:i?64:89;out.textContent=input.value+'%'
  input.oninput=()=>{out.textContent=input.value+'%';volume()}
  })
  mix(0);tempo(song.bpm)
@@ -287,7 +348,7 @@ function speed(v){
 }
 $('tempo').oninput=()=>speed(+$('tempo').value)
 $('slower').onclick=()=>speed(+$('tempo').value===song.bpm?Math.round(song.bpm/2):song.bpm)
-;['full','solo','take'].forEach((id,i)=>$(id).onclick=()=>mix(i))
+;['full','solo','take','rhythm'].forEach((id,i)=>$(id).onclick=()=>mix(i))
 async function walk(dir){
  let a=lower(bass,first()),b=lower(bass,end())
  if(a>=b){$('countdown').textContent='No bass in range';return}

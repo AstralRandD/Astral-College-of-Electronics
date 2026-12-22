@@ -40,7 +40,7 @@ function locate(p){
 }
 function exercise(i){
  const seq=['E A D G','G G C G','G G G G','G C G C','G C D G','G C D G C D G D','G G G G C C G G D C G D'][i].split(' ')
- const ev=[],add=(t,p,d,k,v=.8,loc=null)=>ev.push({t,p,d,k,v,loc})
+ const ev=[],add=(t,p,d,k,v=.8,loc=null)=>ev.push({t,p,d,k,v,loc,drum:k===1})
  seq.forEach((c,j)=>{
  let start=j*4,root={G:31,C:36,D:38,E:28,A:33}[c],last=seq[(j+1)%seq.length]
  const chord={G:[55,59,62],C:[52,55,60],D:[54,57,62],A:[52,57,61],E:[52,56,59]}[c]
@@ -51,8 +51,18 @@ function exercise(i){
  }
  for(let beat=0;beat<4;beat++){
  let t=start+beat
- add(t,beat%2?38:36,.15,1);add(t,42,.08,1,.38)
- if(i>=2)add(t+2/3,42,.08,1,.29)
+ // Keep the downbeat and backbeat intact even during a fill.
+ add(t,beat%2?38:36,.15,1,beat===0?.99:beat%2?.91:.85)
+ add(t,42,.08,1,beat%2?.58:.72)
+ if(i>=2)add(t+2/3,42,.08,1,.43)
+ if(i>=5){
+  const extra=(time,p,v)=>ev.push({t:time,p,d:.2,k:1,v,drum:true,fill:true})
+  if(beat===0&&j%4===0)extra(t,49,.68)
+  if(beat===3&&j%4===3){
+   extra(t+1/3,38,.46)
+   extra(t+2/3,38,.72)
+  }else if(i===6&&j%2&&beat===2)extra(t+2/3,36,.64)
+ }
  if(i>0&&beat%2)chord.forEach(n=>add(t,n,.55,2,.5))
  if(!i)continue
  if(i===1)b(beat,root,.8)
@@ -78,7 +88,7 @@ function phrase(src){
  if(cells.length!==12)throw Error('Bar '+(j+1)+' needs 12 spaces. Separate entries with a space.')
  cells.forEach((c,k)=>{
  let t=j*4+k/3
- if(k%3===0)ev.push({k:1,p:k%6?38:36,t,d:.12,v:.8})
+ if(k%3===0)ev.push({k:1,drum:true,p:k%6?38:36,t,d:.12,v:.8})
  if(c==='.'){prev=null;return}
  if(c==='-'&&prev){prev.d+=1/3;return}
  if(!/^[EADG]\d{1,2}$/.test(c)||+c.slice(1)>20)throw Error('Check bar '+(j+1)+', position '+(k+1)+'. Use E0 to G20, a dot, or a dash after a note.')

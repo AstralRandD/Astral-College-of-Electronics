@@ -651,7 +651,7 @@ const catalogue = {
    "title": "The Astral Bass Guitar Tutor",
    "checks": "rw",
    "question": "Try the shuffle at half speed and take over the bass. Did the fretboard, timing and suggested fingers help? Please include the lesson and bar number.",
-   "version": "2dc0dcdbb334"
+   "version": "996c7a94b1dd"
   }
  ],
  "labels": {
