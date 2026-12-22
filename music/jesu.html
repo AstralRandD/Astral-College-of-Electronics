@@ -13,12 +13,18 @@
 <button id="play">▶ Play</button><button id="back" aria-label="Previous note">◀</button><button id="next" aria-label="Next note">▶</button><button id="reset">Restart</button>
 <label><input type="checkbox" id="loop"> Loop</label><label>Tempo <input type="range" id="tempo" min="18" max="90" value="36"> <b id="speed">36</b> bpm</label></div>
 <hr style="border:0;border-top:1px solid #dedbd1">
-<div class="row"><label><input id="mel" type="checkbox" checked> Melody</label><label><input id="bass" type="checkbox"> Thumb bass</label><label><input id="click" type="checkbox"> Click</label><label><input id="count" type="checkbox" checked> Count in</label><span id="status" class="push"></span></div></section>
+<div class="row"><label><input id="mel" type="checkbox" checked> Melody</label><label><input id="bass" type="checkbox"> Thumb bass</label><label><input id="click" type="checkbox"> Click</label><label><input id="count" type="checkbox" checked> Count in</label><span id="status" class="push"></span></div>
+<div class="row" style="background:#e6f1eb;padding:10px;border-radius:10px;margin-top:10px">
+<label><input type="checkbox" id="band" checked> <b>Accompaniment</b></label>
+<select id="style" aria-label="Ensemble"><option value="both">Strings &amp; cello</option><option value="strings">Strings only</option><option value="cello">Cello only</option></select>
+<label>Level <input id="level" type="range" min="0" max="100" value="55" style="width:95px"> <output id="amount">55%</output></label>
+<strong id="chord" style="margin-left:auto"></strong></div>
+<div style="font-size:14px;margin-top:6px">To play the tune yourself, untick <b>Melody</b>. The ensemble follows your tempo and loops. Leave <b>Thumb bass</b> off until you want to learn the guitar bass part.</div></section>
 <section id="stage"><div id="neck"></div><div><div id="cue"></div><div id="note"></div><div id="hand"></div><div id="ahead"></div></div></section>
 <section><div class="row"><h2 class="push">Guitar tablature</h2><div id="bars"></div></div>
 <div id="tab"></div><p id="hint"></p><div class="row"><label class="push"><input type="checkbox" id="done"> I can play this bar</label><b id="progress"></b><button id="print">Print all bars</button><button id="save">Save offline</button></div></section>
 <details><summary>Reading the tab and playing in time</summary><p>The top line is the thinnest string. A number tells you which fret to press. Zero means play the string open. Tap a column to hear it. Use the arrows to move one note at a time.</p><p>Count <b>ONE and a TWO and a THREE and a</b>. Each tap of the click covers three equal notes. Leave the very first ONE silent in the melody. The count-in gives three clicks before you start.</p><p>Alternate your picking index and middle fingers. When the melody feels easy, switch on thumb bass. Pluck the amber note with your thumb at the same time as the melody above it. Try turning Melody off and playing it yourself against the bass. The finger suggestions are for the melody alone.</p><p>Practise one bar slowly three times without a stumble. Tick the box yourself, then join two bars. Progress stays in this browser where storage is available. The tutor does not listen to your guitar.</p></details>
-<footer>Student arrangement · The optional bass is a simplified accompaniment. Finish by returning to open G on string 3 and letting it ring. <a href="https://pianotype.com/sheets/jesu-joy-of-mans-desiring/">Melody reference</a></footer><div id="sheet"></div></main>
+<footer>Student arrangement · The ensemble uses synthesised string sounds. The optional thumb part is a separate guitar exercise. Finish by returning to open G on string 3 and letting it ring. <a href="https://pianotype.com/sheets/jesu-joy-of-mans-desiring/">Melody reference</a></footer><div id="sheet"></div></main>
 <script>
 const $=id=>document.getElementById(id),music=['-GABDCCED','DgHgDBGAB','CDEDCBABG','efGdfACBA','BGABDCCED','DgHgDBGAB','EDCBAGdGF','GBDgDBGBD'];
 const notes={G:[3,0],A:[3,2],B:[2,0],C:[2,1],D:[2,3],E:[1,0],H:[1,2],g:[1,3],e:[4,2],f:[4,4],d:[4,0],F:[4,4],x:[6,3],y:[5,3],z:[5,0],w:[6,0]},roots=['xyd','xxx','ydw','wzz','xyd','xxx','yxz','xxx'],labels=['','e','B','G','D','A','E'],tuning=[0,64,59,55,50,45,40],nameOf=k=>('fFH'.includes(k)?'F♯':k==='-'?'Rest':k.toUpperCase()),tips=['Wait on ONE. Let G and A lead straight into the open B.','Use the first string for high G, F♯ and G. Keep your middle finger on fret 2 as the ring finger lifts.','Walk back down from open high E. Listen for the little A–B–G turn.','Move to string 4. Use your little finger for F♯ at fret 4, then release it for open G.','This time play an open B where the opening rest used to be.','You already know this bar. Try it without the melody guide.','Drop to the open fourth string for D, then cross to open G and back for F♯.','Let the open strings ring as you climb. Add a final open G after the last D.'];
@@ -38,6 +44,7 @@ for(let n=0;n<9;n++){let i=b*9+n,k=seq[i],a=notes[k],l=notes[bassAt(i)];s+='<but
 for(let j=1;j<=6;j++)s+='<i>'+(a&&a[0]===j?'<span>'+a[1]+'</span>':l&&l[0]===j&&$('bass').checked?'<span class="low">'+l[1]+'</span>':'')+'</i>';
 s+='<em>'+(n%3?['','and','a'][n%3]:1+n/3)+'</em></button>'}return s}
 function draw(){
+$('chord').textContent=$('band').checked?'Chord · '+score[Math.floor(pos/3)]:'';
 let b=Math.floor(pos/9),k=seq[pos],a=notes[k];board(pos);
 $('cue').textContent='Bar '+(b+1)+' of 8 · Beat '+(1+Math.floor(pos%9/3))+' · '+['start','and','a'][pos%3];
 $('note').textContent=a?nameOf(k)+' · String '+a[0]+' · '+(a[1]?'Fret '+a[1]:'Open'):'Rest';
@@ -48,13 +55,56 @@ $('done').checked=marked.includes(b);$('progress').textContent=marked.length+' /
 function audio(){ctx??=new AudioContext();ctx.resume();group??=ctx.createGain();group.connect(ctx.destination)}
 function sound(k,vol){if(!k)return;let t=ctx.currentTime,a=notes[k],hz=a?440*2**((tuning[a[0]]+a[1]-69)/12):k==='tick'?880:1320;
 for(let h=1;h<=(a?5:1);h++){let o=ctx.createOscillator(),v=ctx.createGain(),d=a?1.3/h:.065;o.frequency.value=hz*h;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(vol/h**1.7,t+.004);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(group);o.start(t);o.stop(t+d)}}
-function hear(i){if($('mel').checked&&notes[seq[i]])sound(seq[i],.21);if($('bass').checked)sound(bassAt(i),.15);if($('click').checked&&i%3===0)sound(i%9?'tick':'accent',.08)}
-function stop(){clearTimeout(timer);token++;playing=false;group?.disconnect();group=null;$('status').textContent='';draw()}
-function play(){if(playing)return stop();audio();playing=true;draw();let c=$('count').checked?3:0,i=pos,id=++token,due=performance.now();
+// Each dotted crotchet has a low cello note and three upper voices.
+const chords={
+ G:[43,50,55,59], 'G/B':[47,50,55,59], C:[36,52,55,60],
+ 'D7':[38,48,54,57], Em:[40,52,55,59], 'D/A':[45,50,54,57],
+ 'D7/A':[45,48,54,57], 'G/D':[38,50,55,59]
+};
+const score=['G','G/B','C', 'G','G','G/B', 'C','D7','Em','Em','D/A','D7/A',
+ 'G','G/B','C','G','G','G/B','C','G','D7','G','G/D','G'];
+let bus,upper,lower;
+function mix(){
+ const level=+$('level').value;
+ $('amount').textContent=level+'%';
+ $('chord').textContent=$('band').checked?'Chord · '+score[Math.floor(pos/3)]:'';
+ if(!bus)return;
+ const t=ctx.currentTime,style=$('style').value;
+ for(const [node,g] of [[bus,$('band').checked?level/100:0],[upper,style==='cello'?0:1],[lower,style==='strings'?0:1]]){
+ node.gain.cancelScheduledValues(t);
+ node.gain.setTargetAtTime(g,t,.013)
+ }
+}
+function ensemble(i,seconds){
+ if(!bus){
+ bus=ctx.createGain();upper=ctx.createGain();lower=ctx.createGain();
+ upper.connect(bus);lower.connect(bus);bus.connect(group);
+ bus.gain.value=upper.gain.value=lower.gain.value=0;mix()
+ }
+ const t=ctx.currentTime, d=seconds||60/+$('tempo').value;
+ chords[score[Math.floor(i/3)]].forEach((m,j)=>{
+ const bass=j===0, duration=bass?d*.87:d, attack=Math.min(bass?.045:.14,d*.24);
+ for(const cents of (bass?[0]:[-4,4])){
+ const o=ctx.createOscillator(),v=ctx.createGain();
+ o.type='triangle';o.frequency.value=440*2**((m-69+cents/100)/12);
+ let a=(bass?.135:.033)*(i%9===0?1:.83);
+ v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(a,t+attack);
+ v.gain.linearRampToValueAtTime(a*.73,t+duration*.88);
+ v.gain.linearRampToValueAtTime(0,t+duration+.09);
+ o.connect(v).connect(bass?lower:upper);o.start(t);o.stop(t+duration+.1)
+ }
+ })
+}
+$('level').oninput=$('band').onchange=$('style').onchange=mix;
+function hear(i,entry=false){
+ if(i%3===0||entry||!playing)ensemble(i,playing?(3-i%3)*20/+$('tempo').value:.65);
+ if($('mel').checked&&notes[seq[i]])sound(seq[i],.21);if($('bass').checked)sound(bassAt(i),.15);if($('click').checked&&i%3===0)sound(i%9?'tick':'accent',.08)}
+function stop(){clearTimeout(timer);token++;playing=false;group?.disconnect();group=bus=upper=lower=null;$('status').textContent='';draw()}
+function play(){if(playing)return stop();stop();audio();playing=true;draw();let entry=true,c=$('count').checked?3:0,i=pos,id=++token,due=performance.now();
 function step(){if(id!==token)return;let beat=60000/+$('tempo').value;
 if(c){$('status').textContent='Count in · '+c;sound(c===3?'accent':'tick',.1);c--;due+=beat}
-else{if(i>end){if($('loop').checked)i=start;else{playing=false;pos=start;$('status').textContent='Passage complete';draw();return}}
-$('status').textContent='Playing';pos=i++;hear(pos);draw();due+=beat/3}
+else{if(i>end){if($('loop').checked){i=start;entry=true}else{if(end===71){ensemble(0,1.8);if($('mel').checked)sound('G',.21)}playing=false;pos=start;$('status').textContent='Passage complete';draw();return}}
+$('status').textContent='Playing';pos=i++;hear(pos,entry);entry=false;draw();due+=beat/3}
 timer=setTimeout(step,Math.max(0,due-performance.now()))}step()}
 function select(){stop();[start,end]=$('part').value.split(',').map(Number);pos=start;draw()}
 function jump(i){stop();pos=i;audio();hear(i);draw()}
@@ -64,7 +114,7 @@ $('bars').onclick=e=>{let j=e.target.dataset.b;if(j!=null){$('part').value=j*9+'
 $('tab').onclick=e=>{let btn=e.target.closest('button');if(btn){let i=+btn.dataset.i;if(i<start||i>end){$('part').value='0,71';select()}jump(i)}};
 $('tempo').oninput=()=>$('speed').textContent=$('tempo').value;$('bass').onchange=draw;
 $('done').onchange=e=>{let b=Math.floor(pos/9);marked=marked.filter(x=>x!==b);if(e.target.checked)marked.push(b);try{localStorage.astralJesu=JSON.stringify(marked)}catch{}draw()};
-window.onbeforeprint=()=>{stop();$('sheet').innerHTML='G major · 9/8 · Standard tuning · '+($('bass').checked?'With thumb bass':'Melody only')+music.map((_,b)=>'<div class="block"><b>Bar '+(b+1)+'</b><div class="tab">'+tab(b,true)+'</div></div>').join('')+'Finish on open G.'};
+window.onbeforeprint=()=>{stop();$('sheet').innerHTML='G major · 9/8 · Standard tuning · '+($('bass').checked?'With thumb bass':'Melody only')+music.map((_,b)=>'<div class="block"><b>Bar '+(b+1)+'　 ·　'+score.slice(b*3,b*3+3).join('　 /　')+'</b><div class="tab">'+tab(b,true)+'</div></div>').join('')+'Finish on open G.'};
 $('print').onclick=()=>window.print();$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html'}));a.download='Astral-Jesu-Guitar.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 draw()
 </script></html>
