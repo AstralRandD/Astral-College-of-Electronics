@@ -627,7 +627,7 @@ const catalogue = {
    "title": "Understanding Feynman diagrams",
    "checks": "rcw",
    "question": "Build beta minus decay. Try the wrong neutral lepton. Does the feedback help you see why an antineutrino is needed?",
-   "version": "37384606f29d"
+   "version": "d515ce161204"
   },
   {
    "id": "AISPORTS-01",
