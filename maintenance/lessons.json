@@ -571,5 +571,12 @@
     "title": "The Astral Bass Guitar Tutor",
     "checks": "w",
     "question": "Try the shuffle at half speed and take over the bass. Did the fretboard, timing and suggested fingers help? Please include the lesson and bar number."
+  },
+  {
+    "id": "ENG-01",
+    "path": "english/tempest.html",
+    "title": "The Tempest · Exploring Shakespeare",
+    "checks": "w",
+    "question": "Compare one study passage with the original and try two Director’s Laboratory presets. Do the explanations and staging choices help you explain an interpretation?"
   }
 ]

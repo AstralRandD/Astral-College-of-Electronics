@@ -652,6 +652,14 @@ const catalogue = {
    "checks": "rw",
    "question": "Try the shuffle at half speed and take over the bass. Did the fretboard, timing and suggested fingers help? Please include the lesson and bar number.",
    "version": "af35822aec71"
+  },
+  {
+   "id": "ENG-01",
+   "path": "english/tempest.html",
+   "title": "The Tempest · Exploring Shakespeare",
+   "checks": "rw",
+   "question": "Compare one study passage with the original and try two Director’s Laboratory presets. Do the explanations and staging choices help you explain an interpretation?",
+   "version": "c95a13534431"
   }
  ],
  "labels": {
