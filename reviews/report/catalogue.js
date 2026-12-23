@@ -658,8 +658,8 @@ const catalogue = {
    "path": "english/tempest.html",
    "title": "The Tempest · Exploring Shakespeare",
    "checks": "rw",
-   "question": "Compare one study passage with the original and try two Director’s Laboratory presets. Do the explanations and staging choices help you explain an interpretation?",
-   "version": "c95a13534431"
+   "question": "Compare a study passage with the original, navigate two different scenes in the Director’s Laboratory and try two contrasting presets. Do the illustrations, staging choices and Forbidden Planet comparison help you explain an interpretation?",
+   "version": "e1f40412b930"
   }
  ],
  "labels": {
