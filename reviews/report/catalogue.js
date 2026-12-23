@@ -659,7 +659,7 @@ const catalogue = {
    "title": "The Tempest · Exploring Shakespeare",
    "checks": "rw",
    "question": "Compare a study passage with the original, navigate two different scenes in the Director’s Laboratory and try two contrasting presets. Do the illustrations, staging choices and Forbidden Planet comparison help you explain an interpretation?",
-   "version": "e1f40412b930"
+   "version": "eb3802d592d8"
   }
  ],
  "labels": {
