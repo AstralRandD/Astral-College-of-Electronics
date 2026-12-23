@@ -61,7 +61,7 @@ function deepIllustration(canvas,scene){
   if(scene==='oxygen'){arrow(370,248,370,48,'#dff5e6');label('Atmospheric oxygen increases',380,32);label('Iron-rich sediments',380,374,'#f3e2ac')}
   else{label('Very little oxygen in the air',380,55,'#f7f1d2');label('Possible local oxygen oasis',380,143);label('Microbial photosynthesis',380,368,'#ffebba')}break;
  case 'partner':
-  bg('#0a303b','#154d50');ell(148,194,80,74,'#477d6c','#c0e5bd',3);line([[112,200],[122,168],[158,182],[182,164],[201,205],[151,219],[123,206]],'#f0e5ad',3);rod(248,257,40,17,-.6,'#d77b50');label('Archaeal-related host',148,94);label('Bacterial partner',237,311);line([[315,188],[337,188],[359,188],[381,188]],'#f6d38e',3);label('?',349,161,'#ffe0a4',35);cell(565,195,115);label('Later eukaryotic cell',566,56);label('Mitochondria',595,343,'#ffcfaa');arrow(595,322,610,266,'#ffcfaa');label('Nucleus',543,93,'#e3eafa');arrow(541,105,548,163,'#e3eafa');break;
+  bg('#0a303b','#154d50');ell(148,194,80,74,'#477d6c','#c0e5bd',3);line([[112,200],[122,168],[158,182],[182,164],[201,205],[151,219],[123,206]],'#f0e5ad',3);rod(248,257,40,17,-.6,'#d77b50');label('Archaeal-related host',148,94);label('Bacterial partner',237,311);line([[315,188],[337,188],[359,188],[381,188]],'#f6d38e',3);label('?',349,161,'#ffe0a4',35);cell(565,195,115);label('Later eukaryotic cell',566,56);label('Mitochondria',595,343,'#ffcfaa');arrow(595,322,626,221,'#ffcfaa');label('Nucleus',543,93,'#e3eafa');arrow(541,105,548,163,'#e3eafa');break;
  case 'spiny':
   bg('#21464b','#142f36');for(let i=0;i<100;i++)ell(rand(i+99)*W,rand(i+208)*H,1.4,1.4,'#d9e3b333');spiny(225,185,90);spiny(510,217,66);label('Organic wall and ornamentation',380,364);break;
  case 'filaments':case 'alga':
@@ -133,7 +133,7 @@ function showAge(value){
   E('dt-source').href=r[6];E('dt-source').textContent=r[7]+' ↗';E('dt-caption').textContent=r[8];
   const canvas=E('dt-scene');canvas.setAttribute('aria-label',r[8]);deepIllustration(canvas,r[3]);
  }
- E('dt-when').textContent=(Math.abs(age-r[0])<.0005?'Milestone · ':'Most recent milestone passed · ')+ageText(r[0]);
+ const hypothetical=r[2].includes('Hypothesis')||r[2].includes('Model range');E('dt-when').textContent=(Math.abs(age-r[0])<.0005?(hypothetical?'Illustrative waypoint · ':'Milestone · '):(hypothetical?'Latest teaching waypoint passed · ':'Most recent milestone passed · '))+ageText(r[0]);
  E('dt-jump').value=Math.abs(age-r[0])<.0005?String(n):'';
  E('dt-clock').textContent=clockText(age);
  E('dt-hand').style.transform='rotate('+((1-age/full)*360)+'deg)';
