@@ -76,6 +76,7 @@ endmodule
  if(id==='earth'){earth(c,v,theta,palette[v.ink].map(hex=>'#'+hex),elapsed);status='EARTH   /   '+v.spin+'°/s   ·   TILT '+v.tilt+'°'}
  else if(id==='matrix'){matrix(c,v,mem,elapsed);status=v.state.toUpperCase()+'   /   '+v.size}
  else {const phase=clock.paint(id);if(id==='bird')status=phase}
+ if(typeof SceneSound!=='undefined')SceneSound.update(b.name,id,{elapsed,theta,satellite:v.sat,state:v.state,pattern:v.pattern,density:v.density,speed:v.speed,columns:parseInt(v.size,10),step:mem.step,serial:mem.serial,activity:mem.activity,second:Math.floor(Date.now()/1000)})
  get('.live').textContent=status
  get('.now').textContent=override?'Cuckoo interrupt':modes[id]
  get('.hint').textContent='Browser display active. The board ZIP and Verilog buttons below use your FPGA scene list.'
@@ -165,7 +166,8 @@ function matrix(c,v,b,t){
  if(b.key!==key){b.key=key;b.cells=new Float32Array(nx*ny);b.step=-1;b.seed=0xACE1}
  const step=Math.floor(t*v.speed),count=nx*ny
  if(b.step!==step){
- b.step=step
+ b.step=step;b.serial=(b.serial||0)+1
+ let brightness=0
  for(let i=0;i<count;i++){
  const x=i%nx,y=Math.floor(i/nx)
  for(let n=0;n<8;n++)b.seed=(b.seed>>>1)^((b.seed&1)?0xb400:0)
@@ -175,7 +177,8 @@ function matrix(c,v,b,t){
  if(v.pattern==='Clusters')prob*=.94+.94*Math.sin(x*.59+step*.35)*Math.cos(y*.76-step*.21)
  if(v.pattern==='Fault')prob=x%7===0?.98:y%4===0?0:prob
  b.cells[i]=b.seed/65536<prob?1:b.cells[i]*v.fade/100
- }}
+ brightness+=b.cells[i]
+ }b.activity=brightness/count}
  c.fillStyle='#071015';c.fillRect(0,0,640,480)
  const inks={Amber:'#ffb146',Green:'#76ffad',Red:'#ff6352',White:'#fff5dc',Ice:'#75deff'}
  const w=dx*.81,h=Math.min(dy*.8,w*v.shape/100)

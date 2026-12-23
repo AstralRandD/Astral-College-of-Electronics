@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Astral Display Laboratory V4 · Tang Nano 9K</title>
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Astral Display Laboratory V5 · Tang Nano 9K</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eee9dc;color:#142e35;font:16px/1.5 system-ui,sans-serif}a{color:inherit;text-underline-offset:4px}
 header{background:#112d35;color:#f8edd8;border-bottom:4px solid #cf913f}header div,main{max-width:1150px;margin:auto;padding:16px 4%}header div,.row,nav,.strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{font-size:14px}header strong,.push{margin-right:auto}header strong,.kicker,.strip,.tag,label{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
@@ -31,17 +31,30 @@ article{align-self:start}.xybox{border-block:1px solid #ccc2ac;padding:12px 0;ma
 .choices .warn{border-color:#972d24;color:#972d24}.choices .warn[aria-pressed=true]{background:#922a23;color:white}
 
 [hidden]{display:none!important}.br-glass{image-rendering:auto}.br-clock{aspect-ratio:4/3;width:100%;background:#102b31}.br-box{padding-bottom:13px;margin-bottom:14px;border-bottom:1px solid #c2b8a0}.br-box>label select{font-size:16px;background:#ecf4ef;border-color:#788e81}.br-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}.br-grid input[type=range]{display:block;width:100%;accent-color:#0c625c}.br-grid output{color:#99441b;letter-spacing:0}.br-banner{background:#fffaf0;border:1px solid #c9bda3;padding:12px;border-radius:9px;margin:10px 0}.br-banner .row{gap:7px}.br-banner p,.intro p{font-size:14px}.br-banner p{margin-top:6px}.br-banner input{accent-color:#0c625c;vertical-align:middle}.br-banner button{padding:8px 10px}
+.scene-audio{margin:14px 0 16px;padding:16px 18px;border:1px solid #97b2a7;border-left:5px solid #0c625c;background:#e2eee6;border-radius:9px}.scene-audio h2{margin:0 0 5px}.scene-audio p{font-size:14px}.scene-audio button[aria-pressed="true"]{background:#9a4b27;border-color:#9a4b27}.scene-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,1fr));gap:12px;margin:13px 0;align-items:start}.scene-controls label{min-width:0;letter-spacing:.025em}.scene-controls input[type=range],.scene-controls select{width:100%;display:block;margin:6px 0 0;accent-color:#0c625c}.scene-controls select{padding:6px}.scene-controls .hum{grid-column:1/-1;display:flex;align-items:center;gap:8px}.scene-readouts{display:grid;grid-template-columns:1fr 1fr;gap:8px;font:13px ui-monospace,monospace;color:#e1fbd8}.scene-readouts p{padding:9px 10px;background:#173b39;border-radius:4px;overflow-wrap:anywhere}.scene-audio details{margin:9px 0 0;font-size:14px}.scene-audio details p{margin:7px 0}.scene-audio summary{cursor:pointer;font-weight:650}.scene-audio #scene-status{margin-top:7px;color:#23554c}@media(max-width:800px){.scene-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.scene-readouts{grid-template-columns:1fr}} 
 </style>
 <header><div><strong>Astral College</strong><nav><a href="../">College home</a><a href="./">Department VII</a><a href="instrument.html">Instrument Designer</a><a href="panel.html">Panel designer</a></nav></div></header>
-<main><div class="intro"><div class="kicker">CE–02 · VERSION 4 &nbsp; / &nbsp; Creative Electronics &nbsp; · &nbsp; Tang Nano 9K</div>
+<main><div class="intro"><div class="kicker">CE–02 · VERSION 5 &nbsp; / &nbsp; Creative Electronics &nbsp; · &nbsp; Tang Nano 9K</div>
 <div class="row"><h1 class="push">Display Laboratory</h1><button id="pause">Pause previews</button></div>
 <div class="br-banner"><div class="row"><span class="tag push">Automatic Brain</span><button id="br-computer">FPGA scenes</button><button id="br-orbit">Earth + matrix</button><button id="br-clock">Clocks</button><button id="br-cuckoo" class="primary">Cuckoo clock</button></div>
-<div class="row" style="margin-top:8px"><button id="brDemo">▶ Call once</button><button id="brStop">Stop call</button><label><input type="checkbox" id="brTour"> Tour</label><label><input type="checkbox" id="brHour"> Hourly on B</label><label>Volume <input type="range" id="brVol" min="0" max="100" value="55"></label><a href="cuckoo.html">Cuckoo Clock Workshop</a></div>
-<p id="brainNote" role="status">Choose either monitor independently below. Tour changes the pair every 10 seconds. Hourly calls use local time while this page is awake. Warnings take priority.</p></div><p>Select <b>⚠ Warnings</b> on either board to interrupt its display. Try <b>Acknowledge</b>, then <b>Clear input</b> to reveal the running sequence. Click a selected ordinary scene to remove it. Select more than one for an automatic sequence. Each board runs independently.</p></div>
+<div class="row" style="margin-top:8px"><button id="brDemo">▶ Call once</button><button id="brStop">Stop call</button><label><input type="checkbox" id="brTour"> Tour</label><label><input type="checkbox" id="brHour"> Hourly on B</label><label>Cuckoo volume <input type="range" id="brVol" min="0" max="100" value="55"></label><a href="cuckoo.html">Cuckoo Clock Workshop</a></div>
+<p id="brainNote" role="status">Choose either monitor independently below. Tour changes the pair every 10 seconds. Hourly calls use local time while this page is awake. Warnings take priority.</p></div><section class="scene-audio" aria-labelledby="scene-heading">
+<div class="row"><div class="push"><h2 id="scene-heading">Sound of the Automatic Brain</h2><p>Listen to the electronics at work. The sounds follow the current displays in real time.</p></div><button class="primary" id="scene-enable" aria-pressed="false">Enable scene sounds</button></div>
+<div class="scene-controls">
+<label>Volume <output id="scene-volume-value">30%</output><input id="scene-volume" type="range" min="0" max="100" value="30"></label>
+<label>Complexity <output id="scene-complexity-value">60%</output><input id="scene-complexity" type="range" min="0" max="100" value="60"></label>
+<label>Pitch <output id="scene-pitch-value">0 st</output><input id="scene-pitch" type="range" min="-12" max="12" value="0"></label>
+<label>Waveform<select id="scene-wave"><option>Auto</option><option value="sine">Sine</option><option value="triangle">Triangle</option><option value="square">Square</option><option value="sawtooth">Sawtooth</option></select></label>
+<label>Listen to<select id="scene-source"><option value="Both">Both monitors</option><option value="A">Board A</option><option value="B">Board B</option></select></label>
+<label class="hum"><input id="scene-hum" type="checkbox"> Retro 50 Hz hum</label></div>
+<div class="scene-readouts"><p id="scene-a">Board A</p><p id="scene-b">Board B</p></div>
+<p id="scene-status" role="status">Sound off — enable to listen.</p>
+<details><summary>Try the six activity-matrix sound personalities</summary><p>Choose <b>Earth + matrix</b>, set Listen to <b>Board B</b> and change its Operating state. Standby gives a quiet relay pulse; Computing chatters as the lamps update; Searching scans up in pitch; Overload adds a busy buzz; Malfunction makes irregular falling tones. Custom lets you set pattern, density and update speed. Sound is a creative interpretation of the display, not a recording of hardware.</p><p>In FPGA scenes, radar pings at target crossings; the X–Y sound follows its frequency ratio and chosen waveforms. Select Auto waveform to hear each scene's original character. The pitch and complexity controls change the sound only. Cuckoo calls have their own controls above.</p></details>
+</section><p>Select <b>⚠ Warnings</b> on either board to interrupt its display. Try <b>Acknowledge</b>, then <b>Clear input</b> to reveal the running sequence. Click a selected ordinary scene to remove it. Select more than one for an automatic sequence. Each board runs independently.</p></div>
 <div class="deck" id="deck"></div>
 <div class="download row"><div class="push"><h2>Take it to the bench</h2><p>Browser clocks, globe and matrix are excluded. Two FPGA scene folders · Verilog, pin assignments, timing, simulation and build notes</p></div><button id="both">Download both boards ↓ ZIP</button></div>
 <p id="status" role="status"></p>
-<p><strong>Experimental source · awaiting synthesis and hardware tests.</strong> Each Nano sends silent 640 × 480 video at 60 Hz through its HDMI connector. Check your monitor accepts that mode. The generated designs and previews simulate signals and data. The glass effect is for the browser only. Globe coastlines use Natural Earth 1:110m data. The Cuckoo mechanism menu offers a separate experimental Verilog controller without graphics or sound.</p>
+<p><strong>Experimental source · awaiting synthesis and hardware tests.</strong> The scene sound synthesiser is browser-only and is not included in the Verilog or ZIP. Each Nano sends silent 640 × 480 video at 60 Hz through its HDMI connector. Check your monitor accepts that mode. The generated designs and previews simulate signals and data. The glass effect is for the browser only. Globe coastlines use Natural Earth 1:110m data. The Cuckoo mechanism menu offers a separate experimental Verilog controller without graphics or sound.</p>
 <details class="panel"><summary>Try this · from a straight line to a moving knot</summary>
 <p>Choose <b>Circle</b> for equal sine waves with 90° between them. Slide the Y phase to 0° to collapse the circle into a line. At 180° the line slopes the other way. X and Y count the cycles completed in one drawing pass.</p>
 <p>Try <b>2:3</b>, gentle drift and long persistence. Each pass lights fresh pixels while older positions fade. Change just the Y wave to triangle to see where the curves straighten. A sawtooth jumps at its reset, so gaps are intentional.</p>
@@ -62,7 +75,8 @@ article{align-self:start}.xybox{border-block:1px solid #ccc2ac;padding:12px 0;ma
 <p>Sequence order follows your clicks. Next changes the preview only. Motion affects animation, not dwell time. Start with one scene if you run out of logic or miss timing. These designs run unaided. There is no Arduino or I²C input in this edition.</p>
 <p>Already have a working video pipeline? Use display.v alone. Use astral_video for the complete raster. With Lissajous selected, astral_pixels also requires the brightness signal from scene_xy. The ZIP includes an optional simulation test with expected colours from this preview.</p></details>
 <footer><a href="automatic-brain.html">The Astral Automatic Brain</a> &nbsp; · &nbsp; <a href="https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html">Sipeed board reference ↗</a></footer></main>
-<script src="automatic-brain.js"></script>
+<script src="scene-sound.js?v=5"></script>
+<script src="automatic-brain.js?v=5"></script>
 <script>
 const wrapper="// Astral College CE-02 | Tang Nano 9K | video only (DVI over HDMI)\n// Experimental Gowin wrapper. 27 MHz reference -> 126 MHz -> 25.2 MHz.\n// Select astral_top as top. Do not include the simulation testbench.\nmodule astral_top(input wire clk27,\n output wire tmds_clk_p, tmds_clk_n,\n output wire [2:0] tmds_d_p, tmds_d_n);\n wire fast, pix, locked;\n rPLL #(.FCLKIN(\"27\"),.IDIV_SEL(2),.FBDIV_SEL(13),.ODIV_SEL(4),\n        .DEVICE(\"GW1NR-9C\")) pll(\n   .CLKIN(clk27),.CLKOUT(fast),.LOCK(locked),.RESET(1'b0),.RESET_P(1'b0),\n   .CLKFB(1'b0),.FBDSEL(6'b0),.IDSEL(6'b0),.ODSEL(6'b0),\n   .PSDA(4'b0),.DUTYDA(4'b0),.FDLY(4'b0));\n CLKDIV #(.DIV_MODE(\"5\"),.GSREN(\"false\")) div5(\n   .HCLKIN(fast),.RESETN(locked),.CALIB(1'b0),.CLKOUT(pix));\n reg [7:0] ready;\n always @(posedge pix or negedge locked)\n   if(!locked) ready<=0; else ready<={ready[6:0],1'b1};\n wire rst=~ready[7];\n wire [23:0] rgb;\n wire hs,vs,de;\n astral_video video(pix,rst,rgb,hs,vs,de);\n wire [9:0] blue,green,red;\n astral_encoder enc0(pix,rst,de,{vs,hs},rgb[7:0],blue);\n astral_encoder enc1(pix,rst,de,2'b0,rgb[15:8],green);\n astral_encoder enc2(pix,rst,de,2'b0,rgb[23:16],red);\n astral_pair pair0(pix,fast,rst,blue,tmds_d_p[0],tmds_d_n[0]);\n astral_pair pair1(pix,fast,rst,green,tmds_d_p[1],tmds_d_n[1]);\n astral_pair pair2(pix,fast,rst,red,tmds_d_p[2],tmds_d_n[2]);\n astral_pair clock_pair(pix,fast,rst,10'b0000011111,tmds_clk_p,tmds_clk_n);\nendmodule\n\nmodule astral_pair(input wire pix,fast,rst,input wire [9:0] symbol,\n output wire pos,neg);\n wire serial;\n OSER10 ser(.Q(serial),.PCLK(pix),.FCLK(fast),.RESET(rst),\n .D0(symbol[0]),.D1(symbol[1]),.D2(symbol[2]),.D3(symbol[3]),.D4(symbol[4]),\n .D5(symbol[5]),.D6(symbol[6]),.D7(symbol[7]),.D8(symbol[8]),.D9(symbol[9]));\n ELVDS_OBUF driver(.I(serial),.O(pos),.OB(neg));\nendmodule\n\nmodule astral_encoder(input wire clk,rst,de,input wire [1:0] ctrl,\n input wire [7:0] data,output reg [9:0] symbol);\n function [3:0] ones;\n   input [7:0] value;\n   integer j;\n   begin\n     ones=0;\n     for(j=0;j<8;j=j+1) ones=ones+value[j];\n   end\n endfunction\n wire [3:0] count=ones(data);\n wire use_xnor=count>4 || (count==4 && !data[0]);\n wire [7:0] q;\n assign q[0]=data[0];\n genvar i;\n generate for(i=1;i<8;i=i+1) begin: chain\n   assign q[i]=q[i-1]^data[i]^use_xnor;\n end endgenerate\n // Running disparity in half-bit pairs. Bit 9 requests inversion.\n reg signed [5:0] rd;\n wire signed [5:0] delta=$signed({2'b00,ones(q)})-6'sd4;\n wire inv=(rd==0 || delta==0) ? use_xnor : (rd[5]==delta[5]);\n always @(posedge clk) begin\n   if(rst) begin rd<=0;symbol<=10'b1101010100;end\n   else if(!de) begin\n     rd<=0;\n     case(ctrl)\n       0:symbol<=10'b1101010100;\n       1:symbol<=10'b0010101011;\n       2:symbol<=10'b0101010100;\n       3:symbol<=10'b1010101011;\n     endcase\n   end else begin\n     symbol<={inv,~use_xnor,inv ? ~q : q};\n     if(inv) rd<=rd-delta+(use_xnor ? 6'sd0 : 6'sd1);\n     else rd<=rd+delta-(use_xnor ? 6'sd1 : 6'sd0);\n   end\n end\nendmodule\n",constraints="// Tang Nano 9K only. Check your board revision before programming.\nIO_LOC \"clk27\" 52;\nIO_PORT \"clk27\" IO_TYPE=LVCMOS33 PULL_MODE=NONE;\nIO_LOC \"tmds_clk_p\" 69,68;\nIO_LOC \"tmds_d_p[0]\" 71,70;\nIO_LOC \"tmds_d_p[1]\" 73,72;\nIO_LOC \"tmds_d_p[2]\" 75,74;\nIO_PORT \"tmds_clk_p\" PULL_MODE=NONE DRIVE=8;\nIO_PORT \"tmds_d_p[0]\" PULL_MODE=NONE DRIVE=8;\nIO_PORT \"tmds_d_p[1]\" PULL_MODE=NONE DRIVE=8;\nIO_PORT \"tmds_d_p[2]\" PULL_MODE=NONE DRIVE=8;\n";
 const modes=[
@@ -801,6 +815,7 @@ const renderers=boards.map(b=>{
    if(a.active){
     const before=Math.floor(a.frame/32)
     a.frame+=ms*.06
+    SceneSound.update(b.name,'warning',{frame:a.frame,acked:a.acked,level:a.level})
     if(!force&&(a.acked||a.motion==='Steady'||before===Math.floor(a.frame/32)))return
     get('.live').textContent=a.acked?'ACKNOWLEDGED · INPUT ACTIVE':'SIMULATED INPUT · '+a.level.toUpperCase()
     get('.now').textContent='Warning override · '+a.mode
@@ -814,10 +829,12 @@ const renderers=boards.map(b=>{
    const f=Math.floor(elapsed*.06),index=Math.floor(f/duration(b))%b.ids.length
    const m=pick(b.ids[index]),t=phase(b,f)
    const isXY=m.id==='xy'
+   if(!isXY)SceneSound.update(b.name,m.id,{f,t,rate:b.rate})
    if(!force&&current===index&&(isXY?lastFrame===f:prev===t||m.id==='test'))return
    lastFrame=f
    if(isXY){
      const r=engine.advance(f),c=b.xy
+     SceneSound.update(b.name,'xy',{f,t,ratio:r,xy:{...c},rate:b.rate})
      const angle=((Math.round(c.phase*8192/360)+f*(c.demo?16:c.drift)*b.rate/2)&8191)*360/8192
      get('.live').textContent='X:Y  '+r.join(':')+'   ·   Y phase '+angle.toFixed(1)+'°'+(c.demo?'   ·   TOUR':'')
    }else get('.live').textContent=' '
@@ -904,6 +921,8 @@ const renderers=boards.map(b=>{
  update();render.calling=brain.active;return render
 })
 Brain.init()
+if(new URLSearchParams(location.search).get("scene")==="xy")document.getElementById("br-computer").click()
+SceneSound.init();SceneSound.setPaused(paused)
 function save(value,name){
  const a=document.createElement('a')
  a.href=URL.createObjectURL(typeof value==='string'?new Blob([value],{type:'text/plain;charset=utf-8'}):value)
@@ -923,7 +942,7 @@ function showSource(){
 $('source').ontoggle=$('which').onchange=$('file').onchange=showSource
 $('single').onclick=()=>save($('code').textContent,$('file').value.split('/').pop())
 function label(){$('pause').textContent=paused?'Run previews':'Pause previews'}
-$('pause').onclick=()=>{paused=!paused;label()}
+$('pause').onclick=()=>{paused=!paused;SceneSound.setPaused(paused);label()}
 label();let last=performance.now()
 function animate(now){
  if(now-last>=32){for(const render of renderers)if(!paused||render.calling())render(paused?0:Math.min(now-last,250));last=now}
