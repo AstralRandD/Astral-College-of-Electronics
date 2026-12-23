@@ -595,7 +595,7 @@ const catalogue = {
    "title": "Where did eukaryotes come from?",
    "checks": "rw",
    "question": "Choose a claim and examine the evidence. Can you tell which conclusions are well supported and which are still debated?",
-   "version": "9d90d7204a76"
+   "version": "4b4e24bc7bc9"
   },
   {
    "id": "BIO-02",
