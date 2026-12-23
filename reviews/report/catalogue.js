@@ -603,7 +603,7 @@ const catalogue = {
    "title": "The Virtual Mitochondrion Laboratory · Krebs cycle",
    "checks": "rcw",
    "question": "Reduce the oxygen supply. Does the lesson explain why the Krebs cycle slows even though it does not use oxygen directly?",
-   "version": "2229bdb0491a"
+   "version": "9eeb2022ff2d"
   },
   {
    "id": "CHEM-01",
