@@ -51,7 +51,7 @@ const events=[
 {e:-6,title:"Quarks become confined",text:"After a few millionths of a second, quarks joined into composite particles such as protons and neutrons. CERN describes the earlier hot phase as a quark–gluon plasma."},
 {e:0,title:"One second",text:"At about one second, the Universe was still a hot particle-and-light soup, near 10 billion °C in NASA’s overview. It continued expanding and cooling; the first light nuclei formed in the following minutes."}
 ];
-function pretty(e){if(e===0)return supers["0"];const v=Math.round(e);return "10"+({"-43":"⁻⁴³","-36":"⁻³⁶","-12":"⁻¹²","-6":"⁻⁶"}[v]||"⁻"+String(Math.abs(v)).split("").map(d=>({"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"}[d])).join("")))+" s"}
+function pretty(e){if(e===0)return supers["0"];const v=Math.round(e),digits={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};return supers[String(v)]||"10⁻"+String(Math.abs(v)).split("").map(d=>digits[d]).join("")+" s"}
 function moveLog(){const e=+log.value,p=(e+43)/43*100;cursor.style.left=p+"%";out.value=pretty(e);out.textContent=pretty(e);let event=events[0];for(const x of events){if(e>=x.e)event=x}zTitle.textContent=event.title;zText.textContent=event.text}
 log.addEventListener("input",moveLog);moveLog();
 let timer=null;document.getElementById("zoomPlay").addEventListener("click",function(){if(timer){clearInterval(timer);timer=null;this.textContent="▶ Run this second";return}if(+log.value>=0)log.value=-43;this.textContent="Ⅱ Pause";timer=setInterval(()=>{let n=+log.value+.25;if(n>=0){n=0;clearInterval(timer);timer=null;document.getElementById("zoomPlay").textContent="▶ Run this second"}log.value=n;moveLog()},80)});
