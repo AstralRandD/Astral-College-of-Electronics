@@ -274,7 +274,7 @@ function motorPaint(){
  $('motor-supply').setAttribute('aria-pressed',motor.supply)
  $('motor-block').textContent=motor.blocked?'Unblock synthase':'Block synthase'
  $('motor-block').setAttribute('aria-pressed',motor.blocked)
- $('motor-status').textContent=motor.blocked?'Blocked · no rotation or ATP release.':motor.reserve===0?'Gradient exhausted · motor stopped. Restore oxygen.':motor.supply?'Respiratory chain maintains the gradient.':'Oxygen off · using the remaining gradient.'
+ const condition=motor.blocked?'Blocked · no rotation or ATP release.':motor.reserve===0?'Gradient exhausted · motor stopped. Restore oxygen.':motor.supply?'Respiratory chain maintains the gradient.':'Oxygen off · using the remaining gradient.'; const beta=[0,1,2].map(i=>'β'+(i+1)+' '+motorNames[(i+q.siteShift)%3]).join(' · '); $('motor-status').textContent=condition+' Catalytic sites: '+beta+'.'
  motorMoved=false
 }
 function motorAdvance(){
