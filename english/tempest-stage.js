@@ -126,7 +126,50 @@ function updateText(){let d=S[at],st=state(),p=d.presets.find(p=>p[1]===st.block
  $('stage-description').textContent=p[6];$('stage-question').textContent=d.question;$('stage-contrast').textContent=d.contrast;
  canvas.setAttribute('aria-label','Illustrated stage: '+d.place+'; '+d.cast.map(x=>x[0]).join(', ')+'. '+p[6]); 
 }
-function draw(){if(at<0)return;paint(canvas,at,state(),time);updateText()}
+function draw(){if(at<0)return;paint(canvas,at,state(),time);updateText();renderBlocking()}
+function renderBlocking(){
+ const d=S[at],st=state(),actors=$('blocking-actors'),route=$('blocking-route'),set=$('blocking-set'),svgNS='http://www.w3.org/2000/svg';
+ const el=(name,attrs,parent)=>{let n=document.createElementNS(svgNS,name);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));parent.appendChild(n);return n};
+ actors.replaceChildren();route.replaceChildren();set.replaceChildren();
+ // A few simple overhead symbols make the selected location legible without pretending this is a historical ground plan.
+ const setText=(txt,x,y)=>{let t=el('text',{x,y,class:'plan-label','text-anchor':'middle'},set);t.textContent=txt};
+ if(d.art==='deck'){el('path',{d:'M70 70 L430 70 L450 105 L50 105 Z',fill:'#7b6247',stroke:'#c0a77a','stroke-width':2},set);el('line',{x1:250,y1:105,x2:250,y2:55,stroke:'#d0b788','stroke-width':4},set);setText('SHIP DECK',250,92)}
+ else if(d.art==='cell'){el('rect',{x:185,y:65,width:130,height:75,rx:5,fill:'#746c5d',stroke:'#c7b896','stroke-width':2},set);el('path',{d:'M175 67 L250 38 L325 67',fill:'none',stroke:'#c7b896','stroke-width':4},set);setText('PROSPERO’S CELL',250,128)}
+ else if(['grove','forest'].includes(d.art)){for(const [x,y,r] of [[100,76,24],[165,56,28],[335,65,27],[404,88,22]])el('circle',{cx:x,cy:y,r,fill:'#47705a',stroke:'#a3b48a','stroke-width':2},set);setText(d.art==='grove'?'SHELTERED GROVE':'MYSTERIOUS FOREST',250,120)}
+ else if(d.art==='shore'){el('path',{d:'M45 83 Q110 55 175 83 T305 83 T455 83',fill:'none',stroke:'#78aeb0','stroke-width':5},set);el('path',{d:'M45 105 Q110 77 175 105 T305 105 T455 105',fill:'none',stroke:'#78aeb0','stroke-width':3},set);setText('ROCKY SHORE',250,63)}
+ else if(d.art==='logs'){el('line',{x1:160,y1:77,x2:340,y2:77,stroke:'#a8895e','stroke-width':11,'stroke-linecap':'round'},set);el('line',{x1:180,y1:99,x2:320,y2:99,stroke:'#8d704e','stroke-width':8,'stroke-linecap':'round'},set);setText('WORK CLEARING',250,58)}
+ else if(d.art==='banquet'){el('rect',{x:175,y:64,width:150,height:45,rx:5,fill:'#74533b',stroke:'#d8be82','stroke-width':3},set);for(let x=195;x<320;x+=30)el('circle',{cx:x,cy:85,r:5,fill:'#dcb96f'},set);setText('ENCHANTED BANQUET',250,128)}
+ else if(d.art==='masque'){el('ellipse',{cx:250,cy:83,rx:98,ry:35,fill:'#8a704a55',stroke:'#d8bd80','stroke-width':3},set);setText('MASQUE SPACE',250,89)}
+ else if(d.art==='circle'){el('circle',{cx:250,cy:83,r:42,fill:'none',stroke:'#a7c3ae','stroke-width':3,'stroke-dasharray':'5 5'},set);setText('RECKONING',250,88)}
+ else if(d.art==='epilogue'){setText('BARE THEATRE',250,85)}
+ const list=d.cast.map(([name,role])=>({name,role})),focus=d.focus,rival=d.rival;
+ let positions=new Map();
+ if(st.block==='crew'){
+  positions.set(focus,[250,190]);
+  const rest=list.filter(a=>a.name!==focus);
+  rest.forEach((a,j)=>positions.set(a.name,[65+(j+1)*370/(rest.length+1),92+(j%2)*18]));
+ }else if(st.block==='court'){
+  positions.set(rival,[250,196]);
+  positions.set(focus,[130,125]);
+  const rest=list.filter(a=>a.name!==focus&&a.name!==rival);
+  rest.forEach((a,j)=>positions.set(a.name,[235+(j+1)*205/(rest.length+1),82+(j%2)*17]));
+ }else{
+  positions.set(focus,[135,155]);
+  if(list.some(a=>a.name===rival))positions.set(rival,[365,155]);
+  const rest=list.filter(a=>a.name!==focus&&a.name!==rival);
+  rest.forEach((a,j)=>positions.set(a.name,[j%2===0?75:425,65+Math.floor(j/2)*34]));
+ }
+ for(let j=0;j<list.length;j++){let a=list[j];if(!positions.has(a.name)){positions.set(a.name,[70+j*360/Math.max(1,list.length-1),90+(j%2)*20])}}
+ const [fx,fy]=positions.get(focus)||[250,150];
+ el('circle',{cx:fx,cy:fy,r:28,fill:'#e4b95d20',stroke:'#e4b95d','stroke-width':2,'stroke-dasharray':'4 4'},actors);
+ const side=$('stage-route-side').value,dir=$('stage-route-direction').value,edge=side==='left'?[35,145]:side==='right'?[465,145]:[250,31],from=dir==='in'?edge:[fx,fy],to=dir==='in'?[fx,fy]:edge;
+ if(side!=='none')el('path',{d:'M'+from[0]+' '+from[1]+' Q'+((from[0]+to[0])/2)+' '+(Math.min(from[1],to[1])-28)+' '+to[0]+' '+to[1],class:'blocking-route-line'},route);
+ for(const a of list){const [x,y]=positions.get(a.name),g=el('g',{class:'blocking-person'+(a.name===focus?' focus':'')},actors);el('circle',{cx:x,cy:y,r:a.name===focus?11:8,class:'person-disc'},g);let label=el('text',{x,y:y+24,'text-anchor':'middle'},g);label.textContent=a.name}
+ const routeFrom=side==='left'?'stage left':side==='right'?'stage right':'upstage';
+ $('blocking-caption').textContent=(dir==='in'?'Proposed entrance from ':'Proposed exit towards ')+routeFrom+'. '+focus+' is highlighted; move the focus, blocking preset or route to compare the composition.';
+ const names=list.map(a=>a.name).join(', ');$('blocking-map').setAttribute('aria-label','Overhead blocking proposal for '+d.place+'. '+st.block+' layout. Cast: '+names+'. '+$('blocking-caption').textContent);
+}
+
 function drawHero(){paint(hero,at,def(at),0,true);hero.setAttribute('aria-label','Illustrated scene: '+S[at].place+'; '+S[at].moment)}
 function mute(){epoch++;soundOn=false;if(master)levels();$('stage-sound').textContent='Enable sound';$('stage-sound').setAttribute('aria-pressed','false');$('stage-thunder').disabled=true;$('stage-status').textContent='Sound off. No flashing lights.'}
 function sync(i){i=clamp(i,0,S.length-1);if(i===at)return;if(at>=0){settings[at]=state();put('director-notes-'+at,$('director-notes').value)}mute();at=i;time=0;let d=S[i],s=scenes[i];$('hero-scene').value=i;$('stage-scene').value=i;$('hero-caption').textContent=s.ref+' · '+d.place+' — '+d.moment;$('stage-moment').textContent=d.moment;
@@ -144,6 +187,7 @@ for(const id of ['hero-prev','hero-next','stage-prev','stage-next'])$(id).onclic
 $('read-current-stage').onclick=()=>onNavigate(at,false,true,S[at].beat);
 $('open-current-stage').onclick=()=>onNavigate(at,true,true);
 for(const id of controls)$(id).addEventListener('input',()=>{draw();levels()});
+for(const id of ['stage-route-direction','stage-route-side'])$(id).addEventListener('change',renderBlocking);
 $('stage-volume').addEventListener('input',()=>{updateText();levels()});$('stage-motion').addEventListener('change',draw);
 document.querySelectorAll('[data-preset]').forEach((b,j)=>b.onclick=()=>{let p=S[at].presets[j];apply({light:p[2],int:p[3],focus:p[4],block:p[1],costume:p[5],scenery:j===2&&[7,9].includes(at)?'bare':'painted'});draw();levels()});
 $('director-notes').addEventListener('input',()=>put('director-notes-'+at,$('director-notes').value));
