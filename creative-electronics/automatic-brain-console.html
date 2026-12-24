@@ -106,21 +106,21 @@ function rotatePoint(x,y,a,tx,ty){let c=Math.cos(a),s=Math.sin(a);return [tx+x*c
 function clipLine(x0,y0,x1,y1){const dx=x1-x0,dy=y1-y0;let t0=0,t1=1;const p=[-dx,dx,-dy,dy],q=[x0,W-1-x0,y0,H-1-y0];for(let i=0;i<4;i++){if(Math.abs(p[i])<1e-12){if(q[i]<0)return null;}else{let t=q[i]/p[i];if(p[i]<0)t0=Math.max(t0,t);else t1=Math.min(t1,t);if(t0>t1)return null;}}return [x0+t0*dx,y0+t0*dy,x0+t1*dx,y0+t1*dy];}
 const STARS=(()=>{let rand=rng(54192);return Array.from({length:35},()=>[rand()*W,rand()*H,.16+rand()*.3]);})();
 function scene(s,diagnostic=false){const out=[];function line(x0,y0,x1,y1,ink="main",i=1){let c=clipLine(x0,y0,x1,y1);if(c)out.push({x0:c[0],y0:c[1],x1:c[2],y1:c[3],ink,intensity:clamp(i,0,1)});}
- function poly(points,x,y,a,ink,i=1){let p=points.map(v=>rotatePoint(v[0],v[1],a,x,y));for(let k=1;k<p.length;k++)line(...p[k-1],...p[k],ink,i);}
+ function polyAt(points,x,y,a,ink,i=1){let p=points.map(v=>rotatePoint(v[0],v[1],a,x,y));for(let k=1;k<p.length;k++)line(...p[k-1],...p[k],ink,i);}
  function circle(x,y,r,ink,i=.6,n=18){let a=[x+r,y];for(let j=1;j<=n;j++){let t=j*TAU/n,b=[x+r*Math.cos(t),y+r*Math.sin(t)];line(...a,...b,ink,i);a=b;}}
  function arrow(x,y,vx,vy,k,ink,i=.8){let X=x+vx*k,Y=y+vy*k,a=Math.atan2(vy,vx);line(x,y,X,Y,ink,i);line(X,Y,X-8*Math.cos(a-.55),Y-8*Math.sin(a-.55),ink,i);line(X,Y,X-8*Math.cos(a+.55),Y-8*Math.sin(a+.55),ink,i);}
  for(let [x,y,i] of STARS)line(x,y,x+1,y,"star",i);
  for(let x=48;x<W-45;x+=23){let z=Math.min(x+10,W-46);line(x,courierY(x),z,courierY(z),"route",.24);}
  for(let y=H*.35;y<=H*.65;y+=13){line(W-42,y,W-42,y+7,"route",.42);}
  const p=s.ship,c=s.courier;
- for(const r of s.rocks){poly([...r.verts,r.verts[0]],r.x,r.y,r.a,"rock",.78);let v=r.verts;poly([v[1],[-r.r*.15,r.r*.1],v[(v.length-2+v.length)%v.length]],r.x,r.y,r.a,"rock",.32);if(r.hp>1){poly([[-r.r*.17,-r.r*.15],[0,0],[r.r*.15,-r.r*.1]],r.x,r.y,r.a,"rock",.47);}}
- for(const v of s.salvage){let a=s.elapsed*1.3,alpha=Math.min(1,v.life/2);poly([[7,0],[0,7],[-7,0],[0,-7],[7,0]],v.x,v.y,a,"salvage",alpha);line(v.x-2,v.y,v.x+2,v.y,"salvage",alpha);}
+ for(const r of s.rocks){polyAt([...r.verts,r.verts[0]],r.x,r.y,r.a,"rock",.78);let v=r.verts;polyAt([v[1],[-r.r*.15,r.r*.1],v[(v.length-2+v.length)%v.length]],r.x,r.y,r.a,"rock",.32);if(r.hp>1){polyAt([[-r.r*.17,-r.r*.15],[0,0],[r.r*.15,-r.r*.1]],r.x,r.y,r.a,"rock",.47);}}
+ for(const v of s.salvage){let a=s.elapsed*1.3,alpha=Math.min(1,v.life/2);polyAt([[7,0],[0,7],[-7,0],[0,-7],[7,0]],v.x,v.y,a,"salvage",alpha);line(v.x-2,v.y,v.x+2,v.y,"salvage",alpha);}
  for(const q of s.pulses){let norm=hyp(q.vx,q.vy)||1;line(q.x-8*q.vx/norm,q.y-8*q.vy/norm,q.x,q.y,"pulse",1);}
  for(const v of s.particles){let k=v.life/v.max;line(v.x,v.y,v.x-v.vx*.036,v.y-v.vy*.036,"particle",k);}
  // The angular twin-boom patrol craft and boxy survey courier are original geometry.
- let pAlpha=1;if(p.invuln>.1&&s.mode==="playing")pAlpha=.55+.45*(Math.sin(s.elapsed*24)>0);poly(CRAFT,p.x,p.y,p.a,"ship",pAlpha);poly([[8,0],[0,-5],[-4,-3],[-4,3],[0,5],[8,0]],p.x,p.y,p.a,"ship",.58);
- if(s.thrusting&&s.mode==="playing"){let l=13+9*Math.abs(Math.sin(s.elapsed*39));poly([[-12,-5],[-12-l,0],[-12,5]],p.x,p.y,p.a,"pulse",.96);}if(s.braking&&s.mode==="playing")poly([[3,-5],[14,-9],[12,-2]],p.x,p.y,p.a,"pulse",.75);
- let ca=c.invuln>0&&s.mode==="playing"?.5+.5*(Math.sin(s.elapsed*20)>0):.95;poly(COURIER,c.x,c.y,0,"courier",ca);poly([[-11,-9],[-1,-9],[-1,9],[-11,9],[-11,-9]],c.x,c.y,0,"courier",.56);poly([[3,-9],[11,0],[3,9]],c.x,c.y,0,"courier",.65);line(c.x-25,c.y-3,c.x-36,c.y-3,"courier",.4);line(c.x-25,c.y+3,c.x-36,c.y+3,"courier",.4);
+ let pAlpha=1;if(p.invuln>.1&&s.mode==="playing")pAlpha=.55+.45*(Math.sin(s.elapsed*24)>0);polyAt(CRAFT,p.x,p.y,p.a,"ship",pAlpha);polyAt([[8,0],[0,-5],[-4,-3],[-4,3],[0,5],[8,0]],p.x,p.y,p.a,"ship",.58);
+ if(s.thrusting&&s.mode==="playing"){let l=13+9*Math.abs(Math.sin(s.elapsed*39));polyAt([[-12,-5],[-12-l,0],[-12,5]],p.x,p.y,p.a,"pulse",.96);}if(s.braking&&s.mode==="playing")polyAt([[3,-5],[14,-9],[12,-2]],p.x,p.y,p.a,"pulse",.75);
+ let ca=c.invuln>0&&s.mode==="playing"?.5+.5*(Math.sin(s.elapsed*20)>0):.95;polyAt(COURIER,c.x,c.y,0,"courier",ca);polyAt([[-11,-9],[-1,-9],[-1,9],[-11,9],[-11,-9]],c.x,c.y,0,"courier",.56);polyAt([[3,-9],[11,0],[3,9]],c.x,c.y,0,"courier",.65);line(c.x-25,c.y-3,c.x-36,c.y-3,"courier",.4);line(c.x-25,c.y+3,c.x-36,c.y+3,"courier",.4);
  if(diagnostic){circle(p.x,p.y,12,"diag");circle(c.x,c.y,17,"diag");arrow(p.x,p.y,p.vx,p.vy,.35,"velocity");arrow(p.x,p.y,Math.cos(p.a),Math.sin(p.a),44,"diag");for(const r of s.rocks){circle(r.x,r.y,r.r,"diag",.35,14);arrow(r.x,r.y,r.vx,r.vy,.45,"velocity",.45);}}
  return out;
 }
