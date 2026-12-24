@@ -12,7 +12,7 @@
 <body>
 <header><div><b>Astral College · Department of Physics</b><a href="./">Physics Department</a><a href="../">College home</a></div></header>
 <main>
-<section class="hero"><small class="tag">PHY–02 · Cosmology and the history of the Universe</small><h1>Cosmic Deep Time</h1><p class="lead">From the first fraction of a second to the Universe we see tonight.</p><p>Travel through the changing Universe, then zoom into the first second. Two views are needed because a timeline that shows 13.8 billion years cannot also make tiny fractions of a second legible.</p></section>
+<section class="hero"><small class="tag">PHY–02 · Cosmology and the history of the Universe</small><h1>Cosmic Deep Time</h1><p class="lead">From the first fraction of a second to the Universe we see tonight.</p><p>Travel through the changing Universe, then zoom into the first ten seconds. Two views are needed because a timeline that shows 13.8 billion years cannot also make tiny fractions of a second legible.</p></section>
 <nav class="nav" aria-label="Lesson sections"><a href="#journey">The long journey ↓</a><a href="#first-ten-seconds">Zoom through the first ten seconds ↓</a><a href="#evidence">How we know ↓</a></nav>
 <section class="grid" id="journey">
 <div class="panel"><small>View 1 · cosmic history</small><h2>A story across 13.8 billion years</h2><p>Choose a stop, or press play. This overview is deliberately a sequence of chapters, not a ruler: the early universe is too compressed to show at this scale.</p>
@@ -53,7 +53,7 @@ const events=[
 {e:Math.log10(6),title:"Electron–positron annihilation · around 6 seconds",text:"As the Universe cools below the energy needed to make electron–positron pairs, many pairs annihilate into photons. This unfolds over time, not at one exact instant. Neutrinos have already largely decoupled, so the energy mostly heats the photon bath."},
 {e:1,title:"Ten seconds",text:"The early Universe is still a hot plasma of particles and light. Electron–positron annihilation is underway; the first light nuclei will not form until the Universe is a few minutes old."}
 ];
-function pretty(e){if(e===0)return supers["0"];const v=Math.round(e),digits={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};return supers[String(v)]||"10⁻"+String(Math.abs(v)).split("").map(d=>digits[d]).join("")+" s"}
+function pretty(e){if(e===0)return supers["0"];if(e> -1)return Number(Math.pow(10,e).toPrecision(2))+" s";const v=Math.round(e),digits={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};return supers[String(v)]||"10⁻"+String(Math.abs(v)).split("").map(d=>digits[d]).join("")+" s"}
 function moveLog(){const e=+log.value,p=(e+43)/44*100;cursor.style.left=p+"%";out.value=pretty(e);out.textContent=pretty(e);let event=events[0];for(const x of events){if(e>=x.e)event=x}zTitle.textContent=event.title;zText.textContent=event.text}
 log.addEventListener("input",moveLog);moveLog();
 let timer=null;document.getElementById("zoomPlay").addEventListener("click",function(){if(timer){clearInterval(timer);timer=null;this.textContent="▶ Run this second";return}if(+log.value>=1)log.value=-43;this.textContent="Ⅱ Pause";timer=setInterval(()=>{let n=+log.value+.25;if(n>=0){n=0;clearInterval(timer);timer=null;document.getElementById("zoomPlay").textContent="▶ Run this second"}log.value=n;moveLog()},80)});
