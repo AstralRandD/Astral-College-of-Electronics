@@ -144,7 +144,7 @@ function renderBlocking(){
  else if(d.art==='epilogue'){setText('BARE THEATRE',250,85)}
  const list=d.cast.map(([name,role])=>({name,role})),focus=d.focus,rival=d.rival;
  let positions=new Map();
- if(st.block==='crew'){
+ if(list.length===1){positions.set(focus,st.block==='court'?[250,115]:[250,190]);}else if(st.block==='crew'){
   positions.set(focus,[250,190]);
   const rest=list.filter(a=>a.name!==focus);
   rest.forEach((a,j)=>positions.set(a.name,[65+(j+1)*370/(rest.length+1),92+(j%2)*18]));
