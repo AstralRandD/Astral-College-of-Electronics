@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A gentle, interactive journey through Euclid’s proof that there are infinitely many primes.">
+<title>Euclid’s proof · Infinitely many primes | Astral College</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f2e5;color:#18283c;font:17px/1.65 Georgia,serif}header{background:#14283f;color:#fffaf0;border-bottom:5px solid #b99a59}header .bar,main,footer{width:min(1050px,94%);margin:auto}header .bar{padding:14px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:600 .9rem/1.5 system-ui,sans-serif}a{color:#782e40;text-underline-offset:3px}main{padding:25px 0 45px}.eyebrow{font:700 .75rem/1.5 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#805b24}h1,h2,h3{line-height:1.2}h1{font-size:clamp(2.35rem,6vw,4.4rem);font-weight:normal;margin:.2em 0 .35em;color:#14283f}h2{font-size:clamp(1.55rem,3vw,2.1rem);font-weight:normal;margin:.15em 0 .5em}h3{font-size:1.25rem;margin:.1em 0 .4em}.hero,.panel{background:#fffaf0;border:1px solid #d2bf98;border-radius:8px;padding:clamp(17px,3vw,30px);margin:15px 0}.hero{border-top:5px solid #b99a59}.hero p{max-width:75ch}.lead{font-size:1.2rem}.quick{background:#e9eee7;border-left:4px solid #46725d;padding:12px 16px;margin:15px 0}.steps{counter-reset:proof;display:grid;gap:12px}.step{counter-increment:proof;background:#fffaf0;border:1px solid #d2bf98;border-radius:7px;padding:18px 20px 18px 68px;position:relative}.step:before{content:counter(proof);position:absolute;left:17px;top:17px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#14283f;color:#fffaf0;font:700 1rem system-ui}.math{font:700 clamp(1.1rem,3vw,1.6rem)/1.5 ui-monospace,monospace;overflow-wrap:anywhere;color:#174a55;background:#edf1ea;padding:9px 12px;border-radius:4px;margin:10px 0}.interactive{background:#14283f;color:#fffaf0;border-radius:10px;padding:clamp(17px,3vw,28px);margin:16px 0}.interactive .eyebrow{color:#e4c78c}.interactive h2{color:#fff0cb}.control{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:16px 0}.control input{width:100%;accent-color:#efc878}.control output{font:700 .92rem/1.4 system-ui,sans-serif;color:#ffe0a1;min-width:150px}.numbers{font:700 1.15rem ui-monospace,monospace;overflow-wrap:anywhere;color:#173b45;background:#f6f1e4;padding:13px;border-radius:5px;margin:8px 0}.lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.lab-box{background:#1e3c4a;border:1px solid #547078;border-radius:7px;padding:14px}.lab-box p{margin:.3em 0}.remainders{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.remainder{background:#dcebdc;color:#164c3b;padding:5px 9px;border-radius:4px;font:700 .85rem system-ui}.result{background:#f9efd4;color:#263642;border-left:4px solid #d5a34d;padding:12px 15px;border-radius:4px;margin-top:13px}.btn{cursor:pointer;border:1px solid #9aafad;background:#fffaf0;color:#14283f;padding:10px 14px;border-radius:5px;font:700 .95rem system-ui;min-height:44px}.btn:hover{background:#e9eee7}.btn:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e4b753;outline-offset:3px}.question{background:#eef0e8;border-radius:7px;padding:16px;margin:12px 0}.answer{display:none;margin-top:12px;border-left:4px solid #497960;padding:10px 13px;background:#fffaf0}.answer.show{display:block}.takeaway{background:#edf1ea;border:2px solid #76917f;padding:18px;border-radius:7px}footer{border-top:1px solid #d2bf98;padding:18px 0 35px;font:600 .9rem system-ui}
+@media(max-width:650px){.lab-grid{grid-template-columns:1fr}.control{grid-template-columns:1fr}.control output{min-width:0}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a href="../">Astral College</a><span>Department XIII · Mathematics</span><a href="./">Mathematics home</a></div></header>
+<main>
+<section class="hero">
+<p class="eyebrow">A guided proof · Number theory</p>
+<h1>Euclid and the endless primes</h1>
+<p class="lead">Can we prove that prime numbers never run out? Euclid’s argument gives us a wonderfully simple way to challenge the idea that we have found them all.</p>
+<p>You do not need advanced algebra. We’ll build the argument from multiplication, division and one careful question: <b>what if somebody claims their list contains every prime?</b></p>
+<div class="quick"><b>The plan:</b> pretend a complete list exists, make a number that none of its primes divides, then see why that causes trouble.</div>
+</section>
+<section class="panel">
+<p class="eyebrow">First, the building blocks</p>
+<h2>What is a prime number?</h2>
+<p>A prime number is a whole number greater than 1 whose only positive factors are 1 and itself. The first few primes are:</p>
+<div class="math">2, 3, 5, 7, 11, 13, 17, 19, …</div>
+<p>For example, 7 is prime. The number 8 is not: it can be divided exactly by 2 and by 4, so it is composite.</p>
+</section>
+<section class="panel">
+<p class="eyebrow">Follow the idea slowly</p>
+<h2>The proof in five moves</h2>
+<div class="steps">
+<article class="step"><h3>Suppose the primes do come to an end</h3><p>Imagine someone says: “Here is my complete list of all the primes.” Call the primes on their list <i>p</i><sub>1</sub>, <i>p</i><sub>2</sub>, and so on, ending at <i>p</i><sub>k</sub>.</p><p>We do not accept the claim yet. We’re going to test what follows if it were true.</p></article>
+<article class="step"><h3>Multiply every prime on the list</h3><p>Call that product <i>P</i>. For the small list 2, 3 and 5:</p><div class="math">P = 2 × 3 × 5 = 30</div></article>
+<article class="step"><h3>Add one</h3><p>Make a new number <i>N</i> by adding 1 to the product:</p><div class="math">N = P + 1 = 30 + 1 = 31</div></article>
+<article class="step"><h3>Check division by every listed prime</h3><p>When we divide 31 by 2, 3 or 5, each division leaves remainder 1. Why? The product 30 divides exactly by each of them; adding one leaves one extra.</p><div class="math">31 ÷ 2 leaves 1 · 31 ÷ 3 leaves 1 · 31 ÷ 5 leaves 1</div><p>So none of the primes on this little list divides 31.</p></article>
+<article class="step"><h3>Ask what kind of number N is</h3><p>There are two possibilities. Either <i>N</i> is prime, so it is a prime not on the list; or <i>N</i> is composite, so it has prime factors. None of the listed primes can be those factors, so at least one prime factor is missing from the list.</p><p>Either way, the supposed complete list was not complete.</p></article>
+</div>
+</section>
+<section class="interactive" aria-labelledby="lab-title">
+<p class="eyebrow">Interactive number workshop</p>
+<h2 id="lab-title">Build the “product plus one” number</h2>
+<p>Try a short alleged list made from the first few primes. The workshop multiplies them, adds one, checks every listed prime, and factors the result when it is composite.</p>
+<label class="control"><span>How many primes are on the imagined list?</span><input id="count" type="range" min="1" max="6" step="1" value="3" aria-label="Number of primes on the imagined list"><output id="countOut">3 primes</output></label>
+<div class="lab-grid">
+<div class="lab-box"><b>Imagined list</b><div class="numbers" id="list">2, 3, 5</div><p>For the thought experiment, treat this as the claimant’s entire list.</p></div>
+<div class="lab-box"><b>Multiply the list</b><div class="numbers" id="product">2 × 3 × 5 = 30</div></div>
+<div class="lab-box"><b>Add one</b><div class="numbers" id="newNumber">N = 30 + 1 = 31</div></div>
+<div class="lab-box"><b>Try dividing by each listed prime</b><div class="remainders" id="remainders"></div></div>
+</div>
+<div class="result" id="factorResult" aria-live="polite"></div>
+<p><b>Notice:</b> the new number does not have to be prime. The proof only needs it to have a prime factor that wasn’t on the imagined list.</p>
+</section>
+<section class="panel">
+<p class="eyebrow">The important subtlety</p>
+<h2>Euclid does not claim N must be prime</h2>
+<p>This is an easy place to make a small mistake. “Product plus one” might be prime, as it is for the list 2, 3, 5, where <b>N = 31</b>. But for the list 2, 3, 5, 7, 11, 13:</p>
+<div class="math">P = 30,030 &nbsp; and &nbsp; N = 30,031 = 59 × 509</div>
+<p>Here N is composite. Its prime factors, 59 and 509, are not on the imagined list. That is still enough to defeat the claim that the list was complete.</p>
+</section>
+<section class="panel">
+<p class="eyebrow">Put the logic together</p>
+<h2>Where the contradiction appears</h2>
+<ol>
+<li>Assume there are only finitely many primes, and write down all of them.</li>
+<li>Multiply them together and add 1.</li>
+<li>Dividing the new number by any prime on the list leaves remainder 1. So none on the list divides it.</li>
+<li>Every whole number greater than 1 is prime or has a prime factor. Therefore the new number either is a new prime itself, or has a prime factor missing from the list.</li>
+</ol>
+<div class="takeaway"><b>But we assumed the list already contained every prime.</b> We have reached a contradiction. So the assumption was false: <b>there are infinitely many primes.</b></div>
+</section>
+<section class="panel">
+<p class="eyebrow">Try it yourself</p>
+<h2>Two quick checks</h2>
+<div class="question"><h3>1. The list is 2 and 3. What number does the method make?</h3><p>Find the product, add one, then check whether either listed prime divides it.</p><button class="btn" type="button" data-answer="a1">Show the answer</button><div class="answer" id="a1">2 × 3 = 6, then 6 + 1 = 7. Seven is prime and is not on the list. Dividing 7 by 2 or 3 leaves remainder 1.</div></div>
+<div class="question"><h3>2. The list is 2, 3, 5 and 7. Must the new number be prime?</h3><p>Calculate it and see what the example tells you about the proof.</p><button class="btn" type="button" data-answer="a2">Show the answer</button><div class="answer" id="a2">2 × 3 × 5 × 7 = 210, so the new number is 211. In this example 211 is prime. That is what happens for this list, but it is not guaranteed for every list. The proof allows a composite result as long as it has a prime factor missing from the list.</div></div>
+</section>
+<section class="panel">
+<p class="eyebrow">A final note</p>
+<h2>Why this proof is so memorable</h2>
+<p>It does not hunt for the next prime one by one. Instead, it shows that <i>any</i> proposed complete list can be challenged by a number built from the whole list. That shift—from trying examples to reasoning about every possible finite list—is what makes the argument a proof.</p>
+<p>Euclid included this result in Book IX of <i>The Elements</i>, more than two thousand years ago. The argument remains a model of how a short chain of careful reasoning can establish an infinite conclusion.</p>
+</section>
+</main>
+<footer><a href="./">← Mathematics Department</a> · <a href="../">Astral College home</a></footer>
+<script>
+const primes=[2,3,5,7,11,13],count=document.getElementById("count");
+function factorise(n){const fs=[];for(let d=2;d*d<=n;d++){while(n%d===0){fs.push(d);n/=d}}if(n>1)fs.push(n);return fs}
+function update(){const k=+count.value,list=primes.slice(0,k),product=list.reduce((a,b)=>a*b,1),n=product+1;document.getElementById("countOut").textContent=k+(k===1?" prime":" primes");document.getElementById("list").textContent=list.join(", ");document.getElementById("product").textContent=list.join(" × ")+" = "+product;document.getElementById("newNumber").textContent="N = "+product+" + 1 = "+n;document.getElementById("remainders").innerHTML=list.map(p=>'<span class="remainder">'+n+" ÷ "+p+" leaves remainder "+(n%p)+'</span>').join("");const fs=factorise(n);let message;if(fs.length===1){message=n+" is prime, so it is itself a prime missing from the imagined list."}else{message=n+" is composite: "+fs.join(" × ")+". Its prime factors are missing from the imagined list."}document.getElementById("factorResult").innerHTML="<b>What does the new number tell us?</b><br>"+message}
+count.addEventListener("input",update);update();document.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{const panel=document.getElementById(b.dataset.answer),show=!panel.classList.contains("show");panel.classList.toggle("show",show);b.textContent=show?"Hide the answer":"Show the answer"}));
+</script>
+</body>
+</html>
