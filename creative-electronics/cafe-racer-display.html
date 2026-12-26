@@ -59,7 +59,8 @@ ignitionButton.addEventListener("click",()=>{ignitionOn=!ignitionOn;if(!ignition
 document.getElementById("leftSignal").addEventListener("click",()=>{if(!ignitionOn)return;turnLeft=!turnLeft;if(turnLeft){turnRight=false;hazardOn=false}updateButtons();draw()});
 document.getElementById("rightSignal").addEventListener("click",()=>{if(!ignitionOn)return;turnRight=!turnRight;if(turnRight){turnLeft=false;hazardOn=false}updateButtons();draw()});
 document.getElementById("hazards").addEventListener("click",()=>{if(!ignitionOn)return;hazardOn=!hazardOn;turnLeft=turnRight=hazardOn;updateButtons();draw()});
-document.getElementById("highBeam").addEventListener("click",()=>{if(!ignitionOn)return;highBeamOn=!highBeamOn;updateButtons();draw()});\ndocument.getElementById("lampTest").addEventListener("click",()=>{if(ignitionOn)beginSelfTest()});
+document.getElementById("highBeam").addEventListener("click",()=>{if(!ignitionOn)return;highBeamOn=!highBeamOn;updateButtons();draw()});
+document.getElementById("lampTest").addEventListener("click",()=>{if(ignitionOn)beginSelfTest()});
 run.addEventListener("click",()=>{if(!ignitionOn)return;if(running){elapsedBefore+=performance.now()-startTime;running=false}else{startTime=performance.now();running=true;requestAnimationFrame(ride)}updateButtons()});
 setInterval(()=>{if(ignitionOn&&(turnLeft||turnRight||hazardOn))draw()},430);
 updateButtons();beginSelfTest();
