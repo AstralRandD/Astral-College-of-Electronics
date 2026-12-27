@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHEM–02 · Atomic structure and electron configuration | Astral College</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3e8;color:#17383c;font:17px/1.54 system-ui,sans-serif}main,header>div{max-width:1100px;margin:auto;padding:20px}header{background:#102e36;color:#fff9e8;border-bottom:4px solid #c49a56}a{color:#066457;text-underline-offset:3px;font-weight:650}header a{color:#ffdda2}header nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px;font-size:15px}h1,h2{font:normal clamp(32px,4.5vw,50px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:8px 0 12px}h2{font-size:clamp(26px,3vw,34px)}h3,p{margin:7px 0 13px}h3{font-size:19px}
+.row,.tools,.particle{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row{justify-content:space-between}.tools{margin:10px 0}button,select,.btn{display:inline-block;background:#edf5f1;border:1px solid #adc8c2;color:#153e42;font:650 15px/1.35 system-ui;padding:10px 12px;min-height:42px;max-width:100%;border-radius:7px;cursor:pointer;text-decoration:none}button[aria-pressed=true],.go{background:#106958;border-color:#106958;color:#fff}button:disabled{opacity:.5;cursor:default}button:hover:not(:disabled),.btn:hover{box-shadow:inset 0 0 0 2px #c99439}
+:focus-visible{outline:3px solid #bd7325;outline-offset:3px}.tag{color:#8b491c;font-size:14px;letter-spacing:.09em;font-weight:750;text-transform:uppercase}header .tag{color:#ffda95}
+section,details{background:#fffef9;border:1px solid #ccd3c7;border-radius:12px;margin:14px 0;padding:20px}summary{cursor:pointer;font-weight:bold}.grid{display:grid;grid-template-columns:1.12fr 1fr;align-items:start;gap:22px}.grid>*{min-width:0}figure{margin:0}.glass{background:radial-gradient(ellipse at 50% 48%,#214755,#09232c 75%);color:#fff;border-radius:10px;overflow:hidden}svg,canvas{display:block;width:100%;height:auto}canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}figcaption,.hint,footer{font-size:14px;color:#49636b;margin:8px 0}
+.note,#answer{background:#edf5ee;border-left:4px solid #237463;padding:12px 14px;margin:12px 0 0}.try{background:#fff2d7;border-left:4px solid #cc8c35;padding:12px;margin:13px 0}.particle{padding:9px 0;border-top:1px solid #d3ddd7}.particle label{flex:1;font-weight:650}.particle input{width:68px;font:18px system-ui;border:1px solid #a4bdb6;border-radius:6px;padding:7px;color:#153e42;text-align:center}.particle button{width:44px;font-size:19px;padding:6px}.card{padding:15px;border:1px solid #c9dcd4;border-radius:9px;background:#f1f8f6;margin:12px 0}.big{font:700 27px/1.5 Georgia,serif}#atomInfo{margin-bottom:6px}.config{font:20px/1.65 monospace;overflow-wrap:anywhere}.orb{border:1px solid #799b9b;padding:4px;min-width:36px;display:inline-block;text-align:center;font:700 20px/1.2 system-ui;background:white;color:#084b43}.sub{display:flex;align-items:center;gap:3px;margin:6px 0}.sub b{min-width:34px}.sub .orb{flex:0 1 44px;min-width:0;padding:5px 0}.sub em{margin-left:7px;font-style:normal;font-size:14px}
+#topics{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#topics button{padding:10px 4px}#pick{flex:1;min-width:0}input[type=range]{width:100%;accent-color:#12685b}#answer:empty{display:none}#elements{border-bottom:1px solid #d1dbd7;margin-bottom:14px;padding-bottom:12px}code{white-space:normal;overflow-wrap:anywhere}#depth{background:#f1f6f3}#level{color:#163841}.linebtn{border-bottom:5px solid var(--colour)}[hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:6px}main,header>div,section,details{padding:12px}#topics{grid-template-columns:repeat(3,1fr)}button,select,.btn{font-size:14px;padding:9px}body{font-size:16px}.tools{gap:5px}.particle{gap:5px}.sub .orb{font-size:16px}#elements .tools:first-child{display:grid;grid-template-columns:40px minmax(0,1fr) 40px}#restore{grid-column:1/-1}.glass{max-width:495px;margin:auto}#level{max-width:100%}.row{gap:7px}}
+</style></head><body>
+<header><div><nav><a href="./">← Chemistry</a><a href="periodic-table.html">CHEM–01 · Periodic table</a><a href="../">College home</a></nav>
+<div class="row"><span class="tag">Astral College &nbsp; / &nbsp; CHEM–02</span><label>Level <select id="level"><option>GCSE</option><option>A-level</option><option>Undergraduate</option></select></label></div>
+<h1>Atomic structure and electron configuration</h1>What changes when an atom gains a neutron? What if it loses an electron? Change one thing at a time and see what stays the same.</div></header>
+<main>
+<nav id="topics" aria-label="Investigations"></nav>
+<section id="bench">
+<div class="tag" id="number"></div><h2 id="heading"></h2><p id="intro"></p>
+<div id="elements"><div class="tools"><button id="prevZ" aria-label="Previous element">−</button><select aria-label="Choose a neutral element" id="pick"></select><button id="nextZ" aria-label="Next element">+</button><button id="restore">Neutral</button></div>
+<div class="tools" id="presets"></div><button id="resetAtom">Restore example isotope</button></div>
+<div id="work"></div>
+<div class="try" id="task"></div><div class="note" id="depth"></div>
+</section>
+<section><div class="tag">Check your understanding</div><h3 id="question"></h3><div class="tools" id="options"></div><div id="answer" role="status"></div></section>
+<div class="row"><button id="previous">← Previous</button><button class="go" id="next">Next →</button></div>
+<details><summary>What the models show and where to read more</summary>
+<p>The circular shell picture counts electrons by principal shell. An orbital is a quantum state. The cloud viewer samples ideal hydrogen orbitals separately from the atom builder. The spectral display groups fine structure into single lines.</p>
+<p>Neutral configurations come from the College’s periodic table, adapted from <a href="https://github.com/Bowserinator/Periodic-Table-JSON">Bowserinator’s Periodic Table JSON</a>. Some heavy-element assignments are uncertain or predicted. Isotope presets are examples, not average atomic weights. The counters allow hypothetical nuclei and charge states. Choose a level at the top to change the explanation and question for each experiment.</p>
+<ul><li><a href="https://math.nist.gov/DFTdata/atomdata/configuration.html">NIST · Ground-state configurations</a></li>
+<li><a href="https://openstax.org/books/chemistry-atoms-first-2e/pages/3-4-electronic-structure-of-atoms-electron-configurations">OpenStax · Electron configurations</a></li>
+<li><a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm">NIST · Strong lines of hydrogen</a></li>
+<li><a href="https://openstax.org/books/college-physics-ap-courses-2e/pages/30-3-bohrs-theory-of-the-hydrogen-atom">OpenStax · Hydrogen energy levels</a></li></ul>
+</details>
+<footer>CHEM–02 · Development edition 1.0 · <a href="./">Department of Chemistry</a></footer></main>
+<script src="atoms.js"></script><script src="atomic.js"></script></body></html>
