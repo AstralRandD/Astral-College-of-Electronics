@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MA1 · Laplace transforms, one step at a time | Astral College</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173745;--navy:#102e3d;--gold:#dcab61;--paper:#f4f1e9;--teal:#03685e;--line:#cbd9d6;--cream:#fffaf0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.58 system-ui,Arial,sans-serif}
+header{background:var(--navy);color:white;border-bottom:5px solid var(--gold)}
+header>div,main{max-width:1060px;margin:auto;padding:20px 24px}
+header a{color:#ffdda1;font-weight:650}
+nav{font-size:14px;display:flex;gap:10px;flex-wrap:wrap}
+h1,h2{font-family:Georgia,serif;line-height:1.16}
+h1{font-size:clamp(32px,5vw,52px);margin:18px 0 8px}
+h2{font-size:clamp(25px,3.6vw,34px);margin:0 0 12px}
+h3{font-size:20px;margin:0 0 8px}
+p{margin:8px 0 14px}
+section,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:21px;margin:14px 0}
+.lead{font-size:1.13rem;color:#e1edf0;max-width:760px}
+.eyebrow{font:700 .78rem/1.4 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#f0c77d}
+.note{background:var(--cream);border-left:5px solid var(--gold);padding:13px 16px;border-radius:5px;margin:14px 0}
+.good{background:#eaf5f1;border-left:5px solid var(--teal);padding:13px 16px;border-radius:5px;margin:14px 0}
+.formula{font:600 clamp(18px,3vw,25px)/1.6 Georgia,serif;text-align:center;background:#f4f8f7;border:1px solid var(--line);border-radius:9px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.smallformula{font:600 19px/1.5 Georgia,serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:9px;background:#fbfcfb;padding:14px}
+.tile strong{display:block;color:#805b24;margin-bottom:5px}
+ol,ul{padding-left:1.35rem}
+li{margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#eaf2ef}
+button,a.button{display:inline-block;border:1px solid #aac7c5;border-radius:6px;background:#eff7f5;color:#154251;padding:10px 13px;font:650 15px/1.35 system-ui;text-decoration:none;cursor:pointer}
+button:hover,a.button:hover{background:#ffe0a8;color:#163748}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b87816;outline-offset:3px}
+a{color:#00665e;font-weight:650}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+label{display:block;font-weight:650}
+input[type=range]{width:100%;accent-color:var(--teal)}
+svg{display:block;width:100%;height:auto;background:#fbfdfc;border:1px solid var(--line);border-radius:8px}
+.graph-label{font:13px system-ui;fill:#45616b}
+.tick{stroke:#d3dfdc;stroke-width:1}
+.curve{fill:none;stroke:#03685e;stroke-width:4;stroke-linecap:round}
+.marker{fill:#d28c2e;stroke:white;stroke-width:3}
+details{background:#fffaf0;border:1px solid var(--line);border-radius:8px;padding:12px 15px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+footer{max-width:1060px;margin:22px auto;padding:18px 24px;border-top:1px solid var(--line);text-align:center;color:#526074;font-size:.9rem}
+@media(max-width:600px){header>div,main{padding:16px}.formula{padding:10px}th,td{padding:7px;font-size:.9rem}}
+@media print{body{background:white}header{padding:0}.panel,section{break-inside:avoid}button{display:none}}
+</style>
+</head>
+<body>
+<header><div>
+<nav aria-label="Course navigation"><a href="./">← MA1 course</a><a href="../../mathematics/">Mathematics department</a></nav>
+<div class="eyebrow">MA1 · Mathematics for Electronic Engineers</div>
+<h1>Laplace transforms, one step at a time</h1>
+<p class="lead">A friendly first look at how engineers turn a changing signal into algebra, solve the algebra, then turn the answer back into a signal.</p>
+</div></header>
+<main>
+<section>
+<h2>First, the useful idea</h2>
+<p>A circuit with a capacitor does not respond instantly. Its voltage changes over time, so the direct equation contains a derivative. Derivatives can make circuit problems awkward.</p>
+<p>The Laplace transform gives us another way to describe the same behaviour. In this new description, a derivative becomes multiplication by <em>s</em>. We can solve an algebra problem, then translate the result back into the time-changing voltage we care about.</p>
+<div class="good"><strong>The route through the lesson:</strong> time behaviour → an easier algebra problem → time behaviour again.</div>
+<p>You do not need to be comfortable with complex numbers to follow the first worked example. We will start with a circuit that has one resistor and one capacitor.</p>
+</section>
+
+<section>
+<h2>1 · What is a transform?</h2>
+<p>Think of a transform as changing the viewpoint used to describe something. A map can show a journey as distances and directions; a photograph shows what the journey looked like. Neither is the journey itself, but each makes some questions easier.</p>
+<p>The Laplace transform changes a time signal, such as a voltage that rises after a switch is closed, into a function of <em>s</em>. We write the transform with a capital letter:</p>
+<div class="formula">v(t) &nbsp; → &nbsp; V(s)</div>
+<p>The little <em>t</em> means “look at the signal at a particular time”. The <em>s</em> description helps us work out the whole response using algebra. After solving, the inverse transform takes us back to time.</p>
+<div class="formula">time signal &nbsp; → &nbsp; Laplace transform &nbsp; → &nbsp; algebra &nbsp; → &nbsp; inverse transform &nbsp; → &nbsp; answer over time</div>
+</section>
+
+<section>
+<h2>2 · Two transforms to keep handy</h2>
+<p>We will use these two results. The first says a steady value switched on at time zero has transform 1/s. The second describes an exponential that fades away.</p>
+<table>
+<thead><tr><th>Time signal</th><th>Laplace transform</th><th>Plain-language picture</th></tr></thead>
+<tbody>
+<tr><td>1, switched on at t = 0</td><td class="smallformula">1/s</td><td>A constant level that stays on.</td></tr>
+<tr><td>e<sup>−at</sup>, where a &gt; 0</td><td class="smallformula">1/(s + a)</td><td>A value that starts at 1 and fades towards zero.</td></tr>
+</tbody>
+</table>
+<p>For a step from zero to 5 volts, multiply the first row by 5:</p>
+<div class="formula">5 volt step &nbsp; → &nbsp; 5/s</div>
+<details><summary>Where does 1/s come from?</summary><p>For a constant 1 after time zero, the transform is the area under 1 × e<sup>−st</sup> from t = 0 onwards. When the real part of s is positive, that area is 1/s. You can treat this as a useful result for now; the integral can be studied later.</p></details>
+</section>
+
+<section>
+<h2>3 · The one rule that makes derivatives easier</h2>
+<p>For a signal that starts at zero, the Laplace transform of its rate of change is <em>s</em> times the transform of the signal:</p>
+<div class="formula">transform of dv/dt &nbsp; = &nbsp; sV(s) &nbsp; (when v(0) = 0)</div>
+<p>This is the special case we need for the circuit below. If the capacitor already has voltage before we start, an extra initial-voltage term appears. We will keep the capacitor initially uncharged in this first lesson.</p>
+<div class="note"><strong>Why this helps:</strong> the time-domain equation contains “how fast the voltage is changing”. In the Laplace description, that derivative becomes a multiplication by <em>s</em>, which is algebra.</div>
+</section>
+
+<section>
+<h2>4 · A resistor and capacitor</h2>
+<p>Imagine a 5 V supply connected through a resistor to a capacitor. The capacitor voltage starts at zero and gradually approaches 5 V. Let R be the resistance and C the capacitance.</p>
+<p>Current through the resistor is (input voltage − capacitor voltage)/R. Current into the capacitor is C times the rate at which its voltage changes. Since these are the same current:</p>
+<div class="formula">C · dv<sub>out</sub>/dt &nbsp; = &nbsp; (v<sub>in</sub> − v<sub>out</sub>)/R</div>
+<p>Now take the Laplace transform. The initially uncharged capacitor gives transform of dv/dt = sV<sub>out</sub>(s). Rearranging the terms gives:</p>
+<div class="formula">RCsV<sub>out</sub>(s) = V<sub>in</sub>(s) − V<sub>out</sub>(s)</div>
+<div class="formula">(1 + RCs)V<sub>out</sub>(s) = V<sub>in</sub>(s)</div>
+<p>Divide output by input. This ratio is called the transfer function:</p>
+<div class="formula">H(s) = V<sub>out</sub>(s)/V<sub>in</sub>(s) = 1/(1 + RCs)</div>
+<p>That is the whole circuit, described by one short algebraic expression.</p>
+</section>
+
+<section>
+<h2>5 · Turn the algebra back into a rising voltage</h2>
+<p>For a step from 0 V to V<sub>0</sub>, the input transform is V<sub>0</sub>/s. Multiply it by the transfer function:</p>
+<div class="formula">V<sub>out</sub>(s) = V<sub>0</sub> / [s(1 + RCs)]</div>
+<p>This can be split into two familiar pieces:</p>
+<div class="formula">V<sub>out</sub>(s) = V<sub>0</sub> [1/s − 1/(s + 1/RC)]</div>
+<p>Using our two transform pairs, the time answer is:</p>
+<div class="formula">v<sub>out</sub>(t) = V<sub>0</sub>(1 − e<sup>−t/RC</sup>)</div>
+<p>It begins at zero. It rises quickly at first, then more slowly, approaching the supply voltage. The quantity <strong>τ = RC</strong> is called the time constant.</p>
+<div class="grid">
+<div class="tile"><strong>At one time constant, t = τ</strong><span>e<sup>−1</sup> ≈ 0.368, so the capacitor has reached about 63.2% of its final voltage.</span></div>
+<div class="tile"><strong>At five time constants, t = 5τ</strong><span>It has reached about 99.3% of its final voltage. “Fully charged” is a useful approximation.</span></div>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="sim-title">
+<h2 id="sim-title">Try it · Change R and C</h2>
+<p>The graph shows the capacitor charging towards a 5 V step. Adjust R or C and see how the time constant and pole move. The curve is plotted from zero to five time constants, so it keeps the same shape while the real-world speed changes.</p>
+<div class="controls">
+<label>Resistance R: <output id="rout">10 kΩ</output><input id="r" type="range" min="1" max="100" value="10" aria-label="Resistance in kilo-ohms"></label>
+<label>Capacitance C: <output id="cout">10 μF</output><input id="c" type="range" min="1" max="100" value="10" aria-label="Capacitance in microfarads"></label>
+</div>
+<div class="grid">
+<div class="tile"><strong>Time constant τ = RC</strong><span id="tau">0.100 s</span></div>
+<div class="tile"><strong>One pole at</strong><span id="pole">s = −10.0 s⁻¹</span></div>
+<div class="tile"><strong>Capacitor voltage at t = τ</strong><span id="atTau">3.16 V (63.2%)</span></div>
+</div>
+<svg viewBox="0 0 680 280" role="img" aria-labelledby="chartTitle chartDesc">
+<title id="chartTitle">Capacitor step response</title>
+<desc id="chartDesc">The output starts at zero and rises towards five volts, reaching about 3.16 volts after one time constant.</desc>
+<line class="tick" x1="65" y1="215" x2="640" y2="215"/><line class="tick" x1="65" y1="155" x2="640" y2="155"/><line class="tick" x1="65" y1="95" x2="640" y2="95"/><line class="tick" x1="180" y1="35" x2="180" y2="225"/><line class="tick" x1="640" y1="35" x2="640" y2="225"/>
+<line x1="65" y1="35" x2="65" y2="225" stroke="#45616b"/><line x1="65" y1="225" x2="640" y2="225" stroke="#45616b"/>
+<text class="graph-label" x="20" y="219">0 V</text><text class="graph-label" x="20" y="159">2 V</text><text class="graph-label" x="20" y="99">4 V</text><text class="graph-label" x="20" y="42">5 V</text>
+<text class="graph-label" x="60" y="250">0</text><text class="graph-label" x="170" y="250">τ</text><text class="graph-label" x="625" y="250">5τ</text><text class="graph-label" x="280" y="274">Time after switch closes</text>
+<path id="curve" class="curve" d=""/><circle id="marker" class="marker" r="7" cx="180" cy="130"/>
+<line id="tauLine" x1="180" x2="180" y1="225" y2="130" stroke="#d28c2e" stroke-dasharray="5 5"/>
+</svg>
+<p id="simSummary" role="status" aria-live="polite">With 10 kΩ and 10 μF, τ is 0.100 s. The pole is at −10.0 s⁻¹.</p>
+</section>
+
+<section>
+<h2>6 · Meet the pole</h2>
+<p>The transfer function is H(s) = 1/(1 + RCs). Its denominator becomes zero when s = −1/RC. That location is a <strong>pole</strong>.</p>
+<p>For the default values, R = 10 kΩ and C = 10 μF, RC = 0.1 s, so the pole is at s = −10 s<sup>−1</sup>. It sits on the negative real axis. Its distance from zero tells us how quickly the circuit responds: farther left means a shorter time constant and a quicker response.</p>
+<p>This is the bridge to the existing Poles and Zeros Laboratory. There you can explore how pole location changes gain, phase, slope and ringing. A single real pole gives the gentle exponential rise we saw here; pairs of complex poles can produce oscillation and ringing.</p>
+<a class="button" href="poles.html">Continue to the Poles and Zeros Laboratory →</a>
+</section>
+
+<section>
+<h2>Check your understanding</h2>
+<ol>
+<li>If R doubles while C stays the same, what happens to τ?</li>
+<li>With a 5 V step, about what voltage has the capacitor reached after one time constant?</li>
+<li>If the pole moves farther left on the real axis, does the circuit respond faster or slower?</li>
+</ol>
+<details><summary>Show the answers</summary><ol><li>τ = RC doubles, so the response takes twice as long.</li><li>About 3.16 V, or 63.2% of the final 5 V.</li><li>Faster. A pole farther left has a larger magnitude, so τ = 1/|pole| is smaller.</li></ol></details>
+<div class="good"><strong>What you have done:</strong> used a derivative rule to turn a circuit equation into algebra, solved for the transfer function, and linked its pole to the capacitor’s charging curve.</div>
+</section>
+
+<section>
+<h2>Where we go next</h2>
+<ul>
+<li>Initial conditions: what changes if the capacitor is already charged.</li>
+<li>More transform pairs: ramps, pulses and sinusoidal signals.</li>
+<li>Partial fractions: a repeatable way to separate more complicated expressions.</li>
+<li>Second-order circuits: complex poles, resonance and ringing.</li>
+<li>Feedback: how poles help explain stability in amplifiers.</li>
+</ul>
+<p>For now, the key idea is enough: the Laplace transform turns a time-changing circuit problem into algebra we can solve, then translates the result back into a prediction over time.</p>
+<a class="button" href="./">← Return to MA1 course</a>
+</section>
+</main>
+<footer>Astral College · MA1 · Mathematics for Electronic Engineers</footer>
+<script>
+(()=>{const r=document.getElementById('r'),c=document.getElementById('c');const rout=document.getElementById('rout'),cout=document.getElementById('cout');const tauEl=document.getElementById('tau'),poleEl=document.getElementById('pole'),atTau=document.getElementById('atTau'),summary=document.getElementById('simSummary');const curve=document.getElementById('curve'),marker=document.getElementById('marker'),tauLine=document.getElementById('tauLine');
+function update(){const rk=Number(r.value),cu=Number(c.value),tau=rk*cu/1000000,pole=1/tau;const fmt=n=>Number(n).toLocaleString('en-GB',{maximumFractionDigits:3});rout.textContent=fmt(rk)+' kΩ';cout.textContent=fmt(cu)+' μF';tauEl.textContent=fmt(tau)+' s';poleEl.textContent='s = −'+fmt(pole)+' s⁻¹';atTau.textContent='3.16 V (63.2%)';let d='';for(let i=0;i<=100;i++){const x=65+575*i/100;const fraction=1-Math.exp(-5*i/100);const y=225-190*fraction;d+=(i?' L ':'M ')+x.toFixed(1)+' '+y.toFixed(1)}curve.setAttribute('d',d);const mx=65+575/5,my=225-190*(1-Math.exp(-1));marker.setAttribute('cx',mx);marker.setAttribute('cy',my);tauLine.setAttribute('x1',mx);tauLine.setAttribute('x2',mx);tauLine.setAttribute('y2',my);summary.textContent='With '+fmt(rk)+' kΩ and '+fmt(cu)+' μF, τ is '+fmt(tau)+' s. The pole is at −'+fmt(pole)+' s⁻¹.'}
+r.addEventListener('input',update);c.addEventListener('input',update);update()})();
+</script>
+</body></html>
