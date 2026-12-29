@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHEM–03 · Chemical bonding | Astral College</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3e8;color:#15363a;font:17px/1.55 system-ui,sans-serif}header{background:#102e36;color:#fff9e8;border-bottom:4px solid #c49a56}main,nav{width:min(1120px,94%);margin:auto}nav,.row,.tools{display:flex;flex-wrap:wrap;gap:9px;align-items:center}nav,.row{justify-content:space-between}nav{padding:15px 0;font-size:15px}main{padding:26px 0}a{color:#096353;text-underline-offset:4px}header a{color:#ffdda2}h1,h2,h3,p{margin:0 0 12px}h1,h2{font:normal clamp(38px,5vw,59px)/1.07 Georgia;letter-spacing:-.03em;margin:7px 0 12px}h2{font-size:clamp(28px,3vw,36px)}h3{font-size:19px}small{font:750 13px/1.5 system-ui;letter-spacing:.1em;color:#89491c}.tools{margin:10px 0}button,select{border:1px solid #9fbeb4;color:#163c3b;background:#fffef7;border-radius:7px;padding:10px 12px;min-height:43px;font:650 15px/1.3 system-ui;max-width:100%;cursor:pointer}button:hover{background:#d8ece4}button[aria-pressed=true],button.go{background:#106757;color:white}button:disabled{opacity:.52;cursor:default}:focus-visible{outline:3px solid #db822a;outline-offset:3px}#tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:16px 0}#tabs button{text-align:left;padding:11px}#tabs b{display:block;opacity:.82;font:14px monospace;margin-bottom:4px}#lab{background:#fffdf7;border:1px solid #ccc6b2;border-radius:14px;overflow:hidden;box-shadow:0 5px #e7e1cf}.top{padding:19px 22px 9px}.split{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(0,1fr);border-block:1px solid #cecbbd}.stage{background:#0b2731;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;color:#ffdda2}canvas{width:100%;height:auto;display:block}canvas.spin{touch-action:none;cursor:grab}#caption{padding:9px 17px 15px;text-align:center;font-size:14px}.controls{padding:20px;min-width:0}.controls label{display:block;font-weight:600;margin:10px 0}.controls input[type=range]{display:block;width:100%;accent-color:#126956;height:30px;margin:5px 0}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:#11685b}output{color:#8b4d20;float:right;font-variant-numeric:tabular-nums}#readout{background:#e3f0e9;border-left:4px solid #176455;padding:13px;margin-top:15px;font-size:16px}#readout b{display:block}#readout p{margin:5px 0}#controls{font-size:16px}#reset{font-size:14px;padding:6px 10px;min-height:36px}.learn{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:22px}.question{border-left:1px solid #d2cfbd;padding-left:22px}.question button{display:block;text-align:left;margin:6px 0;width:100%}#feedback{font-weight:600;margin:10px 0;font-size:16px}.navfoot{padding:14px 20px;border-top:1px solid #d2cfbd}.end{margin:32px auto;max-width:860px}summary{cursor:pointer;font-weight:700}details{background:#fffdf6;border:1px solid #d5cdb6;border-radius:9px;padding:15px;margin:12px 0}details p{margin-top:12px}li{margin-bottom:9px}.formula{font:18px/1.55 Georgia;background:#f3ead5;padding:12px;overflow-wrap:anywhere}footer{padding:15px 0}#progress{font-size:14px}#reflection{width:100%;font:16px/1.5 system-ui}#intro{max-width:850px}.muted{font-size:15px;color:#385a59}
+@media(max-width:850px){.split,.learn{grid-template-columns:1fr}.question{padding:15px 0 0;border-top:1px solid #ccc7b4;border-left:none}#tabs{grid-template-columns:repeat(3,1fr)}.stage canvas{max-width:650px;margin:auto}.controls,.learn,.top{padding:16px}.learn{gap:4px}}
+@media(max-width:470px){body{font-size:16px}button,select{font-size:14px;padding:9px}#tabs button{padding:7px;font-size:13px}.navfoot{padding:10px}#progress{width:100%;order:3}nav{font-size:14px}.tools{gap:5px}}
+@media print{header,#tabs,.tools,.navfoot,button,input,.end footer{display:none}.split,.learn{display:block}.stage canvas{width:62%;margin:auto}.stage{color:black}details{break-inside:avoid}#lab{overflow:visible}}
+</style></head>
+<body><header><nav><b>Astral College</b><a href="./">← Chemistry</a><a href="atomic-structure.html">CHEM–02 · Atoms</a><a href="#sources">Models &amp; sources</a></nav></header>
+<main><small>CHEM–03 &nbsp; / &nbsp; CHEMICAL BONDING</small>
+<h1>What holds matter together?</h1>
+<p id="intro">A grain of salt shatters under a hammer. A copper wire bends and conducts electricity. Water boils away as molecules. How much of this can we explain by following the outer electrons?</p>
+<div class="row"><div id="levels" class="tools" aria-label="Study level"></div><span class="muted">Choose a level to change the explanation and question.</span></div>
+<div id="tabs" aria-label="Investigations"></div>
+<section id="lab"><div class="top"><div class="row"><small id="number"></small><button id="reset">Reset experiment</button></div><h2 id="title"></h2><p id="task"></p></div>
+<div class="split"><div class="stage"><canvas id="screen" width="1280" height="920" role="img"></canvas><div id="caption"></div></div>
+<div class="controls"><small>EXPERIMENT CONTROLS</small><div id="controls"></div><div id="readout" aria-live="polite"></div></div></div>
+<div class="learn"><div><small id="depth"></small><h2>What’s going on?</h2><div id="theory"></div></div>
+<div class="question"><small>CHECK YOUR UNDERSTANDING</small><h3 id="prompt"></h3><div id="answers"></div><div id="feedback" role="status"></div></div></div>
+<div class="row navfoot"><button id="prev">← Previous</button><span id="progress"></span><button id="next" class="go">Next →</button></div></section>
+<div class="end"><h2>Back to the workbench</h2>
+<p>You have three samples and a conductivity tester. One sample conducts as a solid, another conducts only after melting, and a third consists of small neutral molecules. Which particles carry charge in the first two?</p>
+<details><summary>Compare your explanation</summary><p>In copper, mobile electrons carry charge. In solid salt the ions are held near lattice sites. When the salt melts its ions can move. Pure molecular substances such as water usually conduct poorly unless there are mobile ions. Conductivity alone cannot identify every structure. Graphite, for instance, conducts along its covalently bonded sheets.</p></details>
+<label for="reflection"><b>My laboratory notes</b></label><textarea id="reflection" rows="4" placeholder="Record a prediction, an observation and a limitation of the model."></textarea>
+<p class="muted">Notes and check marks last for this page session. Print each investigation with your notes before closing. The print view shows the selected level.</p>
+<div class="tools"><button onclick="window.print()">Print current investigation</button><button id="top">↑ Investigations</button></div>
+<details id="sources"><summary>About the models and sources</summary>
+<p>These are teaching models. Atom sizes, colours and movement are illustrative. The orbital picture and potential curve are separate approximations. The potential is scaled by its well depth, with an illustrative range parameter of 0.019 pm⁻¹. The density is a central slice with a fixed nonlinear brightness scale. A brighter patch indicates greater density. The orbital images do not show electron trajectories. The separate-atom view adds the two atomic densities without interference. The bonding and antibonding views each show the density for a doubly occupied model orbital.</p>
+<p>In the ionic and molecular displays, drag to turn the object. The shapes use ideal or rounded gas-phase angles. The water-pair display illustrates orientation and separation, without calculating an interaction energy. The metal model shows mean drift on top of random motion and uses an illustrative resistance law.</p>
+<ul>
+<li><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&amp;Mask=1000">NIST · Hydrogen diatomic constants</a> — ground-state equilibrium separation, rounded to 74.1 pm.</li>
+<li><a href="https://openstax.org/books/chemistry-atoms-first-2e/pages/5-4-molecular-orbital-theory">OpenStax · Molecular orbital theory</a> — combinations of atomic orbitals, nodes and bond order.</li>
+<li><a href="https://openstax.org/books/chemistry-atoms-first-2e/pages/10-5-the-solid-state-of-matter">OpenStax · The solid state</a> — ionic lattices and metals.</li>
+<li><a href="https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity">OpenStax · Molecular structure and polarity</a> — electron domains, shapes and dipoles.</li>
+<li><a href="https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces">OpenStax · Intermolecular forces</a> and <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7783064&amp;Mask=4">NIST · Hydrogen sulphide phase data</a>.</li>
+</ul></details>
+<footer><a href="atomic-structure.html">← Atomic structure</a> · <a href="./">Chemistry Department</a> · CHEM–03 · Development edition 1.0</footer></div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),screenEl=$('screen'),g=screenEl.getContext('2d'),pi=Math.PI,rad=pi/180;
+g.scale(2,2);
+const paper='#fff4d9',aqua='#84ecd5',amber='#ffc478',pink='#ff9783',sky='#98cbff',bg='#0b2731';
+const titles=['Why do atoms bond?','Salt · a crystal of charged particles','How many pairs can two atoms share?','What moves inside a wire?','Why is a water molecule bent?','What breaks when water boils?'];
+const tabs=['Hydrogen','Ionic lattice','Shared pairs','Metals','3D shapes','Water'];
+const levels=['GCSE','A-level','Undergraduate'];
+const tasks=[
+'Bring two hydrogen nuclei closer. Find the bottom of the energy well, then push them closer still. Where does the force change direction?',
+'Account for the outer electron of sodium. Build a 3D crystal, then isolate the nearest neighbours of the central ion. How many are there?',
+'Build a Lewis diagram. Choose a molecule and add one shared electron pair at a time. Keep track of the electrons that remain unshared.',
+'Start with the field off. Apply a field, reverse it and increase the temperature without changing the field. Which way do the electrons drift?',
+'Rotate methane, ammonia and water. Reveal the lone pairs. Count the regions of electron density around each central atom.',
+'Line up one water molecule with another, then separate them. Compare the contacts between molecules with the bonds inside each molecule.'
+];
+const text=[
+[
+'A bond can form when the joined atoms have lower energy than the separated atoms. Both positive nuclei attract the electrons. At very short distances the energy rises steeply. The lowest point gives the preferred spacing. Energy must escape for a stable molecule to settle there.',
+'At the minimum the attractive and repulsive effects balance. On either side the force points towards the minimum. A bond vibrates about this separation. A picometre (pm) is 10⁻¹² m. The zero of energy here is the separated atoms.',
+'The ground state has two electrons of opposite spin in σ1s. In a simple orbital model, ψ± = (1sᴬ ± 1sᴮ)/√[2(1 ± S)], where S is the overlap integral. Density is proportional to |ψ|². Subtraction creates a nodal plane. The σ* display is a comparison orbital, not the ground-state occupation.<div class="formula">V/Dₑ = (1 − exp[−a(r − rₑ)])² − 1<br>F = −dV/dr</div>This Morse curve is independent of the orbital sketch. Dₑ measures depth from the minimum. Dissociation from the lowest vibrational state needs less energy because of zero-point motion.'
+],[
+'Sodium loses one electron, forming Na⁺. Chlorine gains it, forming Cl⁻. Opposite charges attract in every direction. A salt crystal is a repeating network of ions. NaCl gives the simplest ratio, one sodium ion per chloride ion.',
+'Removing an electron from a sodium atom costs energy. Attraction throughout the lattice stabilises the ionic solid. Each ion in the bulk has six nearest neighbours of opposite charge. Moving layers can bring like charges together, helping explain brittleness.',
+'This is the rock-salt structure. The two ion species form interpenetrating face-centred cubic sublattices. The electrostatic energy involves attractions and repulsions over many shells. Short-range repulsion limits contraction. The displayed fragment has cut edges and need not itself be neutral.'
+],[
+'In a covalent bond two atoms share a pair of electrons. Count a shared pair for both bonded atoms when checking outer shells. Hydrogen needs two in this model. Carbon, oxygen and nitrogen in these examples have eight. Lone pairs belong to one atom.',
+'One, two and three shared pairs give single, double and triple bonds. A multiple bond contains one σ bond and the remaining bonds are π bonds. The shell rule is a bookkeeping aid with exceptions. It does not explain why energy falls.',
+'Bond order in a simple molecular orbital treatment is half the number of bonding electrons minus half the number of antibonding electrons. Lewis structures omit spin. The O₂ double bond gives the right bond order, yet the ground state has two unpaired electrons in separate π* orbitals, explaining its paramagnetism.'
+],[
+'A metal has positive ion cores and electrons that can move through the solid. The electrons already move with the field off. A field adds a small overall drift. Negative electrons drift against the field, opposite to conventional current.',
+'Raising the temperature increases lattice vibrations. In an ordinary metal near room temperature, more scattering reduces drift at fixed field. Current is proportional to the mean drift speed for a fixed density and wire cross-section.',
+'The classical drift model gives v = −eEτ/m and conductivity σ = ne²τ/m. The mean scattering time τ falls as scattering increases. In a band picture, available states near the Fermi energy permit a current. The moving dots do not represent literal classical orbits or the speed of signal propagation.'
+],[
+'Pairs of outer electrons take up space around a central atom. Four regions spread roughly towards the corners of a tetrahedron. Water has two bonds and two lone pairs. Only the atom positions name the molecular shape, so water is bent.',
+'VSEPR counts a multiple bond as one region. Compare the angles for methane, ammonia and water. Lone pairs generally occupy more angular space near the central atom than bonding pairs. The O–H dipoles do not cancel in bent water, whereas identical opposing C=O dipoles cancel in linear CO₂.',
+'VSEPR is a qualitative prediction. It does not calculate the angles shown. Symmetry forces the net permanent dipole of ideal tetrahedral CH₄ and linear CO₂ to vanish. The lower symmetry of NH₃ and H₂O permits a dipole along the symmetry axis. The lone-pair lobes here are schematic.'
+],[
+'When water boils, molecules separate. The strong covalent O–H bonds inside them usually remain intact. A hydrogen bond can form between the slightly positive hydrogen of one molecule and an electron-rich oxygen of another.',
+'Water forms directional hydrogen bonds as well as having dispersion and other dipolar interactions. H₂S is heavier but lacks a comparable hydrogen-bond network. Its much lower boiling point shows why mass alone is a poor predictor.',
+'The hydrogen-bond donor supplies an O–H group. The acceptor supplies electron density near the other oxygen. Geometry matters. A dashed line is a convention for one favourable alignment. Boiling occurs when vapour pressure matches external pressure. At equilibrium ΔGᵥₐₚ = ΔHᵥₐₚ − TΔSᵥₐₚ = 0.'
+]];
+const quiz=[
+[['At the bottom of the well, the net force is…','attractive','zero','repulsive',1,'The curve is locally flat. Small displacements produce a restoring force.'],['Beyond equilibrium, the energy rises with r. The force points…','towards smaller r','towards larger r','neither way',0,'Force is minus the gradient of potential energy.'],['At the midpoint in σ*, what vanishes?','Nuclear repulsion','Orbital amplitude','Both nuclear charges',1,'The two equal 1s amplitudes cancel, so this orbital contributes no density there.']],
+[['What does NaCl describe in a salt crystal?','An isolated molecule','A 1∶1 ratio','A sodium atom sharing a pair',1,'The repeating crystal has equal proportions of Na⁺ and Cl⁻.'],['How many nearest Na⁺ neighbours surround an interior Cl⁻?','One','Four','Six',2,'Look in both directions along each of three axes.'],['Why include more distant shells in the energy?','Electrostatic forces extend beyond adjacent ions','Only nearest ions have charge','Outer shells have no effect',0,'Both like-charge and opposite-charge terms contribute.']],
+[['How many shared pairs make a triple bond?','One','Two','Three',2,'Each line represents one shared pair.'],['Which bonds make up N≡N?','Three σ','One σ and two π','Two σ and one π',1,'The first bond is σ, and the other two are π.'],['What does the ordinary Lewis picture of O₂ miss?','Two unpaired electrons','The two nuclei','The total valence electron count',0,'The two highest occupied π* orbitals are singly occupied.']],
+[['Which particles drift through copper?','Positive cores','Electrons','Copper atoms',1,'The ion cores vibrate near fixed sites.'],['At fixed field, extra scattering generally…','raises drift speed','removes the electrons','reduces drift speed',2,'Less directed motion develops between scattering events.'],['If τ halves with n and m fixed, σ…','halves','doubles','is unchanged',0,'In this model conductivity is proportional to τ.']],
+[['What is the molecular shape of water?','Linear','Bent','Tetrahedral',1,'Count the positions of the three atoms when naming the molecular shape.'],['How many electron regions surround carbon in CO₂?','Two','Three','Four',0,'Each double bond occupies one direction.'],['Which molecule must have zero permanent dipole by symmetry?','NH₃','H₂O','CH₄',2,'The four equivalent bond dipoles cancel in tetrahedral symmetry.']],
+[['What does steam mainly contain?','Separate H and O atoms','H₂O molecules','Hydrogen and oxygen gases',1,'Boiling separates molecules without normally splitting them.'],['Why does water boil above H₂S at the same pressure?','Higher molecular mass','Stronger hydrogen-bond network','O–H bonds break on boiling',1,'More energy is needed to separate the water molecules.'],['At the boiling point at fixed pressure, which is zero?','ΔH of vaporisation','ΔS of vaporisation','ΔG of vaporisation',2,'Liquid and vapour have equal chemical potentials at equilibrium.']]
+];
+let lab=0,level=0,completed=new Set(),yaw,pitch,rotating,moving,drag=null,phase=0,params,ions=[],particles=[];
+const button=(id,label)=>'<button id="'+id+'">'+label+'</button>';
+const slider=(id,label,min,max,val,step=1)=>'<label>'+label+' <output id="'+id+'Value"></output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></label>';
+const check=(id,label)=>'<label><input type="checkbox" id="'+id+'"> '+label+'</label>';
+const select=(id,label,opts)=>'<label>'+label+' <select id="'+id+'">'+opts.map(s=>'<option>'+s+'</option>').join('')+'</select></label>';
+function group(id,items,fn){items.forEach((name,i)=>{const b=document.createElement('button');b.innerHTML=name;b.onclick=()=>fn(i);$(id).append(b)})}
+function pressed(id,n){Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',n===i))}
+function progress(){$('progress').textContent=levels[level]+' · '+tabs.filter((_,i)=>completed.has(level*6+i)).length+' of 6 correct'}
+function teach(){
+ pressed('levels',level);$('depth').textContent=levels[level];$('theory').innerHTML=text[lab][level];
+ const q=quiz[lab][level];$('prompt').textContent=q[0];$('answers').innerHTML='';$('feedback').textContent='';
+ group('answers',q.slice(1,4),i=>{const ok=i===q[4];pressed('answers',i);$('feedback').textContent=ok?'Correct. '+q[5]:'Try again. '+q[5];if(ok)completed.add(level*6+lab);progress()});progress()
+}
+function pencil(x,y,s,c=paper,size=21,align='center'){g.fillStyle=c;g.font='600 '+size+'px system-ui';g.textAlign=align;g.textBaseline='middle';g.fillText(s,x,y)}
+function line(x,y,X,Y,c,w=2,dash=[]){g.strokeStyle=c;g.lineWidth=w;g.setLineDash(dash);g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();g.setLineDash([])}
+function circle(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,pi*2);g.fill()}
+function sphere(x,y,r,c,s=''){
+ const f=g.createRadialGradient(x-.33*r,y-.43*r,.05*r,x,y,r);
+ f.addColorStop(0,'#ffffff');f.addColorStop(.42,c);f.addColorStop(.87,c);f.addColorStop(1,'#244352');circle(x,y,r,f);if(s)pencil(x,y,s,'#0d2b34',Math.min(24,r*.88))
+}
+function clear(){g.fillStyle=bg;g.fillRect(0,0,640,460)}
+function read(head,body){$('readout').innerHTML='<b>'+head+'</b><p>'+body+'</p>'}
+function cap(s){$('caption').textContent=s;screenEl.setAttribute('aria-label',titles[lab]+'. '+s)}
+function setup(n){
+ lab=n;pressed('tabs',lab);drag=null;rotating=false;moving=false;yaw=-.43;pitch=.32;phase=0;params={};
+ $('title').textContent=titles[n];$('number').textContent='INVESTIGATION 0'+(n+1)+' / 06';$('task').textContent=tasks[n];$('prev').disabled=n===0;$('next').textContent=n===5?'Review ↓':'Next →';
+ screenEl.className=n===1||n===4?'spin':'';
+ const orbit='<div class="tools">'+button('turn','Rotate')+button('left','Turn left')+button('tilt','Tilt')+button('home','Front view')+'</div>';
+ $('controls').innerHTML=[
+ slider('sep','Separation',34,240,145,.1)+'<div class="tools">'+button('far','Far apart')+button('min','Equilibrium')+button('close','Compress')+'</div>'+select('orb','Density view',['Bonding σ','Antibonding σ*','Separate 1s densities'])+'<p class="muted">The curve always represents ground-state H₂. Changing the view compares electron distributions only.</p>',
+ '<div class="tools">'+button('give','1 · Transfer electron')+button('grow','2 · Build lattice')+'</div><div id="lattice" hidden>'+orbit+check('near','Isolate nearest neighbours')+check('swap','Centre on chloride')+'</div>',
+ select('molecule','Build',['H₂ · Hydrogen','O₂ · Oxygen','N₂ · Nitrogen','H₂O · Water','CH₄ · Methane'])+'<div class="tools">'+button('add','Share a pair')+button('undo','Remove a pair')+'</div>',
+ slider('field','Electric field',-3,3,0)+slider('heat','Temperature',20,120,20,5)+'<div class="tools">'+button('on','Apply field')+button('reverse','Reverse')+button('pause','Pause')+'</div>',
+ select('shape','Molecule',['CH₄ · Methane','NH₃ · Ammonia','H₂O · Water','CO₂ · Carbon dioxide','BF₃ · Boron trifluoride'])+check('pairs','Show lone pairs on central atom')+orbit,
+ select('substance','Compare',['H₂O · Water','H₂S · Hydrogen sulphide'])+slider('gap','Separation',0,100,15)+slider('orient','Rotate donor',-90,90,0,5)+'<div class="tools">'+button('join','Align')+button('pull','Separate')+'</div>'
+ ][n];
+ if(n===0){for(const [id,d] of [['far',240],['min',74.1],['close',38]])$(id).onclick=()=>{$('sep').value=d;draw()}}
+ if(n===1||n===4){
+  $('turn').onclick=()=>{rotating=!rotating;draw()};$('left').onclick=()=>{rotating=false;yaw-=pi/6;draw()};$('tilt').onclick=()=>{rotating=false;pitch+=pi/6;draw()};$('home').onclick=()=>{rotating=false;yaw=pitch=0;draw()}
+ }
+ if(n===1){$('near').onchange=()=>{yaw=-.78;pitch=.615;rotating=false;draw()};params.stage=0;$('give').onclick=()=>{params.stage=1;draw()};$('grow').onclick=()=>{params.stage=2;yaw=-.78;pitch=.615;rotating=!reduce;draw()}}
+ if(n===2){params.shared=0;$('molecule').onchange=()=>{params.shared=0;draw()};$('add').onclick=()=>{params.shared++;draw()};$('undo').onclick=()=>{params.shared--;draw()}}
+ if(n===3){
+  moving=!reduce;particles=Array.from({length:76},()=>[Math.random()*580,Math.random()*250,Math.random()*pi*2]);
+  $('on').onclick=()=>{$('field').value=2;draw()};$('reverse').onclick=()=>{$('field').value=-Number($('field').value)||-2;draw()};$('pause').onclick=()=>{moving=!moving;draw()}
+ }
+ if(n===4){rotating=!reduce;$('shape').onchange=()=>{yaw=-.43;pitch=.32;draw()}}
+ if(n===5){$('join').onclick=()=>{$('gap').value=5;$('orient').value=0;draw()};$('pull').onclick=()=>{$('gap').value=100;draw()}}
+ for(const el of $('controls').querySelectorAll('select,input'))if(!el.onchange)el.oninput=draw;
+ teach();draw()
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const density=document.createElement('canvas');density.width=320;density.height=103;
+const ctx=density.getContext('2d'),pixels=ctx.createImageData(320,103);
+const energy=r=>(1-Math.exp(-.019*(r-74.1)))**2-1;
+function hydrogen(){
+ const r=+$('sep').value,type=$('orb').selectedIndex,q=r/52.92,S=Math.exp(-q)*(1+q+q*q/3),E=energy(r);
+ $('sepValue').textContent=r.toFixed(1)+' pm';
+ for(let j=0,k=0;j<103;j++)for(let i=0;i<320;i++,k+=4){
+  const x=(i-159.5)/.95,y=(j-51)/.95,a=Math.exp(-Math.sqrt((x-r/2)**2+y*y)/52.92),b=Math.exp(-Math.sqrt((x+r/2)**2+y*y)/52.92);
+  const rho=type===2?a*a+b*b:type===0?(a+b)**2/(1+S):(a-b)**2/(1-S);
+  const t=1-Math.exp(-2.7*rho);
+  pixels.data[k]=11+220*t*t;pixels.data[k+1]=39+207*t;pixels.data[k+2]=49+187*t;pixels.data[k+3]=255
+ }
+ ctx.putImageData(pixels,0,0);g.drawImage(density,0,12,640,206);
+ for(const sign of [-1,1]){const x=320+sign*.95*r;circle(x,115,12,bg);pencil(x,114,'+',amber,21)}
+ g.fillStyle='#0b2731ce';g.fillRect(155,12,330,34);pencil(320,29,['σ · bonding','σ* · node at centre','1s densities added'][type],paper,19);
+ const X=n=>68+(n-34)*2.63,Y=v=>317-v*83;
+ for(let e of [1,0,-1]){line(66,Y(e),612,Y(e),e===0?'#93b6b5':'#40606a',1,[4,5]);pencil(46,Y(e),e>0?'+1':e,paper,17)}
+ line(68,221,68,411,sky,1.5);line(68,411,612,411,sky,1.5);
+ for(const d of [40,80,120,160,200,240])pencil(X(d),429,d,sky,16);
+ pencil(340,450,'Separation / pm',sky,16);pencil(596,249,'Energy / Dₑ',paper,18,'right');
+ g.strokeStyle=aqua;g.lineWidth=3.5;g.beginPath();for(let d=34;d<=240;d+=.25)g.lineTo(X(d),Y(energy(d)));g.stroke();
+ line(X(r),215,X(r),411,amber,2,[4,5]);circle(X(r),Y(E),8,amber);circle(X(74.1),400,4,paper);
+ read('Energy / Dₑ = '+E.toFixed(3),r===74.1?'Equilibrium. The potential is at its minimum and the net force is zero.':r<74.1?'Repulsion dominates. Release the nuclei and they tend to move apart.':'Attraction dominates. Bringing the nuclei closer lowers the potential until the minimum.');
+ cap('Bright regions show electron density. Gold crosses mark the nuclei. Zero energy means infinitely separated atoms.')
+}
+function project(x,y,z,scale){
+ const u=x*Math.cos(yaw)+z*Math.sin(yaw),v=z*Math.cos(yaw)-x*Math.sin(yaw),h=y*Math.cos(pitch)-v*Math.sin(pitch),d=v*Math.cos(pitch)+y*Math.sin(pitch);
+ return {x:320+scale*u,y:222+scale*h,z:d}
+}
+function salt(){
+ const stage=params.stage;
+ $('give').disabled=stage>0;$('grow').disabled=stage!==1;$('lattice').hidden=stage!==2;
+ if(stage<2){
+  const lost=stage===1;
+  for(let i=0;i<2;i++){
+   const x=i?483:157,n=i?(lost?8:7):(lost?8:1),c=i?aqua:amber;
+   const shells=i?[2,8,n]:lost?[2,8]:[2,8,1];
+   shells.forEach((m,k)=>{
+    const r=50+32*k;g.strokeStyle='#577986';g.lineWidth=1.6;g.beginPath();g.arc(x,213,r,0,2*pi);g.stroke();
+    for(let j=0;j<m;j++){let t=k===2&&i?pi+2*pi*(j+(lost?0:1))/8:2*pi*j/m;circle(x+r*Math.cos(t),213+r*Math.sin(t),6,k===2&&j===0&&i===Number(lost)?amber:sky)}
+   });
+   sphere(x,213,32,c,i?lost?'Cl⁻':'Cl':lost?'Na⁺':'Na');pencil(x,368,shells.join(' · '),c,25)
+  }
+  pencil(320,49,lost?'One electron transferred':'Neutral atoms · shell populations',paper,23);
+  pencil(320,416,lost?'11 protons, 10 e⁻       17 protons, 18 e⁻':'11 electrons                17 electrons',paper,21);
+  read(lost?'Charges balance':'Find the outer electron',lost?'Sodium now has one more proton than electrons. Chloride has one more electron than protons. Build the crystal.':'Sodium has one outer electron. Chlorine has seven. Predict both charges after the transfer.');
+  cap('Shell diagrams show electron counts. This bookkeeping step omits the energy changes of forming a crystal.');return
+ }
+ const near=$('near').checked,swap=$('swap').checked;ions=[];
+ for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++){
+  let d=i*i+j*j+k*k;if(near&&d>1)continue;
+  ions.push({...project(i,j,k,near?136:53),d,na:(d%2===0)!==swap})
+ }
+ for(const p of ions)if(p.d===1)line(320,222,p.x,p.y,amber,3,[5,4]);
+ ions.sort((a,b)=>a.z-b.z);
+ for(const p of ions){
+  const r=(p.na?16:21)*(near?2:1);g.globalAlpha=p.d>1?.48:1;
+  if(!p.d)circle(p.x,p.y,r+5,paper);sphere(p.x,p.y,r,p.na?amber:aqua,near?(p.na?'Na⁺':'Cl⁻'):p.d<=1?(p.na?'+':'−'):'')
+ }
+ g.globalAlpha=1;pencil(320,434,'Na⁺  ·  gold      Cl⁻  ·  green',paper,20)
+}
+function saltInfo(){
+ if(params.stage!==2)return;
+ read('Six nearest neighbours','The central '+($('swap').checked?'Cl⁻ has six Na⁺':'Na⁺ has six Cl⁻')+' neighbours. Turn the crystal to separate overlapping projections. The dashed lines mark directions between neighbours.');
+ cap('Drag to rotate. This cutaway shows a small part of a repeating crystal. Smaller gold ions are sodium.')
+}
+function covalent(){
+ const k=$('molecule').selectedIndex,[left,right,max,outer,count]=[['H','H',1,1,1],['O','O',2,6,1],['N','N',3,5,1],['O','H',2,6,2],['C','H',4,4,4]][k],n=params.shared;
+ $('add').disabled=n===max;$('undo').disabled=!n;
+ const colour={H:paper,N:sky,C:'#b4c8d3',O:pink};
+ const total=outer+(count===1?outer:count);
+ pencil(320,34,'Valence electrons  ·  '+total,paper,23);
+ const X=count===1?196:320,Y=221;
+ function atom(x,y,name,unshared,angle){
+  sphere(x,y,40,colour[name],name);
+  for(let i=0;i<unshared;i++){
+   const t=angle+(Math.floor(i/2)-Math.floor((unshared-1)/2)/2)*.77+(i%2?.11:-.11);
+   circle(x+61*Math.cos(t),y+61*Math.sin(t),6,amber)
+  }
+ }
+ if(count===1){
+  atom(X,Y,left,outer-n,pi);atom(444,Y,right,outer-n,0);
+  for(let j=0;j<n;j++){let y=Y+(j-(n-1)/2)*33;line(245,y,395,y,'#418980',3);circle(309,y,7,aqua);circle(331,y,7,aqua)}
+ }else{
+  atom(X,Y,left,0,0);
+  for(let j=0;j<count;j++){
+   const t=count===2?(j?0:pi):j*pi/2,c=Math.cos(t),s=Math.sin(t);
+   atom(X+147*c,Y+147*s,right,j<n?0:1,t+pi*.6);
+   if(j<n){line(X+40*c,Y+40*s,X+107*c,Y+107*s,'#418980',3);for(let d of [64,83])circle(X+d*c,Y+d*s,6,aqua)}
+   else circle(X+53*c,Y+53*s,6,amber)
+  }
+  if(count===2)for(let s of [-1,1])for(let x of [-10,10])circle(X+x,Y+s*56,6,amber)
+ }
+ pencil(320,423,n+' shared pair'+(n===1?'':'s')+' · '+(total-2*n)+' unshared electrons',paper,21);
+ read(n===max?'Structure complete':(max-n)+' more pair'+(max-n===1?'':'s')+' to share',n===max?['One single bond. Each H counts both electrons.','A double bond. Each oxygen also has two lone pairs.','A triple bond. Each nitrogen also has one lone pair.','Two O–H bonds and two lone pairs on oxygen. See the bent shape in investigation 5.','Four C–H bonds. Rotate the tetrahedron in investigation 5.'][k]:'One click puts two electrons into a shared region. The total number stays the same.');
+ cap('Green dots are shared. Gold dots count unshared electrons. This electron bookkeeping diagram shows connectivity only, not molecular shape or a reaction pathway.')
+}
+function drift(E,T){return -E/(1+.004*(T-20))}
+function metal(dt){
+ const E=+$('field').value,T=+$('heat').value,v=drift(E,T);
+ const arrow=(y,value,label,c)=>{
+  const d=160*Math.sign(value);
+  pencil(320,y-25,label,c,20);
+  if(d){line(320-d,y,320+d,y,c,4);for(let sign of [-1,1])line(320+d,y,320+d-16*Math.sign(d),y+sign*10,c,4)}
+ };
+ arrow(58,E,E?'Electric field & conventional current':'Field off · no net current',amber);
+ g.fillStyle='#183c46';g.fillRect(21,86,598,275);
+ for(let i=0;i<8;i++)for(let j=0;j<4;j++){
+  const t=phase*13+i*7+j*12,amp=1+(T-20)*.045;
+  sphere(61+i*74+amp*Math.sin(t),122+j*67+amp*Math.cos(t*1.8),19,amber,'+')
+ }
+ for(const p of particles){
+  if(Math.random()<dt*(1.5+T/110))p[2]=Math.random()*pi*2;
+  p[0]=(p[0]+dt*(95*Math.cos(p[2])+v*26)+580)%580;p[1]=(p[1]+dt*95*Math.sin(p[2])+250)%250;
+  circle(30+p[0],98+p[1],5.3,aqua)
+ }
+ arrow(425,v,E?'Mean electron drift':'Random electron motion',aqua)
+}
+function metalInfo(){
+ const E=+$('field').value,T=+$('heat').value,v=drift(E,T);
+ $('fieldValue').textContent=E+' units';$('heatValue').textContent=T+' °C';$('pause').textContent=moving?'Pause':'Animate';
+ read('Mean drift · '+Math.abs(v).toFixed(2)+' units'+(!E?'':v<0?' left':' right'),'Relative resistance '+(1+.004*(T-20)).toFixed(2)+' × its value at 20 °C. '+(E?'Keep the field fixed as you change the temperature.':'The random motion averages to zero in the model.'));
+ cap('Gold cores vibrate. Green dots represent mobile electrons. Arrows show direction only. Drift is exaggerated and the numerical readout is the model mean.')
+}
+function shapes(k){
+ const s=Math.sin(52.25*rad),c=Math.cos(52.25*rad),b=Math.sqrt((Math.cos(107*rad)+.5)/1.5),h=Math.sqrt(1-b*b);
+ const ring=(r,y)=>[0,1,2].map(i=>[r*Math.cos(2*pi*i/3),y,r*Math.sin(2*pi*i/3)]);
+ const tet=1/Math.sqrt(3);
+ return [
+ ['C','H','Tetrahedral','109.5°',[[tet,tet,tet],[tet,-tet,-tet],[-tet,tet,-tet],[-tet,-tet,tet]],[]],
+ ['N','H','Trigonal pyramidal','≈107°',ring(h,b),[[0,-1,0]]],
+ ['O','H','Bent','104.5°',[[-s,c,0],[s,c,0]],[[0,-.61,.79],[0,-.61,-.79]]],
+ ['C','O','Linear','180°',[[-1,0,0],[1,0,0]],[]],
+ ['B','F','Trigonal planar','120°',ring(1,0).map(([x,y,z])=>[x,z,0]),[]]
+ ][k]
+}
+function geometry(){
+ const k=$('shape').selectedIndex,[a,b,name,angle,bonds,lone]=shapes(k),col={C:'#b4c8d3',H:paper,O:pink,N:sky,F:aqua,B:amber};
+ const set=bonds.map(p=>({...project(...p,152),atom:b}));
+ if($('pairs').checked)for(const p of lone)set.push({...project(...p,120),atom:''});
+ set.sort((a,b)=>a.z-b.z);
+ function render(p,balls){
+  let {x,y,atom}=p;
+  if(atom){
+   if(balls){sphere(x,y,(atom==='H'?26:34)*(1+.10*p.z),col[atom],atom);return}
+   if(k===3){let t=Math.atan2(y-222,x-320);for(let d of [-7,7])line(320-d*Math.sin(t),222+d*Math.cos(t),x-d*Math.sin(t),y+d*Math.cos(t),'#99b9bf',7)}
+   else line(320,222,x,y,'#a4bbbe',13);
+  }else if(!balls){
+   g.save();g.translate(320,222);g.rotate(Math.atan2(y-222,x-320));let d=Math.hypot(x-320,y-222);
+   g.fillStyle='#86e9d66e';g.beginPath();g.ellipse(d*.65,0,Math.max(14,d*.54),25,0,0,2*pi);g.fill();circle(d*.85,8,5,aqua);circle(d*.85,-8,5,aqua);g.restore()
+  }
+ }
+ for(const p of set)render(p,false);
+ for(const p of set)if(p.z<=0)render(p,true);
+ sphere(320,222,41,col[a],a);
+ for(const p of set)if(p.z>0)render(p,true);
+ pencil(320,28,name+' · '+angle,paper,22);
+ pencil(320,432,bonds.length+' bonding regions + '+lone.length+' lone pairs',aqua,20)
+}
+function shapeInfo(){
+ const k=$('shape').selectedIndex,[a,b,name,angle,bonds,lone]=shapes(k);
+ read(name+' · '+angle,['Four identical bonds point towards four corners. The dipoles cancel.','Three N–H bonds form a pyramid. Reveal the fourth region above nitrogen.','Two lone pairs and two O–H bonds surround oxygen. The molecule is polar.','Each double bond counts as one region. The two C=O dipoles cancel.','Three regions lie in one plane. Boron here has just six outer electrons in the simple Lewis model.'][k]);
+ cap('Drag to rotate, or use the turn buttons. The angle is measured in 3D, so the angle on the screen can look different.')
+}
+function water(){
+ const isWater=$('substance').selectedIndex===0,gap=+$('gap').value,angle=+$('orient').value,x=173,y=207,X=364+gap*1.65,atom=isWater?'O':'S',theta=isWater?104.5:92;
+ $('gapValue').textContent=gap<22?'Near':gap>60?'Far':'Intermediate';$('orientValue').textContent=angle+'°';
+ const aligned=isWater&&Math.abs(angle)<=15&&gap<=22;
+ const H=(x,t)=>[x+84*Math.cos(t*rad),y+84*Math.sin(t*rad)];
+ if(aligned){line(...H(x,angle),X,y,aqua,4,[7,7]);pencil((x+X)/2+29,144,'H bond',aqua,18)}
+ function molecule(x,t,u){
+  for(const v of [t,u]){let [a,b]=H(x,v);line(x,y,a,b,paper,10);sphere(a,b,21,paper,'H')}
+  sphere(x,y,36,isWater?pink:amber,atom)
+ }
+ molecule(x,angle,angle+theta);molecule(X,-theta/2,theta/2);
+ pencil(320,39,isWater?'Water · H₂O':'Hydrogen sulphide · H₂S',paper,24);
+ pencil(320,355,'Normal boiling points · 1 atmosphere',paper,20);
+ for(const [label,z,i] of [['H₂S   −60 °C',165,0],['H₂O   100 °C',475,1]]){
+  line(z-118,410,z+118,410,(i===1)===isWater?aqua:'#52737c',4);pencil(z,387,label,(i===1)===isWater?aqua:paper,22)
+ }
+ read(isWater?aligned?'Favourable O–H···O alignment':'No contact shown':'A useful comparison',isWater?aligned?'The dashed line joins two molecules. Increase separation and watch the solid bonds.':'Bring the molecules closer and turn the donor towards the second oxygen. The O–H bonds remain intact.':'H₂S has dispersion and dipole attractions, but no comparable network of strong hydrogen bonds. It boils about 160 °C below water.');
+ cap('Solid rods are covalent bonds. The dashed contact uses an illustrative angle and distance cut-off. The molecules are a pair, not a complete liquid.')
+}
+function draw(){
+ clear();
+ if(lab===0)hydrogen();
+ if(lab===1){salt();saltInfo()}
+ if(lab===2)covalent();
+ if(lab===3){metal(0);metalInfo()}
+ if(lab===4){geometry();shapeInfo()}
+ if(lab===5)water();
+ if(lab===1||lab===4)$('turn').textContent=rotating?'Pause spin':'Rotate'
+}
+screenEl.onpointerdown=e=>{
+ if(lab!==4&&(lab!==1||params.stage!==2))return;
+ screenEl.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];rotating=false;draw()
+};
+screenEl.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.012;pitch+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];draw()};
+screenEl.onpointerup=screenEl.onpointercancel=screenEl.onlostpointercapture=()=>{drag=null};
+let last=0;
+function animate(now){
+ if(now-last>32){
+  const dt=Math.min(.06,(now-last)/1000);last=now;
+  if(rotating&&(lab===1||lab===4)){yaw+=dt*.42;clear();if(lab===1)salt();else geometry()}
+  if(lab===3&&moving){phase+=dt;clear();metal(dt)}
+ }
+ requestAnimationFrame(animate)
+}
+function jump(n){setup(n);$('tabs').scrollIntoView({block:'start'})}
+group('levels',levels,i=>{level=i;teach()});
+group('tabs',tabs.map((s,i)=>'<b>0'+(i+1)+'</b>'+s),jump);
+$('reset').onclick=()=>setup(lab);$('prev').onclick=()=>jump(lab-1);
+$('next').onclick=()=>lab<5?jump(lab+1):$('reflection').scrollIntoView({block:'center'});
+$('top').onclick=()=>$('levels').scrollIntoView({block:'start'});
+if(location.hash==='#sources')$('sources').open=true;
+
+document.querySelector('a[href="#sources"]').onclick=()=>{$('sources').open=true};
+setup(0);requestAnimationFrame(animate);
+</script></body></html>
