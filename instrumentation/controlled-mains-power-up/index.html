@@ -33,16 +33,17 @@ footer{text-align:center;padding:2rem;font-size:.9rem}
 <section class="intro"><span class="tag">INSTRUMENT FROM THE ASTRAL WORKSHOP</span><h2>Bringing vintage equipment up cautiously</h2><p>This workshop arrangement brings together a Variac, an isolation transformer and a 100 W series lamp limiter for cautious initial power-up checks. The Variac lets the applied voltage be raised gradually; the transformer provides isolation; the series lamp limits current if a fault draws heavily.</p><p>The photographs currently show the isolation transformer and Variac. More views and operating notes can be added as the setup is documented.</p></section>
 <section class="photo"><span class="tag">CONNECTION DIAGRAM · FUNCTIONAL</span><h2>How the unit is connected</h2><p>The ammeter is shown in series with the limiting lamp. The voltmeter is shown across the Variac output, before the ammeter and lamp.</p><figure><div class="image-stage" style="overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" role="img" aria-labelledby="power-title power-desc" style="display:block;width:100%;min-width:850px;height:auto;background:#fffaf0">
 <title id="power-title">Controlled Mains Power-Up Unit connection diagram</title>
-<desc id="power-desc">Mains input feeds an isolation transformer, then a Variac. An ammeter and 100 watt series lamp are in the live path to the test socket. The voltmeter is connected across the Variac output. A separate inset shows the temporary live-to-neutral short used in the demonstration.</desc>
+<desc id="power-desc">Mains input feeds an isolation transformer, then a Variac. An ammeter and 100 watt series lamp are in the live path to the test socket. The voltmeter is connected across the Variac output. Protective earth runs directly from the mains input to the test socket. A separate inset shows the temporary live-to-neutral short used in the demonstration.</desc>
 <defs><marker id="arrL" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0L9 3.5L0 7Z" fill="#9b3444"/></marker><marker id="arrN" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0L9 3.5L0 7Z" fill="#315f8e"/></marker></defs>
 <text x="36" y="42" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#14283f">POWER PATH</text>
-<text x="36" y="73" font-family="system-ui,sans-serif" font-size="15" fill="#485568">Red = live path · blue = neutral path</text>
+<text x="36" y="73" font-family="system-ui,sans-serif" font-size="15" fill="#485568">Red = live · blue = neutral · green/yellow = protective earth</text>
 <!-- mains input -->
 <rect x="35" y="145" width="115" height="190" rx="8" fill="#f7f2e5" stroke="#b99a59" stroke-width="2"/>
 <text x="92" y="175" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#14283f">MAINS</text>
 <text x="92" y="198" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#485568">input</text>
 <circle cx="115" cy="235" r="8" fill="#9b3444"/><text x="78" y="241" font-family="system-ui,sans-serif" font-size="15" fill="#9b3444">L</text>
 <circle cx="115" cy="290" r="8" fill="#315f8e"/><text x="78" y="296" font-family="system-ui,sans-serif" font-size="15" fill="#315f8e">N</text>
+<circle cx="115" cy="320" r="8" fill="#2f7650"/><text x="58" y="326" font-family="system-ui,sans-serif" font-size="15" fill="#2f7650">PE</text>
 <!-- transformer -->
 <rect x="190" y="145" width="170" height="190" rx="8" fill="#fff" stroke="#b99a59" stroke-width="2"/>
 <text x="275" y="181" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#14283f">ISOLATION</text>
@@ -73,9 +74,14 @@ footer{text-align:center;padding:2rem;font-size:.9rem}
 <text x="970" y="181" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#14283f">TEST SOCKET</text>
 <circle cx="930" cy="235" r="9" fill="#fff" stroke="#9b3444" stroke-width="4"/>
 <circle cx="930" cy="290" r="9" fill="#fff" stroke="#315f8e" stroke-width="4"/>
+<circle cx="930" cy="320" r="9" fill="#fff" stroke="#2f7650" stroke-width="4"/>
 <text x="955" y="241" font-family="system-ui,sans-serif" font-size="15" fill="#9b3444">L · live</text>
 <text x="955" y="296" font-family="system-ui,sans-serif" font-size="15" fill="#315f8e">N · neutral</text>
-<!-- voltmeter across socket -->
+<text x="955" y="326" font-family="system-ui,sans-serif" font-size="15" fill="#2f7650">PE · earth</text>
+<path d="M115 320V520H930V320" fill="none" stroke="#2f7650" stroke-width="6"/>
+<path d="M115 320V520H930V320" fill="none" stroke="#f0d35a" stroke-width="2" stroke-dasharray="10 8"/>
+<text x="780" y="510" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#2f7650">PE · protective earth</text>
+<!-- voltmeter across Variac output -->
 <path d="M570 235H585V399H620M570 290V461H620" fill="none" stroke="#52635a" stroke-width="3"/>
 <circle cx="570" cy="235" r="6" fill="#9b3444"/><circle cx="570" cy="290" r="6" fill="#315f8e"/>
 <circle cx="620" cy="430" r="31" fill="#fffaf0" stroke="#14283f" stroke-width="3"/>
@@ -91,7 +97,7 @@ footer{text-align:center;padding:2rem;font-size:.9rem}
 <circle cx="145" cy="645" r="5" fill="#56606b"/><circle cx="210" cy="645" r="5" fill="#56606b"/>
 <path d="M145 645H210" stroke="#56606b" stroke-width="4" stroke-linecap="round"/>
 <text x="302" y="652" font-family="system-ui,sans-serif" font-size="15" fill="#485568">shorting link</text>
-<text x="36" y="730" font-family="system-ui,sans-serif" font-size="14" fill="#485568">Protective-earth wiring is not shown; it needs to be traced from the actual unit.</text>
+<text x="36" y="730" font-family="system-ui,sans-serif" font-size="14" fill="#485568">Protective earth runs directly from the mains input to the test socket, bypassing the transformer and Variac; it is not joined to neutral.</text>
 </svg></div><figcaption>Functional diagram based on the sequence Dave gave: isolation transformer → Variac → meters → limiting bulb → socket. The ammeter is in series with the lamp; the voltmeter is across the Variac output. Protective-earth wiring is omitted.</figcaption></figure></section>
 <section class="photo"><span class="tag">COMPONENT 01 · ISOLATION</span><h2>Isolation transformer</h2><figure><div class="image-stage"><img src="../../PXL_20261229_132336758.jpg" alt="Isolation transformer used in the Controlled Mains Power-Up Unit"></div><figcaption>The isolation transformer, part of the controlled power-up arrangement.</figcaption></figure></section>
 <section class="photo"><span class="tag">COMPONENT 02 · VARIABLE AC</span><h2>Variac</h2><figure><div class="image-stage"><img src="../../PXL_20261229_132344007.jpg" alt="Variac used to raise the applied voltage gradually"></div><figcaption>The Variac allows the applied voltage to be increased gradually.</figcaption></figure></section>
