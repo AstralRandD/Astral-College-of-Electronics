@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astral–8 · Computer Architecture &amp; Assembly Language | Astral College</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f2e5;color:#152d3e;margin:0;font:17px/1.5 system-ui}header,.deck{background:#122837;color:#fff9e7}header{border-bottom:4px solid #bd9755}nav,main{width:min(96%,1160px);margin:auto}nav,.row,.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:8px}nav,.row{justify-content:space-between}nav{padding:13px 0;font-size:15px}a{color:inherit;text-underline-offset:4px}main{padding:23px 0}h1,h2,h3,p{margin:0 0 12px}h1,h2{font:normal clamp(33px,4.5vw,52px)/1.09 Georgia;letter-spacing:-.025em}h2{font-size:31px}h3{font-size:19px}small{font:700 12px system-ui;letter-spacing:.12em;color:#88581b}button,select{font:600 15px system-ui;color:#152d3e;background:#fffaf0;border:1px solid #a8b4ac;padding:10px 12px;border-radius:6px;cursor:pointer;max-width:100%}button:hover,button[aria-pressed=true],.main{background:#ffcd77}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #ee9146;outline-offset:2px}.deck{padding:16px;border-radius:12px;box-shadow:0 5px #d1c2a6}.tabs{margin-bottom:13px}.tabs button[aria-pressed=true]{background:#164f50;color:white}.deck small{color:#ffdb90}.deck select{background:#203c4d;color:white}.phase{display:flex;flex-wrap:wrap;gap:4px;margin-top:13px}.phase span{border-radius:4px;background:#274453;color:#c6d5d8;padding:6px 12px;font:bold 14px monospace}.phase .on{background:#8ce0c7;color:#0a302e}#status{font-weight:700;font-size:14px;margin-left:auto;align-self:center}#message{background:#0b1d29;border-left:3px solid #ffc979;padding:10px 12px;margin:10px 0;min-height:48px;color:#f9f4e1;overflow-wrap:anywhere}.split{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:12px}.panel{background:#203c4d;border:1px solid #416274;border-radius:8px;padding:12px;min-width:0}.panel h3{font-size:16px}.regs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}.regs div{background:#081b28;padding:6px 9px;border-radius:5px;min-width:0;font:14px monospace;color:#bcd7de}.regs b{display:block;color:#99f5d6;font-size:20px}.regs .change{box-shadow:inset 0 0 0 2px #ffcd77}.regs .change b{color:#ffcf76}svg{display:block;width:100%;height:auto;background:#102733;border-radius:5px}svg text{font:600 15px system-ui;fill:#c5d7da;text-anchor:middle}svg .number{font:bold 21px monospace;fill:#effef5}.wire{stroke:#537382;stroke-width:3;fill:none}.wire.lit{stroke:#ffd17c;stroke-dasharray:9 5;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-28}}.unit rect{fill:#1e4051;stroke:#587985;stroke-width:1.6}.unit.lit rect{stroke:#ffcf76;fill:#375148;stroke-width:3}.unit.lit text{fill:#ffe4a9}.unit{cursor:pointer}.unit:hover rect,.unit:focus rect{stroke:white}
+#explain{font-size:15px;margin:9px 0 0}textarea,pre,code,.mono,table{font-family:ui-monospace,Consolas,monospace}textarea{display:block;width:100%;resize:vertical;min-height:280px;padding:12px;background:#0b1d29;color:#aff7db;border:1px solid #64828b;font-size:16px;line-height:1.5;tab-size:4;border-radius:5px;margin:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}td,th{padding:6px;border-bottom:1px solid #54707b;white-space:nowrap}th{color:#ffd78e;background:#203c4d;position:sticky;top:0}tr.active{background:#ffd17d;color:#132b37}.scroll{overflow:auto;max-height:294px}#listing tr{cursor:pointer}#listing tr:hover{box-shadow:inset 0 0 0 1px white}.lamps{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.lamp{border-radius:50%;height:20px;width:20px;display:inline-block;background:#091a20;box-shadow:0 0 0 2px #697679,inset 0 2px 4px #000}.lamp.high{background:#ffc559;box-shadow:0 0 9px #ffb74e,inset 2px 3px 3px #fff3bf}.lamp:nth-child(4){margin-right:10px}.port{margin-top:12px}.port p{font:15px monospace;overflow-wrap:anywhere;margin:10px 0 0;color:#a6efd9}.deck details{margin-top:10px}.deck summary{font-size:15px}summary{cursor:pointer;font-weight:700;padding:7px 0}#memory{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px}#memory button{background:#102736;color:#d2e4e7;border:1px solid #345361;border-radius:2px;font:14px monospace;padding:5px 0}#memory .code{color:#9beacf}#memory .addr{background:#ffd180;color:#112b39}#memory .write{border:2px solid #ff9c74}#memory .pick{outline:2px solid white}article{margin:30px auto;max-width:840px}article section,article details{border-top:1px solid #b9ac91;padding:15px 0}article li{margin-bottom:8px}article a{color:#782e40}article table{font:16px system-ui}article td{white-space:normal}article th{position:static}article code{background:#e6e0ce;padding:1px 4px}.note{font-size:14px;color:#d2e4e7;margin:8px 0}.warn{color:#ffd59a}#goal{max-width:920px}#bytes{font:600 14px monospace}#hist{max-height:215px}#buildstatus{margin-top:10px}.part{margin:3px}.break{color:#ffc880}.active .break{color:#853620}[hidden]{display:none!important}
+@media(max-width:840px){.split{grid-template-columns:1fr}.deck{padding:11px}.regs{grid-template-columns:repeat(3,1fr)}.panel{padding:9px}.tabs button{flex:1}.row{gap:7px}#memory{grid-template-columns:repeat(8,1fr)}.scroll{max-height:240px}}
+@media(max-width:520px){body{font-size:16px}button,select{font-size:14px;padding:9px}.regs b{font-size:17px}.lamps{gap:6px}.lamp{width:17px;height:17px}.phase span{font-size:13px;padding:5px 8px}#status{margin-left:0}td,th{padding:5px 4px}table{font-size:13px}#message{font-size:15px}nav{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.wire.lit{animation:none}}
+</style></head><body>
+<header><nav><b>Astral College</b><a href="./">← Computer Science</a><a href="#guide">Lesson notes</a><a href="#reference">Instruction set</a></nav></header>
+<main><small id="course"></small><h1>Astral–8 <span style="font-size:.57em">/ teaching processor</span></h1>
+<div class="buttons tabs"><button id="archTab">CS–04 · Architecture</button><button id="asmTab">CS–05 · Assembly language</button></div>
+<p id="goal"></p>
+<div class="deck" id="processor">
+<div class="row"><div class="buttons"><button id="run" class="main">▶ Run</button><button id="phase">Step phase</button><button id="step">Step instruction</button><button id="nextOut">Next OUT</button><button id="back">Back</button><button id="restart">Reset</button></div>
+<select id="speed" aria-label="Running speed"><option value="850">Slow · one phase</option><option value="320" selected>Normal · one phase</option><option value="60">Fast · one phase</option><option value="5">Full speed</option></select></div>
+<div class="phase"><span id="ph0">1 Fetch</span><span id="ph1">2 Decode</span><span id="ph2">3 Execute</span><b id="status"></b></div>
+<div role="status" id="message"></div>
+<div id="regs" class="regs"></div>
+<div class="split">
+<section id="board" class="panel"><div class="row"><h3>Inside the processor</h3><small>SELECT A PART</small></div>
+<svg id="cpu" viewBox="0 0 548 336" aria-label="Processor diagram. Amber highlights show the current transfer. Select a component for its purpose."></svg>
+<p id="explain">PC holds the address of the next instruction. Press Step phase to see the first two bytes arrive from RAM.</p>
+</section>
+<section id="editor" class="panel" hidden><div class="row"><label for="source"><b>Assembly source</b></label><select id="example" aria-label="Example to load"><option value="sum">Add three five times</option><option value="lights">Running lights</option><option value="carry">Overflow at 255</option><option value="memory">Store and read back</option></select></div>
+<textarea id="source" spellcheck="false" autocorrect="off" autocapitalize="off" aria-label="Edit assembly code"></textarea>
+<div class="buttons"><button class="main" id="assemble">Assemble &amp; load</button><button id="restore">Restore example</button></div><p class="note" id="compiled"></p></section>
+<section class="panel"><div class="row"><h3>Loaded program</h3><small>HEX BYTES</small></div>
+<div class="scroll" id="listingBox" tabindex="0"><table><thead><tr><th>PC</th><th>Bytes</th><th>Instruction</th></tr></thead><tbody id="listing"></tbody></table></div>
+<p class="note" id="pointer"></p><button id="toggleView"></button></section></div>
+<section class="panel port"><div class="row"><small>OUTPUT PORT · BIT 7 TO BIT 0</small><div class="lamps" id="lights" aria-hidden="true"></div><b id="bytes"></b></div><p id="stream"></p></section>
+<details id="memPane"><summary>RAM · 256 bytes &nbsp; / &nbsp; inspect program and data</summary><p class="note">Ascending hex addresses from $00 to $FF. Green marks loaded code, amber marks PC, coral marks the last store. Select a byte for details.</p><p id="inspect" class="mono"></p><div id="memory"></div></details>
+<details id="tracePane"><summary>Execution trace · last 32 completed instructions</summary><div class="scroll" id="hist"><table><thead><tr><th>#</th><th>PC</th><th>Op</th><th>A</th><th>X</th><th>Z</th><th>C</th><th>OUT</th><th>Next PC</th></tr></thead><tbody id="history"></tbody></table></div></details>
+</div>
+<article id="guide">
+<section id="architectureLesson"><small>CS–04 / 01 · COMPUTER ARCHITECTURE</small><h2>Where does an instruction go?</h2>
+<p>Start with <b>Add three five times</b>, already loaded at power-up. Press Reset, then Step phase three times. The highlighted parts show which components are involved. Select one for a closer explanation.</p>
+<ol><li><b>Fetch.</b> The program counter (PC) starts at $00. RAM supplies $10 and $00 to the 16-bit instruction register (IR). PC advances to $02 because every instruction occupies two bytes.</li>
+<li><b>Decode.</b> The control unit recognises opcode $10 as LDI. Its second byte is a literal value. Nothing has been added yet.</li>
+<li><b>Execute.</b> The accumulator A receives zero. The zero flag Z comes on. Step one complete instruction to load 5 into X. Step again and watch the arithmetic and logic unit (ALU) add 3 to A.</li></ol>
+<p>These are teaching phases. Fetch groups two byte reads into one action. The diagram shows logical transfers and control signals. It omits individual gates and electrical clock timing.</p>
+<h3>Build the fetch path</h3><p>Imagine the instructions are in memory. Which component supplies the address, which returns the bytes, which holds them and which interprets them? Select the four parts in order.</p>
+<div class="buttons" id="parts"></div><p role="status" id="buildstatus">Choose the source of the address.</p>
+<button id="retry">Clear path</button>
+<h3 style="margin-top:18px">A question for the bench</h3><p>Open RAM. Find $F0. Run to the halt, then inspect $F0 again. Press Back twice to undo the halt and the store. What did the second step backwards restore?</p>
+<details><summary>Check the result</summary><p>The store writes decimal 15, or $0F, into address $F0 (decimal 240). Undoing STA restores the previous memory byte. The number on the output lamps remains 15 because the last OUT has already happened.</p></details>
+</section>
+<section id="assemblyLesson" hidden><small>CS–05 / 01 · ASSEMBLY LANGUAGE</small><h2>Make the machine count in threes</h2>
+<p>Choose <b>Add three five times</b>. Read the program from the top. Text after a semicolon is a comment. The assembler translates each instruction into an opcode byte and an operand byte. A label such as <code>loop:</code> names an address and takes no space.</p>
+<ol><li>LDI clears A and LDX sets the loop counter to 5. ADI adds the literal 3. OUT copies A to the eight lamps, leaving the flags alone.</li>
+<li>DEX subtracts 1 from X and sets Z when X reaches zero. JNZ means “jump if Z is zero”. The assembler resolves <code>loop</code> to $04. Watch PC go backwards four times. For a quicker tour, Reset and press <b>Next OUT</b> five times. Each press runs to the next update of the lamps.</li>
+<li>When X reaches 0 the jump falls through. STA saves A at $F0 and HLT stops execution. The output history should read <b>3, 6, 9, 12, 15</b>.</li></ol>
+<p><b>Your turn.</b> Change <code>ADI 3</code> to <code>ADI 7</code>. Press Assemble &amp; load. Which byte changed at $05? Predict the last number before pressing Run.</p>
+<details><summary>Answer and a harder experiment</summary><p>The operand byte becomes $07. Five additions produce 35 ($23). Try moving DEX before ADI, keeping the label on DEX. JNZ now tests the flags from the addition. Follow the trace to see how that changes the loop. Use Reset to stop and rewind.</p></details>
+<p><b>Try the other examples.</b> Running lights doubles A by adding a saved copy to itself. Overflow at 255 adds 10 to 250. Store and read back compares loading a number with loading the contents of an address.</p>
+</section>
+<section id="reference"><small>ASTRAL–8 / PROGRAMMER’S CARD</small><h2>Instruction set</h2>
+<p>A and X are unsigned 8-bit registers. PC addresses 256 shared bytes of program and data. An instruction always takes two bytes, with $00 padding for instructions without operands. Numbers are decimal unless prefixed with $ or 0x for hexadecimal. Labels are case insensitive. Valid operands are 0–255.</p>
+<div style="overflow:auto"><table><thead><tr><th>Hex</th><th>Assembly</th><th>Operation</th><th>Flags</th></tr></thead><tbody id="ops"></tbody></table></div>
+<p>Z is 1 when the last result that updates Z was zero. C records carry out on addition and is 1 for <em>no borrow</em> on subtraction. Results wrap modulo 256. Unlisted flags retain their old values. On reset both flags are cleared.</p>
+<p>Execution begins at $00. Branches must target a loaded instruction. The teaching monitor stops writes over loaded code, execution beyond the listing and continuous runs after 10,000 instructions. Reset restores the assembled memory image. Back restores one previous instruction boundary, including RAM, flags and output, for up to 128 instructions. Unassembled edits stay in the editor until loaded or replaced.</p>
+<p>Astral–8 is a new teaching instruction set, simulated here in software. The two courses share one live machine in this tab. Reloading the page starts a new session.</p></section>
+<footer><a href="#processor">↑ Back to the processor</a> · <a href="fm-01.html">FM–01 · Testing and proof</a> · <a href="./">Computer Science</a></footer></article></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),hex=n=>n.toString(16).toUpperCase().padStart(2,'0'),addr=n=>'$'+hex(n);
+const instructions=[
+ ['NOP',0,'','No operation','–'],['LDI',16,'n','A ← n','Z'],['LDX',17,'n','X ← n','Z'],['LDA',18,'m','A ← RAM[m]','Z'],['STA',19,'m','RAM[m] ← A','–'],
+ ['ADI',32,'n','A ← A + n','Z C'],['ADD',33,'m','A ← A + RAM[m]','Z C'],['SBI',34,'n','A ← A − n','Z C'],['XRI',35,'n','A ← A XOR n','Z'],['DEX',36,'','X ← X − 1','Z C'],
+ ['JMP',48,'target','Always jump','–'],['JNZ',49,'target','Jump when Z = 0','–'],['JZ',50,'target','Jump when Z = 1','–'],['JC',51,'target','Jump when C = 1','–'],['OUT',64,'','Output ← A','–'],['HLT',255,'','Halt','–']];
+const byName=new Map(instructions.map(i=>[i[0],i])),byByte=new Map(instructions.map(i=>[i[1],i]));
+const examples={
+sum:`LDI 0      ; clear A
+LDX 5      ; five passes
+loop:
+  ADI 3    ; add three
+  OUT      ; light the lamps
+  DEX      ; count down
+  JNZ loop ; repeat if X ≠ 0
+STA $F0    ; save the answer
+HLT`,
+lights:`LDI 1
+LDX 8
+next:
+  OUT
+  STA $F0
+  ADD $F0   ; double A
+  DEX
+  JNZ next
+HLT`,
+carry:`LDI 250
+OUT
+ADI 10     ; 260 needs 9 bits
+OUT        ; low byte
+JC finish  ; carry set?
+LDI 0      ; skipped
+finish:
+  HLT`,
+memory:`LDI 42
+STA $F0   ; save 42
+LDI 0
+OUT
+LDA $F0   ; recover 42
+OUT
+HLT`};
+function assemble(text){
+ const labels=new Map(),rows=[],image=new Uint8Array(256);
+ function fail(line,msg){throw new Error('Line '+line+' · '+msg)}
+ text.split(/\r?\n/).forEach((raw,i)=>{
+  const line=i+1;let s=raw.split(';')[0].trim().toUpperCase();
+  const m=s.match(/^([A-Z_][A-Z0-9_]*):/);
+  if(m){if(labels.has(m[1]))fail(line,'Duplicate label '+m[1]);labels.set(m[1],rows.length*2);s=s.slice(m[0].length).trim()}
+  if(!s)return;
+  const words=s.split(/\s+/),op=byName.get(words[0]);
+  if(!op)fail(line,'Unknown instruction '+words[0]);
+  if(words.length!==(op[2]?2:1))fail(line,op[0]+(op[2]?' needs one operand.':' takes no operand.'));
+  if(rows.length>=128)fail(line,'Only 128 instructions fit in RAM.');
+  rows.push({line,loc:rows.length*2,op,token:words[1],source:s});
+ });
+ if(!rows.length)throw Error('Enter a program first.');
+ for(const row of rows){
+  const {token:tok,op,line,loc}=row;let n=0;
+  if(tok){
+   if(labels.has(tok))n=labels.get(tok);
+   else if(/^\$[A-F0-9]+$/.test(tok))n=parseInt(tok.slice(1),16);
+   else if(/^(0X[A-F0-9]+|[0-9]+)$/.test(tok))n=Number(tok);
+   else fail(line,'Unknown label or number '+tok);
+   if(n>255)fail(line,'Operand outside 0–255.');
+   if(op[2]==='target'&&(n%2||n>=rows.length*2))fail(line,'Jump to a loaded instruction, e.g. a label.');
+  }
+  image[loc]=op[1];image[loc+1]=n;row.n=n
+ }
+ return {rows,image,text}
+}
+function fresh(program){return {ram:program.image.slice(),pc:0,a:0,x:0,z:0,c:0,out:0,ir:null,at:null,phase:0,halt:false,count:0,stream:[],trace:[],write:null,read:null,active:[],paths:[],msg:'Ready at $00. Step a phase or run the program.'}}
+function advance(s,limit){
+ const mark=(units,paths,msg)=>{s.active=units.split(' ');s.paths=paths.split(' ');s.msg=msg};
+ const stop=msg=>{s.halt=true;s.msg=msg;s.active=[];s.paths=[]};
+ if(s.halt)return;
+ if(s.phase===0){
+  if(s.pc>=limit)return stop('End of loaded code. Add HLT or a jump.');
+  s.at=s.pc;s.ir=[s.ram[s.pc],s.ram[s.pc+1]];s.pc=(s.pc+2)&255;s.phase=1;
+  mark('pc ram ir','address fetch','Fetch · RAM at '+addr(s.at)+' supplies '+s.ir.map(hex).join(' ')+'. PC advances to '+addr(s.pc)+'.');return
+ }
+ const [opcode,n]=s.ir,desc=byByte.get(opcode),op=desc[0];
+ if(s.phase===1){
+  s.phase=2;mark('ir ctrl','decode','Decode · '+addr(opcode)+' means '+op+'. '+desc[3]+(desc[2]?' ('+desc[2]+' = '+(desc[2]==='n'?n:addr(n))+')':'')+'.');return
+ }
+ const old=s.a;
+ const set=(k,v)=>{s[k]=v&255;s.z=Number(s[k]===0)};
+ const done=(units,paths,msg)=>mark('ctrl '+units,paths,'Execute · '+op+' · '+msg);
+ switch(op){
+ case 'NOP':done('','','No change.');break;
+ case 'LDI':set('a',n);done('ir a flags','imm','A receives '+n+'.');break;
+ case 'LDX':set('x',n);done('ir x flags','xload','X receives '+n+'.');break;
+ case 'LDA':s.read=n;set('a',s.ram[n]);done('ram a flags','read','A receives '+s.a+' from '+addr(n)+'.');break;
+ case 'STA':
+  if(n<limit)return stop('Store blocked at '+addr(n)+'. Choose a data address outside the program.');
+  s.ram[n]=s.a;s.write=n;done('a ram','store','RAM['+addr(n)+'] receives '+s.a+'.');break;
+ case 'ADD':case 'ADI':case 'SBI':case 'XRI':{
+  const b=op==='ADD'?s.ram[n]:n,sub=op==='SBI',xor=op==='XRI';
+  if(op==='ADD')s.read=n;
+  const v=xor?old^b:sub?old-b:old+b;
+  if(!xor)s.c=Number(sub?v>=0:v>255);set('a',v);
+  done('a alu flags '+(op==='ADD'?'ram':'ir'),'arg result flag '+(op==='ADD'?'memarg':'operand'),old+(sub?' − ':xor?' XOR ':' + ')+b+' = '+v+'. A = '+s.a+', Z = '+s.z+', C = '+s.c+'.');break}
+ case 'DEX':{const prev=s.x;s.c=Number(prev>0);set('x',prev-1);done('x alu flags','xarg xresult flag','X falls from '+prev+' to '+s.x+'. Z = '+s.z+'.');break}
+ case 'JMP':case 'JNZ':case 'JZ':case 'JC':{
+  const yes=op==='JMP'||(op==='JNZ'&&!s.z)||(op==='JZ'&&s.z)||(op==='JC'&&s.c);
+  if(yes)s.pc=n;done((op==='JMP'?'':'flags ')+'pc',(op==='JMP'?'':'test ')+(yes?'branch':''),(op==='JMP'?'Unconditional':op==='JC'?'C = '+s.c:'Z = '+s.z)+(yes?', jump to ':', continue at ')+addr(s.pc)+'.');break}
+ case 'OUT':s.out=s.a;s.stream=s.stream.concat(s.a).slice(-32);done('a out','output','Lamps receive '+s.a+' ('+addr(s.a)+').');break;
+ case 'HLT':s.halt=true;done('','','Halted. Reset to repeat or Back to rewind.');break
+ }
+ s.phase=0;s.count++;s.trace=s.trace.concat([[s.count,addr(s.at),op,s.a,s.x,s.z,s.c,s.out,addr(s.pc)]]).slice(-32)
+}
+const parts={
+ pc:['PC','Program counter · address of the next instruction to fetch.'],
+ ram:['RAM','Shared memory · 256 bytes. Open RAM below to inspect the program and its data.'],
+ ir:['IR','Instruction register · holds the fetched opcode and operand while PC already points ahead.'],
+ ctrl:['Control','Control unit · interprets the opcode and directs the transfers needed to execute it.'],
+ alu:['ALU','Arithmetic and logic unit · adds, subtracts, decrements or performs exclusive OR.'],
+ x:['X','Index register · the loop counter in our first program. DEX updates Z and C.'],
+ flags:['Flags','Z remembers a zero result. C holds carry or no borrow. Branches can test these bits.'],
+ a:['A','Accumulator · holds the working byte and receives arithmetic results.'],
+ out:['OUT','Output latch · holds the last byte copied by OUT, even after A changes.']
+};
+const wires={address:'M152 48H204',fetch:'M344 48H396',decode:'M466 84V105H82V130',branch:'M82 130V84',test:'M82 248V202',arg:'M258 248V202',result:'M288 202V248',xarg:'M396 151H344',xresult:'M344 180H396',flag:'M204 170H174V280H152',output:'M344 284H396',imm:'M490 84V114H374V264H344',xload:'M466 84V130',operand:'M430 84V105H309V130',memarg:'M274 84V130',read:'M240 84V97H186V270H204',store:'M204 292H164V92H222V84'};
+const pathEntries=Object.entries(wires);
+$('cpu').innerHTML=pathEntries.map(([id,d])=>'<path id="w'+id+'" class="wire" d="'+d+'"/>').join('')+Object.entries(parts).map(([id,[label]],i)=>'<g class="unit" tabindex="0" role="button" aria-label="Explain '+label+'" id="u'+id+'" transform="translate('+(12+192*(i%3))+' '+(12+118*Math.floor(i/3))+')"><rect width="140" height="72" rx="8"/><text x="70" y="25">'+label+'</text><text x="70" y="53" class="number" id="v'+id+'"></text></g>').join('');
+for(const id of Object.keys(parts)){
+ const unit=$('u'+id);unit.onclick=()=>$('explain').textContent=parts[id][1];unit.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();unit.onclick()}}
+}
+function cells(values){return values.map(v=>'<td>'+v+'</td>').join('')}
+$('ops').innerHTML=instructions.map(([name,op,arg,note,flags])=>'<tr>'+cells([addr(op),name+' '+arg,note,flags])+'</tr>').join('');
+let program,s,undo=[],timer=null,remaining=0,selected=240,asm=false,dirty=false,lastRow=null,loadedExample='sum';
+function drawBoard(){
+ const mnemonic=s.ir&&s.phase!==1?byByte.get(s.ir[0])[0]:'—';
+ const values={pc:addr(s.pc),ram:s.phase===1?addr(s.at):s.active.includes('ram')?addr(s.ir[1]):'256 × 8',ir:s.ir?s.ir.map(hex).join(' '):'—',ctrl:mnemonic,alu:s.active.includes('alu')?mnemonic:'—',x:s.x,flags:'Z'+s.z+' C'+s.c,a:s.a,out:s.out};
+ for(const [k,v] of Object.entries(values)){$('v'+k).textContent=v;$('u'+k).classList.toggle('lit',s.active.includes(k))}
+ for(const [k] of pathEntries)$('w'+k).classList.toggle('lit',s.paths.includes(k))
+}
+function memory(){
+ if(!$('memPane').open)return;
+ for(let i=0;i<256;i++){
+  const b=$('m'+i);b.textContent=hex(s.ram[i]);b.className=[i<program.rows.length*2?'code':'',i===s.pc?'addr':'',i===s.write?'write':'',i===selected?'pick':''].join(' ');
+  b.title=addr(i)+' = '+s.ram[i];b.setAttribute('aria-label',b.title)
+ }
+ $('inspect').textContent=addr(selected)+' ('+selected+') → '+addr(s.ram[selected])+' = '+s.ram[selected]+' decimal · '+(selected<program.rows.length*2?(selected%2?'operand':'opcode'):'data')
+}
+for(let i=0;i<256;i++){const b=document.createElement('button');b.id='m'+i;b.onclick=()=>{selected=i;memory()};$('memory').append(b)}
+$('memPane').ontoggle=memory;
+function trace(){
+ if(!$('tracePane').open)return;
+ $('history').innerHTML=s.trace.slice().reverse().map(row=>'<tr>'+cells(row)+'</tr>').join('')||'<tr><td colspan="9">No completed instructions yet.</td></tr>'
+}
+$('tracePane').ontoggle=trace;
+function display(){
+ $('run').textContent=timer!==null?'Ⅱ Pause':'▶ Run';
+ $('run').disabled=$('nextOut').disabled=$('step').disabled=$('phase').disabled=s.halt||dirty;
+ $('back').disabled=!undo.length||dirty;
+ $('status').textContent=(dirty?'Awaiting assembly':s.halt?'Stopped':timer!==null?'Running':'Ready')+' · '+s.count+' executed';
+ $('message').textContent=dirty?'Source has changed. Assemble & load to run it. Registers and listing still show the previous program.':s.msg;
+ for(let i=0;i<3;i++)$('ph'+i).classList.toggle('on',s.at!==null&&i===(s.phase+2)%3);
+ $('regs').innerHTML=Object.entries({pc:addr(s.pc),ir:s.ir?s.ir.map(hex).join(' '):'—',a:s.a,x:s.x,z:s.z,c:s.c}).map(([k,v])=>'<div class="'+(s.active.includes(k==='z'||k==='c'?'flags':k)?'change':'')+'">'+k.toUpperCase()+'<b>'+v+'</b></div>').join('');
+ if(!asm)drawBoard();
+ const focus=s.at===null?0:s.at,cur=$('row'+focus);
+ if(cur!==lastRow){
+  if(lastRow)lastRow.classList.remove('active');
+  if(cur){cur.classList.add('active');const box=$('listingBox'),y=cur.getBoundingClientRect().top-box.getBoundingClientRect().top;if(y<32||y>box.clientHeight-36)box.scrollTop+=y-65}
+  lastRow=cur
+ }
+ $('pointer').textContent=(s.at===null?'First instruction':s.phase?'In progress':'Last fetched')+' at '+addr(focus)+' · PC '+addr(s.pc)+(s.write!==null?' · RAM['+addr(s.write)+'] = '+s.ram[s.write]:'');
+ const bits=s.out.toString(2).padStart(8,'0');$('lights').innerHTML=Array.from(bits,b=>'<i class="lamp '+(b==='1'?'high':'')+'"></i>').join('');
+ $('bytes').textContent=bits+' · '+addr(s.out)+' · '+s.out;
+ $('stream').textContent='Recent OUT → '+(s.stream.length?s.stream.join(', '):'waiting for OUT');
+ memory();trace()
+}
+function stop(){if(timer!==null)clearInterval(timer);timer=null}
+function phase(){
+ if(s.halt)return;
+ if(!s.phase){undo.push({...s,ram:s.ram.slice()});if(undo.length>128)undo.shift()}
+ advance(s,program.rows.length*2)
+}
+function tick(){
+ const burst=$('speed').value==='5'?120:1;
+ for(let j=0;j<burst&&!s.halt;j++){
+  phase();
+  if(!s.phase&&!s.halt&&--remaining===0){stop();s.msg+=' Automatic pause after 10,000 instructions. Run resumes.';break}
+ }
+ if(s.halt)stop();display()
+}
+function play(){timer=setInterval(tick,Number($('speed').value));display()}
+$('run').onclick=()=>{if(timer!==null){stop();display()}else{remaining=10000;play()}};
+$('speed').onchange=()=>{if(timer!==null){stop();play()}};
+$('phase').onclick=()=>{stop();phase();display()};
+$('step').onclick=()=>{stop();do{phase()}while(s.phase&&!s.halt);display()};
+$('nextOut').onclick=()=>{
+ stop();let i=0;
+ while(!s.halt&&i<10000){do{phase()}while(s.phase&&!s.halt);i++;if(s.ir&&s.ir[0]===64)break}
+ if(!s.halt&&s.ir[0]!==64)s.msg+=' Paused after 10,000 instructions without OUT.';
+ display()
+};
+$('back').onclick=()=>{stop();if(undo.length)s=undo.pop();display()};
+function reset(){stop();s=fresh(program);undo=[];selected=240;display()}
+$('restart').onclick=reset;
+function load(){
+ stop();let next;
+ try{next=assemble($('source').value)}catch(e){dirty=true;$('compiled').textContent=e.message;$('compiled').classList.add('warn');display();$('message').textContent=e.message;return}
+ program=next;dirty=false;$('compiled').classList.remove('warn');
+ $('compiled').textContent=program.rows.length+' instructions · '+program.rows.length*2+' bytes loaded at $00. Ready to run.';
+ const listing=$('listing');listing.replaceChildren();lastRow=null;
+ for(const row of program.rows){
+  const tr=document.createElement('tr');tr.id='row'+row.loc;
+  for(const text of [addr(row.loc),hex(row.op[1])+' '+hex(row.n),row.source]){const td=document.createElement('td');td.textContent=text;tr.append(td)}
+  tr.title='Inspect these bytes in RAM';tr.onclick=()=>{selected=row.loc;$('memPane').open=true;memory();$('memPane').scrollIntoView({block:'nearest'})};listing.append(tr)
+ }
+ $('listingBox').scrollTop=0;reset()
+}
+$('source').oninput=()=>{stop();dirty=$('source').value!==program.text;$('compiled').textContent=dirty?'Edited · assemble to replace the loaded program.':'Source matches loaded program.';display()};
+$('assemble').onclick=load;
+function example(){
+ if($('source').value&&$('source').value!==examples[loadedExample]&&!confirm('Replace your edited source with the example?')){$('example').value=loadedExample;return}
+ loadedExample=$('example').value;$('source').value=examples[loadedExample];load()
+}
+$('example').onchange=example;$('restore').onclick=example;
+function view(mode){
+ asm=mode;
+ $('archTab').setAttribute('aria-pressed',!asm);$('asmTab').setAttribute('aria-pressed',asm);
+ $('architectureLesson').hidden=$('board').hidden=asm;$('assemblyLesson').hidden=$('editor').hidden=!asm;
+ $('course').textContent=asm?'CS–05 / 01 · ASSEMBLY LANGUAGE':'CS–04 / 01 · COMPUTER ARCHITECTURE';
+ $('goal').textContent=asm?'Press Run or Next OUT to watch the highlighted instructions and output lamps. Pause, then switch to Architecture to inspect the same registers and memory.':'Press Step phase three times to fetch, decode and execute one instruction. Switch to Assembly language at any point to see the source without resetting the machine.';
+ $('toggleView').textContent=asm?'See inside the processor →':'See the assembly source →';
+ display()
+}
+function switchTo(next){location.hash=next?'assembly':'architecture';view(next)}
+$('archTab').onclick=()=>switchTo(false);$('asmTab').onclick=()=>switchTo(true);$('toggleView').onclick=()=>switchTo(!asm);
+window.addEventListener('hashchange',()=>{if(['#architecture','#assembly',''].includes(location.hash))view(location.hash==='#assembly')});
+let built=[];
+for(const k of ['alu','ram','pc','out','ctrl','ir']){
+ const b=document.createElement('button');b.className='part';b.textContent=parts[k][0];b.onclick=()=>{
+  const order=['pc','ram','ir','ctrl'],ok=k===order[built.length];
+  if(ok){built.push(k);b.disabled=true}
+  $('buildstatus').textContent=built.map(id=>parts[id][0]).join(' → ')+' '+(built.length===4?'✓ Fetch and decode path complete.':(ok?'':'Try again. ')+['Which register holds the next address?','Where are the program bytes?','Which register receives the pair?','Which unit interprets the opcode?'][built.length])
+ };$('parts').append(b)
+}
+$('retry').onclick=()=>{built=[];for(const b of $('parts').children)b.disabled=false;$('buildstatus').textContent='Choose the source of the address.'};
+$('example').value='sum';$('source').value=examples.sum;load();view(location.hash==='#assembly');
+</script></body></html>
