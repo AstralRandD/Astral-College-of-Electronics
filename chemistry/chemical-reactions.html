@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHEM–04 · Chemical reactions and energetics | Astral College</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3e8;color:#15363a;font:17px/1.55 system-ui,sans-serif}header{background:#102e36;color:#fff9e8;border-bottom:4px solid #c49a56}main,nav{width:min(1120px,94%);margin:auto}nav,.row,.tools{display:flex;flex-wrap:wrap;gap:9px;align-items:center}nav,.row{justify-content:space-between}nav{padding:15px 0;font-size:15px}main{padding:26px 0}a{color:#096353;text-underline-offset:4px}header a{color:#ffdda2}h1,h2,h3,p{margin:0 0 12px}h1,h2{font:normal clamp(38px,5vw,59px)/1.07 Georgia;letter-spacing:-.03em;margin:7px 0 12px}h2{font-size:clamp(28px,3vw,36px)}h3{font-size:19px}small{font:750 13px/1.5 system-ui;letter-spacing:.1em;color:#89491c}.tools{margin:10px 0}button,select{border:1px solid #9fbeb4;color:#163c3b;background:#fffef7;border-radius:7px;padding:10px 12px;min-height:43px;font:650 15px/1.3 system-ui;max-width:100%;cursor:pointer}button:hover{background:#d8ece4}button[aria-pressed=true],button.go{background:#106757;color:white}button:disabled{opacity:.52;cursor:default}:focus-visible{outline:3px solid #db822a;outline-offset:3px}#tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:16px 0}#tabs button{text-align:left;padding:11px}#tabs b{display:block;opacity:.82;font:14px monospace;margin-bottom:4px}#lab{background:#fffdf7;border:1px solid #ccc6b2;border-radius:14px;overflow:hidden;box-shadow:0 5px #e7e1cf}.top{padding:19px 22px 9px}.split{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(0,1fr);border-block:1px solid #cecbbd}.stage{background:#0b2731;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;color:#ffdda2}canvas{width:100%;height:auto;display:block}canvas.spin{touch-action:none;cursor:grab}#caption{padding:9px 17px 15px;text-align:center;font-size:14px}.controls{padding:20px;min-width:0}.controls label{display:block;font-weight:600;margin:10px 0}.controls input[type=range]{display:block;width:100%;accent-color:#126956;height:30px;margin:5px 0}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:#11685b}output{color:#8b4d20;float:right;font-variant-numeric:tabular-nums}#readout{background:#e3f0e9;border-left:4px solid #176455;padding:13px;margin-top:15px;font-size:16px}#readout b{display:block}#readout p{margin:5px 0}#controls{font-size:16px}#reset{font-size:14px;padding:6px 10px;min-height:36px}.learn{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:22px}.question{border-left:1px solid #d2cfbd;padding-left:22px}.question button{display:block;text-align:left;margin:6px 0;width:100%}#feedback{font-weight:600;margin:10px 0;font-size:16px}.navfoot{padding:14px 20px;border-top:1px solid #d2cfbd}.end{margin:32px auto;max-width:860px}summary{cursor:pointer;font-weight:700}details{background:#fffdf6;border:1px solid #d5cdb6;border-radius:9px;padding:15px;margin:12px 0}details p{margin-top:12px}li{margin-bottom:9px}.formula{font:18px/1.55 Georgia;background:#f3ead5;padding:12px;overflow-wrap:anywhere}footer{padding:15px 0}#progress{font-size:14px}#reflection{width:100%;font:16px/1.5 system-ui}#intro{max-width:850px}.muted{font-size:15px;color:#385a59}
+@media(max-width:850px){.split,.learn{grid-template-columns:1fr}.question{padding:15px 0 0;border-top:1px solid #ccc7b4;border-left:none}#tabs{grid-template-columns:repeat(3,1fr)}.stage canvas{max-width:650px;margin:auto}.controls,.learn,.top{padding:16px}.learn{gap:4px}}
+@media(max-width:470px){body{font-size:16px}button,select{font-size:14px;padding:9px}#tabs button{padding:7px;font-size:13px}.navfoot{padding:10px}#progress{width:100%;order:3}nav{font-size:14px}.tools{gap:5px}}
+@media print{header,#tabs,.tools,.navfoot,button,input,.end footer{display:none}.split,.learn{display:block}.stage canvas{width:62%;margin:auto}.stage{color:black}details{break-inside:avoid}#lab{overflow:visible}}
+#extra{margin:14px 0}#extra label{display:block;font-weight:600;margin:12px 0}#extra input{width:100%;accent-color:#106757}.stage{position:relative}.stage canvas{max-height:540px;object-fit:contain}#controls .tools button{flex-grow:1}#readout{font-variant-numeric:tabular-nums}.coeff{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:7px 0}.coeff strong{min-width:3em}.coeff button{min-width:44px}.coeff b{min-width:2em;text-align:center}#compare{font-size:15px}#trials{margin:0;padding-left:20px}.stage canvas{touch-action:pan-y}#tabs button{overflow-wrap:anywhere}#tabs{scroll-margin-top:8px}.end a{overflow-wrap:anywhere}.end output{float:none;margin-left:8px}@media(max-width:850px){.stage{position:static}.stage canvas{max-height:none}}@media print{.stage{background:#0b2731;color:white}#extra[open]{break-before:page}} </style></head>
+<body><header><nav><b>Astral College</b><a href="./">← Chemistry</a><a href="chemical-bonding.html">CHEM–03 · Bonding</a><a href="#sources">Models &amp; sources</a></nav></header>
+<main><small>CHEM–04 &nbsp; / &nbsp; REACTIONS AND ENERGETICS</small>
+<h1>Why do reactions need a push?</h1>
+<p id="intro">A reaction can release energy and still be slow to start. Follow the atoms, measure the heat and watch individual collisions become a reaction rate. <a href="#chamber" id="quick">Go straight to the reaction chamber →</a></p>
+<div class="row"><div id="levels" class="tools" aria-label="Study level"></div><span class="muted">Choose a level to change the explanation and question.</span></div>
+<div id="tabs" aria-label="Investigations"></div>
+<section id="lab"><div class="top"><div class="row"><small id="number"></small><button id="reset">Reset experiment</button></div><h2 id="title"></h2><p id="task"></p></div>
+<div class="split"><div class="stage"><canvas id="screen" width="1280" height="920" role="img"></canvas><div id="caption"></div></div>
+<div class="controls"><small>EXPERIMENT CONTROLS</small><div id="controls"></div><div id="readout" aria-live="polite"></div></div></div>
+<div class="learn"><div><small id="depth"></small><h2>What’s going on?</h2><div id="theory"></div></div>
+<div class="question"><small>CHECK YOUR UNDERSTANDING</small><h3 id="prompt"></h3><div id="answers"></div><div id="feedback" role="status"></div></div></div>
+<div class="row navfoot"><button id="prev">← Previous</button><span id="progress"></span><button id="next" class="go">Next →</button></div></section>
+<div class="end">
+<h2>From the chamber to a living cell</h2>
+<p>Enzymes help cells carry out reactions at useful rates. In the <a href="../biology/krebs.html">Krebs cycle laboratory</a>, look for the molecules that carry away electrons. Those electrons can pass along a respiratory chain, supplying energy to build a proton gradient. ATP synthase couples proton flow down that gradient to ATP formation.</p>
+<details><summary>Would a better catalyst replace the proton gradient?</summary><p>No. A catalyst offers a faster pathway. Making ATP under cellular conditions requires a supply of free energy. Coupling ATP formation to proton movement can make the combined change favourable. A catalyst by itself cannot provide that energy.</p></details>
+<details id="extra"><summary>Undergraduate bench · entropy, Gibbs energy and the Nernst equation</summary>
+<p>Imagine a reaction with ΔH° = +30 kJ mol⁻¹ and ΔS° = +100 J mol⁻¹ K⁻¹. More ways of distributing matter and energy can favour the products. Raise the temperature. Where does the entropy term outweigh the positive enthalpy?</p>
+<label>Temperature <output id="tempOut"></output><input type="range" min="240" max="450" value="298" id="thermo"></label>
+<div class="formula">ΔG° = ΔH° − TΔS° <br><b id="gibbs"></b></div>
+<p>We hold ΔH° and ΔS° constant over this short range. We divide the entropy term by 1,000 to express it in kJ mol⁻¹. At constant temperature and pressure the sign of ΔG gives the thermodynamic direction for the current composition. A negative value gives no timescale.</p>
+<p>Now suppose that same hypothetical reaction transfers two electrons through an electrochemical cell. The reaction quotient Q measures the current product activities relative to reactant activities, raised to their stoichiometric powers. Q is dimensionless. Try moving it through four orders of magnitude.</p>
+<label>log₁₀ Q <output id="qOut"></output><input type="range" min="-2" max="2" step="0.1" value="0" id="quotient"></label>
+<div class="formula">ΔG = ΔG° + RT ln Q<br>E° = −ΔG°/(nF)<br>E = E° − RT ln Q/(nF)<br><b id="nernst"></b></div>
+<p>Use R = 8.314 J mol⁻¹ K⁻¹, F = 96,485 C mol⁻¹ and n = 2. Set 300 K and Q = 1. Both ΔG and E should vanish. Change Q alone. The sign of E can reverse even at fixed temperature. We will return to this in CHEM–05.</p>
+</details>
+<label for="reflection"><b>My laboratory notes</b></label><textarea id="reflection" rows="4" placeholder="Record your prediction, trial conditions, result and one limitation."></textarea>
+<p class="muted">Notes, trials and check marks last until you reload or close the page. Save your notes to keep the completed ten-second trials and scores.</p>
+<div class="tools"><button id="save">Save notes and trials</button><button onclick="window.print()">Print investigation</button><button id="top">↑ Investigations</button></div>
+<details id="sources"><summary>Model limits and further reading</summary>
+<p>These are virtual experiments. The calorimeter assumes constant pressure, perfect insulation, no evaporation and negligible heat capacity for the vessel. Its temperature animation illustrates heat transfer. The collision experiment uses a sharp energy threshold and a chosen orientation window. The curves show schematic energy profiles, with the same activation barrier used in the forward direction for the collision and catalyst demonstrations.</p>
+<p>The chamber simulates the irreversible model A + B → AB. Each dot represents a particle in a fixed two-dimensional area. Only encounters between free A and B are checked. Pairs that separate can meet again. A random orientation test and a threshold on relative motion determine whether a contact forms AB. A heat bath maintains the selected speed scale. Products remain visible and unreactive. No reverse reaction or equilibrium is modelled.</p>
+<p>The chamber uses arbitrary energy and concentration units. Its clock measures model seconds. It is a visual experiment, not a molecular dynamics calculation or a prediction of a particular reaction. The surface-area model assumes all cube faces are accessible. The catalyst rate ratio assumes equal Arrhenius prefactors. The Hess cycle uses rounded standard values at 298 K for graphite, gaseous oxygen, CO and CO₂.</p>
+<ul>
+<li>OpenStax Chemistry 2e · <a href="https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations">Balancing equations</a>, <a href="https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry">calorimetry</a> and <a href="https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy">enthalpy and Hess’s law</a>.</li>
+<li>OpenStax · <a href="https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory">Collision theory</a>, <a href="https://openstax.org/books/chemistry-2e/pages/12-7-catalysis">catalysis</a>, <a href="https://openstax.org/books/chemistry-2e/pages/16-4-free-energy">free energy</a> and <a href="https://openstax.org/books/chemistry-2e/pages/17-key-equations">electrochemistry equations</a>.</li>
+<li>NIST Chemistry WebBook · <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&amp;Mask=1">carbon monoxide</a> and <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&amp;Mask=1">carbon dioxide</a>.</li>
+<li>OpenStax Biology 2e · <a href="https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation">Oxidative phosphorylation</a>.</li>
+</ul></details>
+<footer><a href="chemical-bonding.html">← CHEM–03 · Chemical bonding</a> · <a href="./">Chemistry Department</a> · CHEM–04 · Development edition 1.0</footer></div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),screenEl=$('screen'),g=screenEl.getContext('2d'),pi=Math.PI,rad=pi/180;
+g.scale(2,2);
+const paper='#fff4d9',aqua='#84ecd5',amber='#ffc478',pink='#ff9783',sky='#98cbff',bg='#0b2731';
+const levels=['GCSE','A-level','Undergraduate'];
+const tabs=['Equations','Heat','Collisions','Rates','Catalysts','Hess’s law'];
+const titles=['Where did the atoms go?','Who gained the heat?','Will this collision react?','The molecular reaction chamber','A different route to the same products','Does the route change the answer?'];
+const tasks=[
+'Make every element balance on both sides. Change the numbers in front of whole molecules. Can you find the smallest whole-number ratio for all three reactions?',
+'Start with 100 g of solution. Run the experiment, then double the mass without changing the heat transferred. Predict the final temperature before each run.',
+'Launch the particles. Try a fast collision with the wrong orientation, then a slower one with the correct alignment. Can a catalyst rescue both?',
+'Run a ten-second trial. Repeat it with one change, using the same starting pattern. Compare product counts and the first few seconds of the graphs.',
+'Compare the heights of the two barriers. Change the temperature. Watch what happens to the predicted speed advantage and to the overall heat change.',
+'Take graphite and oxygen to carbon dioxide by two routes. Turn the second equation round if necessary so that carbon monoxide cancels. Then double the amount.'
+];
+const text=[
+[
+'A chemical reaction rearranges atoms. A number in front multiplies the entire formula. For example, 2H₂O contains four hydrogen atoms and two oxygen atoms. Changing a small subscript would change the substance.',
+'The smallest whole-number coefficients also give a ratio of amounts in moles. In 2H₂ + O₂ → 2H₂O, two moles of hydrogen react with one mole of oxygen. The limiting reagent determines how far a mixture can react.',
+'Each column of atom counts is a composition vector. Assign a negative sign to reactants and a positive sign to products. A balanced reaction has Aν = 0, where A lists element counts and ν contains signed coefficients. For ions, add a charge row.'
+],[
+'An exothermic reaction transfers energy to the surroundings. In this virtual insulated cup the solution warms up. An endothermic reaction takes energy from the solution, so the thermometer falls. The temperature change belongs to the solution.',
+'Use qₛₒₗ = mcΔT, with c = 4.184 J g⁻¹ K⁻¹. In this insulated model qᵣₓₙ = −qₛₒₗ. For example, 2,092 J released into 100 g raises the temperature by 5 °C. To obtain molar enthalpy divide the reaction heat by the amount reacted.',
+'At constant pressure with only pressure–volume work, qₚ = ΔH for the reacting system. A real cup contributes CcupΔT and loses heat to the room. Neglecting either usually reduces the apparent magnitude of an exothermic enthalpy change. Our animation interpolates the reading and supplies no kinetic data.'
+],[
+'Reacting particles must meet. They also need enough energy and a suitable orientation. Even a reaction that releases heat can have an initial barrier. The highlighted faces represent the parts that must meet.',
+'Activation energy is the barrier for a reaction pathway. Here a catalyst provides a lower barrier. Temperature changes the spread of collision energies. Raising temperature does not itself lower our chosen barrier.',
+'The collision model uses relative speed, with E = ½μv² for reduced mass μ. Doubling speed quadruples energy. The angular window is a simple steric factor. Real reaction probabilities depend on internal states, the direction of approach and a multidimensional potential energy surface.'
+],[
+'More particles in the same space give more opportunities to meet. Heating increases typical speeds and can increase the fraction of collisions that react. A flash marks a contact. Green means a product formed. As reactants are used up, there are fewer free partners.',
+'Rate is the change in concentration per unit time. The lower graph counts products made in the most recent second. For A + B → AB, each successful encounter consumes one A and one B. Compare early rates at similar concentrations. A reaction that finishes first can have the lowest rate at the end.',
+'For an ideal elementary bimolecular step in a well-mixed volume, r = k[A][B]. Doubling both initial concentrations would quadruple the initial rate at fixed k. This finite two-dimensional model can fluctuate or depart from ideal mixing. Repeat with a new seed and compare the variation before claiming a trend.'
+],[
+'A catalyst provides another way for a reaction to happen. The energy barrier is lower, so more encounters can succeed. The catalyst is regenerated overall. The reactants and products have the same starting and finishing energies as before.',
+'The enthalpy change is the product level minus the reactant level. Lowering a shared peak lowers both forward and reverse barriers. In a reversible reaction a catalyst speeds the approach to equilibrium without changing the equilibrium constant at fixed temperature.',
+'The Arrhenius expression is k = A exp(−Eₐ/RT). With equal prefactors, kcat/kplain = exp[(Eₐ,plain − Eₐ,cat)/RT]. The ratio can shrink as temperature rises even while both rates increase. Real catalysts often change the prefactor and introduce several steps. The diagram uses one effective peak.'
+],[
+'Enthalpy keeps account of the heat change at constant pressure under usual chemical conditions. If the starting and finishing substances and conditions are identical, the total enthalpy change is the same. Going downhill releases energy.',
+'Reverse an equation and its ΔH changes sign. Multiply it by two and ΔH doubles. Add the equations, cancelling species on opposite sides. Only compare the sum with a direct route if the resulting chemical equations match, including physical states.',
+'Enthalpy H = U + pV is a state function, so its change around a closed cycle is zero. Using standard formation enthalpies, ΔᵣH° = ΣνᵢΔfHᵢ°. A reaction can be exothermic yet have an unfavourable ΔG at a given composition. Try the undergraduate bench below.'
+]];
+const quiz=[
+[['How many H atoms are in 3H₂O?','Three','Six','Nine',1,'Multiply the coefficient 3 by the subscript 2.'],['With 3 mol H₂ and 1 mol O₂, what limits water formation?','Hydrogen','Oxygen','Neither',1,'One mole of O₂ uses just two moles of H₂.'],['What extra balance is needed for ionic equations?','Charge','Volume','Number of molecules',0,'Net electric charge must also be conserved.']],
+[['The solution warms. Which type of reaction supplied heat?','Endothermic','Exothermic','Neither',1,'The reacting system released heat into the solution.'],['At fixed heat transfer, doubling the mass makes ΔT…','double','stay the same','halve',2,'ΔT = q/(mc).'],['A cup absorbs heat as the solution warms. Ignoring it makes the calculated heat release…','too small','too large','unchanged',0,'The cup accounts for additional energy.']],
+[['Does every collision react?','Yes','Only when cold','No',2,'The energy and orientation criteria both matter here.'],['Which lowers the activation barrier in this model?','Heating','Adding a catalyst','Adding reactants',1,'The catalyst supplies an alternative route.'],['Doubling relative speed multiplies collision energy by…','2','4','8',1,'The relative kinetic energy contains v squared.']],
+[['Why might the reaction slow down?','Fewer free partners remain','Atoms vanish','Time slows',0,'Pairs become products and leave the reactant pool.'],['AB rises from 12 to 20 units in 2 s. Mean rate?','8 units/s','16 units/s','4 units/s',2,'Divide the change of eight by two seconds.'],['For r = k[A][B], doubling both concentrations initially gives…','2r','4r','8r',1,'Each factor of two contributes to the product.']],
+[['What stays the same with a catalyst?','Overall heat change','Barrier height','Time to react',0,'The start and finish are unchanged.'],['What happens to K when a catalyst is added at fixed temperature?','It increases','It decreases','It is unchanged',2,'Both reaction directions are accelerated.'],['With equal prefactors, as T rises the rate ratio tends towards…','Zero','One','Infinity',1,'The exponent tends towards zero.']],
+[['A step releases 50 kJ. The reverse step…','absorbs 50 kJ','releases 50 kJ','has no heat change',0,'Reversing the step reverses the sign.'],['Double an equation with ΔH = −30 kJ. The new ΔH is…','−15 kJ','+60 kJ','−60 kJ',2,'Enthalpy change scales with amount.'],['Sum of ΔH around a closed cycle?','Depends on speed','Zero','Always positive',1,'The initial state has been restored.']]
+];
+let lab=0,level=0,completed=new Set(),p={},running=false,elapsed=0,previous=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const button=(id,label)=>'<button id="'+id+'">'+label+'</button>';
+const slider=(id,label,min,max,val,step=1)=>'<label>'+label+' <output id="'+id+'Value"></output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></label>';
+const check=(id,label)=>'<label><input type="checkbox" id="'+id+'"> '+label+'</label>';
+const select=(id,label,opts)=>'<label>'+label+' <select id="'+id+'">'+opts.map(s=>'<option>'+s+'</option>').join('')+'</select></label>';
+function group(id,items,fn){items.forEach((name,i)=>{const b=document.createElement('button');b.innerHTML=name;b.onclick=()=>fn(i);$(id).append(b)})}
+function pressed(id,n){Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',n===i))}
+function progress(){$('progress').textContent=levels[level]+' · '+tabs.filter((_,i)=>completed.has(level*6+i)).length+' of 6 correct'}
+function teach(){
+ pressed('levels',level);$('depth').textContent=levels[level];$('theory').innerHTML=text[lab][level];
+ const q=quiz[lab][level];$('prompt').textContent=q[0];$('answers').innerHTML='';$('feedback').textContent='';
+ group('answers',q.slice(1,4),i=>{const ok=i===q[4];pressed('answers',i);$('feedback').textContent=ok?'Correct. '+q[5]:'Try again. '+q[5];if(ok)completed.add(level*6+lab);progress()});progress()
+}
+function pencil(x,y,s,c=paper,size=21,align='center'){g.fillStyle=c;g.font='600 '+size+'px system-ui';g.textAlign=align;g.textBaseline='middle';g.fillText(s,x,y)}
+function line(x,y,X,Y,c,w=2,dash=[]){g.strokeStyle=c;g.lineWidth=w;g.setLineDash(dash);g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();g.setLineDash([])}
+function circle(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,pi*2);g.fill()}
+function sphere(x,y,r,c,s=''){
+ const f=g.createRadialGradient(x-.33*r,y-.43*r,.05*r,x,y,r);
+ f.addColorStop(0,'#ffffff');f.addColorStop(.42,c);f.addColorStop(.87,c);f.addColorStop(1,'#244352');circle(x,y,r,f);if(s)pencil(x,y,s,'#0d2b34',Math.min(24,r*.88))
+}
+function clear(){g.fillStyle=bg;g.fillRect(0,0,640,460)}
+function read(head,body){$('readout').innerHTML='<b>'+head+'</b><p>'+body+'</p>'}
+function cap(s){$('caption').textContent=s;screenEl.setAttribute('aria-label',titles[lab]+'. '+s)}
+const num=id=>Number($(id).value),val=(id,v)=>$(id+'Value').textContent=v;
+const trials=[];let seed=405;
+const equations=[
+ [['H₂','O₂','H₂O'],['H','O'],[[2,0],[0,2],[-2,-1]]],
+ [['N₂','H₂','NH₃'],['N','H'],[[2,0],[0,2],[-1,-3]]],
+ [['CH₄','O₂','CO₂','H₂O'],['C','H','O'],[[1,4,0],[0,0,2],[-1,0,-2],[0,-2,-1]]]
+];
+function setup(n){
+ if(p.tick===600)previous=p;lab=n;running=false;elapsed=0;p={};pressed('tabs',lab);
+ $('number').textContent='INVESTIGATION 0'+(lab+1)+' / 06';$('title').textContent=titles[n];$('task').textContent=tasks[n];$('prev').disabled=!n;$('next').textContent=n===5?'Review ↓':'Next →';
+ const buttons=(...items)=>'<div class="tools">'+items.map(x=>button(...x)).join('')+'</div>';
+ $('controls').innerHTML=[
+ select('reaction','Reaction',['Water formation','Ammonia formation','Methane combustion'])+'<div id="coef"></div><p class="muted">Choose the number of molecules of each substance. Use + and − to adjust.</p>',
+ select('kind','Reaction',['Exothermic','Endothermic'])+slider('mass','Solution mass',50,250,100,25)+slider('heat','Heat transferred',1046,4184,2092,523)+buttons(['start','Run experiment'])+'<p class="muted">Changing a setting refills the cup at 20 °C.</p>',
+ slider('speed','Relative speed',1,10,7)+slider('angle','Misalignment',0,180,0,5)+check('cat','Use a catalyst')+buttons(['start','Launch particles'])+'<p class="muted">The two gold faces must approach within 30° of alignment. Speed is in model units.</p>',
+ buttons(['start','Run 10 seconds'],['again','Rewind'],['newseed','New pattern'])+slider('temp','Temperature',200,800,300,25)+slider('amount','Initial A and B',40,160,100,20)+check('cat','Add catalyst')+'<p class="muted">Changing a setting rewinds the trial. Rewind keeps the pattern. New pattern changes the random seed.</p><div id="compare"></div><details><summary>Surface area · crush a solid</summary><p>Divide a 1 cm cube into smaller, separated cubes. The amount stays constant.</p>'+slider('cuts','Pieces per edge',1,10,1)+'<div id="area"></div></details>',
+ slider('barrier','Catalysed barrier',25,55,30,5)+slider('kelvin','Temperature',250,750,300,25)+check('reverse','Read from products to reactants')+'<p>Compare the diagram with the chamber. The chamber uses a simplified collision rule and its own energy units.</p>'+buttons(['trycat','Try the chamber']),
+ select('direction','Second step',['CO₂ → CO + ½O₂','CO + ½O₂ → CO₂'])+slider('moles','Amount of carbon',1,4,1)+buttons(['flip','Reverse second step'])+'<p class="muted">All gases are in their standard states. Carbon is graphite. Each arrow shows the enthalpy change for the selected amount.</p>'
+ ][n];
+ if(!n){$('reaction').onchange=coefficients;coefficients()}
+ if(n===1||n===2){
+  for(const id of n===1?['kind','mass','heat']:['speed','angle','cat'])$(id).oninput=()=>{running=false;elapsed=0;draw()};
+  $('start').onclick=()=>{elapsed=reduce?2:0;running=!reduce;draw()}
+ }
+ if(n===3){
+  for(const id of ['temp','amount','cat'])$(id).oninput=rewind;
+  $('again').onclick=rewind;$('newseed').onclick=()=>{seed++;rewind()};
+  $('start').onclick=()=>{if(p.tick===600)rewind();running=!running;draw()};
+  $('cuts').oninput=area;area();rewind()
+ }
+ if(n===4){for(const id of ['barrier','kelvin','reverse'])$(id).oninput=draw;$('trycat').onclick=()=>{jump(3);$('cat').checked=true;rewind()}}
+ if(n===5){$('direction').onchange=$('moles').oninput=draw;$('flip').onclick=()=>{$('direction').selectedIndex=1-$('direction').selectedIndex;draw()}}
+ teach();draw()
+}
+function coefficients(){
+ const names=equations[$('reaction').selectedIndex][0];p.n=names.map(()=>1);
+ $('coef').innerHTML=names.map((s,i)=>(i===2?'<small>PRODUCTS</small>':i===0?'<small>REACTANTS</small>':'')+'<div class="coeff"><strong>'+s+'</strong><button aria-label="Less '+s+'" id="minus'+i+'">−</button><b id="c'+i+'"></b><button aria-label="More '+s+'" id="plus'+i+'">+</button></div>').join('');
+ names.forEach((s,i)=>{for(const [a,d] of [['minus',-1],['plus',1]])$(a+i).onclick=()=>{p.n[i]+=d;draw()}});draw()
+}
+function atoms(k,arr){
+ const [,els,weights]=equations[k];
+ return els.map((e,j)=>[e,...[1,-1].map(sign=>arr.reduce((n,a,i)=>n+a*Math.max(0,sign*weights[i][j]),0))])
+}
+function balance(){
+ const k=$('reaction').selectedIndex,n=p.n,labels=equations[k][0].map((s,i)=>{
+ $('c'+i).textContent=n[i];$('minus'+i).disabled=n[i]<=1;$('plus'+i).disabled=n[i]>=6;return (n[i]===1?'':n[i])+s});
+ pencil(320,54,labels.slice(0,2).join(' + ')+' → '+labels.slice(2).join(' + '),paper,30);
+ pencil(154,111,'Before',sky);pencil(486,111,'After',amber);
+ const tally=atoms(k,n);
+ for(const [i,[e,l,r]] of tally.entries()){
+  const y=177+i*96,c={H:paper,N:sky,O:pink,C:aqua}[e];
+  pencil(320,y,e,c,28);pencil(320,y+29,l===r?'=':'≠',l===r?aqua:pink,24);
+  for(const [side,m] of [[150,l],[490,r]]){
+   for(let j=0;j<m;j++)sphere(side+(j%12-(Math.min(12,m-12*Math.floor(j/12))-1)/2)*20,y-16+Math.floor(j/12)*23,9,c);
+   pencil(side,y+35,m+' atoms',paper,18)
+  }
+ }
+ const mismatch=tally.find(([e,a,b])=>a!==b),gcd=(a,b)=>b?gcd(b,a%b):a;
+ read(mismatch?'Still unbalanced':n.reduce(gcd)===1?'Balanced · simplest ratio':'Balanced · simplify it',mismatch?'Compare '+mismatch[0]+'. There are '+mismatch[1]+' before and '+mismatch[2]+' after.':n.reduce(gcd)===1?'Each element is conserved. Try another equation.':'Divide all coefficients by '+n.reduce(gcd)+'.');
+ cap('Each sphere stands for one atom. These counts do not show molecular geometry.')
+}
+function calorimeter(){
+ const m=num('mass'),q=num('heat')*($('kind').selectedIndex?-1:1),t=Math.min(1,elapsed/2),T=20+t*(2-t)*q/(m*4.184),c=q>0?pink:sky;
+ val('mass',m+' g');val('heat',Math.abs(q)+' J');
+ pencil(320,38,t===0?'Initial reading':t<1?'Heat transfer':'Final reading',paper,25);
+ g.fillStyle='#244956';g.fillRect(60,110,238,250);const h=65+.60*m;g.fillStyle='#296781';g.fillRect(72,347-h,214,h);
+ line(73,347-h,285,347-h,sky,3);
+ for(let i=0;i<=5;i++){let y=333-i*39;line(122,y,143,y,paper,2);pencil(108,y,10*i,paper,15)}
+ line(180,78,180,335,paper,22);circle(180,335,22,paper);line(180,333,180,333-T*3.9,c,11);circle(180,335,16,c);
+ pencil(180,399,T.toFixed(2)+' °C',c,29);
+ const y=q>0?291:139;
+ pencil(464,91,'Reaction enthalpy',paper,20);
+ line(347,215,430,215,sky,5);line(430,215,510,y,paper,3,[5,5]);line(510,y,593,y,amber,5);
+ pencil(390,190,'Start',sky,17);pencil(553,y+25,'End',amber,17);
+ pencil(466,357,'Reaction heat',paper,19);pencil(466,395,(q>0?'−':'+')+Math.abs(q)+' J',amber,24);
+ read(t===1?'ΔT = '+(T-20).toFixed(2)+' °C':t?'Watch the thermometer':'Predict the change',t===1?'Solution heat = '+q+' J. Reaction heat = '+(-q)+' J. Try changing the mass.':'Start at 20 °C. Will the solution gain or lose energy?');
+ cap('The thermometer reads the solution. The diagram shows the reacting system for the complete process.')
+}
+function verdict(v,a,cat){const energy=v*v,limit=cat?30:60;return {energy,limit,ok:energy>=limit&&a<=30}}
+function collision(){
+ const v=num('speed'),a=num('angle'),cat=$('cat').checked,{energy,limit,ok}=verdict(v,a,cat);
+ val('speed',v);val('angle',a+'°');
+ const t=Math.min(2,elapsed),gap=48+176*(t<=1?1-t:ok?0:t-1),x=320-gap,X=320+gap;
+ pencil(320,39,t===0?'Ready for launch':t<1?'Approaching':ok?'Product formed':'Unsuccessful collision',paper,24);
+ if(ok&&t>=1)line(x,145,X,145,aqua,18);
+ sphere(x,145,47,sky,'A');sphere(X,145,47,pink,'B');
+ circle(x+41,145,8,amber);circle(X-41*Math.cos(a*rad),145-41*Math.sin(a*rad),8,amber);
+ pencil(320,236,'Energy vs threshold · model units',paper,19);
+ g.fillStyle='#264751';g.fillRect(60,299,520,34);g.fillStyle=energy>=limit?aqua:pink;g.fillRect(60,299,5.2*energy,34);
+ const pos=60+5.2*limit;line(pos,278,pos,350,amber,4);pencil(pos,365,'Barrier '+limit,amber,20);
+ pencil(320,420,'Energy '+energy+'     ·     '+(a<=30?'Aligned':'Misaligned'),paper,22);
+ read(t<1?'Can the pair react?':ok?'Yes · both tests pass':'No · check both tests',t<1?'Energy = speed² in these units. The speed control also changes the approach time.':ok?'The two faces met with enough energy.':(energy<limit?'Below the energy barrier. ':'')+(a>30?'The gold faces missed each other.':''));
+ cap('A single approach to a model reaction. The return path illustrates a failed encounter. The catalyst lowers the threshold from 60 to 30.')
+}
+function area(){
+ const n=num('cuts');val('cuts',n);
+ $('area').textContent=n**3+' cube'+(n===1?'':'s')+' · total volume 1 cm³ · exposed area '+6*n+' cm². With equal surface reactivity and full access, the initial rate would be '+n+'× that of one cube.'
+}
+function rng(s){return ()=>((s=(Math.imul(1664525,s)+1013904223)>>>0)/4294967296)}
+function chamber(n,T,cat,key){
+ const rand=rng(key),arr=[];
+ for(let i=0;i<2*n;i++){
+  const angle=2*pi*rand(),v=40+rand()*60;
+  arr.push({x:rand()*568+36,y:rand()*182+66,vx:v*Math.cos(angle),vy:v*Math.sin(angle),kind:i%2})
+ }
+ return {n,T,cat,key,arr,tick:0,hit:0,made:0,rand,previous:new Set(),flashes:[],history:[[0,0]],counts:[0]}
+}
+function advance(s){
+ const a=s.arr,dt=Math.sqrt(s.T/300)/60,now=new Set();
+ for(const b of a){
+  b.x+=b.vx*dt;b.y+=b.vy*dt;
+  if(b.x<31||b.x>609){b.x=Math.max(31,Math.min(609,b.x));b.vx*=-1}
+  if(b.y<61||b.y>251){b.y=Math.max(61,Math.min(251,b.y));b.vy*=-1}
+ }
+ s.flashes=s.flashes.filter(f=>s.tick-f.t<9);
+ for(let i=0;i<a.length;i++){
+  const b=a[i];if(b.kind!==0)continue;
+  for(let j=1;j<a.length;j+=2){
+   const c=a[j];if(c.kind!==1||Math.abs(b.x-c.x)>9||(b.x-c.x)**2+(b.y-c.y)**2>81)continue;
+   const id=512*i+j;now.add(id);if(s.previous.has(id))continue;
+   s.hit++;
+   const en=((b.vx-c.vx)**2+(b.vy-c.vy)**2)*s.T/300/320;
+   const ok=s.rand()<.14&&en>=(s.cat?30:60);
+   s.flashes.push({x:b.x,y:b.y,t:s.tick,ok});
+   if(ok){b.kind=2;c.kind=3;s.made++;b.vx=(b.vx+c.vx)/2;b.vy=(b.vy+c.vy)/2;break}
+  }
+ }
+ s.previous=now;s.tick++;s.counts.push(s.made);
+ if(s.tick%6===0)s.history.push([s.made,(s.made-s.counts[Math.max(0,s.tick-60)])*60/Math.min(60,s.tick)])
+}
+function rewind(){
+ if(p.tick===600)previous=p;running=false;elapsed=0;carry=0;p=chamber(num('amount'),num('temp'),$('cat').checked,seed);draw();
+ $('compare').innerHTML='<b>Completed trials</b><ol id="trials">'+trials.slice(-3).map(t=>'<li>'+t+'</li>').join('')+'</ol>'+(trials.length?'':'No complete trial yet.')
+}
+function chart(x,y,index,max,title,c){
+ const w=223,h=86;
+ pencil(x+w/2,y-21,title,c,17);
+ for(let i=0;i<=2;i++){let z=y+h*i/2;line(x,z,x+w,z,'#46646b',1);pencil(x-9,z,max*(1-i/2),paper,15,'right')}
+ for(let i=0;i<=2;i++)pencil(x+w*i/2,y+h+17,(i*5)+' s',paper,15);
+ const plot=(fn,col)=>{g.beginPath();g.strokeStyle=col;g.lineWidth=3;p.history.forEach((pair,i)=>g.lineTo(x+w*i/100,y+h-h*fn(pair)/max));g.stroke()};
+ if(!index&&previous&&previous.n===p.n){
+  g.strokeStyle=paper;g.lineWidth=2;g.setLineDash([6,5]);g.beginPath();
+  previous.history.forEach((a,i)=>g.lineTo(x+w*i/100,y+h-h*a[0]/max));g.stroke();g.setLineDash([])
+ }
+ if(!index)plot(a=>p.n-a[0],sky);plot(a=>a[index],c)
+}
+function rates(){
+ val('temp',p.T+' K');val('amount',p.n+' each');
+ $('start').textContent=running?'Pause':p.tick===600?'Repeat trial':p.tick?'Resume':'Run 10 seconds';
+ pencil(320,28,'A '+(p.n-p.made)+'   +   B '+(p.n-p.made)+'   →   AB '+p.made+'     ·     '+(p.tick/60).toFixed(1)+' s',paper,22);
+ g.fillStyle='#163944';g.fillRect(20,50,600,212);
+ for(const b of p.arr){
+  if(b.kind===3)continue;
+  if(b.kind===2){line(b.x-4,b.y,b.x+4,b.y,aqua,4);circle(b.x-4,b.y,3.9,aqua);circle(b.x+4,b.y,3.9,aqua)}
+  else circle(b.x,b.y,4.3,b.kind?pink:sky)
+ }
+ for(const f of p.flashes){g.strokeStyle=f.ok?aqua:amber;g.lineWidth=f.ok?3:1;g.beginPath();g.arc(f.x,f.y,6+p.tick-f.t,0,pi*2);g.stroke()}
+ chart(60,313,0,p.n,'A (blue) · AB (green)',aqua);
+ const high=Math.max(10,10*Math.ceil(Math.max(...p.history.map(a=>a[1]))/10));
+ chart(373,313,1,high,'AB formed / second',amber);
+ if(!running||p.tick%30===0)read(p.hit+' A–B contacts · '+p.made+' reacted',(p.hit-p.made)+' unsuccessful · '+(p.hit?100*p.made/p.hit:0).toFixed(1)+'% successful. Pattern '+p.key+'.'+(p.tick===600?' Trial recorded.':''));
+ if(!running||p.tick===0)cap('Blue A · coral B · green AB. Gold rings mark missed encounters. Counts give relative concentration at fixed volume. The rate axis adapts to each trial.'+(previous&&previous.n===p.n?' Dashed white shows AB in the previous trial.':''))
+}
+function catalyst(){
+ const barrier=num('barrier'),T=num('kelvin'),rev=$('reverse').checked;
+ val('barrier',barrier+' kJ/mol');val('kelvin',T+' K');
+ const Y=h=>240-h*2.65;
+ pencil(320,29,'Enthalpy / kJ mol⁻¹',paper,20);
+ for(let h of [-40,0,30,60]){line(74,Y(h),592,Y(h),'#49666c',1,[5,5]);pencil(59,Y(h),h,paper,16,'right')}
+ for(const [h,c] of [[60,amber],[barrier,aqua]]){
+  g.beginPath();g.strokeStyle=c;g.lineWidth=4;
+  for(let i=0;i<=500;i++){
+   const r=i/500,lo=r<.5?0:-40,high=(1-Math.cos(2*pi*r))/2;
+   g.lineTo(80+i,Y(lo+(h-lo)*high))
+  }g.stroke();
+  pencil(330,Y(h)+(h===60?-18:19),h,c,18)
+ }
+ pencil(143,268,'Reactants',sky,18);pencil(526,372,'Products',sky,18);
+ pencil(320,405,rev?'← Reverse reaction':'Forward reaction →',paper,20);
+ pencil(320,437,'Gold · original      Green · catalysed',aqua,18);
+ const ratio=Math.exp(1000*(60-barrier)/(8.314*T));
+ read('ΔH = '+(rev?'+40':'−40')+' kJ/mol','Activation energy changes from '+(rev?100:60)+' to '+(barrier+(rev?40:0))+' kJ/mol. Estimated rate constant ratio ≈ '+ratio.toLocaleString('en-GB',{maximumSignificantDigits:3})+'× at '+T+' K.');
+ cap('Reaction progress runs along the horizontal axis. Its length is not elapsed time. Values are illustrative.')
+}
+function hess(){
+ const n=num('moles'),ok=$('direction').selectedIndex===1;
+ val('moles',n+' mol');
+ const amount=(v,formula)=>(v===1?'':String(v)+' ')+formula;
+ const arrow=(x,y,X,Y,c)=>{line(x,y,X,Y,c,3);const t=Math.atan2(Y-y,X-x);for(let a of [-.5,.5])line(X,Y,X-16*Math.cos(t+a),Y-16*Math.sin(t+a),c,3)};
+ pencil(320,36,'Standard enthalpy changes · kJ',amber,21);
+ pencil(320,95,amount(n,'C')+' + '+amount(n,'O₂'),paper,25);
+ pencil(455,199,amount(n,'CO')+' + '+amount(n/2,'O₂'),paper,21);
+ pencil(320,375,amount(n,'CO₂'),paper,25);
+ arrow(168,108,168,355,sky);arrow(455,110,455,169,aqua);
+ if(ok)arrow(455,226,455,355,aqua);else arrow(455,355,455,226,pink);
+ pencil(94,230,'−'+(393.5*n).toFixed(1),sky,21);
+ pencil(375,142,'−'+(110.5*n).toFixed(1),aqua,20);
+ pencil(366,290,(ok?'−':'+')+(283*n).toFixed(1),ok?aqua:pink,21);
+ pencil(320,426,ok?'Both paths connect the same states':'One arrow points the wrong way',ok?aqua:pink,20);
+ read(ok?'Cycle closes':'Can you cancel CO?',ok?'−'+(110.5*n).toFixed(1)+' − '+(283*n).toFixed(1)+' = −'+(393.5*n).toFixed(1)+' kJ. Both routes release the same heat.':'Both steps currently produce CO. Reverse the second step so that it consumes the CO made by the first.');
+ cap('Blue is the direct route. The two shorter arrows show individual steps. Arrow lengths are schematic.')
+}
+function draw(){clear();[balance,calorimeter,collision,rates,catalyst,hess][lab]()}
+let last=0,carry=0;
+function animate(now){
+ const dt=Math.min(.1,(now-last)/1000);last=now;
+ if(running){
+  if(lab===3){
+   carry+=dt*60;
+   while(carry>=1&&p.tick<600){advance(p);carry--}
+   if(p.tick===600){
+    running=false;
+    const summary=p.T+' K · '+p.n+' each · '+(p.cat?'catalyst':'plain')+' · seed '+p.key+' · '+p.counts[60]+' AB at 1 s, '+p.made+' at 10 s';
+    trials.push(summary);$('compare').innerHTML='<b>Last three trials</b><ol id="trials">'+trials.slice(-3).map(t=>'<li>'+t+'</li>').join('')+'</ol>'
+   }
+  }else{
+   elapsed=Math.min(2,elapsed+dt*(lab===2?num('speed')/5:1));
+   if(elapsed>=2)running=false
+  }
+  draw()
+ }
+ requestAnimationFrame(animate)
+}
+function thermodynamics(){
+ const T=num('thermo'),log=num('quotient'),Q=10**log,G0=30000-T*100,G=G0+8.314*T*Math.log(Q);
+ $('tempOut').textContent=T+' K';$('qOut').textContent=log.toFixed(1)+' · Q = '+Number(Q.toPrecision(3));
+ $('gibbs').textContent='ΔG° = '+(G0/1000).toFixed(2)+' kJ/mol';
+ $('nernst').textContent='ΔG = '+(G/1000).toFixed(2)+' kJ/mol · E° = '+(-G0/192970).toFixed(4)+' V · E = '+(-G/192970).toFixed(4)+' V';
+}
+function jump(n){setup(n);$('tabs').scrollIntoView({block:'start'})}
+group('levels',levels,i=>{level=i;teach()});
+group('tabs',tabs.map((s,i)=>'<b>0'+(i+1)+'</b>'+s),jump);
+$('reset').onclick=()=>setup(lab);$('prev').onclick=()=>jump(lab-1);
+
+$('top').onclick=()=>$('levels').scrollIntoView({block:'start'});
+$('thermo').oninput=$('quotient').oninput=thermodynamics;thermodynamics();
+$('next').onclick=()=>lab<5?jump(lab+1):document.querySelector('.end').scrollIntoView({block:'start'});
+$('quick').onclick=e=>{e.preventDefault();jump(3)};
+document.querySelector('a[href="#sources"]').onclick=()=>{$('sources').open=true};
+if(location.hash==='#sources')$('sources').open=true;
+$('save').onclick=()=>{
+ const results=levels.map((l,i)=>l+' · '+tabs.filter((_,j)=>completed.has(i*6+j)).length+' of 6 correct').join('\n');
+ const notes=['Astral College · CHEM–04',results,'Reaction chamber',...trials,$('reflection').value].join('\n\n');
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([notes],{type:'text/plain;charset=utf-8'}));link.download='CHEM-04-Notes.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};
+setup(location.hash==='#chamber'?3:0);requestAnimationFrame(animate);
+</script></body></html>
