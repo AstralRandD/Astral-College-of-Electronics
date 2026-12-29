@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formal methods for Verilog and FPGAs · CS–10 · Astral College</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f2e5;color:#14283f;font:19px/1.6 Georgia,serif}main,nav{width:min(92%,840px);margin:auto}header,.bench{background:#14283f;color:#fffaf0}header{border-bottom:4px solid #bd9956}nav,.line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}nav{padding:16px 0;font:600 15px system-ui}main{padding:32px 0}small{font:700 13px system-ui;letter-spacing:.1em;color:#88571d}h1,h2,h3{font-weight:normal;line-height:1.12;letter-spacing:-.025em;margin:10px 0}h1{font-size:clamp(37px,6vw,58px)}h2{font-size:32px}h3{font-size:24px}p{margin:12px 0 18px}a{color:#782e40;text-underline-offset:4px}header a{color:inherit}section,footer{border-top:1px solid #c8b999;padding:20px 0}code,pre{font:16px/1.6 monospace}pre{padding:14px;background:#e3eee7;border-left:4px solid #207065;white-space:pre-wrap;overflow-wrap:anywhere}button,.go{display:inline-block;background:#ffd081;color:#14283f;font:700 16px system-ui;padding:12px;border-radius:6px;border:1px solid #ac823a;cursor:pointer;text-decoration:none}.go{color:white;background:#165d58;border:none}summary{cursor:pointer;font-weight:bold}details{background:#fffaf0;padding:15px;border:1px solid #d3c4a4;border-radius:6px;margin:14px 0}.bench{padding:clamp(14px,3vw,25px);border-radius:10px;font:16px/1.55 system-ui;margin:20px 0}.bench small{color:#ffd081}.bits{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.bits div{padding:12px;background:#091c2a;border-radius:6px}.bits b{display:block;color:#91e9d0;font:bold clamp(16px,4vw,25px) monospace;padding:8px 0}.bench label{display:block;margin:12px 0}input[type=range]{width:100%;accent-color:#91e9d0}input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#91e9d0}output{float:right;color:#ffd081;font-weight:bold}.bench p{margin:8px 0}#report{border-left:3px solid #ffcf77;padding:8px 12px;background:#223e53}li{margin-bottom:15px}ol{padding-left:24px}:focus-visible{outline:3px solid #e58638;outline-offset:3px}#papers a{overflow-wrap:anywhere}.meta{font:600 14px system-ui;color:#64512d}footer{font:600 16px system-ui}
+@media(max-width:490px){body{font-size:17px}.bits{grid-template-columns:1fr}nav{font-size:14px}}
+@media print{header,button,input,.go{display:none}.bench,.bits div,#report,.bench *{color:black!important;background:white}.bench,li{break-inside:avoid}}
+</style></head><body>
+<header><nav><b>Astral College</b><a href="./">Computer Science</a><a href="./#formal-methods">CS–10 · Formal Methods</a></nav></header>
+<main><small>COURSE INTRODUCTION &nbsp; / &nbsp; CS–10</small>
+<h1>Can we prove that a circuit works?</h1>
+<p>On the <a href="astral-8.html#assembly">Astral–8 processor</a>, load 250 into the accumulator and add 10. The eight lamps show 4. Has the computer made a mistake?</p>
+<p>Before you answer, look at the carry flag. The answer, 260, needs nine bits. The lamps show the low eight. The carry flag holds the ninth. A processor that quietly lost that bit would give exactly the same display. A later instruction that jumps on carry could take the wrong route.</p>
+<p><b>What would you have to check before you trusted the processor?</b></p>
+<p><a href="#experiment">Try the adder</a> · <a href="#papers">Read the research</a> · <a href="fm-01.html">Start FM–01</a></p>
+<section><small>01 &nbsp; / &nbsp; FROM THE RESEARCH LABORATORY</small>
+<h2>A processor fault exposed by a five-cycle check</h2>
+<p>In 2003, Edmund Clarke, Daniel Kroening and Karen Yorav <a href="#dlx">reported an experiment</a> with a DLX processor. One description was a hardware design in Verilog. The other was a C program describing what its instructions should do. The C program did not need to imitate every internal clock cycle.</p>
+<p>They used a tool called CBMC to look for a disagreement. With a search bound of five cycles it produced a counterexample that exposed a previously unknown instruction-decoding error. A counterexample gives the engineer something concrete to inspect, much like a logic analyser trace of the fault.</p>
+<p>That comparison suggests a practical project for us. When we build a Verilog version of Astral–8, we can ask whether each completed instruction leaves the registers, flags and memory in the state promised by the instruction set. The present Astral–8 runs in software. Checking an FPGA implementation remains a future exercise.</p>
+</section>
+<section id="experiment"><small>02 &nbsp; / &nbsp; A TWO-MINUTE EXPERIMENT</small><h2>Would the lamps fool you?</h2>
+<p>Here is a deliberately faulty model of the addition in <code>ADI</code>. It discards the carry. Start with the check on the eight lamps alone. Then include carry and run the same check again.</p>
+<div class="bench">
+<div class="line"><small>ASTRAL–8 &nbsp; / &nbsp; ADDER BENCH</small><button id="reset">Reset</button></div>
+<label for="a">Accumulator A <output id="av"></output></label><input id="a" type="range" min="0" max="255" value="250">
+<label for="b">Immediate operand <output id="bv"></output></label><input id="b" type="range" min="0" max="255" value="10">
+<p id="sum"></p>
+<div class="bits"><div>Specification<b id="want"></b><span id="wtext"></span></div><div>Trial circuit<b id="got"></b><span id="gtext"></span></div></div>
+<p>The left-hand bit is carry. The remaining eight bits drive the lamps.</p>
+<label><input id="wide" type="checkbox"> Include carry in the comparison</label>
+<label><input id="fix" type="checkbox"> Repair the circuit by retaining bit 8</label>
+<p id="one"></p><button id="run">Check all 65,536 pairs</button>
+<p role="status" id="report">Make a prediction, then run the check.</p></div>
+<details><summary>Why do 32,640 cases fail when we check carry?</summary>
+<p>When A is 0, no operand can cause a carry. When A is 1, only 255 does. When A is 2, both 254 and 255 do. Continuing to A = 255 gives 0 + 1 + … + 255 = 32,640 failures. The first is 1 + 255. If you compare only the low byte, every one of those errors is invisible.</p>
+<p>Tick both boxes and check again. Now the result and carry agree for every pair. This experiment leaves the zero flag, instruction decoder, timing and the rest of the processor unchecked.</p></details>
+<p>The browser checks every pair by enumeration. This is feasible because two bytes have just 256 × 256 combinations. For a controller with memory, each clock adds more possible input histories. A formal tool can represent families of histories with logic and ask a solver whether any permitted history violates a rule.</p>
+</section>
+<section><small>03 &nbsp; / &nbsp; READING THE HARDWARE</small><h2>Where does Verilog come in?</h2>
+<p>Verilog describes digital hardware. An FPGA is a chip whose logic and connections can be configured to implement such a design. We can reason about the digital description before programming a board.</p>
+<p>Here is one way to describe the repaired adder in Verilog. Both inputs are explicitly widened to nine bits before addition.</p>
+<pre>module adder(input wire [7:0] a, b,
+             output wire [7:0] result,
+             output wire carry);
+  assign {carry, result} =
+      {1'b0, a} + {1'b0, b};
+endmodule</pre>
+<p>The braces join bits together. On the left, carry receives bit 8 and result receives bits 7 down to 0. On the right, each <code>1'b0</code> puts a single zero in front of an eight-bit number.</p>
+<p>How could we check the carry independently? For two unsigned bytes the sum exceeds 255 exactly when A exceeds the space left after taking B away from 255. Here is a SystemVerilog assertion for a formal harness connected to the module.</p>
+<pre>always @* begin
+  assert (carry == (a &gt; (8'd255 - b)));
+end</pre>
+<p>An <b>assertion</b> states what must hold. An <b>assumption</b> restricts the situations the checker considers. If we assume that the sum always fits in eight bits, our broken carry circuit passes. A <b>cover</b> check can ask whether a carry-producing input is possible under our assumptions.</p>
+<p>The browser experiment implements the arithmetic in JavaScript. It does not compile these snippets. For a first hardware tool exercise, <a href="https://yosyshq.readthedocs.io/projects/sby/en/latest/quickstart.html">YosysHQ’s SBY tutorial</a> works through a FIFO buffer, its properties and a failing trace.</p>
+</section>
+<section><small>04 &nbsp; / &nbsp; BACK TO THE WORKSHOP</small><h2>What would we ask of Aardvark?</h2>
+<p>Start with the simplified 405-line counter in <a href="fm-01.html">FM–01</a>. Suppose it starts at zero. We have checked the first 100 clock ticks and found no out-of-range value. Could we have exercised the transition from line 404?</p>
+<details><summary>See the limit of a bounded check</summary><p>Even if the counter advances on every tick, it takes 404 ticks to reach 404 and one more to test the transition out of it. Starting from zero, the first 100 ticks cannot answer our question.</p>
+<p>An inductive proof takes a different route. Show the initial count is valid, then show that every permitted transition from a valid count produces another valid count. Those two facts establish the range for an arbitrary number of ticks. A counter stuck at zero still meets that property, so we need the counting rule too.</p></details>
+<p>On the TZ2050 we might ask whether a line buffer can be read before its data is ready. We must specify what “ready” means, what reset does and how the read and write clocks relate. A counterexample would give us a sequence to inspect. A proof would apply to those stated conditions.</p>
+<p>On a Tang Nano 9K we would still check timing reports, pin assignments and the signals on the bench. A proof about the logical design alone cannot tell us what voltage is present at a connector.</p>
+</section>
+<section id="papers"><small>05 &nbsp; / &nbsp; ANNOTATED READING LIST</small><h2>What has been published?</h2>
+<p>Start with the DLX example. The next two papers show how the question changes when the target is an FPGA.</p>
+<ol>
+<li id="dlx"><a href="https://www.cs.cmu.edu/~emc/papers/Conference%20Papers/Behavioral%20consistency%20of%20C%20and%20verilog%20programs.pdf">Behavioral Consistency of C and Verilog Programs Using Bounded Model Checking</a><br><span class="meta">E. Clarke, D. Kroening &amp; K. Yorav · Design Automation Conference, 2003 · pp. 368–371 · <a href="https://doi.org/10.1109/DAC.2003.1219026">DOI</a></span><br>Search the text for “DLX”. What information must agree between the instruction model and the hardware when they run at different levels of detail?</li>
+<li><a href="https://doi.org/10.1016/j.sysarc.2018.06.005">Model checking of reconfigurable FPGA modules specified by Petri nets</a><br><span class="meta">Iwona Grobelna · Journal of Systems Architecture 89, 2018 · pp. 1–9</span><br>Can one controller module be replaced while the whole system still obeys its rules? The author checks an abstract model and generates VHDL. This is an FPGA example using a different hardware language. Full text may require library access.</li>
+<li><a href="https://ztatlock.net/pubs/2024-asplos-lakeroad/">FPGA Technology Mapping Using Sketch-Guided Program Synthesis</a><br><span class="meta">Gus Henry Smith and colleagues · ASPLOS, 2024 · <a href="https://doi.org/10.1145/3620665.3640387">DOI</a></span><br>Lakeroad uses models of FPGA resources to find implementations of a requested operation. Read section 3.5 for the limits on how many cycles are checked. The authors’ page includes a paper and talk.</li>
+</ol>
+<h3>A processor project to explore</h3>
+<p>Steven Hoover and Ákos Hadnagy describe how they connected WARP‑V, a processor generator written in TL‑Verilog, to the open-source riscv-formal framework. Their <a href="https://arxiv.org/abs/1811.12474">2018 preprint</a> illustrates how one verification interface can serve different processor configurations. Astral–8 has its own instruction set and would need its own rules.</p>
+</section>
+<footer class="line"><a class="go" href="fm-01.html">Begin FM–01 · The 405-line counter →</a><a href="./#formal-methods">Course outline</a></footer></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+function trial(a,b,fix){
+ const total=a+b;
+ return {expected:total,actual:(total&255)|(fix&&a>255-b?256:0)}
+}
+function matches(t,wide){return wide?t.actual===t.expected:(t.expected%256)===(t.actual&255)}
+function describe(n){return (n>>8)+' | '+(n&255).toString(2).padStart(8,'0')}
+function show(){
+ const a=+el('a').value,b=+el('b').value,t=trial(a,b,el('fix').checked);
+ el('av').textContent=a;el('bv').textContent=b;el('sum').textContent=a+' + '+b+' = '+t.expected;
+ for(const [id,caption,n] of [['want','wtext',t.expected],['got','gtext',t.actual]]){
+ el(id).textContent=describe(n);el(caption).textContent='Lamps '+(n&255)+' · carry '+(n>>8)}
+ el('one').textContent='Selected pair · '+(matches(t,el('wide').checked)?'passes':'fails')+' the '+(el('wide').checked?'nine-bit':'lamps-only')+' comparison.'
+}
+function all(wide,fix){
+ let count=0,first='';
+ for(let a=0;a<256;a++)for(let b=0;b<256;b++){
+ if(!matches(trial(a,b,fix),wide)){if(!count)first=a+' + '+b;count++}
+ }
+ return {count,first}
+}
+function clearResult(){show();el('report').textContent='Make a prediction, then run the check.'}
+el('run').onclick=()=>{
+ const {count,first}=all(el('wide').checked,el('fix').checked);
+ el('report').textContent=(65536-count).toLocaleString('en-GB')+' pairs passed. '+count.toLocaleString('en-GB')+' failed.'+(count?' First failure at '+first+'.':el('wide').checked?' Both outputs agree for every pair.':' The carry has not been checked.')
+};
+el('a').oninput=el('b').oninput=show;
+el('fix').onchange=el('wide').onchange=clearResult;
+el('reset').onclick=()=>{el('a').value=250;el('b').value=10;el('fix').checked=el('wide').checked=false;clearResult()};
+clearResult()
+</script></body></html>
