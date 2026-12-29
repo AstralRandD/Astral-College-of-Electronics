@@ -1,0 +1,158 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHY–03 · The centrifugal governor | Astral College</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e7;color:#163838;font:17px/1.55 system-ui}main,nav{width:min(1180px,94%);margin:auto}header,.plant{background:#102f33;color:#fff7df}header{border-bottom:4px solid #bf8e47}nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;padding:13px 0}a{color:inherit;text-underline-offset:4px}h1,h2{font:normal clamp(38px,5vw,64px)/1.06 Georgia;margin:8px 0;letter-spacing:-.03em}h2{font-size:34px}small{font:bold 13px system-ui;letter-spacing:.13em;color:#8c4b23}main{padding:28px 0}p{margin:12px 0 20px}.lab{display:grid;grid-template-columns:minmax(0,1fr) 315px;border:1px solid #ccc4af;border-radius:14px;overflow:hidden;background:#fffdf6;box-shadow:0 5px #e4decc}.plant{min-width:0;align-self:stretch}canvas{width:100%;display:block}.plant .row{padding:10px 15px;font:600 15px system-ui}.buttons{display:flex;gap:6px;flex-wrap:wrap}button{font:600 15px system-ui;padding:10px 12px;border:1px solid #8aa59b;background:#f7f6e9;border-radius:6px;color:#123937;cursor:pointer}button:hover,button[aria-pressed=true]{background:#ffda92;color:#162f32}button:first-child{background:#f6c575}button:focus-visible,input:focus-visible{outline:3px solid #e87335}aside{padding:16px}label{display:block;font-size:15px;font-weight:600;margin:9px 0}output{float:right;color:#8c461b;font-variant-numeric:tabular-nums}input{display:block;width:100%;margin:4px 0;accent-color:#116859;height:22px}#note,summary{background:#e2eee5;padding:12px;border-radius:6px;font-size:16px}#note{margin:12px 0 0}article{max-width:800px;margin:38px auto}section{border-top:1px solid #bfb9a7;padding:22px 0}article a{color:#086755}summary{cursor:pointer;font-weight:bold}details{margin:12px 0}.eq{background:#fffdf6;border-left:4px solid #bc8544;padding:12px 16px;font:20px/1.65 Georgia;overflow-wrap:anywhere}.mint{color:#83f4cd}.gold{color:#ffd180}li{margin-bottom:12px}#graph{height:180px}#mode{font-size:14px;font-weight:bold}#live{font-variant-numeric:tabular-nums}body.show main{width:min(100%,148vh);padding:0}body.show :is(header,.intro,aside,article,#graph,.key){display:none}body.show .lab{display:block;border:0}body.show{background:#102f33}body.show #machine{max-height:76vh;object-fit:contain}
+@media(max-width:920px){.lab{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}aside>*:not(label){grid-column:1/-1}}@media(max-width:560px){aside{display:block}.plant .row{font-size:13px;padding:9px}button{font-size:14px;padding:9px}nav{font-size:14px}}@media print{.buttons,button,input{display:none}.lab{display:block}details>*{display:block}section{break-inside:avoid}}
+</style>
+<header><nav><b>Astral College</b><a href="./">← Department of Physics</a><a href="#theory">The mathematics ↓</a></nav></header>
+<main><div class="intro"><small>PHY–03 · CLASSICAL MECHANICS</small><h1>The centrifugal governor</h1>
+<p>A belt slips off a factory shaft. The engine still has steam, but suddenly it has less work to do. <b>What shuts the throttle?</b></p></div>
+<div class="lab"><div class="plant">
+<div class="row"><span id="mode"></span><span id="live"></span></div>
+<canvas id="machine" width="1680" height="860" role="img" aria-label="Working mill engine with crank, piston, flywheel and rotating flyballs. The sliding collar moves a lever controlling the steam valve."></canvas>
+<div class="row"><div class="buttons"><button id="shed">Drop load</button><button id="link">Governor on</button><button id="pause">Pause</button><button id="slow" aria-pressed="false">¼ speed</button><button id="detail" aria-pressed="false">Inspect governor</button><button id="view">Engine house</button></div></div>
+<div class="row key"><span class="mint">━━ Shaft speed · rpm</span><span class="gold">┄┄ Valve open · %</span><span>Last 15 s</span></div>
+<canvas id="graph" role="img" aria-label="Speed and valve position against simulated seconds. Vertical markers show control changes."></canvas>
+</div><aside><small>EXPERIMENTS · START HERE</small><div class="buttons" style="margin-top:10px"><button id="normal">Reset</button><button id="free">Fixed valve</button><button id="hunt">Hunting</button></div>
+<p id="note" aria-live="polite"></p><div id="controls" style="display:contents"></div></aside></div>
+<article><section><small>01 · THE MILL FLOOR</small><h2>Which moves first?</h2>
+<p>Choose <b>Fixed valve</b>, then <b>Drop load</b>. The throttle stays at 70%. Watch the solid line climb. The flywheel buys time by storing energy. What eventually stops the speed rising in this model?</p>
+<details><summary>Check your prediction</summary><p>Drag increases with speed. After the load falls from 30 to 15 torque units, the remaining 55 units balance drag at 82.5 rpm. Double the inertia and repeat. The journey takes longer, but the destination stays the same.</p></details>
+<p>Now press <b>Reset</b> and repeat the drop. Try <b>Inspect governor</b> at ¼ speed. Follow the crank, then the balls, then the collar beneath them. The engine drives the vertical spindle through an implied 1:1 drive. As speed rises, the balls swing out, lifting the collar. The other end of the rocking lever falls and closes the steam valve part way. Less driving torque checks the rise. That is <b>negative feedback</b>.</p>
+<p>Restore the load. Does the engine return to 60 rpm? Why was it running a little fast under the lighter load?</p>
+<details><summary>Why the speed changes with load</summary><p>At exactly 60 rpm the original geometry would put the valve back at 70%, admitting too much steam for the lighter load. Holding a different valve opening requires a different speed. Engineers call this change in steady speed with load <b>droop</b>.</p></details></section>
+<section><small>02 · THE WORKSHOP</small><h2>Can you cure the hunting?</h2>
+<p>Choose <b>Hunting</b>. The load drops automatically. Watch several peaks. The balls have inertia and keep travelling after the engine has started to slow. The valve closes too far, then opens too far. Each correction can feed the next swing.</p>
+<ol><li>Raise the damping to 1.20 N m s/rad. Watch what happens to successive peaks. Pause to read the trace.</li><li>Restart Hunting. This time reduce the linkage gain. Find a setting that gives shrinking peaks. How much steady speed error do you pay for it?</li><li>Reset, double each ball’s mass and wait. Now drop the load. Compare the transient with the original run. Why did changing the mass alone leave the initial speed unchanged?</li></ol>
+<details><summary>Workshop notes</summary><p>More damping removes energy from the swinging arms. Lower gain reduces the correction for a given collar movement. Both can suppress hunting. A heavier pair has more rotational inertia about the hinges, so the same damper is less effective. The static force balance below explains why mass cancels.</p></details></section>
+<section id="theory"><small>03 · FROM FORCES TO SPEED</small><h2>A pendulum going round in circles</h2>
+<p>Sketch one ball of mass m. Its arm has length L and makes angle θ to the vertical. The orbit has radius r = L sin θ. At constant speed the vertical component of arm tension T supports the weight. The horizontal component supplies the inward acceleration.</p>
+<div class="eq">T cos θ = mg<br>T sin θ = mω²r</div>
+<p>Divide the second equation by the first and substitute for r. For a non-zero angle the mass and sin θ cancel. The vertical distance h from the pivot to the plane of the balls is the key measurement.</p>
+<div class="eq">h = L cos θ = g / ω²<br>N = (60 / 2π) √(g / h) rpm</div>
+<p>At 60 rpm the spindle turns once per second. With g = 9.81 m/s², h is 248.5 mm. For 320 mm arms that gives about 39°. Shorten the arms at the same speed and the angle must decrease. The ideal calculation ignores collar weight, friction and valve effort.</p>
+<p id="calc" class="eq"></p>
+<details><summary>Undergraduate extension · the equations running the engine</summary>
+<p>Let x = ω/ω₀ where ω₀ = 2π rad/s. Torque is measured in units of a reference torque τ₀. P is supply pressure divided by 5 bar, u is the fraction open and q is load torque divided by τ₀. J = Iω₀/τ₀ is the inertia time in seconds. The averaged engine torque is proportional to valve opening and pressure.</p>
+<div class="eq">J dx/dt = Pu − q − 0.4x<br>u = clamp[0,1](0.70 + K(cos θ − c₀))</div>
+<p>Here c₀ = 9.81/(0.32ω₀²). The linkage senses collar lift as a fraction of the full 2L travel. A fixed valve holds its opening when disconnected. Torque along each ball’s swing comes from gravity and rotation. Summing both arms and dividing by 2mL² gives</p>
+<div class="eq">θ″ = sin θ (ω₀²x² cos θ − g/L) − dθ′<br>d = b / (2mL²)</div>
+<p>b is the total viscous damping coefficient. The simulation integrates in 1/240 s steps, limits the arms to 5°–80° and prevents reversal. The flyballs use a projected three-dimensional orbit. The side elevation of the engine, valve linkage and opening indicator is schematic. It omits steam expansion, individual power strokes, drive reaction from the balls and valve lag. The pressure dials show supply and a simplified admission estimate Pu × 5 bar.</p></details>
+<details><summary>Find the stability boundary · where do the poles go?</summary>
+<p>At the original 60 rpm balance with 320 mm arms, 5 bar supply and 30 units of load, let y be a small change in x and z a small change in θ. Write S = sin θ₀ and C = cos θ₀. For a connected valve away from its stops, linearisation gives</p>
+<div class="eq">Jy′ + 0.4y = −KSz<br>z″ + dz′ + Az = By<br>A = ω₀²S² &nbsp; B = 2ω₀²SC</div>
+<p>Try motions proportional to e<sup>st</sup>. Eliminating y and z leaves the characteristic equation</p>
+<div class="eq">(Js + 0.4)(s² + ds + A) + KSB = 0</div>
+<p>Divide by J. For the resulting cubic s³ + a₂s² + a₁s + a₀, all coefficients are positive here. The Routh–Hurwitz test then requires a₂a₁ &gt; a₀ for decay. Equality puts a pair of poles on the imaginary axis. Beyond it a small oscillation grows until nonlinear effects intervene.</p>
+<p id="margin" class="eq"></p><p>Try changing gain or damping. This test always refers to the original loaded equilibrium with the governor engaged. After a large load change the equilibrium moves, so the boundary can shift.</p></details></section>
+<section><small>04 · READING THE ORIGINAL</small><h2>Maxwell’s question</h2><p>In <a href="https://upload.wikimedia.org/wikipedia/commons/b/b1/On_Governors.pdf">On Governors (1868)</a>, James Clerk Maxwell distinguished devices he called moderators, including Watt’s arrangement, from mechanisms that keep adjusting until the intended speed is restored. Recall the small error after our load change. Which behaviour did you observe?</p>
+<p>Maxwell asked how a disturbed machine returns to steady motion, and when its oscillations grow instead. The cubic above is our teaching model. Compare the mechanism with <a href="https://www.mech.kuleuven.be/en/tme/thermotechnisch-instituut/basisprincipes/Watt-regulator">KU Leuven’s Watt regulator</a>.</p></section>
+<section><small>05 · ELECTRONIC ENGINEERING</small><h2>From steam to the W&amp;F 35</h2><p>In the amplifier, a fraction of the output voltage returns to the input pair. The pair responds to the difference between that sample and the input signal. Imagine a sudden step at the input. If the output overshoots and rings, compare the peaks with your speed trace.</p>
+<p>The governor’s inertia and the amplifier’s charge storage both delay correction. Extra phase lag can turn corrective feedback into reinforcement at particular frequencies. The shared question is whether the closed-loop poles have negative real parts. The engine’s numerical values belong to this model alone.</p>
+<p><a href="../teaching/ma1/poles.html#experiment-8">Try MA1 Experiment 8 · W&amp;F 35 feedback and ringing →</a></p>
+<p><a href="#machine">↑ Back to the engine</a> · <a href="../teaching/ampe/brachistochrone.html">The brachistochrone</a> · <a href="./">Physics</a></p></section></article></main>
+<script>
+const $=id=>document.getElementById(id),pi=Math.PI,w=2*pi,C=9.81/(.32*w*w),S=Math.sqrt(1-C*C),p={},fields=[
+['q','Load torque',0,50,1,30,' units'],['P','Steam supply',3,7,.1,5,' bar'],['m','Each flyball',.5,2,.1,1,' kg'],['L','Arm length',280,380,5,320,' mm'],['J','Inertia time',.5,4,.1,1.5,' s'],['b','Damping',.05,2,.05,1.2,' N m s/rad'],['K','Linkage gain',.1,4,.1,1.6,'']];
+let x,t,v,a,u,connected,paused,slow=false,clock,samples,marks,step,oldLoad;
+for(const [id,name,min,max,inc,val,unit] of fields){
+ $('controls').insertAdjacentHTML('beforeend','<label for="'+id+'">'+name+'<output id="o'+id+'"></output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+inc+'"></label>');
+ $(id).oninput=()=>{set(id,+$(id).value);mark();update();$('note').textContent='Setting changed. Compare successive peaks and the final speed. Reset restores the original conditions.'}
+}
+function set(id,n){p[id]=n;$(id).value=n;$('o'+id).textContent=(id==='b'?n.toFixed(2):n)+fields.find(f=>f[0]===id)[6]}
+function mark(){if(clock-marks[marks.length-1]>.25||!marks.length)marks.push(clock)}
+function update(){
+ $('shed').textContent=p.q===0||oldLoad!=null?'Restore load':'Drop load';
+ $('link').textContent=connected?'Governor on':'Governor off';$('link').setAttribute('aria-pressed',connected);
+ $('pause').textContent=paused?'Run':'Pause';
+ let d=p.b/(2*p.m*.32**2),A=w*w*S*S,B=2*w*w*S*C,r=.4/p.J,k=p.J*((d+r)*(A+r*d)-r*A)/(S*B);
+ $('margin').textContent='At the reference conditions, critical gain ≈ '+k.toFixed(2)+'. Your gain is '+p.K+' ('+(p.K<k?'below':'at or above')+' the boundary).';
+}
+function reset(which){carry=0;
+ fields.forEach(f=>set(f[0],f[5]));x=1;t=Math.acos(C);a=v=clock=step=0;u=.7;connected=which!=='free';paused=false;samples=[[0,60,70]];marks=[];oldLoad=null;
+ $('note').textContent=which==='free'?'Drop the load. The balls can still move, but the throttle is locked. Predict the final speed.':which==='hunt'?'Load reduced. Watch the peaks grow, then increase damping to 1.20.':'Drop the load and watch the collar rise. Compare the final speed with 60 rpm.';
+ if(which==='hunt'){set('b',.15);set('K',2.5);drop()}update()
+}
+function drop(){if(oldLoad!=null||!p.q){set('q',oldLoad||30);oldLoad=null}else{oldLoad=p.q;set('q',Math.floor(p.q/2))}mark();update()}
+$('q').addEventListener('input',()=>{oldLoad=null;update()});
+for(let id of ['normal','free','hunt'])$(id).onclick=()=>reset(id);
+$('shed').onclick=drop;$('pause').onclick=()=>{paused=!paused;update()};$('link').onclick=()=>{connected=!connected;mark();update();$('note').textContent=connected?'The collar controls the valve again.':'The valve is held at its current opening.'};
+$('slow').onclick=()=>$('slow').setAttribute('aria-pressed',slow=!slow);
+function view(){let on=document.body.classList.toggle('show');$('view').textContent=on?'Exit view':'Engine house';window.scrollTo(0,0)}
+$('view').onclick=view;onkeydown=e=>{if(e.key==='Escape'&&document.body.classList.contains('show'))view()};
+const dt=1/240;
+function tick(){
+ let L=p.L/1000;
+ if(connected)u=Math.max(0,Math.min(1,.7+p.K*(Math.cos(t)-C)));
+ x=Math.max(0,x+dt*(p.P*u/5-p.q/100-.4*x)/p.J);
+ v+=dt*(Math.sin(t)*(w*w*x*x*Math.cos(t)-9.81/L)-p.b*v/(2*p.m*L*L));
+ t+=v*dt;if(t<pi/36||t>pi*4/9){t=Math.max(pi/36,Math.min(pi*4/9,t));v=0}
+ a=(a+w*x*dt)%w;clock=++step*dt;
+ if(step%8===0){samples.push([clock,60*x,100*u]);if(samples.length>451)samples.shift();while(marks[0]<clock-15)marks.shift()}
+}
+const g=$('machine').getContext('2d');g.scale(2,2);
+function grad(y,h,colors){let z=g.createLinearGradient(0,y,0,y+h);colors.forEach((c,i)=>z.addColorStop(i/(colors.length-1),c));return z}
+const brass=['#75451c','#f9c66c','#fff3ba','#bb7429','#67401d'],steel=['#39484b','#cad9d6','#fff','#829091','#364346'],green=['#0a302d','#317368','#235649','#0a302d'];
+function box(x,y,b,h,c,r=2){g.fillStyle=Array.isArray(c)?grad(y,h,c):c;g.beginPath();if(g.roundRect)g.roundRect(x,y,b,h,r);else g.rect(x,y,b,h);g.fill()}
+function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,w);g.fill()}
+function line(x,y,X,Y,b,c){g.strokeStyle=c;g.lineWidth=b;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()}
+function rod(x,y,X,Y,b,c=steel){g.save();g.translate(x,y);g.rotate(Math.atan2(Y-y,X-x));box(-b/2,-b/2,Math.hypot(X-x,Y-y)+b,b,c,b/2);g.restore()}
+function pin(x,y,r=9){dot(x,y,r,'#252523');dot(x,y,r-1,grad(y-r,r*2,brass));dot(x,y,r*.42,'#514237')}
+function txt(s,x,y,n=14,c='#ffe5b0'){g.font='bold '+n+'px system-ui';g.fillStyle=c;g.textAlign='center';g.fillText(s,x,y)}
+function gauge(x,y,n,label){dot(x,y,46,'#101c1d');dot(x,y,43,grad(y-44,88,brass));dot(x,y,37,'#f8edcd');
+ for(let i=0;i<=14;i++){let j=2.35+i*4.72/14;line(x+Math.cos(j)*27,y+Math.sin(j)*27,x+Math.cos(j)*33,y+Math.sin(j)*33,1.6,'#342c21')}
+ let j=2.35+n*4.72/7;line(x,y,x+27*Math.cos(j),y+27*Math.sin(j),3,'#a03420');dot(x,y,4,'#352d20');txt(n.toFixed(1),x,y+21,12,'#252e29');txt(label,x,y+64,12)}
+let detail=false;
+$('detail').onclick=()=>{detail=!detail;$('detail').setAttribute('aria-pressed',detail);$('detail').textContent=detail?'Whole engine':'Inspect governor'};
+function scene(){
+ g.save();
+ if(detail){g.scale(1.7,1.7);g.translate(-88,0)}
+ box(0,0,840,430,grad(0,430,['#19292d','#4a4940','#122626']),0);
+ for(let j=0;j<17;j++)for(let i=-1;i<14;i++)box(i*68+j%2*34,j*23,66,21,'rgba(4,13,15,.23)',1);
+ for(let X of [64,270,542,748]){box(X-41,20,82,178,'#152525',41);box(X-34,27,68,164,grad(27,164,['#75aaa8','#f6ce8a']),34);line(X,26,X,193,6,'#253431');for(let y=68;y<191;y+=40)line(X-35,y,X+35,y,5,'#253431')}
+ box(0,385,840,45,['#796447','#392f27'],0);box(18,364,804,32,green);box(12,390,816,8,brass);
+ gauge(84,85,p.P,'SUPPLY · bar');gauge(191,85,p.P*u,'ADMISSION');
+ rod(-10,219,151,219,20,brass);rod(151,219,151,272,20,brass);
+ let scale=p.L/320,cy=52+190*scale*Math.cos(t),left;
+ let mid=52+190*scale*C;left=connected?2*mid-cy:mid+60*(u-.7);
+ rod(309,mid,309,359,13,green);rod(216,left,402,connected?cy:2*mid-left,8,brass);pin(309,mid);
+ rod(216,left,152,221,7);pin(216,left);
+ box(119,198,64,44,green,7);box(126,208,50,19,'#101b19');box(126,208,50*u,19,brass);txt('VALVE',151,191,12);
+ rod(415,42,415,353,14);box(390,326,50,35,green);box(384,349,62,14,brass);
+ function ball(sign){let z=sign*Math.sin(a),X=415+sign*95*scale*Math.sin(t)*Math.cos(a),Y=(52+cy)/2+z*15*scale*Math.sin(t),R=(15+4*p.m)*(1+.13*z);
+ rod(415,52,X,Y,8,brass);rod(415,cy,X,Y,6);let q=g.createRadialGradient(X-R*.35,Y-R*.45,1,X,Y,R);['#fffbd7','#ffdc81','#c2802c','#553017'].forEach((c,i)=>q.addColorStop(i/3,c));dot(X,Y,R,q)}
+ let front=Math.sin(a)>0?1:-1;ball(-front);box(396,cy-10,38,20,brass);pin(415,52,13);ball(front);txt('FLYBALLS',415,24,13);
+ if(!connected)txt('VALVE LOCKED',270,171,12);
+ let X=651,Y=242;g.save();g.translate(X,Y);g.rotate(a);
+ for(let i=0;i<10;i++){g.rotate(pi/5);rod(0,0,129,0,15,green);line(20,-4,122,-4,1.6,'#80a494');pin(128,0,6)}
+ for(let [r,b,c] of [[131,25,'#111c1d'],[132,20,'#863e2a'],[140,3,'#f5be69'],[123,3,'#c58a4b']]){g.beginPath();g.arc(0,0,r,0,w);g.lineWidth=b;g.strokeStyle=c;g.stroke()}
+ box(125,-7,15,14,'#ffdfa1');g.restore();
+ box(582,353,140,13,green);rod(610,350,X,Y,24,green);rod(692,350,X,Y,24,green);
+ let cx=X+53*Math.cos(a),yy=Y+53*Math.sin(a),slide=cx-Math.sqrt(260**2-(yy-294)**2);
+ box(47,260,248,105,green);box(40,275,262,14,brass);box(40,346,262,10,brass);
+ box(50,251,220,86,green,12);box(48,268,227,51,'#161e1b');box(63,276,197,35,'#614634');
+ let px=slide-226;rod(px,294,slide,294,12);box(px-9,273,18,42,brass);for(let i of [47,267])box(i,249,14,89,brass);
+ box(310,312,166,10,steel);box(310,267,166,8,steel);
+ box(slide-20,276,40,36,green);rod(X,Y,cx,yy,27,brass);pin(X,Y,18);rod(slide,294,cx,yy,17);pin(cx,yy,14);pin(slide,294,12);
+ txt('PISTON',159,358,12);txt('ASTRAL  •  ENGINE WORKS     /     No. 03',420,420,14);g.restore();
+}
+function graph(){
+ let c=$('graph'),W=c.clientWidth;if(!W)return;
+ if(c.width!==W*2){c.width=W*2;c.height=360}
+ let h=c.getContext('2d');h.setTransform(2,0,0,2,0,0);h.clearRect(0,0,W,180);h.font='12px system-ui';
+ let top=Math.max(100,Math.ceil(Math.max(...samples.map(s=>s[1]))/20)*20),T=Math.max(clock,15),X=n=>36+(n-T+15)*(W-50)/15,Y=n=>151-n*139/top;
+ function axis(x,y,b,d){h.strokeStyle='#46625f';h.beginPath();h.moveTo(x,y);h.lineTo(b,d);h.stroke()}
+ h.fillStyle='#d8e2d8';for(let n=0;n<=top;n+=top>140?40:20){axis(36,Y(n),W-14,Y(n));h.fillText(n,6,Y(n)+4)}
+ for(let n=Math.ceil((T-15)/3)*3;n<=T;n+=3){axis(X(n),12,X(n),151);h.fillText(n+'s',X(n)-10,171)}
+ for(let n of marks){h.fillStyle='#fff6c88a';h.fillRect(X(n),12,2,139)}
+ for(let j of [1,2]){h.strokeStyle=j===1?'#83f4cd':'#ffd180';h.lineWidth=2;h.setLineDash(j===1?[]:[6,4]);h.beginPath();for(let s of samples)h.lineTo(X(s[0]),Y(s[j]));h.stroke()}h.setLineDash([])
+}
+let last=performance.now(),carry=0;reset('normal');if(matchMedia('(prefers-reduced-motion: reduce)').matches){paused=true;update()}
+function frame(now){if(!paused){carry+=Math.min(.1,(now-last)/1000)*(slow?.25:1);while(carry>=dt){tick();carry-=dt}}last=now;
+ scene();graph();
+ $('mode').textContent=(paused?'PAUSED':connected?'GOVERNED':'FIXED VALVE')+' · '+clock.toFixed(1)+' s';
+ $('live').textContent=(60*x).toFixed(1)+' rpm   ·   '+(100*u).toFixed(1)+'% open';
+ $('calc').textContent='Live geometry · θ = '+(t*180/pi).toFixed(1)+'° · h = '+(p.L*Math.cos(t)).toFixed(1)+' mm. This height predicts '+(60/w*Math.sqrt(9810/(p.L*Math.cos(t)))).toFixed(1)+' rpm in steady free swing. Actual speed = '+(60*x).toFixed(1)+' rpm. Compare them during a disturbance.';
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+</script></html>
