@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FM–01 · Can we prove that a program works? | Astral College</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f2e5;color:#14283f;font:19px/1.6 Georgia,serif}header,.bench{background:#14283f;color:#fffaf0}header{border-bottom:4px solid #bc9954}nav,main{width:min(94%,1000px);margin:auto}nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}nav{padding:16px 0;font:600 15px system-ui}a{color:#782e40;text-underline-offset:4px}header a{color:inherit}main{padding:34px 0}h1,h2,h3,p{margin:0 0 16px}h1,h2{line-height:1.08;letter-spacing:-.025em;font-weight:normal}h1{font-size:clamp(39px,6vw,66px);max-width:800px}h2{font-size:clamp(29px,4vw,39px)}h3{font-size:22px}small,.tag{font:700 13px/1.5 system-ui;letter-spacing:.09em;color:#80511c;display:block;margin-bottom:9px}.bench{padding:clamp(13px,3vw,28px);border-radius:10px;box-shadow:0 5px #ceb888;font:16px/1.5 system-ui}.bench small{color:#f9cf81;margin:0}.bench h2{font:normal 28px Georgia;margin:0}.bench p{margin:10px 0}.lead,article{max-width:800px;margin-inline:auto}.lead{margin-bottom:24px}article section{padding:26px 0;border-bottom:1px solid #bbac90}button,select,input{font:600 16px system-ui;border-radius:5px;padding:10px;border:1px solid #94abb6;color:#14283f;background:#fffaf0;max-width:100%}button,select,input[type=range]{cursor:pointer}button:hover{background:#ffe1a4}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e88032;outline-offset:3px}.primary{background:#ffd077;border-color:#ffd077}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.stats div,.probe{background:#0a1b2a;border:1px solid #39556c;border-radius:6px;padding:12px}.stats b{display:block;color:#95efda;font:600 clamp(21px,4vw,34px) monospace}.stats span,.legend{font-size:14px;color:#d6e1ef}.strip{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:8px;margin:5px 0;font:14px monospace}.strip svg{width:100%;height:22px;border-radius:3px;background:#41546a}.legend{display:flex;flex-wrap:wrap;gap:12px}.scale{display:flex;justify-content:space-between;margin-left:108px;font:14px monospace}.verdict{border-left:4px solid #ffd077;padding:10px 13px;background:#233e56;overflow-wrap:anywhere}.probe{margin-top:16px}.probe label{display:inline-flex;align-items:center;gap:6px}.probe input[type=checkbox]{width:20px;height:20px;accent-color:#83eccd}input[type=range]{width:100%;accent-color:#89e4cd;padding:0}.probe output{display:block;font:600 18px/1.5 monospace;margin:10px 0;color:#aff5dd}summary{cursor:pointer;font-weight:bold}details{background:#fffaf0;padding:14px;border:1px solid #d4c4a6;border-radius:6px;margin:14px 0}details p{margin:12px 0 0}pre,.math{background:#e4ede9;border-left:4px solid #20605c;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.65 monospace}table{border-collapse:collapse;width:100%;font:16px/1.5 system-ui}th,td{text-align:left;padding:9px;border-bottom:1px solid #b5aa97}li{margin-bottom:9px}footer{margin:25px 0}.quiz{font:600 16px system-ui;color:#235b52}#trace{overflow-x:auto}#trace table{font-size:14px}#trace td,#trace th{padding:5px}#trace tr:last-child{color:#ffbdab}#trace[hidden]{display:none}
+@media(max-width:570px){body{font-size:17px}.stats div{padding:7px}.stats span{font-size:12px}.strip{grid-template-columns:82px 1fr;font-size:12px}.scale{margin-left:90px}.row{gap:8px}.actions button{flex:auto}.probe{padding:9px}th,td{padding:5px}.bench select{width:100%}}
+@media print{header,.actions,button,input[type=range],nav{display:none}.bench,.stats div,.probe,.verdict{background:white;color:black;box-shadow:none}.bench *{color:black!important}details>*{display:block}section,table{break-inside:avoid}}
+</style></head><body>
+<header><nav><b>Astral College</b><a href="./">Computer Science</a><a href="./#formal-methods">CS–10 · Formal Methods</a></nav></header>
+<main><div class="lead"><small>FM–01 &nbsp; / &nbsp; FORMAL METHODS &nbsp; · &nbsp; LESSON 1 OF 12</small>
+<h1>Can we prove that a program works?</h1>
+<p>Imagine you have built a counter for a 405-line television project. You watch it count through 25 complete frames. Every reading is right. Would you send the design off for manufacture?</p>
+<p><b>Try it first.</b> Press <b>Run 25 frames</b>. Compare the number of clock ticks with the number of different cases visited. Then press <b>Check all cases</b>.</p></div>
+<section class="bench" id="lab" aria-label="Interactive counter laboratory">
+<div class="row"><div><small>ASTRAL INSTRUMENTS &nbsp; / &nbsp; FM–01</small><h2>405-line counter</h2></div><button id="reset">Start again</button></div>
+<p>One tick takes a line number and two switches. Reset sends the count to 0. Otherwise, Enable advances it, wrapping 404 back to 0. With both switches off, the count must hold.</p>
+<div class="row"><label for="design">Implementation</label><select id="design"><option value="original">A · Workshop prototype</option><option value="fixed">B · Repaired counter</option><option value="frozen">C · Output stuck at zero</option></select>
+<label for="claim">Property</label><select id="claim"><option value="exact">Follow every rule</option><option value="range">Stay within 0–404</option></select></div>
+<div class="actions"><button class="primary" id="run">1 · Run 25 frames</button><button id="verify">2 · Check all cases</button></div>
+<div class="stats"><div><span>Checks run</span><b id="total">0</b></div><div><span>Distinct cases</span><b id="distinct">0</b></div><div><span>Failures</span><b id="errors">0</b></div></div>
+<div class="row"><b>Coverage map</b><span id="coverage">0 of 1,620</span></div>
+<div id="map" role="img" aria-label="Coverage by reset and enable inputs"></div>
+<div class="scale"><span>Line 0</span><span>202</span><span>404</span></div>
+<p class="legend"><span>□ Untested</span><span style="color:#83e3ca">■ Passed</span><span style="color:#ffab94">▲ Failed</span></p>
+<div id="result" role="status" class="verdict">Ready. Each row represents 405 possible starting counts. R means Reset and E means Enable. A 1 means the switch is on.</div>
+<div id="trace" hidden></div>
+<div class="probe"><small>ONE CLOCK TICK &nbsp; / &nbsp; TRY YOUR OWN INPUTS</small>
+<div class="row"><label>Line <input id="line" type="number" min="0" max="404" value="403" style="width:82px"></label><label><input type="checkbox" id="r">Reset</label><label><input type="checkbox" id="e" checked>Enable</label></div>
+<input id="scrub" type="range" aria-label="Choose starting line" min="0" max="404" value="403">
+<output id="reading" aria-live="polite"></output><div class="actions"><button id="step">Clock once →</button><button id="last">Go to line 404</button></div>
+<span id="hint">This probe is separate from the coverage map.</span></div>
+</section>
+<noscript>This laboratory needs JavaScript to run. The reasoning below can also be followed on paper.</noscript>
+<article><section><small>01 &nbsp; / &nbsp; WHY AM I DOING THIS?</small><h2>What did those 10,125 tests miss?</h2>
+<p>In normal running, Enable stays on and Reset stays off. You tested every line in that row 25 times. The other three rows were untouched. Repeating the same run for a week would leave exactly the same gaps.</p>
+<p>A <b>formal method</b> uses precise mathematical descriptions to reason about a system. We start with a <b>specification</b>, the rule we want the next reading to obey. We then check the proposed implementation against that rule.</p>
+<p>This is a teaching counter inspired by Aardvark. The 405 labels run from 0 to 404. We leave out fields, half-lines and sync pulses. Both switches can have either value on any tick. We assume a valid starting line, normally 0, and no hidden memory.</p>
+<h3>Write the specification before examining the code</h3>
+<table><thead><tr><th>Reset</th><th>Enable</th><th>Required next line</th></tr></thead><tbody>
+<tr><td>1</td><td>Either</td><td>0</td></tr><tr><td>0</td><td>0</td><td>Keep the current line</td></tr><tr><td>0</td><td>1</td><td>Add 1, wrapping 404 to 0</td></tr></tbody></table>
+<p>There are 405 starting lines, two Reset values and two Enable values. That makes <b>405 × 2 × 2 = 1,620</b> different one-tick cases. Checking them all is a proof by exhaustion for this finite question.</p>
+</section><section><small>02 &nbsp; / &nbsp; THE COUNTEREXAMPLE</small><h2>One bad tick is enough</h2>
+<p>Select A and check all cases. The probe loads the first failing input. A <b>counterexample</b> is a particular case that makes a universal claim false. Can you reproduce this one from line 0?</p>
+<details><summary>Follow the last few clock ticks</summary><p>Start at 0. Give the counter 404 enabled ticks with Reset off. You are now at 404. Turn Enable off and leave Reset off. The next reading should still be 404. The prototype produces 405, a value a nine-bit register can hold even though our specification forbids it.</p></details>
+<h3>Find the faulty instruction</h3>
+<pre>if reset:
+    return 0
+if enable:
+    return 0 if line == 404 else line + 1
+if line == 404:
+    return line + 1
+return line</pre>
+<p>Which lines would you remove? Try to give your answer before opening the repair.</p>
+<details><summary>See the repair and check it</summary><p>Delete the final two-line conditional. With both switches off, the last instruction now holds the count for every line, including 404.</p><pre>if reset:
+    return 0
+if enable:
+    return 0 if line == 404 else line + 1
+return line</pre><button id="repair">Check B against every rule ↑</button></details>
+</section><section><small>03 &nbsp; / &nbsp; FROM ONE TICK TO FOREVER</small><h2>Why can we stop after 1,620 cases?</h2>
+<p>A sequence of switch settings could go on forever. How can a short calculation tell us anything about it?</p>
+<ol><li><b>Base case.</b> The counter begins at 0, a permitted line.</li><li><b>Inductive step.</b> Assume the current line is permitted. Design B either returns 0, retains a permitted number, or adds one to a number no greater than 403. Every possibility gives another permitted number.</li><li><b>Conclusion.</b> The same argument applies again after each tick. The range is an <i>invariant</i>, a statement that remains true throughout the run.</li></ol>
+<p>For B the full check also establishes the correct next value at each step. This works because the current line and two switches completely determine the next line. If we added a stored “previous Enable” bit, we would have to include it in the state we check.</p>
+<details><summary>Read your first formal statement</summary>
+<div class="math">∀ n ∈ {0,…,404}, ∀ r,e ∈ {0,1}<br>    F(n,r,e) = S(n,r,e)</div>
+<p>Read ∀ as “for every” and ∈ as “belongs to”. F is the implementation and S is our specification. With the faulty design, the single witness F(404,0,0) ≠ S(404,0,0) disproves the statement. FM–02 will explore the language of “every” and “there exists”.</p></details>
+</section><section><small>04 &nbsp; / &nbsp; A PERFECTLY USELESS COUNTER</small><h2>Can a broken design pass a proof?</h2>
+<p>Choose C. Its output is permanently wired to zero. First check <b>Stay within 0–404</b>. Then change only the property to <b>Follow every rule</b> and check again. Predict both results first.</p>
+<div class="actions"><button id="weak">Try C with the range check ↑</button></div>
+<details><summary>What did we actually prove?</summary><p>Zero is always in range. But with line 0, Reset off and Enable on, the required output is 1. The weak property says nothing about progress. A correct proof can answer an inadequate question.</p></details>
+<p>Consider the <a href="./#railway">proposed railway laboratory</a>. A junction with every signal permanently at danger could satisfy “conflicting routes never clear together”. What condition would you add to let a waiting train proceed when the route remains clear and it has priority?</p>
+<p>Our proof concerns an abstract transition rule. It does not check electrical timing, actual Verilog, wiring or behaviour after an invalid power-up. Those need their own assumptions and checks. The <a href="./#aardvark">planned Aardvark FPGA extension</a> will take that next step.</p></section>
+<section><small>05 &nbsp; / &nbsp; CHECK YOUR UNDERSTANDING</small><h2>What would you sign off?</h2>
+<div id="questions"></div>
+<p><b>Notebook challenge.</b> Add a one-bit input called Hold which freezes the count even when Enable is on. Reset still wins. Write the new priority order and calculate the number of cases.</p>
+<details><summary>Compare your answer</summary><p>Check Reset first, then Hold, then Enable. With none asserted, retain the old line. There are 405 × 2³ = 3,240 input and state combinations. A new input doubles the work even when it often makes no difference to the answer.</p></details>
+</section>
+<footer><a href="#lab">↑ Return to the counter</a> · <a href="./#formal-02">Next on the syllabus · FM–02 Logic (planned)</a><br><a href="./#formal-methods">All 12 Formal Methods lessons</a> · <a href="../">College home</a></footer></article></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),N=405,fmt=n=>n.toLocaleString('en-GB');
+function specification(n,r,e){return r?0:(n+Number(e))%N}
+function circuit(d,n,r,e){
+ if(d==='frozen'||r)return 0;
+ if(e)return n===404?0:n+1;
+ if(d==='original'&&n===404)return n+1;
+ return n
+}
+function examine(d,claim,n,r,e){
+ const actual=circuit(d,n,r,e),expected=specification(n,r,e);
+ return {n,r,e,actual,expected,pass:claim==='exact'?actual===expected:actual>=0&&actual<N}
+}
+function check(d,claim,all){
+ const cells=new Uint8Array(4*N);
+ let total=0,fail=0,first=null;
+ function visit(n,r,e){
+  const test=examine(d,claim,n,r,e);
+  total++;cells[(2*r+Number(e))*N+n]=test.pass?1:2;
+  if(!test.pass){fail++;if(!first)first=test}
+  return test.actual
+ }
+ if(all){
+  for(let row=0;row<4;row++)for(let n=0;n<N;n++)visit(n,row>=2,!!(row%2))
+ }else{
+  let n=0;for(let i=0;i<25*N;i++)n=visit(n,false,true)
+ }
+ return {cells,total,fail,first,distinct:cells.filter(Boolean).length}
+}
+function paint(data){
+ const {total,distinct,fail,cells}=data;
+ el('total').textContent=fmt(total);el('distinct').textContent=fmt(distinct);el('errors').textContent=fmt(fail);
+ el('coverage').textContent=fmt(distinct)+' of 1,620 · '+(distinct/16.2).toFixed(1)+'%';
+ let html='',alt=[];
+ for(let row=0;row<4;row++){
+  const label='R '+(row>>1)+' · E '+(row%2),portion=cells.slice(row*N,(row+1)*N);
+  let bars='',start=0;
+  for(let i=1;i<=N;i++)if(portion[i]!==portion[start]){
+   if(portion[start])bars+='<rect x="'+start+'" width="'+(i-start)+'" height="18" fill="'+(portion[start]===1?'#83e3ca':'#ff9377')+'"/>';
+   start=i
+  }
+  const bad=portion.indexOf(2);
+  if(bad>=0){let x=Math.max(7,Math.min(398,bad));bars+='<path d="M'+x+' 0l7 18h-14Z" fill="#fff0b5" stroke="#8c2517"/>'}
+  html+='<div class="strip"><span>'+label+'</span><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 405 18">'+bars+'</svg></div>';
+  alt.push(label+' checked '+portion.filter(Boolean).length+', failed '+portion.filter(i=>i===2).length)
+ }
+ el('map').innerHTML=html;el('map').setAttribute('aria-label',alt.join('. '))
+}
+function line(n){el('line').value=n;el('scrub').value=n;probe()}
+function probe(){
+ const n=el('line').valueAsNumber;
+ const valid=Number.isInteger(n)&&n>=0&&n<N;
+ el('step').disabled=!valid;
+ if(!valid){el('reading').textContent='Choose a whole line from 0 to 404.';return}
+ el('scrub').value=n;
+ const a=examine(el('design').value,el('claim').value,n,el('r').checked,el('e').checked);
+ el('reading').textContent=n+' → '+a.actual+' · '+(a.pass?'PASS':'FAIL')+' · '+(el('claim').value==='exact'?'expected '+a.expected:'allowed 0–404');
+ el('hint').textContent=a.actual>=N?'Outside the model. The clock stops here. Choose a valid starting line to continue.':'This probe is separate from the coverage map.';
+ el('step').disabled=a.actual>=N;return a
+}
+function run(all){
+ const d=el('design').value,claim=el('claim').value;
+ const data=check(d,claim,all),f=data.first;
+ paint(data);el('trace').hidden=true;
+ let message;
+ if(f){
+  message=fmt(data.fail)+' failed '+(all?'cases':'ticks')+'. First counterexample at line '+f.n+', Reset '+Number(f.r)+', Enable '+Number(f.e)+'. Got '+f.actual+', required '+(claim==='exact'?f.expected:'0–404')+'. Loaded into the probe below.';
+  el('r').checked=f.r;el('e').checked=f.e;line(f.n);
+  if(d==='original'){
+   let rows='',n=0;
+   for(let tick=1;tick<=405;tick++){
+    const e=tick<405,a=examine(d,claim,n,false,e);
+    if(tick>401)rows+='<tr><td>'+tick+'</td><td>'+n+'</td><td>'+Number(e)+'</td><td>'+a.expected+'</td><td>'+a.actual+'</td></tr>';
+    n=a.actual
+   }
+   el('trace').innerHTML='<p>From line 0 · Reset off throughout · last four ticks</p><table><tr><th>Tick</th><th>Line</th><th>Enable</th><th>Rule</th><th>Actual</th></tr>'+rows+'</table>';el('trace').hidden=false
+  }
+ }else if(all)message=claim==='exact'?'Proved for this model. Every one of the 1,620 transitions agrees with the specification.':'Range proved for all 1,620 cases. Have you shown that the counter advances?';
+ else message='All sampled ticks passed the selected property. '+fmt(1620-data.distinct)+' cases are still untested. Which switch settings did we miss?';
+ el('result').textContent=message
+}
+const ready=el('result').textContent;
+function clearRun(){paint({cells:new Uint8Array(1620),total:0,distinct:0,fail:0});el('result').textContent=ready;el('trace').hidden=true;probe()}
+function preset(d,claim){el('design').value=d;el('claim').value=claim;clearRun();run(true);el('lab').scrollIntoView()}
+el('design').onchange=el('claim').onchange=clearRun;
+el('run').onclick=()=>run(false);el('verify').onclick=()=>run(true);
+el('line').oninput=el('r').onchange=el('e').onchange=probe;
+el('scrub').oninput=()=>line(+el('scrub').value);
+el('last').onclick=()=>line(404);el('step').onclick=()=>{const a=probe();if(a&&a.actual<N)line(a.actual)};
+el('repair').onclick=()=>preset('fixed','exact');el('weak').onclick=()=>preset('frozen','range');
+el('reset').onclick=()=>{el('design').value='original';el('claim').value='exact';el('r').checked=false;el('e').checked=true;line(403);clearRun()};
+clearRun();
+const questions=[
+ ['How many different cases did the prototype visit in 25 normal frames?',['10,125','405','1,620'],1,'Each frame repeats the same 405 cases.'],
+ ['At line 213, Reset and Enable are both on. What must happen?',['Go to 0','Hold 213','Go to 214'],0,'Reset has priority over Enable.'],
+ ['What does a successful range check establish?',['Correct timing','Correct counting','Only permitted outputs for the modelled cases'],2,'A constant zero output also passes the range check.']
+];
+questions.forEach(([q,options,right,why],i)=>{
+ const block=document.createElement('div');block.innerHTML='<b>'+(i+1)+'. '+q+'</b><div class="actions"></div><p class="quiz" role="status"></p>';
+ options.forEach((name,j)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{block.querySelector('p').textContent=(j===right?'Correct. ':'Try again. ')+why};block.querySelector('div').append(b)});
+ el('questions').append(block)
+});
+</script></body></html>
