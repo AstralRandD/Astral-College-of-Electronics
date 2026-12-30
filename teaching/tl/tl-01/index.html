@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TL-01 · When is a wire no longer just a wire? | Astral College</title>
+<link rel="stylesheet" href="../../../college-preview-v2.css">
+<link rel="stylesheet" href="../../../college-teaching-v2.css">
+<style>
+:root{--tl-ink:#153344;--tl-teal:#00685f;--tl-gold:#d9a358;--tl-paper:#f5f2ea;--tl-line:#c8d7d2}
+.tl-page{max-width:980px;margin:auto}
+.tl-page .lead{font-size:1.18rem;line-height:1.6;max-width:72ch}
+.tl-callout{background:#fff7e8;border-left:5px solid var(--tl-gold);padding:1rem 1.2rem;margin:1.2rem 0;border-radius:6px}
+.tl-callout p:last-child{margin-bottom:0}
+.tl-goals,.tl-controls,.tl-observations{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tl-goal,.tl-observation{background:#fff;border:1px solid var(--tl-line);border-radius:9px;padding:14px}
+.tl-goal strong,.tl-observation strong{display:block;color:var(--tl-teal);margin-bottom:5px}
+.tl-lab{background:#fff;border:1px solid var(--tl-line);border-top:5px solid var(--tl-teal);border-radius:10px;padding:clamp(14px,3vw,24px);margin:1.5rem 0}
+.tl-controls{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:12px 0 16px}
+.tl-control{background:#f5f7f4;border:1px solid #d6e0db;border-radius:7px;padding:10px}
+.tl-control label{display:block;font:700 .9rem/1.35 system-ui,sans-serif;color:var(--tl-ink);margin-bottom:6px}
+.tl-control input,.tl-control select{width:100%;accent-color:var(--tl-teal)}
+.tl-control output{font:700 .88rem system-ui,sans-serif;color:var(--tl-teal)}
+.tl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.tl-stat{background:#edf5f1;border-radius:7px;padding:10px 12px;font: .88rem/1.45 system-ui,sans-serif}
+.tl-stat b{display:block;color:var(--tl-teal);font-size:1rem}
+.tl-scope-wrap{border:1px solid #bacbc6;border-radius:7px;background:#fbfdfb;padding:8px;overflow:hidden}
+#scope{display:block;width:100%;height:auto}
+.tl-caption{font:.82rem/1.5 system-ui,sans-serif;color:#536271;margin:.55rem 0 0}
+.tl-equation{font:600 1rem/1.7 system-ui,sans-serif;background:#f1f5f2;border-radius:7px;padding:10px 13px;overflow-wrap:anywhere}
+.tl-equation code{font:inherit;color:#123f46}
+.tl-page details{border:1px solid var(--tl-line);border-radius:7px;padding:10px 13px;background:#fff;margin:12px 0}
+.tl-page summary{cursor:pointer;font-weight:700;color:var(--tl-teal)}
+.tl-actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.tl-actions button,.tl-actions a{display:inline-block;border:1px solid var(--tl-teal);border-radius:6px;padding:9px 13px;background:var(--tl-teal);color:#fff;text-decoration:none;font:700 .9rem system-ui,sans-serif;cursor:pointer}
+.tl-actions .secondary{background:#fff;color:var(--tl-teal)}
+.tl-readout{min-height:1.5em;color:var(--tl-teal);font:700 .9rem system-ui,sans-serif}
+@media(max-width:600px){.tl-controls{grid-template-columns:1fr 1fr}.tl-controls .wide{grid-column:1/-1}}
+@media print{.tl-lab,.tl-actions,.crumbs{display:none!important}.tl-page{max-width:none}}
+</style>
+</head>
+<body class="astral-v2">
+<a class="skip" href="#main">Skip to lesson</a>
+<header class="lesson-head"><div class="shell">
+<a class="college-name" href="../../../">Astral College</a>
+<p class="eyebrow">TL · Transmission Line Theory · Lesson 01</p>
+<h1>When is a wire no longer just a wire?</h1>
+<p>One pulse, a finite travel time, and the first reflection.</p>
+</div></header>
+<main class="shell tl-page" id="main">
+<nav class="crumbs" aria-label="Course navigation"><a href="../../../">College homepage</a><a href="../">Transmission Line Theory outline</a><a href="#bench">Virtual bench</a></nav>
+<section class="lesson-section">
+<p class="lead">A 75 Ω video cable can show almost zero ohms from one end of its centre conductor to the other. So where does the 75 Ω come from?</p>
+<p>The ohmmeter is checking continuity at a steady, unchanging voltage. The cable’s <strong>characteristic impedance</strong> describes the voltage-to-current ratio of a wave travelling along it. To see that wave, we need to pay attention to time.</p>
+<div class="tl-callout"><strong>Our first idea</strong><p>A signal does not appear at the far end of a long cable immediately. It travels. If that travel time is noticeable beside the signal’s rise time, the cable can no longer be treated as one lumped wire.</p></div>
+<h2>By the end of this lesson</h2>
+<div class="tl-goals">
+<div class="tl-goal"><strong>Estimate the delay</strong>Use cable length and velocity factor to work out the one-way travel time.</div>
+<div class="tl-goal"><strong>Compare two times</strong>Relate the cable delay to the time taken by the pulse edge to rise.</div>
+<div class="tl-goal"><strong>Read the first echo</strong>Predict what an open, shorted, or matched far end does to the arriving wave.</div>
+</div>
+</section>
+
+<section class="lesson-section" id="bench">
+<h2>Virtual bench: send a pulse down the cable</h2>
+<p>The generator makes a 1 V step. The cable is modelled as a 75 Ω line. Change its length, speed, edge time, source resistance, and far-end load. The two traces show voltage at the generator end and at the load end.</p>
+<div class="tl-lab">
+<div class="tl-controls">
+<div class="tl-control"><label for="length">Cable length <output id="lengthOut">20 m</output></label><input id="length" type="range" min="1" max="100" step="1" value="20"></div>
+<div class="tl-control"><label for="vf">Velocity factor <output id="vfOut">0.66</output></label><input id="vf" type="range" min="0.50" max="0.90" step="0.01" value="0.66"></div>
+<div class="tl-control"><label for="rise">Pulse rise time <output id="riseOut">20 ns</output></label><input id="rise" type="range" min="5" max="200" step="5" value="20"></div>
+<div class="tl-control"><label for="source">Generator resistance <output id="sourceOut">75 Ω</output></label><input id="source" type="range" min="0" max="150" step="5" value="75"></div>
+<div class="tl-control wide"><label for="load">Far-end load</label><select id="load"><option value="75">Matched resistor · 75 Ω</option><option value="open">Open circuit</option><option value="0">Short circuit · 0 Ω</option><option value="150">Resistor · 150 Ω</option><option value="37.5">Resistor · 37.5 Ω</option></select></div>
+</div>
+<div class="tl-stats" aria-live="polite">
+<div class="tl-stat">One-way travel time<b id="delayOut">—</b></div>
+<div class="tl-stat">Round trip to source<b id="roundOut">—</b></div>
+<div class="tl-stat">Delay ÷ rise time<b id="ratioOut">—</b></div>
+<div class="tl-stat">First load step<b id="loadStepOut">—</b></div>
+</div>
+<div class="tl-scope-wrap"><canvas id="scope" width="960" height="440" role="img" aria-label="Oscilloscope plot of voltage at the generator and load ends of a 75 ohm cable"></canvas></div>
+<p class="tl-caption">Horizontal axis: time after the generator step. Vertical axis: voltage. The first arrival at the load is after one cable delay; a reflection returns to the source after one round trip.</p>
+<p class="tl-readout" id="labReadout" aria-live="polite"></p>
+</div>
+</section>
+
+<section class="lesson-section">
+<h2>What the controls mean</h2>
+<p><strong>Velocity factor</strong> is the fraction of the speed of light at which the wave travels in this cable. In this simple model, cable delay is length divided by wave speed.</p>
+<div class="tl-equation"><code>one-way delay t<sub>d</sub> = cable length ÷ (velocity factor × speed of light)</code></div>
+<p>The generator does not send its whole 1 V step into the cable when its output resistance is 75 Ω. At first, the cable looks like 75 Ω, so the travelling step is split by the source and line resistances. When that wave reaches the load, the load decides how much is absorbed and how much is reflected.</p>
+<div class="tl-equation"><code>load reflection coefficient Γ<sub>L</sub> = (R<sub>L</sub> − Z<sub>0</sub>) ÷ (R<sub>L</sub> + Z<sub>0</sub>)</code></div>
+<p>Here Z<sub>0</sub> is 75 Ω. A matched 75 Ω load gives Γ<sub>L</sub> = 0, so there is no reflected voltage step. An open end gives Γ<sub>L</sub> = +1; a short gives Γ<sub>L</sub> = −1. The sign tells us whether the returning voltage step points up or down.</p>
+<details><summary>Why does the cable read nearly zero ohms on an ohmmeter?</summary><p>At DC, after the meter reading settles, a sound centre conductor is simply a continuous piece of metal, so the meter sees its small end-to-end resistance. The 75 Ω characteristic impedance is not a DC resistance measurement. It is the travelling wave’s voltage-to-current ratio.</p></details>
+</section>
+
+<section class="lesson-section">
+<h2>Three short investigations</h2>
+<div class="tl-observations">
+<div class="tl-observation"><strong>1 · Match both ends</strong>Leave the source at 75 Ω and choose a 75 Ω load. Find the first load arrival. Does the load trace change again when time reaches one round trip?</div>
+<div class="tl-observation"><strong>2 · Open the far end</strong>Choose Open circuit. Watch the load voltage and then the source trace. Is the returning step positive or negative?</div>
+<div class="tl-observation"><strong>3 · Slow the edge</strong>Keep the 75 Ω load. Increase rise time until it is much longer than the one-way delay. Compare the two traces. What becomes harder to distinguish?</div>
+</div>
+<details><summary>Check your predictions</summary><p>With a matched source and load, half the generator’s 1 V step initially travels down the line. The matched load absorbs it, so the load rises to 0.5 V after one delay and there is no echo. With an open load, the first load step is twice as high (1 V); its positive reflection reaches the source after a round trip. A short produces no voltage step at the load and sends back a negative reflection.</p></details>
+</section>
+
+<section class="lesson-section">
+<h2>Keep these results</h2>
+<p>For your notes, record the cable length, velocity factor, rise time, one-way delay, selected load, and the time and direction of the first reflection. Try to explain each waveform from the travelling wave, rather than memorising the picture.</p>
+<div class="tl-actions"><a href="../">Back to the 12-topic course outline</a><a class="secondary" href="../#tl-02">Next proposed topic · A cable in small pieces</a></div>
+<p class="tl-caption">TL-01 is the first completed lesson in the Transmission Line Theory course. The later topics remain planned.</p>
+</section>
+</main>
+<footer><div class="shell">Astral College · Transmission Line Theory · TL-01</div></footer>
+<script>
+(() => {
+  const c0 = 299792458;
+  const z0 = 75;
+  const el = id => document.getElementById(id);
+  const length = el('length'), vf = el('vf'), rise = el('rise'), source = el('source'), load = el('load');
+  const canvas = el('scope'), ctx = canvas.getContext('2d');
+  function voltageAt(t, events, tr) {
+    let v = 0;
+    for (const e of events) {
+      const f = Math.max(0, Math.min(1, (t - e.time) / tr));
+      v += e.delta * f;
+    }
+    return v;
+  }
+  function drawTrace(events, tMax, tr, yTop, height, color, label, maxAbs) {
+    const left=72, right=canvas.width-24, width=right-left, bottom=yTop+height;
+    ctx.strokeStyle='#d7e2de'; ctx.lineWidth=1;
+    for(let i=0;i<=4;i++){
+      const y=yTop+height*i/4;
+      ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
+    }
+    for(let i=0;i<=6;i++){
+      const x=left+width*i/6;
+      ctx.beginPath();ctx.moveTo(x,yTop);ctx.lineTo(x,bottom);ctx.stroke();
+      ctx.fillStyle='#536875';ctx.font='12px system-ui';ctx.textAlign='center';
+      ctx.fillText(`${(tMax*i/6*1e9).toFixed(0)} ns`,x,bottom+17);
+    }
+    ctx.strokeStyle='#9aaca7';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(left,yTop+height/2);ctx.lineTo(right,yTop+height/2);ctx.stroke();
+    ctx.fillStyle='#153344';ctx.font='700 15px system-ui';ctx.textAlign='left';ctx.fillText(label,12,yTop+17);
+    const n=480;
+    ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();
+    for(let i=0;i<=n;i++){
+      const t=tMax*i/n, v=voltageAt(t,events,tr);
+      const x=left+width*i/n;
+      const y=yTop+height/2-(v/maxAbs)*(height*.42);
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+    return {left,right,width};
+  }
+  function update(){
+    const L=Number(length.value), f=Number(vf.value), tr=Number(rise.value)*1e-9, rs=Number(source.value);
+    const td=L/(f*c0), rl=load.value==='open'?Infinity:Number(load.value);
+    const gammaL=Number.isFinite(rl)?(rl-z0)/(rl+z0):1;
+    const gammaS=(rs-z0)/(rs+z0);
+    const launched=z0/(rs+z0); // 1 V open-circuit generator step
+    const sourceEvents=[{time:0,delta:launched}], loadEvents=[];
+    let forward=launched;
+    for(let n=0;n<5;n++){
+      loadEvents.push({time:(2*n+1)*td,delta:forward*(1+gammaL)});
+      const returning=forward*gammaL;
+      sourceEvents.push({time:(2*n+2)*td,delta:returning*(1+gammaS)});
+      forward=returning*gammaS;
+    }
+    const tMax=Math.max(6*td+2*tr,6*tr,250e-9);
+    let maxAbs=1.15;
+    for(let i=0;i<=480;i++){
+      const t=tMax*i/480;
+      maxAbs=Math.max(maxAbs,Math.abs(voltageAt(t,sourceEvents,tr))*1.12,Math.abs(voltageAt(t,loadEvents,tr))*1.12);
+    }
+    el('lengthOut').textContent=`${L} m`;
+    el('vfOut').textContent=f.toFixed(2);
+    el('riseOut').textContent=`${Number(rise.value)} ns`;
+    el('sourceOut').textContent=`${rs} Ω`;
+    el('delayOut').textContent=`${(td*1e9).toFixed(1)} ns`;
+    el('roundOut').textContent=`${(2*td*1e9).toFixed(1)} ns`;
+    el('ratioOut').textContent=`${(td/tr).toFixed(2)} ×`;
+    el('loadStepOut').textContent=`${(launched*(1+gammaL)).toFixed(2)} V`;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#fbfdfb';ctx.fillRect(0,0,canvas.width,canvas.height);
+    drawTrace(sourceEvents,tMax,tr,26,165,'#08796f','GENERATOR END',maxAbs);
+    drawTrace(loadEvents,tMax,tr,248,165,'#b76b20','LOAD END',maxAbs);
+    ctx.fillStyle='#536875';ctx.font='12px system-ui';ctx.textAlign='left';
+    ctx.fillText('Voltage (V)',12,220);
+    const loadText=load.value==='open'?'open circuit':`${rl} Ω load`;
+    el('labReadout').textContent=`75 Ω line · ${loadText} · ΓL = ${gammaL>0?'+':''}${gammaL.toFixed(2)} · source reflection ΓS = ${gammaS>0?'+':''}${gammaS.toFixed(2)}`;
+    canvas.setAttribute('aria-label',`Oscilloscope: generator-end and load-end voltages for a ${L} metre 75 ohm cable. One-way delay ${(td*1e9).toFixed(1)} nanoseconds, ${loadText}.`);
+  }
+  [length,vf,rise,source,load].forEach(x=>x.addEventListener('input',update));
+  update();
+})();
+</script>
+</body>
+</html>
