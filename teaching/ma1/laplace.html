@@ -6,7 +6,7 @@
 <title>MA1 · Laplace transforms, one step at a time | Astral College</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#173745;--navy:#102e3d;--gold:#dcab61;--paper:#f4f1e9;--teal:#03685e;--line:#cbd9d6;--cream:#fffaf0}
+:root{--ink:#173745;--navy:#102e3d;--gold:#dcab61;--paper:#f4f1e9;--teal:#03685e;--line:#cbd9d6;--cream:#fffaf0;--input:#2c6597;--output:#03685e;--operator:#a45d00;--transient:#79507a}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.58 system-ui,Arial,sans-serif}
 header{background:var(--navy);color:white;border-bottom:5px solid var(--gold)}
 header>div,main{max-width:1060px;margin:auto;padding:20px 24px}
@@ -24,6 +24,11 @@ section,.panel{background:white;border:1px solid var(--line);border-radius:12px;
 .good{background:#eaf5f1;border-left:5px solid var(--teal);padding:13px 16px;border-radius:5px;margin:14px 0}
 .formula{font:600 clamp(18px,3vw,25px)/1.6 Georgia,serif;text-align:center;background:#f4f8f7;border:1px solid var(--line);border-radius:9px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
 .smallformula{font:600 19px/1.5 Georgia,serif}
+.term-input{color:var(--input);font-weight:750}.term-output{color:var(--output);font-weight:750}.term-s{color:var(--operator);font-weight:800}.term-transient{color:var(--transient);font-weight:750}
+.colour-key{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0;padding:11px 12px;background:#f5f8f7;border:1px solid var(--line);border-radius:8px}
+.colour-key span{display:inline-flex;align-items:center;gap:7px;font:600 .84rem/1.4 system-ui,sans-serif}.swatch{width:13px;height:13px;border-radius:3px;display:inline-block;flex:none}.swatch.input{background:var(--input)}.swatch.output{background:var(--output)}.swatch.operator{background:var(--operator)}.swatch.transient{background:var(--transient)}
+.rod-panel{background:#fffaf0;border:1px solid var(--line);border-radius:9px;padding:15px;margin:14px 0}.rod-panel h3{margin-bottom:6px}.rod-row{display:grid;grid-template-columns:minmax(145px,1.1fr) minmax(100px,2fr) 66px;gap:10px;align-items:center;margin:10px 0;font:600 .88rem/1.4 system-ui,sans-serif}.rod-row small{display:block;color:#536074;font-weight:500}.rod-track{height:18px;background:#e4eae7;border-radius:9px;overflow:hidden}.rod-bar{height:100%;width:0;border-radius:9px;transition:width .15s ease}.rod-bar.steady{background:var(--input)}.rod-bar.fading{background:var(--transient)}.rod-bar.answer{background:var(--output)}.rod-value{font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}.rod-note{font:.82rem/1.5 system-ui,sans-serif;color:#536074;margin:10px 0 0}
+.point-control{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px;margin:12px 0}.point-control label{font:650 .92rem/1.4 system-ui,sans-serif}.point-control input{width:100%;accent-color:var(--teal);margin-top:5px}.point-control output{color:var(--teal);font-variant-numeric:tabular-nums}.point-control button{white-space:nowrap}.point-readout{background:#edf5f1;border-radius:7px;padding:10px 12px;font:600 .9rem/1.5 system-ui,sans-serif}@media(max-width:520px){.rod-row{grid-template-columns:1fr 62px}.rod-row .rod-track{grid-column:1/2;grid-row:2}.rod-row .rod-value{grid-column:2;grid-row:1/3}.point-control{grid-template-columns:1fr}.point-control button{justify-self:start}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .tile{border:1px solid var(--line);border-radius:9px;background:#fbfcfb;padding:14px}
 .tile strong{display:block;color:#805b24;margin-bottom:5px}
@@ -64,6 +69,7 @@ footer{max-width:1060px;margin:22px auto;padding:18px 24px;border-top:1px solid 
 <p>A circuit with a capacitor does not respond instantly. Its voltage changes over time, so the direct equation contains a derivative. Derivatives can make circuit problems awkward.</p>
 <p>The Laplace transform gives us another way to describe the same behaviour. In this new description, a derivative becomes multiplication by <em>s</em>. We can solve an algebra problem, then translate the result back into the time-changing voltage we care about.</p>
 <div class="good"><strong>The route through the lesson:</strong> time behaviour → an easier algebra problem → time behaviour again.</div>
+<div class="colour-key" aria-label="Formula colour key"><span><i class="swatch input" aria-hidden="true"></i>Input signal</span><span><i class="swatch output" aria-hidden="true"></i>Output response</span><span><i class="swatch operator" aria-hidden="true"></i>Derivative becomes s</span><span><i class="swatch transient" aria-hidden="true"></i>Fading transient</span></div>
 <p>You do not need to be comfortable with complex numbers to follow the first worked example. We will start with a circuit that has one resistor and one capacitor.</p>
 </section>
 
@@ -94,7 +100,7 @@ footer{max-width:1060px;margin:22px auto;padding:18px 24px;border-top:1px solid 
 <section>
 <h2>3 · The one rule that makes derivatives easier</h2>
 <p>For a signal that starts at zero, the Laplace transform of its rate of change is <em>s</em> times the transform of the signal:</p>
-<div class="formula">transform of dv/dt &nbsp; = &nbsp; sV(s) &nbsp; (when v(0) = 0)</div>
+<div class="formula">transform of <span class="term-output">dv<sub>out</sub>/dt</span> &nbsp; = &nbsp; <span class="term-s">s</span><span class="term-output">V<sub>out</sub>(s)</span> &nbsp; (when <span class="term-output">v<sub>out</sub>(0)</span> = 0)</div>
 <p>This is the special case we need for the circuit below. If the capacitor already has voltage before we start, an extra initial-voltage term appears. We will keep the capacitor initially uncharged in this first lesson.</p>
 <div class="note"><strong>Why this helps:</strong> the time-domain equation contains “how fast the voltage is changing”. In the Laplace description, that derivative becomes a multiplication by <em>s</em>, which is algebra.</div>
 </section>
@@ -103,23 +109,28 @@ footer{max-width:1060px;margin:22px auto;padding:18px 24px;border-top:1px solid 
 <h2>4 · A resistor and capacitor</h2>
 <p>Imagine a 5 V supply connected through a resistor to a capacitor. The capacitor voltage starts at zero and gradually approaches 5 V. Let R be the resistance and C the capacitance.</p>
 <p>Current through the resistor is (input voltage − capacitor voltage)/R. Current into the capacitor is C times the rate at which its voltage changes. Since these are the same current:</p>
-<div class="formula">C · dv<sub>out</sub>/dt &nbsp; = &nbsp; (v<sub>in</sub> − v<sub>out</sub>)/R</div>
+<div class="formula">C · <span class="term-output">dv<sub>out</sub>/dt</span> &nbsp; = &nbsp; (<span class="term-input">v<sub>in</sub></span> − <span class="term-output">v<sub>out</sub></span>)/R</div>
 <p>Now take the Laplace transform. The initially uncharged capacitor gives transform of dv/dt = sV<sub>out</sub>(s). Rearranging the terms gives:</p>
-<div class="formula">RCsV<sub>out</sub>(s) = V<sub>in</sub>(s) − V<sub>out</sub>(s)</div>
-<div class="formula">(1 + RCs)V<sub>out</sub>(s) = V<sub>in</sub>(s)</div>
+<div class="formula">RC<span class="term-s">s</span><span class="term-output">V<sub>out</sub>(s)</span> = <span class="term-input">V<sub>in</sub>(s)</span> − <span class="term-output">V<sub>out</sub>(s)</span></div>
+<div class="formula">(1 + RC<span class="term-s">s</span>)<span class="term-output">V<sub>out</sub>(s)</span> = <span class="term-input">V<sub>in</sub>(s)</span></div>
 <p>Divide output by input. This ratio is called the transfer function:</p>
-<div class="formula">H(s) = V<sub>out</sub>(s)/V<sub>in</sub>(s) = 1/(1 + RCs)</div>
+<div class="formula">H(s) = <span class="term-output">V<sub>out</sub>(s)</span>/<span class="term-input">V<sub>in</sub>(s)</span> = 1/(1 + RC<span class="term-s">s</span>)</div>
 <p>That is the whole circuit, described by one short algebraic expression.</p>
 </section>
 
 <section>
 <h2>5 · Turn the algebra back into a rising voltage</h2>
 <p>For a step from 0 V to V<sub>0</sub>, the input transform is V<sub>0</sub>/s. Multiply it by the transfer function:</p>
-<div class="formula">V<sub>out</sub>(s) = V<sub>0</sub> / [s(1 + RCs)]</div>
+<div class="formula"><span class="term-output">V<sub>out</sub>(s)</span> = V<sub>0</sub> / [<span class="term-s">s</span>(1 + RC<span class="term-s">s</span>)]</div>
 <p>This can be split into two familiar pieces:</p>
-<div class="formula">V<sub>out</sub>(s) = V<sub>0</sub> [1/s − 1/(s + 1/RC)]</div>
+<div class="formula"><span class="term-output">V<sub>out</sub>(s)</span> = <span class="term-input">V<sub>0</sub>/s</span> − <span class="term-transient">V<sub>0</sub>/(s + 1/RC)</span></div>
+<div class="rod-panel"><h3>Follow the pieces like colour rods</h3><p>The steady level stays fixed. The transient is the amount still to subtract; as it fades, the output rises.</p>
+<div class="rod-row"><div>Steady level <span class="term-input">V<sub>0</sub></span></div><div class="rod-track"><div class="rod-bar steady" id="steadyRod" style="width:100%"></div></div><output class="rod-value" id="steadyValue">5.00 V</output></div>
+<div class="rod-row"><div>Subtract fading transient<small class="term-transient">V<sub>0</sub>e<sup>−t/τ</sup></small></div><div class="rod-track"><div class="rod-bar fading" id="transientRod" style="width:36.8%"></div></div><output class="rod-value" id="transientValue">1.84 V</output></div>
+<div class="rod-row"><div>Output <span class="term-output">v<sub>out</sub>(t)</span></div><div class="rod-track"><div class="rod-bar answer" id="outputRod" style="width:63.2%"></div></div><output class="rod-value" id="outputValue">3.16 V</output></div>
+<p class="rod-note">Each bar is a fraction of the 5 V final level. Move the marker in the graph below to watch the transient bar shrink and the output bar grow.</p></div>
 <p>Using our two transform pairs, the time answer is:</p>
-<div class="formula">v<sub>out</sub>(t) = V<sub>0</sub>(1 − e<sup>−t/RC</sup>)</div>
+<div class="formula"><span class="term-output">v<sub>out</sub>(t)</span> = <span class="term-input">V<sub>0</sub></span>(1 − <span class="term-transient">e<sup>−t/RC</sup></span>)</div>
 <p>It begins at zero. It rises quickly at first, then more slowly, approaching the supply voltage. The quantity <strong>τ = RC</strong> is called the time constant.</p>
 <div class="grid">
 <div class="tile"><strong>At one time constant, t = τ</strong><span>e<sup>−1</sup> ≈ 0.368, so the capacitor has reached about 63.2% of its final voltage.</span></div>
@@ -129,7 +140,7 @@ footer{max-width:1060px;margin:22px auto;padding:18px 24px;border-top:1px solid 
 
 <section class="panel" aria-labelledby="sim-title">
 <h2 id="sim-title">Try it · Change R and C</h2>
-<p>The graph shows the capacitor charging towards a 5 V step. Adjust R or C and see how the time constant and pole move. The curve is plotted from zero to five time constants, so it keeps the same shape while the real-world speed changes.</p>
+<p>The graph shows the capacitor charging towards a 5 V step. Adjust R or C and see how the time constant and pole move. Drag the time marker or play the curve; the colour rods above update with it. The graph runs from zero to five time constants, while the readout gives the actual time in seconds.</p>
 <div class="controls">
 <label>Resistance R: <output id="rout">10 kΩ</output><input id="r" type="range" min="1" max="100" value="10" aria-label="Resistance in kilo-ohms"></label>
 <label>Capacitance C: <output id="cout">10 μF</output><input id="c" type="range" min="1" max="100" value="10" aria-label="Capacitance in microfarads"></label>
@@ -149,12 +160,14 @@ footer{max-width:1060px;margin:22px auto;padding:18px 24px;border-top:1px solid 
 <path id="curve" class="curve" d=""/><circle id="marker" class="marker" r="7" cx="180" cy="130"/>
 <line id="tauLine" x1="180" x2="180" y1="225" y2="130" stroke="#d28c2e" stroke-dasharray="5 5"/>
 </svg>
+<div class="point-control"><label for="timePoint">Point on the charging curve: <output id="timePointOut">1.00 τ</output><input id="timePoint" type="range" min="0" max="5" step="0.01" value="1" aria-label="Time in time constants"></label><button id="playCurve" type="button" aria-pressed="false">Play charging curve</button></div>
+<p class="point-readout" id="pointSummary" role="status" aria-live="polite">At 1.00 τ, the capacitor is at about 3.16 V.</p>
 <p id="simSummary" role="status" aria-live="polite">With 10 kΩ and 10 μF, τ is 0.100 s. The pole is at −10.0 s⁻¹.</p>
 </section>
 
 <section>
 <h2>6 · Meet the pole</h2>
-<p>The transfer function is H(s) = 1/(1 + RCs). Its denominator becomes zero when s = −1/RC. That location is a <strong>pole</strong>.</p>
+<p>The transfer function is H(s) = 1/(1 + RC<span class="term-s">s</span>). Its denominator becomes zero when <span class="term-s">s</span> = −1/RC. That location is a <strong>pole</strong>.</p>
 <p>For the default values, R = 10 kΩ and C = 10 μF, RC = 0.1 s, so the pole is at s = −10 s<sup>−1</sup>. It sits on the negative real axis. Its distance from zero tells us how quickly the circuit responds: farther left means a shorter time constant and a quicker response.</p>
 <p>This is the bridge to the existing Poles and Zeros Laboratory. There you can explore how pole location changes gain, phase, slope and ringing. A single real pole gives the gentle exponential rise we saw here; pairs of complex poles can produce oscillation and ringing.</p>
 <a class="button" href="poles.html">Continue to the Poles and Zeros Laboratory →</a>
@@ -186,8 +199,73 @@ footer{max-width:1060px;margin:22px auto;padding:18px 24px;border-top:1px solid 
 </main>
 <footer>Astral College · MA1 · Mathematics for Electronic Engineers</footer>
 <script>
-(()=>{const r=document.getElementById('r'),c=document.getElementById('c');const rout=document.getElementById('rout'),cout=document.getElementById('cout');const tauEl=document.getElementById('tau'),poleEl=document.getElementById('pole'),atTau=document.getElementById('atTau'),summary=document.getElementById('simSummary');const curve=document.getElementById('curve'),marker=document.getElementById('marker'),tauLine=document.getElementById('tauLine');
-function update(){const rk=Number(r.value),cu=Number(c.value),tau=rk*cu/1000000,pole=1/tau;const fmt=n=>Number(n).toLocaleString('en-GB',{maximumFractionDigits:3});rout.textContent=fmt(rk)+' kΩ';cout.textContent=fmt(cu)+' μF';tauEl.textContent=fmt(tau)+' s';poleEl.textContent='s = −'+fmt(pole)+' s⁻¹';atTau.textContent='3.16 V (63.2%)';let d='';for(let i=0;i<=100;i++){const x=65+575*i/100;const fraction=1-Math.exp(-5*i/100);const y=225-190*fraction;d+=(i?' L ':'M ')+x.toFixed(1)+' '+y.toFixed(1)}curve.setAttribute('d',d);const mx=65+575/5,my=225-190*(1-Math.exp(-1));marker.setAttribute('cx',mx);marker.setAttribute('cy',my);tauLine.setAttribute('x1',mx);tauLine.setAttribute('x2',mx);tauLine.setAttribute('y2',my);summary.textContent='With '+fmt(rk)+' kΩ and '+fmt(cu)+' μF, τ is '+fmt(tau)+' s. The pole is at −'+fmt(pole)+' s⁻¹.'}
-r.addEventListener('input',update);c.addEventListener('input',update);update()})();
+(()=>{
+const r=document.getElementById('r'), c=document.getElementById('c');
+const rout=document.getElementById('rout'), cout=document.getElementById('cout');
+const tauEl=document.getElementById('tau'), poleEl=document.getElementById('pole');
+const atTau=document.getElementById('atTau'), summary=document.getElementById('simSummary');
+const curve=document.getElementById('curve'), marker=document.getElementById('marker'), tauLine=document.getElementById('tauLine');
+const timePoint=document.getElementById('timePoint'), timePointOut=document.getElementById('timePointOut');
+const pointSummary=document.getElementById('pointSummary'), playButton=document.getElementById('playCurve');
+const steadyRod=document.getElementById('steadyRod'), transientRod=document.getElementById('transientRod'), outputRod=document.getElementById('outputRod');
+const steadyValue=document.getElementById('steadyValue'), transientValue=document.getElementById('transientValue'), outputValue=document.getElementById('outputValue');
+let tauSeconds=0.1, animationFrame=0, playing=false, startMs=0, startMultiple=0;
+const fmt=n=>Number(n).toLocaleString('en-GB',{maximumFractionDigits:3});
+function updatePoint(){
+  const multiple=Number(timePoint.value), fraction=1-Math.exp(-multiple), remaining=Math.exp(-multiple);
+  const x=65+575*multiple/5, y=225-190*fraction;
+  marker.setAttribute('cx',x); marker.setAttribute('cy',y);
+  tauLine.setAttribute('x1',x); tauLine.setAttribute('x2',x); tauLine.setAttribute('y2',y);
+  timePointOut.textContent=multiple.toFixed(2)+' τ ('+fmt(multiple*tauSeconds)+' s)';
+  pointSummary.textContent='At '+multiple.toFixed(2)+' τ ('+fmt(multiple*tauSeconds)+' s), vout is '+(5*fraction).toFixed(2)+' V ('+(fraction*100).toFixed(1)+'% of 5 V).';
+  steadyRod.style.width='100%';
+  transientRod.style.width=(remaining*100)+'%';
+  outputRod.style.width=(fraction*100)+'%';
+  steadyValue.textContent='5.00 V';
+  transientValue.textContent=(5*remaining).toFixed(2)+' V';
+  outputValue.textContent=(5*fraction).toFixed(2)+' V';
+}
+function stopPlayback(){
+  if(animationFrame) cancelAnimationFrame(animationFrame);
+  animationFrame=0; playing=false;
+  playButton.textContent='Play charging curve';
+  playButton.setAttribute('aria-pressed','false');
+}
+function update(){
+  const rk=Number(r.value), cu=Number(c.value), tau=rk*cu/1000, pole=1/tau;
+  tauSeconds=tau;
+  const f=n=>Number(n).toLocaleString('en-GB',{maximumFractionDigits:3});
+  rout.textContent=f(rk)+' kΩ'; cout.textContent=f(cu)+' μF';
+  tauEl.textContent=f(tau)+' s'; poleEl.textContent='s = −'+f(pole)+' s⁻¹';
+  atTau.textContent='3.16 V (63.2%)';
+  let d='';
+  for(let i=0;i<=100;i++){
+    const x=65+575*i/100, fraction=1-Math.exp(-5*i/100), y=225-190*fraction;
+    d+=(i?' L ':'M ')+x.toFixed(1)+' '+y.toFixed(1);
+  }
+  curve.setAttribute('d',d);
+  updatePoint();
+  summary.textContent='With '+f(rk)+' kΩ and '+f(cu)+' μF, τ is '+f(tau)+' s. The pole is at −'+f(pole)+' s⁻¹.';
+}
+function animate(now){
+  if(!playing) return;
+  const next=Math.min(5,startMultiple+(now-startMs)/1000);
+  timePoint.value=next.toFixed(2);
+  updatePoint();
+  if(next>=5){stopPlayback();return}
+  animationFrame=requestAnimationFrame(animate);
+}
+r.addEventListener('input',update); c.addEventListener('input',update);
+timePoint.addEventListener('input',()=>{if(playing)stopPlayback();updatePoint()});
+playButton.addEventListener('click',()=>{
+  if(playing){stopPlayback();return}
+  let current=Number(timePoint.value);
+  if(current>=5){current=0;timePoint.value='0'}
+  startMultiple=current; startMs=performance.now(); playing=true;
+  playButton.textContent='Pause curve'; playButton.setAttribute('aria-pressed','true');
+  animationFrame=requestAnimationFrame(animate);
+});
+update();
+})();
 </script>
 </body></html>
