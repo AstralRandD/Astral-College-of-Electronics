@@ -22,6 +22,23 @@ figure{margin:1rem 0 0}
 .image-stage img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;margin:auto}
 figcaption{font:1rem/1.5 system-ui,sans-serif;color:#485568;margin-top:.8rem}
 footer{text-align:center;padding:2rem;font-size:.9rem}
+
+.limiter-sim{background:#fffaf0;border:1px solid #b99a59;margin:1.25rem 0;padding:clamp(1rem,3vw,1.7rem)}
+.sim-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1rem 0}
+.sim-control{background:white;border:1px solid #dfd3b8;padding:1rem}
+.sim-control label{display:block;font:700 1rem/1.5 system-ui,sans-serif}
+.sim-control output{display:block;color:#782e40;font-size:1.2rem}
+.sim-control input{width:100%;accent-color:#782e40}
+.sim-readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:.7rem;margin:1rem 0}
+.sim-reading{background:white;border:1px solid #d9c8a8;padding:.8rem;text-align:center}
+.sim-reading span{display:block;font:700 .78rem system-ui,sans-serif;color:#596577}
+.sim-reading strong{display:block;font:700 1.35rem system-ui,sans-serif;color:#14283f;margin-top:.25rem}
+.lamp-display{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;padding:1rem;background:#172535;color:white}
+.lamp-bulb{width:72px;height:72px;border-radius:50%;background:#252b30;border:3px solid #b6a978;display:grid;place-items:center;transition:background .15s,box-shadow .15s}
+.lamp-bulb svg{width:45px;height:45px}
+.lamp-status{font:700 1rem/1.5 system-ui,sans-serif}
+.sim-note{font:.96rem/1.55 system-ui,sans-serif;background:#fff;border-left:4px solid #b99a59;padding:.8rem 1rem;margin:.8rem 0}
+.sim-equation{font:600 1.08rem/1.5 system-ui,sans-serif;text-align:center;background:#fff;padding:.7rem;margin:.6rem 0}
 @media print{body{background:#fff}.image-stage{background:#fff;border:1px solid #ccc}.photo{break-inside:avoid}nav{display:none}}
 </style>
 <link rel="stylesheet" href="../../college-prospectus.css">
@@ -41,6 +58,26 @@ footer{text-align:center;padding:2rem;font-size:.9rem}
 <p>The 100 W incandescent lamp is in series with the test equipment. With a modest load it stays relatively dim and most of the available voltage reaches the equipment. If a short causes a heavy current, the filament heats and glows brightly. Its resistance rises, so it drops more voltage and restricts the current through the equipment. This can reduce damage during a fault, but it is not a people-protection device and does not make the output safe to touch.</p><p><a href="../../conservation/workshop/series-lamp/"><strong>Try the Series Lamp simulation →</strong></a><br><small>This is an idealised steady-state model with a resistive load. It illustrates the limiter principle rather than simulating this exact unit.</small></p>
 <h3>What the meters tell us</h3>
 <p>The ammeter is in series with the lamp and test equipment, so it shows the current in that path. The voltmeter is across the Variac output, before the limiting lamp. It shows the voltage selected at the Variac. When the lamp is glowing brightly and dropping substantial voltage, the voltage at the test socket can be lower than the voltmeter reading.</p>
+</section>
+<section class="limiter-sim" id="limiter-simulation" aria-labelledby="limiter-simulation-title">
+<span class="tag">INTERACTIVE MODEL · SERIES LAMP LIMITER</span>
+<h2 id="limiter-simulation-title">What happens as the Variac reaches 260 V?</h2>
+<p>Choose the current the device under test (DUT) would draw at 260 V if connected directly to the Variac, without the lamp. Then set the Variac voltage. The model estimates the voltage at the <strong>test socket</strong>, the actual current and the lamp’s dissipation.</p>
+<div class="sim-controls">
+<div class="sim-control"><label for="variac-set">Variac setting <output id="variac-out">260 V</output></label><input id="variac-set" type="range" min="0" max="260" step="1" value="260"></div>
+<div class="sim-control"><label for="dut-current">DUT current at 260 V direct <output id="dut-current-out">0.20 A</output></label><input id="dut-current" type="range" min="0" max="1" step="0.01" value="0.20"><small>Equivalent resistive load: 0–1 A reference current</small></div>
+</div>
+<div class="sim-readings" aria-live="polite">
+<div class="sim-reading"><span>Variac meter · before lamp</span><strong id="meter-reading">260 V</strong></div>
+<div class="sim-reading"><span>Estimated test-socket voltage</span><strong id="socket-reading">— V</strong></div>
+<div class="sim-reading"><span>Actual circuit current</span><strong id="actual-current-reading">— A</strong></div>
+<div class="sim-reading"><span>Lamp power · rated 100 W</span><strong id="lamp-power-reading">— W</strong></div>
+</div>
+<div class="lamp-display"><div class="lamp-bulb" id="lamp-bulb" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M15 31c0-4-7-8-7-16a16 16 0 0 1 32 0c0 8-7 12-7 16z" fill="currentColor" stroke="#f5dfaa" stroke-width="2"/><path d="M17 34h14m-13 4h12m-10 4h8M18 14l12 10m0-10L18 24" fill="none" stroke="#f5dfaa" stroke-width="2" stroke-linecap="round"/></svg></div><div class="lamp-status"><div id="lamp-state">Lamp state</div><small id="lamp-detail">Glow is a visual guide; lamp power is the calculated quantity.</small></div></div>
+<p class="sim-note" id="sim-explanation">The Variac voltmeter is before the lamp, so it can read 260 V while the socket voltage is lower. The difference is the voltage dropped by the glowing lamp.</p>
+<div class="sim-equation">Variac voltage = DUT voltage + lamp voltage drop</div>
+<details><summary>What assumptions does this model make?</summary><p>The DUT is represented as a fixed resistor chosen to draw the selected current at 260 V without the limiter. The 100 W, 230 V incandescent lamp is represented by an approximate steady-state nonlinear current–voltage curve, calibrated at its rating. Its filament resistance rises as it heats. This illustrates the limiter, not an exact prediction for a particular lamp or appliance.</p><p>It does not model the lamp warming up, the DUT’s inrush current, reactive or rectifier loads, waveform distortion, transformer regulation, wiring resistance or component tolerances. Real equipment may draw current very differently from this resistive model.</p></details>
+<p class="sim-note"><strong>Simulation only.</strong> The test socket in real equipment can carry lethal mains voltage. A lamp limiter does not make it safe to touch and this model is not an operating procedure.</p>
 </section>
 <section class="photo"><span class="tag">CONNECTION DIAGRAM · FUNCTIONAL</span><h2>How the unit is connected</h2><p>The ammeter is shown in series with the limiting lamp. The voltmeter is shown across the Variac output, before the ammeter and lamp.</p><figure><div class="image-stage" style="overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" role="img" aria-labelledby="power-title power-desc" style="display:block;width:100%;min-width:850px;height:auto;background:#fffaf0">
 <title id="power-title">Controlled Mains Power-Up Unit connection diagram</title>
@@ -116,5 +153,13 @@ footer{text-align:center;padding:2rem;font-size:.9rem}
 <section class="photo"><span class="tag">COMPONENT 04 · CURRENT LIMITING</span><h2>Series limiting lamp and output socket</h2><figure><div class="image-stage"><img src="../../PXL_20261229_134505265.jpg" alt="Series limiting bulb and mains output socket, with a deliberate short across live and neutral"></div><figcaption>The 100 W bulb is in series with the output. This photograph shows a deliberate short across live and neutral at the socket during a controlled test demonstration.</figcaption></figure></section>
 </main>
 <footer><a href="../">← Back to Test Equipment &amp; Instrumentation</a> · <a href="../../">College homepage</a></footer>
+<script>
+(()=>{const v=document.getElementById('variac-set'),d=document.getElementById('dut-current');const vOut=document.getElementById('variac-out'),dOut=document.getElementById('dut-current-out');const meter=document.getElementById('meter-reading'),socket=document.getElementById('socket-reading'),currentOut=document.getElementById('actual-current-reading'),powerOut=document.getElementById('lamp-power-reading');const bulb=document.getElementById('lamp-bulb'),state=document.getElementById('lamp-state'),detail=document.getElementById('lamp-detail'),explain=document.getElementById('sim-explanation');const lampRatedV=230,lampRatedW=100,lampRatedI=lampRatedW/lampRatedV,curveExponent=1.82,maxReferenceV=260;
+function lampVoltage(i){return i<=0?0:lampRatedV*Math.pow(i/lampRatedI,curveExponent)}
+function solveCurrent(sourceV,loadR){if(sourceV<=0||!Number.isFinite(loadR))return 0;let lo=0,hi=2;for(let n=0;n<70;n++){const mid=(lo+hi)/2;const total=lampVoltage(mid)+mid*loadR;if(total>sourceV)hi=mid;else lo=mid}return(lo+hi)/2}
+function fmt(x,n=1){return Number(x).toLocaleString('en-GB',{minimumFractionDigits:n,maximumFractionDigits:n})}
+function update(){const source=Number(v.value),referenceCurrent=Number(d.value);const loadR=referenceCurrent>0?maxReferenceV/referenceCurrent:Infinity;const i=solveCurrent(source,loadR);const vLamp=lampVoltage(i);const vDut=referenceCurrent>0?Math.max(0,i*loadR):source;const pLamp=i*vLamp;const frac=Math.max(0,pLamp/lampRatedW);vOut.textContent=source+' V';dOut.textContent=fmt(referenceCurrent,2)+' A';meter.textContent=source+' V';socket.textContent=fmt(vDut)+' V';currentOut.textContent=fmt(i,3)+' A';powerOut.textContent=fmt(pLamp)+' W';let word,glow;if(pLamp<1){word='Off or barely glowing';glow=.015}else if(pLamp<10){word='Very dim';glow=.08}else if(pLamp<45){word='Faint glow';glow=.23}else if(pLamp<90){word='Clearly glowing';glow=.5}else if(pLamp<=100){word='Bright · near its rated power';glow=.82}else{word='Very bright · above its 100 W rating';glow=1}state.textContent=word;detail.textContent=fmt(pLamp)+' W dissipated ('+fmt(frac*100)+'% of the lamp rating).';bulb.style.color=glow>.2?'#ffe59a':'#b9b5a3';bulb.style.background=glow>.2?'#ffca45':'#343a3d';bulb.style.boxShadow='0 0 '+(glow*52+2)+'px rgba(255,190,55,'+(glow*.9)+')';explain.textContent='Variac meter: '+source+' V. Estimated socket: '+fmt(vDut)+' V. The lamp drops about '+fmt(vLamp)+' V at '+fmt(i,3)+' A.'}
+v.addEventListener('input',update);d.addEventListener('input',update);update()})();
+</script>
 </body>
 </html>
