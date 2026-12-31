@@ -6,7 +6,7 @@
 <title>MA1 · Laplace transforms, one step at a time | Astral College</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#173745;--navy:#102e3d;--gold:#dcab61;--paper:#f4f1e9;--teal:#03685e;--line:#cbd9d6;--cream:#fffaf0;--input:#2c6597;--output:#03685e;--operator:#a45d00;--transient:#79507a}
+:root{--ink:#173745;--navy:#102e3d;--gold:#dcab61;--paper:#f4f1e9;--teal:#03685e;--line:#cbd9d6;--cream:#fffaf0}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.58 system-ui,Arial,sans-serif}
 header{background:var(--navy);color:white;border-bottom:5px solid var(--gold)}
 header>div,main{max-width:1060px;margin:auto;padding:20px 24px}
@@ -24,11 +24,9 @@ section,.panel{background:white;border:1px solid var(--line);border-radius:12px;
 .good{background:#eaf5f1;border-left:5px solid var(--teal);padding:13px 16px;border-radius:5px;margin:14px 0}
 .formula{font:600 clamp(18px,3vw,25px)/1.6 Georgia,serif;text-align:center;background:#f4f8f7;border:1px solid var(--line);border-radius:9px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
 .smallformula{font:600 19px/1.5 Georgia,serif}
-.term-input{color:var(--input);font-weight:750}.term-output{color:var(--output);font-weight:750}.term-s{color:var(--operator);font-weight:800}.term-transient{color:var(--transient);font-weight:750}
-.colour-key{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0;padding:11px 12px;background:#f5f8f7;border:1px solid var(--line);border-radius:8px}
-.colour-key span{display:inline-flex;align-items:center;gap:7px;font:600 .84rem/1.4 system-ui,sans-serif}.swatch{width:13px;height:13px;border-radius:3px;display:inline-block;flex:none}.swatch.input{background:var(--input)}.swatch.output{background:var(--output)}.swatch.operator{background:var(--operator)}.swatch.transient{background:var(--transient)}
-.rod-panel{background:#fffaf0;border:1px solid var(--line);border-radius:9px;padding:15px;margin:14px 0}.rod-panel h3{margin-bottom:6px}.rod-row{display:grid;grid-template-columns:minmax(145px,1.1fr) minmax(100px,2fr) 66px;gap:10px;align-items:center;margin:10px 0;font:600 .88rem/1.4 system-ui,sans-serif}.rod-row small{display:block;color:#536074;font-weight:500}.rod-track{height:18px;background:#e4eae7;border-radius:9px;overflow:hidden}.rod-bar{height:100%;width:0;border-radius:9px;transition:width .15s ease}.rod-bar.steady{background:var(--input)}.rod-bar.fading{background:var(--transient)}.rod-bar.answer{background:var(--output)}.rod-value{font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}.rod-note{font:.82rem/1.5 system-ui,sans-serif;color:#536074;margin:10px 0 0}
-.point-control{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px;margin:12px 0}.point-control label{font:650 .92rem/1.4 system-ui,sans-serif}.point-control input{width:100%;accent-color:var(--teal);margin-top:5px}.point-control output{color:var(--teal);font-variant-numeric:tabular-nums}.point-control button{white-space:nowrap}.point-readout{background:#edf5f1;border-radius:7px;padding:10px 12px;font:600 .9rem/1.5 system-ui,sans-serif}@media(max-width:520px){.rod-row{grid-template-columns:1fr 62px}.rod-row .rod-track{grid-column:1/2;grid-row:2}.rod-row .rod-value{grid-column:2;grid-row:1/3}.point-control{grid-template-columns:1fr}.point-control button{justify-self:start}}
+.scopes{display:grid;grid-template-columns:320fr 430fr;gap:16px}.scopes>div{min-width:0}.modes{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}.modes button{margin:0;font-size:15px}.modes [aria-pressed=true]{background:var(--navy);color:white}#plane{touch-action:none;cursor:crosshair}#realScope{background:#102e3d}#scopeLab output{float:right;font-variant-numeric:tabular-nums}.formula{white-space:normal}.controls input{display:block;min-height:32px}#scopeLab,#sim-title{scroll-margin-top:12px}@media(max-width:720px){.scopes{grid-template-columns:1fr}.scopes svg{max-width:430px;margin:auto}#plane{max-width:320px}.scopes h3{margin:4px 0}}
+
+.point-control{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px;margin:12px 0}.point-control label{font:650 .92rem/1.4 system-ui,sans-serif}.point-control input{width:100%;accent-color:var(--teal);margin-top:5px}.point-control output{color:var(--teal);font-variant-numeric:tabular-nums}.point-control button{white-space:nowrap}.point-readout{background:#edf5f1;border-radius:7px;padding:10px 12px;font:600 .9rem/1.5 system-ui,sans-serif}@media(max-width:520px){.point-control{grid-template-columns:1fr}.point-control button{justify-self:start}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .tile{border:1px solid var(--line);border-radius:9px;background:#fbfcfb;padding:14px}
 .tile strong{display:block;color:#805b24;margin-bottom:5px}
@@ -66,25 +64,67 @@ footer{max-width:1060px;margin:22px auto;padding:18px 24px;border-top:1px solid 
 <main>
 <section>
 <h2>First, the useful idea</h2>
-<p>A circuit with a capacitor does not respond instantly. Its voltage changes over time, so the direct equation contains a derivative. Derivatives can make circuit problems awkward.</p>
-<p>The Laplace transform gives us another way to describe the same behaviour. In this new description, a derivative becomes multiplication by <em>s</em>. We can solve an algebra problem, then translate the result back into the time-changing voltage we care about.</p>
-<div class="good"><strong>The route through the lesson:</strong> time behaviour → an easier algebra problem → time behaviour again.</div>
-<div class="colour-key" aria-label="Formula colour key"><span><i class="swatch input" aria-hidden="true"></i>Input signal</span><span><i class="swatch output" aria-hidden="true"></i>Output response</span><span><i class="swatch operator" aria-hidden="true"></i>Derivative becomes s</span><span><i class="swatch transient" aria-hidden="true"></i>Fading transient</span></div>
+<p>When a capacitor charges through a resistor, its voltage changes over time. The circuit equation contains a derivative, the rate at which that voltage changes. Derivatives can make circuit problems awkward.</p>
+<p>The Laplace transform gives us another way to describe the same behaviour. In this new description, with zero initial conditions, a derivative becomes multiplication by <em>s</em>. We can solve an algebra problem, then translate the result back into the time-changing voltage we care about.</p>
+<div class="good"><a href="#meaning">What is s?</a> · <a href="#scopeLab">Try the oscilloscope</a> · <a href="#algebra">Work through the algebra</a> · <a href="#sim-title">Charge the capacitor</a></div>
+
 <p>You do not need to be comfortable with complex numbers to follow the first worked example. We will start with a circuit that has one resistor and one capacitor.</p>
 </section>
 
 <section>
 <h2>1 · What is a transform?</h2>
-<p>Think of a transform as changing the viewpoint used to describe something. A map can show a journey as distances and directions; a photograph shows what the journey looked like. Neither is the journey itself, but each makes some questions easier.</p>
+<p>Suppose we close a switch and charge a capacitor. On the bench we can measure the voltage after one tenth of a second. On paper we would like one expression that predicts the voltage at <em>any</em> time.</p>
 <p>The Laplace transform changes a time signal, such as a voltage that rises after a switch is closed, into a function of <em>s</em>. We write the transform with a capital letter:</p>
 <div class="formula">v(t) &nbsp; → &nbsp; V(s)</div>
 <p>The little <em>t</em> means “look at the signal at a particular time”. The <em>s</em> description helps us work out the whole response using algebra. After solving, the inverse transform takes us back to time.</p>
 <div class="formula">time signal &nbsp; → &nbsp; Laplace transform &nbsp; → &nbsp; algebra &nbsp; → &nbsp; inverse transform &nbsp; → &nbsp; answer over time</div>
 </section>
-
+<section id="meaning">
+<h2>What exactly is <i>s</i>?</h2>
+<p>On an oscilloscope, <i>t</i> tells us <strong>when</strong> to read the voltage. In the Laplace domain, <i>s</i> is a variable called <strong>complex frequency</strong>. It has two parts.</p>
+<div class="formula">s = σ + jω</div>
+<p>Read this as “sigma plus j omega”. In electronics we use <i>j</i> for the square root of −1, leaving <i>i</i> free for current. Both parts of <i>s</i> have units of inverse seconds, so the product <i>st</i> is dimensionless.</p>
+<div class="grid"><div class="tile"><strong>σ · how fast the size changes</strong>In e<sup>st</sup>, a negative σ gives decay, zero gives a steady amplitude and a positive σ gives growth.</div><div class="tile"><strong>ω · how fast it oscillates</strong>The angular frequency is measured in radians per second. One complete cycle is 2π radians, so 10 rad/s is about 1.59 cycles per second.</div></div>
+<h3>Why can we treat <i>s</i> just like <i>x</i> at school?</h3>
+<p>Because it stands for a number. We can leave its value unspecified while we work. Complex numbers obey the familiar rules for adding, multiplying and taking out a common factor.</p>
+<div class="formula">y + xy = (1 + x)y<br>V(s) + RCs V(s) = (1 + RCs)V(s)</div>
+<p>Here <i>y</i> plays the part of the whole expression <i>V(s)</i>, and <i>x</i> plays the part of <i>RCs</i>. The brackets in <i>V(s)</i> mean “V evaluated at s”. They do not mean V multiplied by s.</p>
+<p>Try setting RC = 0.1 seconds and s = 2 s⁻¹. The factor 1 + RCs becomes 1.2. Now set s = −10 s⁻¹. The factor becomes zero. We can factorise just as before, but we cannot divide by zero. Remember that value when we meet the pole.</p>
+<details><summary>What does the transform actually do with s?</summary>
+<p>For a signal starting at time zero, we weight each value by e<sup>−st</sup> and integrate over time. Each choice of <i>s</i> gives one value of V(s), wherever the integral converges.</p>
+<div class="formula">V(s) = ∫<sub>0</sub><sup>∞</sup> v(t)e<sup>−st</sup> dt</div>
+<p>For a 5 V step, choosing s = 2 s⁻¹ gives V(s) = 5/2 = 2.5 volt-seconds. That is a weighted integral of the signal. The actual voltage at t = 2 seconds is still 5 V.</p>
+<p>Notice the minus sign in the integral. The experiment below uses a plus sign because it shows the exponential behaviour associated with a point, rather than the weighting used to calculate V(s).</p>
+</details>
+</section>
+<section id="scopeLab">
+<h2>Try it · Move a point on the s-plane</h2>
+<p>Imagine a ringing amplifier on the bench. How do you tell whether the ringing will die away? Start with <b>Steady oscillation</b>. Move the point to the left, then to the right, keeping its height fixed.</p>
+<div class="modes"><button type="button" id="mode0">Decay</button><button type="button" id="mode1">Steady oscillation</button><button type="button" id="mode2">Damped ringing</button><button type="button" id="mode3">Growing ringing</button><button type="button" id="mode4">Growth</button></div>
+<div class="scopes">
+<div><h3>Complex frequency</h3>
+<svg id="plane" viewBox="0 0 320 270" role="img" aria-label="Complex frequency plane. The horizontal axis is sigma and the vertical axis is omega. Use the sliders below to move the point.">
+<path d="M40 25H280V225H40Z M100 25V225M220 25V225M40 75H280M40 175H280" stroke="#b3c7c5" fill="none"/>
+<path d="M40 125H280M160 25V225" stroke="#2d4d5a" stroke-width="1.6"/>
+<g text-anchor="middle" font-size="13" fill="#173745"><text x="160" y="16">jω · rad/s</text><text x="40" y="243">−2</text><text x="160" y="243">0</text><text x="280" y="243">+2</text><text x="160" y="262">σ · s⁻¹</text><text x="20" y="30">+20</text><text x="20" y="129">0</text><text x="20" y="229">−20</text></g>
+<path id="guides" fill="none" stroke="#38606b" stroke-dasharray="4 3"/><circle id="pin" r="7" fill="#173745" stroke="#fff" stroke-width="2"/>
+</svg></div>
+<div><h3>Oscilloscope · real part</h3>
+<svg id="realScope" viewBox="0 0 430 270" role="img" aria-label="Real part of the selected complex exponential over two seconds">
+<path d="M50 25H410V225H50Z M50 75H410M50 175H410M140 25V225M230 25V225M320 25V225" fill="none" stroke="#365360"/>
+<path d="M50 125H410" stroke="#a4b8b9"/>
+<g font-size="14" fill="#eff9f5" text-anchor="middle"><text x="25" y="130">0</text><text id="upper" x="25" y="31"></text><text id="lower" x="25" y="229"></text><text x="50" y="246">0</text><text x="140" y="246">0.5</text><text x="230" y="246">1</text><text x="320" y="246">1.5</text><text x="410" y="246">2</text><text x="230" y="264">Time / seconds</text></g>
+<path id="env" fill="none" stroke="#c8d3d5" stroke-dasharray="4 5" stroke-width="1.3"/><path id="wave" fill="none" stroke="#84ebcf" stroke-width="2.7"/>
+</svg></div></div>
+<div class="controls"><label>σ · growth or decay <output id="sigOut"></output><input id="sig" type="range" min="-2" max="2" step="0.1" value="-1"></label><label>ω · angular frequency <output id="omOut"></output><input id="om" type="range" min="-20" max="20" step="0.5" value="10"></label></div>
+<div class="formula" id="selectedS"></div><p id="behaviour" role="status"></p>
+<p><strong>How the two parts fit together</strong></p><div class="formula">e<sup>st</sup> = e<sup>σt</sup> [cos(ωt) + j sin(ωt)]</div><p>The oscilloscope displays the real part, <b>e<sup>σt</sup> cos(ωt)</b>. The dashed lines show the amplitude envelope when there is oscillation. The vertical scale adjusts automatically. The horizontal scale stays at two seconds.</p>
+<p>Now set ω to zero. With σ = −2, the trace is simply e<sup>−2t</sup>. Its time constant is ½ second. At σ = 0 as well, the trace stays at 1.</p>
+<details><summary>Why does changing the sign of ω leave the trace unchanged?</summary><p>The real part contains cosine, and cos(−ωt) = cos(ωt). The imaginary part contains sine and changes sign. Adding the two conjugate exponentials and dividing by two gives the real waveform shown here.</p><p>The movable point represents one possible exponential mode. It becomes a pole of a particular transfer function only if that function has a pole there.</p></details>
+</section>
 <section>
 <h2>2 · Two transforms to keep handy</h2>
-<p>We will use these two results. The first says a steady value switched on at time zero has transform 1/s. The second describes an exponential that fades away.</p>
+<p>We will use these two results. The first says a steady value of 1 switched on at time zero has transform 1/s. The second describes an exponential that fades away.</p>
 <table>
 <thead><tr><th>Time signal</th><th>Laplace transform</th><th>Plain-language picture</th></tr></thead>
 <tbody>
@@ -94,43 +134,52 @@ footer{max-width:1060px;margin:22px auto;padding:18px 24px;border-top:1px solid 
 </table>
 <p>For a step from zero to 5 volts, multiply the first row by 5:</p>
 <div class="formula">5 volt step &nbsp; → &nbsp; 5/s</div>
-<details><summary>Where does 1/s come from?</summary><p>For a constant 1 after time zero, the transform is the area under 1 × e<sup>−st</sup> from t = 0 onwards. When the real part of s is positive, that area is 1/s. You can treat this as a useful result for now; the integral can be studied later.</p></details>
+<details><summary>Where does 1/s come from?</summary><p>For a unit step we integrate e<sup>−st</sup> from zero to infinity. Its antiderivative is −e<sup>−st</sup>/s. If the real part of s is positive, the exponential tends to zero. Subtracting the lower limit gives 0 − (−1/s) = 1/s.</p></details>
 </section>
 
 <section>
 <h2>3 · The one rule that makes derivatives easier</h2>
 <p>For a signal that starts at zero, the Laplace transform of its rate of change is <em>s</em> times the transform of the signal:</p>
-<div class="formula">transform of <span class="term-output">dv<sub>out</sub>/dt</span> &nbsp; = &nbsp; <span class="term-s">s</span><span class="term-output">V<sub>out</sub>(s)</span> &nbsp; (when <span class="term-output">v<sub>out</sub>(0)</span> = 0)</div>
+<div class="formula">transform of dv<sub>out</sub>/dt &nbsp; = &nbsp; sV<sub>out</sub>(s) &nbsp; (when v<sub>out</sub>(0) = 0)</div>
 <p>This is the special case we need for the circuit below. If the capacitor already has voltage before we start, an extra initial-voltage term appears. We will keep the capacitor initially uncharged in this first lesson.</p>
-<div class="note"><strong>Why this helps:</strong> the time-domain equation contains “how fast the voltage is changing”. In the Laplace description, that derivative becomes a multiplication by <em>s</em>, which is algebra.</div>
+<details><summary>Why does a derivative become multiplication by s?</summary><p>Differentiating e<sup>st</sup> gives s e<sup>st</sup>. For the transform itself, integration by parts gives the precise rule. Differentiating the weight e<sup>−st</sup> supplies a factor of −s, and the subtraction in integration by parts changes the sign.</p><div class="formula">ℒ{dv/dt} = sV(s) − v(0⁻)</div><p>The initial value comes from the lower limit. We assume the weighted voltage tends to zero at infinity. Here the capacitor starts discharged, so the initial term vanishes.</p></details>
 </section>
 
 <section>
-<h2>4 · A resistor and capacitor</h2>
+<h2 id="algebra">4 · Solve the RC circuit using school algebra</h2>
 <p>Imagine a 5 V supply connected through a resistor to a capacitor. The capacitor voltage starts at zero and gradually approaches 5 V. Let R be the resistance and C the capacitance.</p>
 <p>Current through the resistor is (input voltage − capacitor voltage)/R. Current into the capacitor is C times the rate at which its voltage changes. Since these are the same current:</p>
-<div class="formula">C · <span class="term-output">dv<sub>out</sub>/dt</span> &nbsp; = &nbsp; (<span class="term-input">v<sub>in</sub></span> − <span class="term-output">v<sub>out</sub></span>)/R</div>
-<p>Now take the Laplace transform. The initially uncharged capacitor gives transform of dv/dt = sV<sub>out</sub>(s). Rearranging the terms gives:</p>
-<div class="formula">RC<span class="term-s">s</span><span class="term-output">V<sub>out</sub>(s)</span> = <span class="term-input">V<sub>in</sub>(s)</span> − <span class="term-output">V<sub>out</sub>(s)</span></div>
-<div class="formula">(1 + RC<span class="term-s">s</span>)<span class="term-output">V<sub>out</sub>(s)</span> = <span class="term-input">V<sub>in</sub>(s)</span></div>
-<p>Divide output by input. This ratio is called the transfer function:</p>
-<div class="formula">H(s) = <span class="term-output">V<sub>out</sub>(s)</span>/<span class="term-input">V<sub>in</sub>(s)</span> = 1/(1 + RC<span class="term-s">s</span>)</div>
-<p>That is the whole circuit, described by one short algebraic expression.</p>
+<div class="formula">C · dv<sub>out</sub>/dt &nbsp; = &nbsp; (v<sub>in</sub> − v<sub>out</sub>)/R</div>
+<p>Multiply both sides by R, then add the output voltage to both sides.</p>
+<div class="formula">RC · dv<sub>out</sub>/dt + v<sub>out</sub>(t) = v<sub>in</sub>(t)</div>
+<p>Transform each term. The capacitor starts uncharged, so the derivative gives us sV<sub>out</sub>(s). The constants R and C stay where they are.</p>
+<div class="formula">RCs V<sub>out</sub>(s) + V<sub>out</sub>(s) = V<sub>in</sub>(s)</div><p>Both terms on the left contain V<sub>out</sub>(s). Take it out as a common factor. The second term contributes the 1.</p>
+<div class="formula">(1 + RCs)V<sub>out</sub>(s) = V<sub>in</sub>(s)</div>
+<p>Divide both sides by 1 + RCs wherever it is non-zero.</p><div class="formula">V<sub>out</sub>(s) = V<sub>in</sub>(s)/(1 + RCs)</div><p>The ratio of output transform to input transform, with zero initial conditions, is the <strong>transfer function</strong>.</p>
+<div class="formula">H(s) = V<sub>out</sub>(s)/V<sub>in</sub>(s) = 1/(1 + RCs)</div>
+<details><summary>Can I use the ordinary voltage-divider rule?</summary><p>Yes. With the capacitor initially uncharged its impedance is 1/(sC). Substitute it for the lower resistor in a potential divider.</p><div class="formula">H(s) = [1/(sC)] / [R + 1/(sC)]</div><p>Multiply the top and bottom by sC. The top becomes 1 and the bottom becomes RsC + 1. We arrive at exactly the same answer.</p></details>
 </section>
 
 <section>
 <h2>5 · Turn the algebra back into a rising voltage</h2>
 <p>For a step from 0 V to V<sub>0</sub>, the input transform is V<sub>0</sub>/s. Multiply it by the transfer function:</p>
-<div class="formula"><span class="term-output">V<sub>out</sub>(s)</span> = V<sub>0</sub> / [<span class="term-s">s</span>(1 + RC<span class="term-s">s</span>)]</div>
-<p>This can be split into two familiar pieces:</p>
-<div class="formula"><span class="term-output">V<sub>out</sub>(s)</span> = <span class="term-input">V<sub>0</sub>/s</span> − <span class="term-transient">V<sub>0</sub>/(s + 1/RC)</span></div>
-<div class="rod-panel"><h3>Follow the pieces like colour rods</h3><p>The steady level stays fixed. The transient is the amount still to subtract; as it fades, the output rises.</p>
-<div class="rod-row"><div>Steady level <span class="term-input">V<sub>0</sub></span></div><div class="rod-track"><div class="rod-bar steady" id="steadyRod" style="width:100%"></div></div><output class="rod-value" id="steadyValue">5.00 V</output></div>
-<div class="rod-row"><div>Subtract fading transient<small class="term-transient">V<sub>0</sub>e<sup>−t/τ</sup></small></div><div class="rod-track"><div class="rod-bar fading" id="transientRod" style="width:36.8%"></div></div><output class="rod-value" id="transientValue">1.84 V</output></div>
-<div class="rod-row"><div>Output <span class="term-output">v<sub>out</sub>(t)</span></div><div class="rod-track"><div class="rod-bar answer" id="outputRod" style="width:63.2%"></div></div><output class="rod-value" id="outputValue">3.16 V</output></div>
-<p class="rod-note">Each bar is a fraction of the 5 V final level. Move the marker in the graph below to watch the transient bar shrink and the output bar grow.</p></div>
-<p>Using our two transform pairs, the time answer is:</p>
-<div class="formula"><span class="term-output">v<sub>out</sub>(t)</span> = <span class="term-input">V<sub>0</sub></span>(1 − <span class="term-transient">e<sup>−t/RC</sup></span>)</div>
+<div class="formula">V<sub>out</sub>(s) = V<sub>0</sub> / [s(1 + RCs)]</div>
+<h3>Where do the two fractions come from?</h3>
+<p>Write a = 1/(RC) to keep the lines short. Divide the numerator and denominator by RC. This gives us two simple factors in the denominator.</p>
+<div class="formula">V<sub>out</sub>(s) = aV<sub>0</sub> / [s(s + a)]</div>
+<p>We want the forms 1/s and 1/(s + a) from section 2. Give their unknown numerators the names A and B. This method is called <strong>partial fractions</strong>.</p>
+<div class="formula">aV<sub>0</sub> / [s(s + a)] = A/s + B/(s + a)</div>
+<p>Multiply every term by s(s + a) to clear the fractions.</p>
+<div class="formula">aV<sub>0</sub> = A(s + a) + Bs</div>
+<p>Now we have a polynomial identity. We can choose values of s that make one term disappear. We do this <strong>after</strong> clearing the fractions to avoid division by zero.</p>
+<ol><li>Put s = 0. The Bs term vanishes, leaving aV<sub>0</sub> = Aa. Divide by a to get <strong>A = V<sub>0</sub></strong>.</li>
+<li>Put s = −a. The A term vanishes, leaving aV<sub>0</sub> = −aB. Divide by −a to get <strong>B = −V<sub>0</sub></strong>.</li></ol>
+<p>Put A and B back into the two fractions and replace a by 1/(RC).</p>
+<div class="formula">V<sub>out</sub>(s) = V<sub>0</sub>/s − V<sub>0</sub>/(s + 1/RC)</div>
+<details><summary>Check it with the actual 5 V circuit</summary><p>With 10 kΩ and 10 μF, RC = 0.1 seconds and a = 10 s⁻¹. Recombine the fractions to check the subtraction.</p><div class="formula">5/s − 5/(s + 10)<br>= [5(s + 10) − 5s] / [s(s + 10)]<br>= 50 / [s(s + 10)]</div><p>In time, the first term gives 5 V and the second gives 5e<sup>−10t</sup> V. At t = 0.1 seconds, the capacitor voltage is 5 − 1.84 ≈ 3.16 V.</p></details>
+
+<p>Read the table in section 2 backwards. The first fraction gives a constant V<sub>0</sub>. The second gives a decaying exponential, which we subtract. For t ≥ 0 the result is</p>
+<div class="formula">v<sub>out</sub>(t) = V<sub>0</sub>(1 − e<sup>−t/(RC)</sup>)</div>
 <p>It begins at zero. It rises quickly at first, then more slowly, approaching the supply voltage. The quantity <strong>τ = RC</strong> is called the time constant.</p>
 <div class="grid">
 <div class="tile"><strong>At one time constant, t = τ</strong><span>e<sup>−1</sup> ≈ 0.368, so the capacitor has reached about 63.2% of its final voltage.</span></div>
@@ -140,7 +189,7 @@ footer{max-width:1060px;margin:22px auto;padding:18px 24px;border-top:1px solid 
 
 <section class="panel" aria-labelledby="sim-title">
 <h2 id="sim-title">Try it · Change R and C</h2>
-<p>The graph shows the capacitor charging towards a 5 V step. Adjust R or C and see how the time constant and pole move. Drag the time marker or play the curve; the colour rods above update with it. The graph runs from zero to five time constants, while the readout gives the actual time in seconds.</p>
+<p>The graph shows the capacitor charging towards a 5 V step. Adjust R or C and see how the time constant and pole move. Move the time slider or play the curve. The graph runs from zero to five time constants, while the readout gives the actual time in seconds.</p>
 <div class="controls">
 <label>Resistance R: <output id="rout">10 kΩ</output><input id="r" type="range" min="1" max="100" value="10" aria-label="Resistance in kilo-ohms"></label>
 <label>Capacitance C: <output id="cout">10 μF</output><input id="c" type="range" min="1" max="100" value="10" aria-label="Capacitance in microfarads"></label>
@@ -153,9 +202,9 @@ footer{max-width:1060px;margin:22px auto;padding:18px 24px;border-top:1px solid 
 <svg viewBox="0 0 680 280" role="img" aria-labelledby="chartTitle chartDesc">
 <title id="chartTitle">Capacitor step response</title>
 <desc id="chartDesc">The output starts at zero and rises towards five volts, reaching about 3.16 volts after one time constant.</desc>
-<line class="tick" x1="65" y1="215" x2="640" y2="215"/><line class="tick" x1="65" y1="155" x2="640" y2="155"/><line class="tick" x1="65" y1="95" x2="640" y2="95"/><line class="tick" x1="180" y1="35" x2="180" y2="225"/><line class="tick" x1="640" y1="35" x2="640" y2="225"/>
+<line class="tick" x1="65" y1="225" x2="640" y2="225"/><line class="tick" x1="65" y1="149" x2="640" y2="149"/><line class="tick" x1="65" y1="73" x2="640" y2="73"/><line class="tick" x1="180" y1="35" x2="180" y2="225"/><line class="tick" x1="640" y1="35" x2="640" y2="225"/>
 <line x1="65" y1="35" x2="65" y2="225" stroke="#45616b"/><line x1="65" y1="225" x2="640" y2="225" stroke="#45616b"/>
-<text class="graph-label" x="20" y="219">0 V</text><text class="graph-label" x="20" y="159">2 V</text><text class="graph-label" x="20" y="99">4 V</text><text class="graph-label" x="20" y="42">5 V</text>
+<text class="graph-label" x="20" y="229">0 V</text><text class="graph-label" x="20" y="153">2 V</text><text class="graph-label" x="20" y="77">4 V</text><text class="graph-label" x="20" y="39">5 V</text>
 <text class="graph-label" x="60" y="250">0</text><text class="graph-label" x="170" y="250">τ</text><text class="graph-label" x="625" y="250">5τ</text><text class="graph-label" x="280" y="274">Time after switch closes</text>
 <path id="curve" class="curve" d=""/><circle id="marker" class="marker" r="7" cx="180" cy="130"/>
 <line id="tauLine" x1="180" x2="180" y1="225" y2="130" stroke="#d28c2e" stroke-dasharray="5 5"/>
@@ -167,20 +216,20 @@ footer{max-width:1060px;margin:22px auto;padding:18px 24px;border-top:1px solid 
 
 <section>
 <h2>6 · Meet the pole</h2>
-<p>The transfer function is H(s) = 1/(1 + RC<span class="term-s">s</span>). Its denominator becomes zero when <span class="term-s">s</span> = −1/RC. That location is a <strong>pole</strong>.</p>
+<p>The transfer function is H(s) = 1/(1 + RCs). Its denominator becomes zero when s = −1/RC. That location is a <strong>pole</strong>.</p>
 <p>For the default values, R = 10 kΩ and C = 10 μF, RC = 0.1 s, so the pole is at s = −10 s<sup>−1</sup>. It sits on the negative real axis. Its distance from zero tells us how quickly the circuit responds: farther left means a shorter time constant and a quicker response.</p>
-<p>This is the bridge to the existing Poles and Zeros Laboratory. There you can explore how pole location changes gain, phase, slope and ringing. A single real pole gives the gentle exponential rise we saw here; pairs of complex poles can produce oscillation and ringing.</p>
+<p>The pole at −10 gives the fading term e<sup>−10t</sup>. The measured capacitor voltage rises because we subtract that fading term from the final voltage. The <a href="#scopeLab">s-plane experiment</a> shows the same kind of decay at a slower rate.</p><p>There are two different questions here. The pole of H(s) tells us about the circuit. The factor 1/s in the step response comes from switching on the supply.</p>
 <a class="button" href="poles.html">Continue to the Poles and Zeros Laboratory →</a>
 </section>
 
 <section>
 <h2>Check your understanding</h2>
 <ol>
-<li>If R doubles while C stays the same, what happens to τ?</li>
+<li>If s = −2 + j10, what does each number tell you about e<sup>st</sup>?</li><li>What common factor can you take out of RCs V(s) + V(s)?</li><li>If R doubles while C stays the same, what happens to τ?</li>
 <li>With a 5 V step, about what voltage has the capacitor reached after one time constant?</li>
 <li>If the pole moves farther left on the real axis, does the circuit respond faster or slower?</li>
 </ol>
-<details><summary>Show the answers</summary><ol><li>τ = RC doubles, so the response takes twice as long.</li><li>About 3.16 V, or 63.2% of the final 5 V.</li><li>Faster. A pole farther left has a larger magnitude, so τ = 1/|pole| is smaller.</li></ol></details>
+<details><summary>Show the answers</summary><ol><li>The envelope decays with a time constant of 0.5 seconds. The angular frequency is 10 rad/s, about 1.59 Hz.</li><li>Take out V(s), leaving (1 + RCs)V(s).</li><li>τ = RC doubles, so the response takes twice as long.</li><li>About 3.16 V, or 63.2% of the final 5 V.</li><li>Faster. A pole farther left has a larger magnitude, so τ = 1/|pole| is smaller.</li></ol></details>
 <div class="good"><strong>What you have done:</strong> used a derivative rule to turn a circuit equation into algebra, solved for the transfer function, and linked its pole to the capacitor’s charging curve.</div>
 </section>
 
@@ -189,7 +238,7 @@ footer{max-width:1060px;margin:22px auto;padding:18px 24px;border-top:1px solid 
 <ul>
 <li>Initial conditions: what changes if the capacitor is already charged.</li>
 <li>More transform pairs: ramps, pulses and sinusoidal signals.</li>
-<li>Partial fractions: a repeatable way to separate more complicated expressions.</li>
+<li>Further partial fractions with repeated factors.</li>
 <li>Second-order circuits: complex poles, resonance and ringing.</li>
 <li>Feedback: how poles help explain stability in amplifiers.</li>
 </ul>
@@ -207,23 +256,17 @@ const atTau=document.getElementById('atTau'), summary=document.getElementById('s
 const curve=document.getElementById('curve'), marker=document.getElementById('marker'), tauLine=document.getElementById('tauLine');
 const timePoint=document.getElementById('timePoint'), timePointOut=document.getElementById('timePointOut');
 const pointSummary=document.getElementById('pointSummary'), playButton=document.getElementById('playCurve');
-const steadyRod=document.getElementById('steadyRod'), transientRod=document.getElementById('transientRod'), outputRod=document.getElementById('outputRod');
-const steadyValue=document.getElementById('steadyValue'), transientValue=document.getElementById('transientValue'), outputValue=document.getElementById('outputValue');
+
 let tauSeconds=0.1, animationFrame=0, playing=false, startMs=0, startMultiple=0;
 const fmt=n=>Number(n).toLocaleString('en-GB',{maximumFractionDigits:3});
 function updatePoint(){
-  const multiple=Number(timePoint.value), fraction=1-Math.exp(-multiple), remaining=Math.exp(-multiple);
+  const multiple=Number(timePoint.value), fraction=1-Math.exp(-multiple);
   const x=65+575*multiple/5, y=225-190*fraction;
   marker.setAttribute('cx',x); marker.setAttribute('cy',y);
   tauLine.setAttribute('x1',x); tauLine.setAttribute('x2',x); tauLine.setAttribute('y2',y);
   timePointOut.textContent=multiple.toFixed(2)+' τ ('+fmt(multiple*tauSeconds)+' s)';
   pointSummary.textContent='At '+multiple.toFixed(2)+' τ ('+fmt(multiple*tauSeconds)+' s), vout is '+(5*fraction).toFixed(2)+' V ('+(fraction*100).toFixed(1)+'% of 5 V).';
-  steadyRod.style.width='100%';
-  transientRod.style.width=(remaining*100)+'%';
-  outputRod.style.width=(fraction*100)+'%';
-  steadyValue.textContent='5.00 V';
-  transientValue.textContent=(5*remaining).toFixed(2)+' V';
-  outputValue.textContent=(5*fraction).toFixed(2)+' V';
+
 }
 function stopPlayback(){
   if(animationFrame) cancelAnimationFrame(animationFrame);
@@ -266,6 +309,42 @@ playButton.addEventListener('click',()=>{
   animationFrame=requestAnimationFrame(animate);
 });
 update();
+})();
+</script>
+<script>
+(()=>{
+const get=id=>document.getElementById(id),sig=get('sig'),om=get('om'),plane=get('plane');
+const cases=[[-2,0],[0,10],[-1,10],[1,10],[2,0]];
+const fmt=x=>String(x).replace('-','−');
+function render(){
+ const a=+sig.value,b=+om.value,x=160+60*a,y=125-5*b;
+ get('pin').setAttribute('cx',x);get('pin').setAttribute('cy',y);
+ get('guides').setAttribute('d','M160 '+y+'H'+x+'V125');
+ get('sigOut').textContent=fmt(a)+' s⁻¹';get('omOut').textContent=fmt(b)+' rad/s';
+ cases.forEach(([u,v],i)=>get('mode'+i).setAttribute('aria-pressed',a===u&&b===v));
+ const limit=Math.ceil(Math.exp(Math.max(0,2*a)));
+ get('upper').textContent='+'+limit;get('lower').textContent='−'+limit;
+ let line='',top='',bottom='';
+ for(let i=0;i<=500;i++){
+  const t=i/250,h=100*Math.exp(a*t)/limit,X=(i?'L':'M')+(50+180*t).toFixed(2)+' ';
+  line+=X+(125-h*Math.cos(b*t)).toFixed(3);top+=X+(125-h).toFixed(3);bottom+=X+(125+h).toFixed(3)
+ }
+ get('wave').setAttribute('d',line);get('env').setAttribute('d',b?top+bottom:'');
+ const s=b?(a?fmt(a)+(b<0?' − ':' + '):b<0?'−':'')+'j'+Math.abs(b):fmt(a);
+ get('selectedS').textContent='s = '+s+'   ·   '+(a===0?'Constant amplitude':a<0?'Decay':'Growth');
+ get('behaviour').textContent=(b?'Frequency '+(Math.abs(b)/(2*Math.PI)).toFixed(2)+' Hz. ':'No oscillation. ')+(a?'After one second the amplitude is '+(100*Math.exp(a)).toFixed(1)+'% of its starting value.':'The amplitude stays at 1.');
+}
+function set(a,b){sig.value=a;om.value=b;render()}
+cases.forEach(([a,b],i)=>get('mode'+i).onclick=()=>set(a,b));
+sig.oninput=om.oninput=render;
+function move(e){
+ const p=plane.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+ const q=p.matrixTransform(plane.getScreenCTM().inverse());
+ set(Math.max(-2,Math.min(2,Math.round((q.x-160)/6)/10)),Math.max(-20,Math.min(20,Math.round((125-q.y)/2.5)/2)))
+}
+plane.onpointerdown=e=>{plane.setPointerCapture(e.pointerId);move(e)};
+plane.onpointermove=e=>{if(plane.hasPointerCapture(e.pointerId))move(e)};
+render()
 })();
 </script>
 </body></html>
