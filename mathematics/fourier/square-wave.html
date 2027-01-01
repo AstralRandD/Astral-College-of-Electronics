@@ -191,7 +191,7 @@ function spectrum(){
   d+='<rect x="'+(x(n)-bw/2)+'" y="'+y(a)+'" width="'+bw+'" height="'+(114-y(a))+'" fill="'+(n<=limit?'#83e3ca':'none')+'" stroke="'+(n<=limit?'#83e3ca':'#f1c883')+'"><title>'+hz(n*freq)+' · '+a.toFixed(4)+(n>limit?' · blocked':'')+'</title></rect>'
  }
  let ticks=extent===12?[1,3,5,7,9,11]:extent===26?[1,5,9,13,17,21,25]:[1,21,41,61,81,101]
- if(w<480)ticks=extent===12?[1,5,9]:extent===26?[1,9,17,25]:[1,41,81,101]
+ if(w<560)ticks=extent===12?[1,5,11]:extent===26?[1,11,25]:[1,41,101]
  for(const n of ticks)d+=txt(x(n),137,hz(n*freq),'#c5dbe7',n===ticks.at(-1)?'end':'middle')
  s.innerHTML=d
  s.setAttribute('aria-label','Peak amplitude spectrum. '+live.length+' components passed. Cutoff '+hz(limit*freq))
