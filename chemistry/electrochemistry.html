@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHEM–05 · Electrochemistry | Astral College</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3e8;color:#16363b;font:17px/1.55 system-ui,sans-serif}
+header,.bench{background:#102e37;color:#fff9ea}header{border-bottom:4px solid #c49a56}nav,main{width:min(1100px,94%);margin:auto}nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}nav{padding:14px 0}a{color:inherit;text-underline-offset:4px}
+main{padding:32px 0}h1,h2,h3{font:normal clamp(34px,5.2vw,60px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:8px 0 16px}h2{font-size:32px}h3{font-size:25px}
+small,.tag{font:bold 13px/1.5 system-ui;letter-spacing:.11em;color:#894916;text-transform:uppercase}p{max-width:76ch;margin:10px 0 18px}
+button,select{font:600 15px system-ui;cursor:pointer;padding:11px 13px;border-radius:7px;border:1px solid #acc6be;background:#fffdf6;color:#15383c}
+button:hover,select:hover{border-color:#008771}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #dc8825;outline-offset:3px}
+#steps{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 12px}#steps button{flex:auto}button[aria-pressed=true],.primary{background:#106859;color:white;border-color:#106859}
+.bench{border-radius:15px;overflow:hidden;box-shadow:0 5px #dcd6c6}
+.rig{display:grid;grid-template-columns:1fr 305px}.diagram{align-self:center;min-width:0;padding:8px;background:radial-gradient(ellipse,#235052,transparent 72%)}
+svg{width:100%;display:block;font:600 19px system-ui;fill:#fff8e6;text-anchor:middle}
+.controls{background:#193e46;padding:19px;display:grid;gap:13px;font-size:15px}
+.controls label{display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}select,input{display:block;width:100%;margin:5px 0 0;accent-color:#83e7ce}
+.controls button{background:#27535a;color:white;border-color:#76a29e;padding:10px 8px}
+.controls button[aria-pressed=true]{background:#a1ead3;color:#113734}
+.controls button:hover{border-color:white}.controls output{float:right;color:#aaf5de;font-variant-numeric:tabular-nums}
+#status{padding:14px 20px;background:#0b252d;border-top:1px solid #415e62;font-size:16px;color:#ffda96}
+article,details,.note{background:#fffdf7;padding:clamp(16px,3vw,30px);border:1px solid #d3cebd;border-radius:13px;margin:20px 0}
+.formula{font:1.13rem/1.65 Georgia,serif;background:#e6efeb;border-left:4px solid #24776b;padding:14px 18px;margin:14px 0;overflow-wrap:anywhere}
+#halves{display:grid;grid-template-columns:1fr 1fr;gap:12px}#halves div{padding:14px 18px;border-radius:9px;background:#e9efec}
+summary{cursor:pointer;font-weight:bold}details p:last-child{margin-bottom:0}article details{padding:14px;background:#f6f3e8}
+footer{margin:28px 0;font-size:15px}#readout{font:700 32px monospace;fill:#143a31}
+@media(max-width:850px){.rig{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr;gap:12px}.diagram{padding:0}}
+@media(max-width:570px){.controls,#halves{grid-template-columns:1fr}.controls{padding:14px}#steps button{width:46%;font-size:14px;padding:9px 3px}svg{font-size:22px}body{font-size:16px}nav{font-size:14px}}
+@media print{#steps,button,nav{display:none}.rig{display:block}.bench{print-color-adjust:exact}.controls{display:none}}
+</style></head>
+<body><header><nav><b>Astral College</b><a href="./">← Chemistry</a><a href="../">College home</a></nav></header>
+<main><small>CHEM–05 &nbsp; / &nbsp; Electrochemistry</small>
+<h1>Where does a battery get its voltage from?</h1>
+<p>Two strips of metal, two solutions and a voltmeter. The switch is open, so no current flows through the load. Yet the meter reads 1.10 volts in the starting cell. What has the chemistry done before we even close the switch?</p>
+<div id="concentration"></div><div id="steps" aria-label="Investigations"></div>
+<div class="bench">
+<div class="rig"><div class="diagram">
+<svg viewBox="0 0 700 470" role="img" aria-labelledby="drawing explanation">
+<title id="drawing">Two half-cells with a parallel voltmeter and switched load</title><desc id="explanation">The black lead is on the left and the red lead on the right. The lower branch connects a resistor. The salt bridge joins the solutions.</desc>
+<defs>
+<linearGradient id="glass"><stop stop-color="#d6faff" stop-opacity=".22"/><stop offset=".13" stop-color="#c8ffff" stop-opacity=".04"/><stop offset=".85" stop-color="white" stop-opacity=".06"/><stop offset="1" stop-color="white" stop-opacity=".23"/></linearGradient>
+<pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M0 25V0H25" fill="none" stroke="#c3fff3" opacity=".09"/></pattern>
+</defs>
+<rect width="700" height="470" fill="url(#grid)"/>
+<g fill="none" stroke-width="6" stroke-linejoin="round"><path d="M112 125V55H230" stroke="#07171f"/><path d="M470 55H588V125" stroke="#ff857a"/></g>
+<rect x="230" y="14" width="240" height="81" rx="12" fill="#e5d8bc"/>
+<rect x="241" y="23" width="218" height="42" rx="5" fill="#ceefc4"/>
+<text x="350" y="55" id="readout">+1.100 V</text>
+<text x="350" y="87" fill="#172c30" font-size="17">DC · RED − BLACK</text>
+<path d="M112 211V125H218M281 125H344M460 125H588V211" stroke="#e6e2d6" stroke-width="5" fill="none"/>
+<path id="blade" d="M218 125L275 100" stroke="#ffcb78" stroke-width="6"/>
+<g fill="#ffcb78"><circle cx="218" cy="125" r="6"/><circle cx="281" cy="125" r="6"/></g>
+<rect x="344" y="109" width="116" height="32" rx="4" fill="#f6d395"/><text id="resistor" x="402" y="132" fill="#253332">100 Ω</text>
+<text id="current" x="350" y="174" fill="#ffdb97"></text>
+<path id="wire" d="M112 207V125H588V207" fill="none"/>
+<g id="electrons" fill="#ffce66" stroke="#593e1a"></g>
+<g id="jars"></g>
+<g id="tube">
+<path id="arc" d="M242 345V253Q242 218 277 218H423Q458 218 458 253V345" stroke="#daf2e8" stroke-width="32" fill="none"/>
+
+<text x="350" y="225" fill="#14383a">KNO₃</text>
+<g id="ions"></g>
+<text font-size="16" id="leftIon" x="347" y="291" text-anchor="end"></text><text font-size="16" id="rightIon" x="353" y="291" text-anchor="start"></text>
+</g>
+<text x="350" y="223" id="missing" fill="#ffc99d"></text>
+</svg></div>
+<div class="controls">
+<div class="pair"><label>Left · black<select id="L"></select></label><label>Right · red<select id="R"></select></label></div>
+<div><label>Left ions <output id="lo"></output><input type="range" min="-3" max="0" step=".1" value="0" id="lc"></label>
+<label>Right ions <output id="ro"></output><input type="range" min="-3" max="0" step=".1" value="0" id="rc"></label></div>
+<label>Load resistance <output id="ohms"></output><input type="range" min="10" max="500" step="10" value="100" id="load"></label>
+<div class="pair"><button id="sw">Close switch</button><button id="bridge">Remove bridge</button></div>
+<div class="pair"><button id="pause">Pause motion</button><button id="reset">Reset cell</button></div>
+</div></div>
+<div id="status" role="status"></div></div>
+<article><small id="level"></small><h2 id="heading"></h2><div id="guide"></div>
+<div id="halves"></div>
+<div class="formula" id="math"></div>
+<details id="answer"><summary id="question"></summary><p id="solution"></p></details>
+<div class="row"><button id="retry">Restore investigation</button><button class="primary" id="next">Next investigation →</button></div></article>
+<details><summary>Undergraduate notes · Where the numbers come from</summary>
+<p>At each metal surface, atoms can enter solution as ions and ions can take electrons and join the metal. At equilibrium the rates balance. The small separation of charge at the interface contributes to a potential difference. We compare each electrode with the same reference, the standard hydrogen electrode.</p>
+<p>Rounded standard reduction potentials for M²⁺ + 2e⁻ → M at 25 °C are Zn −0.76 V, Fe −0.44 V and Cu +0.34 V. For the reaction written with oxidation on the left and reduction on the right, Q = a(left ions) / a(right ions). Pure solids have unit activity. Here each activity is approximated by concentration divided by 1 mol/L.</p>
+<div class="formula">ΔG = ΔG° + RT ln Q = −nFE<br>E = E°right − E°left − (0.05916 V / 2) log₁₀ Q</div>
+<p>R is the gas constant, T = 298.15 K, n = 2 and F ≈ 96,485 C/mol. A negative E means the reverse reaction is favoured. For the standard Daniell reaction, ΔG ≈ −212 kJ per mole of zinc. Each coulomb can deliver up to 1.10 joules of electrical work under those conditions.</p>
+<p>The voltmeter is ideal. Under load we assume a fixed 10 Ω internal resistance and ignore kinetic losses, junction potentials, side reactions and concentration changes during a reading. The dots show direction only. The model skips the brief transient when the bridge is removed. All readings are illustrative.</p></details>
+<footer><a href="chemical-reactions.html">← CHEM–04 · Chemical reactions</a> &nbsp; · &nbsp; <a href="./">Chemistry Department</a>
+<p>Further reading · OpenStax Chemistry 2e — <a href="https://openstax.org/books/chemistry-2e/pages/17-2-galvanic-cells">Galvanic cells</a> · <a href="https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium">Potential and free energy</a> · <a href="https://openstax.org/books/chemistry-2e/pages/17-5-batteries-and-fuel-cells">Batteries</a></p></footer></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const metals={Zn:['Zinc',-.76,'#b3c8d5','#779da7'],Fe:['Iron',-.44,'#9ba4aa','#729f7e'],Cu:['Copper',.34,'#ed9864','#328dc4']}
+const lessons=[
+['The voltage','GCSE','A push before anything moves','This zinc–copper combination is called a Daniell cell. Zinc atoms readily give up electrons, and copper ions readily accept them. Separating the two reactions lets us send electrons through an outside circuit. The chemical energy available per unit charge sets the voltage.','Close the switch. Follow the gold electrons through the resistor. Zinc dissolves at the anode and copper builds up at the cathode. Conventional current runs the other way.','Does the salt bridge carry electrons?','No. Electrons travel through the metals and external circuit. Ions carry charge through the solutions and bridge.'],
+['Salt bridge','GCSE','Break the circuit without touching a wire','Each zinc atom leaving the metal adds a positive ion to the left solution. Each copper ion plated out removes positive charge from the right solution. The potassium nitrate bridge allows ions to move between the two sides.','Remove the bridge, then replace it. Watch where nitrate (NO₃⁻) and potassium (K⁺) go. The bridge keeps the bulk solutions very nearly electrically neutral.','Why does current stop with the switch still closed?','Even a tiny charge imbalance creates an electric field that opposes further transfer. Without an ionic return path the cell cannot sustain current.'],
+['Metals','A-level','Which terminal is positive?','Start with iron and copper. Every potential in the two boxes below uses the same reference. Subtract the left reduction potential from the right one to predict the meter reading.','Change iron to zinc. Now put copper on the left and zinc on the right. Leave the leads in place and close the switch. Look for the change of direction.','Does a negative reading mean the cell is flat?','No. It tells us that the red lead is at the lower potential. Swapping the two standard half-cells gives −1.10 V instead of +1.10 V.'],
+['Concentration','Undergraduate','Can copper drive copper?','Both strips are now copper. The left solution has one hundredth the copper ion concentration of the right. Dissolving copper on the dilute side and plating it out on the concentrated side tends to equalise the concentrations.','Set both sides to 1 mol/L. Now lower just the right side to 0.010 mol/L. Compare the sign with the starting reading. This is the change of direction we predicted in CHEM–04. Open the undergraduate notes below for the derivation.','Why does a hundredfold ratio give about 59 mV?','The base-ten logarithm of 100 is 2. The two electrons in the copper reaction divide the 59.16 mV factor by two, so the two factors cancel.'],
+['Going flat','A-level','A good voltage and a tired battery','Start at 100 Ω. With the switch closed the load gets 1.00 V. Reduce the resistance to 10 Ω. The cell now loses half its emf across its own assumed 10 Ω internal resistance. Open the switch to see the reading recover.','A battery can give a plausible reading with no load and still fail to run a motor. During discharge, reactants are consumed, products accumulate and internal resistance can rise. Eventually the terminal voltage falls below what the device needs. This experiment isolates the effect of load.','Has opening the switch recharged the cell?','No. Removing the current removes the internal voltage drop. It has not replaced any reactants. In a real cell, concentration gradients can also relax during a rest.'],
+['Recharging','GCSE · Extension','Putting the chemistry into reverse','In a rechargeable cell, an external supply can drive the reverse reaction. During discharge in a lead–acid battery, both plates form lead sulfate and the acid becomes more dilute. Charging restores lead at one plate, lead dioxide at the other and raises the acid concentration.','Use the copper concentration cell as an analogy. Close the switch and note the electron direction. Imagine a charger forcing electrons back the other way, rebuilding the concentration difference. The bench models discharge only. Changing a slider sets up a fresh solution.','Why can’t we recharge every battery?','Reversing the current may produce different reactions or fail to rebuild the original electrode structure. Rechargeable cells are designed to repeat that cycle. The electrical energy supplied also has to cover losses such as heating.']
+]
+let step=0,closed=false,connected=true,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,flow=0,phase=0
+for(const side of ['L','R']) for(const m in metals) $(side).add(new Option(metals[m][0],m))
+lessons.forEach((item,i)=>{const button=document.createElement('button');button.textContent=(i+1)+' · '+item[0];button.onclick=()=>start(i);$('steps').append(button)})
+function jar(m,right,role){
+const x=right?535:165,offset=right?53:-53
+return '<g transform="translate('+x+' 0)"><path d="M-125 250L-116 407Q-115 423 -99 423H99Q115 423 116 407L125 250" fill="url(#glass)" stroke="#c2e6ec" stroke-width="3"/>'+
+'<path d="M-120 304H120L113 406Q112 419 99 419H-99Q-112 419 -113 406Z" fill="'+metals[m][3]+'" opacity=".72"/><path d="M-120 304H120" stroke="#b2eaff" stroke-width="3"/>'+
+'<g transform="translate('+offset+' 0)"><rect x="-30" y="205" width="60" height="184" rx="5" fill="'+metals[m][2]+'"/><rect x="-27" y="209" width="7" height="176" fill="white" opacity=".24"/><text y="264" fill="#102d36">'+m+'</text></g>'+
+'<text x="'+(right?-14:14)+'" y="381">'+m+'²⁺</text><text y="454">'+role+'</text></g>'
+}
+function start(i){
+step=i;closed=[1,4].includes(i);connected=true
+$('L').value=i===2?'Fe':i===3||i===5?'Cu':'Zn';$('R').value='Cu'
+$('lc').value=i===3||i===5?-2:0;$('rc').value=0;$('load').value=100
+const a=lessons[i]
+Array.from($('steps').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+$('level').textContent='Investigation 0'+(i+1)+' / 06 · '+a[1]
+$('heading').textContent=a[2];$('guide').innerHTML='<p>'+a[3]+'</p><p><b>Try it.</b> '+a[4]+'</p>'
+$('answer').open=false;$('question').textContent=a[5];$('solution').textContent=a[6]
+$('next').textContent=i===5?'Back to the Daniell cell ↺':'Next investigation →'
+render()
+}
+const signed=(x,n=3)=>(x>0?'+':'')+x.toFixed(n).replace('-','−')
+function render(){
+const l=$('L').value,r=$('R').value,a=+$('lc').value,b=+$('rc').value,res=+$('load').value
+const left=metals[l][1]+.02958*a,right=metals[r][1]+.02958*b,e=right-left,dir=Math.sign(e)
+const I=closed&&connected?e/(res+10):0,V=e-I*10
+flow=Math.sign(I)
+$('lo').textContent=(10**a).toPrecision(3)+' mol/L';$('ro').textContent=(10**b).toPrecision(3)+' mol/L'
+$('resistor').textContent=$('ohms').textContent=res+' Ω'
+$('sw').textContent=closed?'Open switch':'Close switch';$('bridge').textContent=connected?'Remove bridge':'Fit bridge'
+$('pause').textContent=paused?'Resume motion':'Pause motion'
+$('blade').setAttribute('d',closed?'M218 125H281':'M218 125L275 100')
+$('tube').style.display=connected?'':'none';$('missing').textContent=connected?'':'Bridge removed'
+$('readout').textContent=connected?signed(V)+' V':closed?'0.000 V':'— V'
+$('current').textContent=(flow>0?'e⁻ →  ':flow<0?'← e⁻  ':'')+(Math.abs(I)*1000).toFixed(2)+' mA'
+const role=d=>!d?'Balanced':d>0?'− Anode':'+ Cathode'
+$('jars').innerHTML=jar(l,false,role(dir))+jar(r,true,role(-dir))
+$('leftIon').textContent=flow?'← '+(flow>0?'NO₃⁻':'K⁺'):''
+$('rightIon').textContent=flow?(flow>0?'K⁺':'NO₃⁻')+' →':''
+$('status').textContent=!connected?(closed?'Bridge absent · No sustained current. The resistor joins the terminals, so its steady voltage drop is zero.':'Bridge absent · The isolated half-cells have no defined meter reading in this model.'):!dir?'Balanced · Equal electrode potentials give no net current.':!closed?'Switch open · The meter reads the emf. No sustained reaction takes place.':'Switch closed · Electrons move '+(flow>0?'left to right':'right to left')+'. Internal drop '+Math.abs(I*10).toFixed(3)+' V.'
+function half(side,m,d,p){
+const ion=m+'²⁺',eq=d>0?m+' → '+ion+' + 2e⁻':ion+' + 2e⁻ '+(d?'→':'⇌')+' '+m
+return '<div><b>'+side+' · '+(d>0?'Oxidation':d<0?'Reduction':'Equilibrium')+'</b><br>'+eq+'<br>Reduction potential<br>'+signed(p,4)+' V</div>'
+}
+$('halves').innerHTML=half('Left',l,dir,left)+half('Right',r,-dir,right)
+$('math').innerHTML='Open-circuit prediction with bridge fitted<br>E = E<sub>right</sub> − E<sub>left</sub> = '+signed(e,4)+' V<br>Q = '+(10**(a-b)).toPrecision(3)+' &nbsp; · &nbsp; E° = '+signed(metals[r][1]-metals[l][1])+' V'+(closed&&connected?'<br>Load voltage = E × '+res+' / ('+res+' + 10) = '+signed(V)+' V':'')
+dots()
+}
+function particles(id,n){
+for(let i=0;i<n;i++)$(id).insertAdjacentHTML('beforeend','<circle r="7"/>')
+}
+particles('electrons',8);particles('ions',6)
+function dots(){
+for(const [group,path] of [['electrons','wire'],['ions','arc']]){
+$(group).style.display=flow?'':'none'
+if(!flow)continue
+const line=$(path),length=line.getTotalLength()
+Array.from($(group).children).forEach((dot,i)=>{
+let t=(phase+i/$(group).children.length)%1
+if(group==='ions'){t=i%2?.67+.33*t:.33*(1-t);dot.setAttribute('fill',(i%2===1)===(flow>0)?'#097368':'#974f24')}
+else if(flow<0)t=1-t
+const point=line.getPointAtLength(t)
+dot.setAttribute('cx',point.x);dot.setAttribute('cy',point.y)
+})
+}}
+let last=0
+function tick(now){if(flow&&!paused&&now-last>32){phase=(phase+Math.min(60,now-last)/3800)%1;last=now;dots()}requestAnimationFrame(tick)}
+for(const id of ['L','R','lc','rc','load'])$(id).oninput=render
+$('sw').onclick=()=>{closed=!closed;render()}
+$('bridge').onclick=()=>{connected=!connected;render()}
+$('pause').onclick=()=>{paused=!paused;render()}
+$('retry').onclick=()=>start(step)
+$('reset').onclick=()=>start(0)
+$('next').onclick=()=>{start((step+1)%6);$('steps').scrollIntoView()}
+start(location.hash==='#concentration'?3:0);requestAnimationFrame(tick)
+</script></body></html>
