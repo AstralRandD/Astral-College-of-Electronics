@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fourier theory · Mathematics · Astral College</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f2e5;color:#14283f;font:18px/1.55 Georgia,serif}
+header,.bench{background:#132940;color:#fffaf0}header{border-bottom:4px solid #bc9859}
+nav,main{width:min(960px,92%);margin:auto}nav,.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font:600 15px/1.5 system-ui;padding:15px 0}
+a{color:inherit;text-underline-offset:4px}main{padding:32px 0}h1,h2,h3{font-weight:400;line-height:1.1;margin:10px 0}h1{font-size:clamp(44px,7vw,74px);letter-spacing:-.035em}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:25px}
+p{max-width:72ch;margin:10px 0 20px}small,.label{font:700 13px/1.5 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#81541e}
+.bench{padding:clamp(12px,3vw,26px);border-radius:14px;border-top:4px solid #b99654;margin:24px 0;box-shadow:0 5px #dfd4c0}
+.bench .label{color:#f2cf90}svg{display:block;width:100%;overflow:visible}
+button{font:600 15px system-ui;background:#ffedc9;color:#14283f;border:1px solid #c2ab78;padding:10px 16px;cursor:pointer;border-radius:5px}
+button:hover{background:white}:focus-visible{outline:3px solid #db8b37;outline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}label,.meter{font:500 15px/1.55 system-ui}
+output{float:right;color:#91f2d9;font-variant-numeric:tabular-nums}input{display:block;width:100%;margin:5px 0;accent-color:#78e2ce}
+.meter{border-block:1px solid #496075;padding:12px 0;margin:12px 0 20px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+article,details,section{padding:clamp(16px,3vw,30px);background:#fffcf4;border:1px solid #cebd9d;border-radius:8px;margin:18px 0}
+summary{font-weight:bold;cursor:pointer}article details{padding:12px;margin:10px 0;background:#f7f2e5}details p:last-child{margin-bottom:0}
+.formula{padding:14px;background:#e6efed;border-left:4px solid #26705e;font-size:1.25em}
+li{padding:9px 0;border-bottom:1px solid #dfd5c3}li span{display:block;font:14px/1.55 system-ui;color:#48576b}
+footer{font:15px system-ui;margin:28px 0}
+@media(max-width:630px){.grid{grid-template-columns:1fr;gap:8px}.meter{font-size:14px;gap:6px}nav{font-size:14px}.bar{padding:6px 0}.label{font-size:11px}}
+</style></head>
+<body><header><nav><a href="../">← Mathematics</a><a href="#course">Course outline ↓</a><a href="../../">Astral College</a></nav></header>
+<main><small>Department XIII &nbsp; / &nbsp; Mathematics</small>
+<h1>Fourier theory</h1>
+<p>What connects the swing of a pendulum, the sound of a guitar and the fine lines on a television test card? Each can be studied by asking which waves are present, how strong they are and how they line up.</p>
+<div id="lesson"><small>Fourier 01 &nbsp; · &nbsp; Start here</small>
+<h2>Why a sine wave?</h2>
+<p>Imagine a spot of paint on the rim of a clock wheel. Watch it through a narrow slit that lets you see only its height. The wheel turns steadily, but the spot seems to slow down at the top and bottom. Plot its height against time and you get a sine wave.</p></div>
+<div class="bench">
+<div class="bar"><span class="label">01 &nbsp; / &nbsp; One second of motion</span><button id="play">Run slowly</button></div>
+<svg viewBox="0 0 860 260" role="img" aria-label="A rotating radius and a graph of its vertical component over one second. A gold line connects points of equal height.">
+<defs><pattern id="grid" width="60" height="50" patternUnits="userSpaceOnUse" x="240" y="20"><path d="M60 0H0V50" stroke="#385168" fill="none" stroke-width="1.5"/></pattern></defs>
+<rect x="240" y="20" width="600" height="200" fill="url(#grid)" stroke="#496075"/>
+<path d="M10 120H840M115 15V225" stroke="#8294a6" stroke-width="1.5"/>
+<circle cx="115" cy="120" r="100" fill="none" stroke="#5e7487" stroke-dasharray="4 6"/>
+<circle id="rim" cx="115" cy="120" r="100" fill="none" stroke="#8ea1b2" stroke-width="2"/>
+<path id="trace" fill="none" stroke="#80ead1" stroke-width="4"/>
+<path id="arm" stroke="#f4ce85" stroke-width="5"/><path id="guide" stroke="#ffd58a" stroke-width="2" stroke-dasharray="7 5"/>
+<path id="cursor" stroke="#e6cfa4" stroke-width="2"/>
+<g fill="#ffd58a"><circle id="spot" r="8"/><circle id="tip" r="8"/></g>
+<g fill="#e6eef5" font-family="system-ui" font-size="21" text-anchor="middle"><text x="115" y="253">Wheel</text><text x="240" y="253">0</text><text x="390" y="253">¼</text><text x="540" y="253">½</text><text x="690" y="253">¾</text><text x="822" y="253">1 s</text></g>
+</svg>
+<label>Time <output id="time"></output><input id="t" type="range" min="0" max="1000" value="125"></label>
+<div class="meter"><span id="height"></span><span id="period"></span><span id="angle"></span></div>
+<div class="grid">
+<label>Amplitude <output id="amp"></output><input id="a" type="range" min="0" max="1" step=".05" value="1"></label>
+<label>Frequency <output id="freq"></output><input id="f" type="range" min="1" max="5" value="1"></label>
+<label>Starting phase <output id="phase"></output><input id="p" type="range" min="-180" max="180" step="5" value="0"></label>
+</div><div class="bar"><span>One simulated second takes eight seconds.</span><button id="reset">Reset</button></div></div>
+<article><small>Try it yourself</small><h2>Three ways to change a wave</h2>
+<h3>1. How high?</h3><p>Press Reset and move Time to 0.250 s. The spot is at the top. Halve the amplitude. The wheel shrinks and the peak falls, but the time of the peak stays put.</p>
+<h3>2. How often?</h3><p>Reset, then set the frequency to 2 Hz. Count the complete turns in one second. The time for a single turn is called the <em>period</em>.</p>
+<details><summary>At 2 Hz, where is the spot after a quarter of a second?</summary><p>Halfway round. It is back at zero height, moving downwards. One full turn takes ½ second. In general, the period T = 1/f.</p></details>
+<h3>3. Where do we start?</h3><p>Reset and slide Time all the way left. Change the starting phase to +90°. The graph begins at the top. This is the same shape as before, shifted a quarter of a cycle to the left. We call it a cosine.</p>
+<details><summary>Can you make a wave start at the bottom?</summary><p>Set the phase to −90°. With amplitude 1 the starting height is −1. The wheel still turns in the same direction.</p></details>
+</article>
+<details><summary>Now show me the equation</summary>
+<p class="formula">y(t) = A sin(2πft + φ)</p>
+<p>Multiply turns per second <em>f</em> by elapsed seconds <em>t</em> to get turns. Each turn is 2π radians. Add the starting angle φ in radians, then take the sine to find the fraction of the radius above or below the centre. Multiply by the radius A to obtain the height.</p>
+<p id="example" class="formula"></p>
+<p>The controls use degrees. Multiply by π/180 to convert to radians. Try a quarter turn, where sin(π/2) = 1.</p></details>
+<article><small>The Fourier idea</small><h2>How do we recognise one wave inside another?</h2>
+<p>Suppose someone sends us a signal made from two waves. One completes a single cycle per second and the other completes three. Can we measure each contribution separately?</p>
+<p>Pick a frequency to test. Multiply the signal by a unit sine wave at that frequency, point by point. The shaded areas show the product. Contributions above and below the centre line cancel for two different sine frequencies that each complete a whole number of cycles in this second.</p>
+<label>Test frequency <b id="probeLabel"></b><input type="range" id="probe" min="1" max="5" value="2"></label>
+<svg viewBox="0 0 800 270" role="img" aria-label="The mystery signal above and the signed areas of its product with the test sine below">
+<rect width="800" height="270" rx="10" fill="#132940"/>
+<g font-family="system-ui" font-size="22" fill="#ffedc9"><text x="18" y="30">Signal</text><text x="18" y="163">Product</text></g>
+<path d="M20 79H780M20 210H780" stroke="#a7b6c2"/>
+<path id="signal" fill="none" stroke="#86ecd5" stroke-width="4"/>
+<path id="positive" fill="#86ecd5"/><path id="negative" fill="#ffba80"/>
+</svg>
+<p class="formula" id="result" aria-live="polite"></p>
+<details><summary>What did you find? Why double the average?</summary>
+<p>The signal is sin(2πt) + 0.4 sin(6πt). You should find 1 at 1 Hz and 0.4 at 3 Hz. The other three tests give zero. Mathematicians call this cancellation <em>orthogonality</em>.</p>
+<p>A unit sine multiplied by itself has an average of ½ over a full cycle. Doubling that average recovers its amplitude. Here we approximate the average using 1,200 equally spaced samples.</p>
+<p>A sine test alone can miss a wave shifted by 90°. A full Fourier series also tests cosines and keeps the mean level. That lets us recover phase as well as amplitude.</p></details>
+<p>Next we will turn the experiment round. Can adding smooth waves with carefully chosen strengths produce something that looks like a square?</p></article>
+<section id="course"><small>Mathematics · Course outline</small><h2>From a rotating wheel to a 405-line picture</h2>
+<p>Lesson 1 is open. Lessons 2–10 are planned.</p><ol>
+<li><a href="#lesson">Why a sine wave?</a><span>Trace a rotation and find two hidden frequencies.</span></li>
+<li>Building a square wave<span>Add the odd harmonics one at a time.</span></li>
+<li>Sawtooth and triangular waves<span>Compare how quickly their harmonics fade.</span></li>
+<li>Draw your own waveform<span>Measure its Fourier coefficients and reconstruct the shape.</span></li>
+<li>Why phase matters<span>Keep the amplitudes fixed and move the peaks.</span></li>
+<li>The Gibbs phenomenon<span>Zoom in on the overshoot beside a sharp edge.</span></li>
+<li>From Fourier series to Fourier transforms<span>Watch frequency lines crowd together as a pulse train spreads out.</span></li>
+<li>The FFT and digital signals<span>Explore sampling, frequency bins and aliasing.</span></li>
+<li>Musical instruments<span>Compare the spectra of the same note played on different instruments.</span></li>
+<li>Television bandwidth<span>Restrict the bandwidth of a 405-line test card and see which details disappear first.</span></li></ol></section>
+<footer><a href="../">← Department of Mathematics</a> &nbsp; · &nbsp; <a href="../../teaching/ma1/laplace.html">Related lesson · Laplace transforms</a></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),tau=2*Math.PI
+const set=(id,v)=>$(id).textContent=v
+const path=(id,v)=>$(id).setAttribute('d',v)
+const num=x=>Math.abs(x)<.0005?'0.000':x.toFixed(3)
+function draw(){
+ const t=$('t').value/1000,a=+$('a').value,f=+$('f').value,p=+$('p').value
+ const angle=tau*(t*f+p/360),h=a*Math.sin(angle),x=115+100*a*Math.cos(angle),y=120-100*h,u=240+600*t
+ set('time',t.toFixed(3)+' s');set('amp',a.toFixed(2));set('freq',f+' Hz');set('phase',p+'°')
+ set('height','Height '+num(h));set('period','Period '+(1/f).toFixed(3)+' s');set('angle','Angle '+(angle*360/tau).toFixed(1)+'°')
+ set('example','At '+t.toFixed(3)+' s, y = '+a.toFixed(2)+' × sin('+num(angle)+') ≈ '+num(h))
+ $('rim').setAttribute('r',100*a)
+ path('arm','M115 120L'+x+' '+y);path('guide','M'+x+' '+y+'H'+u);path('cursor','M'+u+' 20V220')
+ for(const [id,cx] of [['tip',u],['spot',x]]){$(id).setAttribute('cx',cx);$(id).setAttribute('cy',y)}
+ let d=''
+ for(let i=0;i<=600;i++)d+=(i?'L':'M')+(240+i)+' '+(120-100*a*Math.sin(tau*(i/600*f+p/360))).toFixed(2)
+ path('trace',d)
+}
+let frame=0,origin
+function stop(){cancelAnimationFrame(frame);frame=0;set('play','Run slowly')}
+function advance(now){
+ const elapsed=Math.min(1000,(now-origin)/8)
+ $('t').value=Math.round(elapsed);draw()
+ if(elapsed>=1000)stop();else frame=requestAnimationFrame(advance)
+}
+$('play').onclick=()=>{
+ if(frame)return stop()
+ if(+$('t').value===1000)$('t').value=0
+ origin=performance.now()-8*$('t').value;set('play','Pause');frame=requestAnimationFrame(advance)
+}
+for(const id of ['t','a','f','p'])$(id).oninput=()=>{stop();draw()}
+$('reset').onclick=()=>{stop();$('t').value=0;$('a').value=1;$('f').value=1;$('p').value=0;draw()}
+function probe(){
+ const n=+$('probe').value
+ let total=0,top='',above='M20 210',below=above
+ for(let i=0;i<=1200;i++){
+  const t=i/1200,x=(20+760*t).toFixed(2),s=Math.sin(tau*t)+.4*Math.sin(3*tau*t),v=s*Math.sin(n*tau*t)
+  if(i<1200)total+=v
+  top+=(i?'L':'M')+x+' '+(79-32*s).toFixed(2)
+  above+='L'+x+' '+(210-36*Math.max(v,0)).toFixed(2)
+  below+='L'+x+' '+(210-36*Math.min(v,0)).toFixed(2)
+ }
+ path('signal',top);path('positive',above+'Z');path('negative',below+'Z')
+ set('probeLabel',n+' Hz');set('result','Sine coefficient at '+n+' Hz = 2 × '+num(total/1200)+' = '+num(total/600))
+}
+$('probe').oninput=probe
+draw();probe()
+</script></body></html>
