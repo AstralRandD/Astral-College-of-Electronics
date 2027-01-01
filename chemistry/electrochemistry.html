@@ -160,7 +160,8 @@ Array.from($(group).children).forEach((dot,i)=>{
 let t=(phase+i/$(group).children.length)%1
 if(group==='ions'){t=i%2?.67+.33*t:.33*(1-t);dot.setAttribute('fill',(i%2===1)===(flow>0)?'#097368':'#974f24')}
 else if(flow<0)t=1-t
-const point=line.getPointAtLength(t)
+// t is a fraction of the path; getPointAtLength requires distance in SVG units.
+const point=line.getPointAtLength(t*length)
 dot.setAttribute('cx',point.x);dot.setAttribute('cy',point.y)
 })
 }}
