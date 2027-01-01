@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fourier 03 · Sawtooth and triangular waves | Astral College</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--navy:#132940;--ink:#14283f;--paper:#f7f2e5;--gold:#ffda96}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.58 Georgia,serif}
+header,.bench{background:var(--navy);color:#fffaf0}header{border-bottom:4px solid #bc9859}
+nav,main{width:min(1120px,94%);margin:auto}nav,.row,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font:600 15px/1.5 system-ui}
+nav,.row{justify-content:space-between}nav{padding:15px 0}a{color:inherit;text-underline-offset:4px}
+main{padding:30px 0}h1,h2,h3{font-weight:400;line-height:1.12;margin:10px 0}h1{font-size:clamp(38px,6.3vw,66px);letter-spacing:-.035em}h2{font-size:clamp(27px,4vw,37px)}h3{font-size:24px}
+p{max-width:78ch;margin:10px 0 18px}small,.label{font:700 13px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase;color:#81541e}
+.bench{padding:clamp(12px,2.5vw,26px);border-radius:15px;border-top:4px solid #b99654;margin:22px 0;box-shadow:0 5px #dfd4c0;font:15px/1.5 system-ui}
+.bench .label{color:var(--gold)}button,select{font:600 15px system-ui;background:#ffedc9;color:var(--ink);border:1px solid #c2ab78;padding:9px 13px;cursor:pointer;border-radius:6px;min-height:42px}
+button:hover{background:white}button:disabled{opacity:.55;cursor:default}
+button[aria-pressed],.ghost{background:#203e54;color:#f5eddf;border:1px solid #698192}
+button[aria-pressed=true]{background:#8ee4ce;color:#102d36;border-color:#8ee4ce}
+:focus-visible{outline:3px solid #db8830;outline-offset:4px}
+.settings{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;margin:15px 0 12px}
+label{display:block}input[type=range]{display:block;width:100%;height:26px;margin:5px 0;accent-color:#86e5cc;cursor:pointer}
+output{float:right;font-weight:700;color:#9bf2d7;font-variant-numeric:tabular-nums}
+.scopes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+.screen{background:#0b1f31;border:1px solid #426075;padding:12px 9px 8px;border-radius:9px;min-width:0}
+.screen h3{font:700 17px/1.35 system-ui;margin:0 3px 5px}
+.screen p{font-size:13px;margin:5px 3px 0;color:#b9cfdb}
+.result{border-top:1px solid #3f5868;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;padding:8px 2px 0;font-size:13px;color:#d8e7e9;font-variant-numeric:tabular-nums}
+.result b{color:#fff1c9}.dim{color:#b9cfdb;font-size:14px}.mint{color:#9bf2d7}.gold{color:var(--gold)}
+svg{display:block;width:100%;height:auto;font:14px system-ui;overflow:visible}
+.spectrum-wrap{margin:12px 0}.legend{display:flex;gap:8px 16px;flex-wrap:wrap;font:600 14px/1.4 system-ui;margin:5px 3px}
+.legend span{display:inline-flex;align-items:center;gap:7px}.swatch{display:inline-block;width:15px;height:4px;border-radius:2px;background:var(--c)}
+.status{border-block:1px solid #466075;padding:10px 0;margin:12px 0;color:#d8e9ed;font-variant-numeric:tabular-nums}
+.bench p{max-width:none;margin:7px 0}
+article,.math{background:#fffcf4;padding:clamp(16px,3vw,30px);border:1px solid #cebd9d;border-radius:9px;margin:19px 0}
+article details,.math details{padding:13px 16px;background:#f7f2e5;border:1px solid #dfd2b7;margin:12px 0;border-radius:6px}
+summary{cursor:pointer;font-weight:bold}article button{background:#165f59;color:white;border-color:#165f59}article button:hover{background:#104940}
+.formula{background:#e5efec;padding:14px 17px;line-height:1.7;border-left:4px solid #23665d;font-size:1.15em;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;font:15px/1.5 system-ui;width:100%;min-width:300px}th,td{padding:8px 5px;text-align:right;border-bottom:1px solid #dfd5bf}th:first-child,td:first-child{text-align:left}th{font-weight:700}
+.microscope{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.readings div{background:#203e54;padding:10px 9px;border-radius:6px}.readings b{display:block;font:700 clamp(17px,2.7vw,24px)/1.3 system-ui;color:#9bf2d7;overflow-wrap:anywhere}.readings span{font:12px system-ui;color:#dbe6e7}
+footer{font:15px system-ui;margin:24px 0}
+@media(max-width:800px){.scopes{grid-template-columns:1fr 1fr}.scopes .screen:last-child{grid-column:1/-1}.microscope{grid-template-columns:1fr}.screen{padding:10px 7px 7px}}
+@media(max-width:560px){body{font-size:17px}.settings,.scopes{grid-template-columns:1fr}.scopes .screen:last-child{grid-column:auto}.settings{gap:8px}.buttons{gap:6px}button,select{font-size:14px;padding:8px 10px}.label{font-size:12px}.bench{font-size:14px}.readings{gap:5px}.readings div{padding:8px 5px}.readings span{font-size:11px}.dim{font-size:13px}}
+@media print{nav,button,select,input,.buttons{display:none}.bench{print-color-adjust:exact;-webkit-print-color-adjust:exact;box-shadow:none}.screen,article{break-inside:avoid}.scopes{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body><header><nav><a href="square-wave.html">← Fourier 02</a><a href="./#course">Course outline</a><a href="../">Mathematics</a></nav></header>
+<main>
+<small>Fourier theory &nbsp; / &nbsp; Lesson 03</small>
+<h1>Sawtooth and triangular waves</h1>
+<p>A square wave has sudden jumps. A sawtooth also has a sudden jump, but a triangular wave has only corners. Does that small difference matter to the frequencies hidden inside them? Here we can discover why the same number of harmonics can produce very different results.</p>
+<div class="bench" id="lab">
+<div class="row"><span class="label">01 · Compare three waveforms</span><button id="reset" class="ghost">Reset</button></div>
+<div class="settings">
+<label>Highest harmonic passed, N <output id="orderOut" for="order">1</output><input id="order" type="range" min="1" max="101" step="1" value="1"></label>
+<label>Fundamental <select id="freq"><option value="100">100 Hz</option><option value="500">500 Hz</option><option value="1000">1 kHz</option></select></label>
+</div>
+<div class="row"><div class="buttons"><button id="add">+ Next harmonic</button><button class="ghost" data-order="5">5</button><button class="ghost" data-order="11">11</button><button class="ghost" data-order="31">31</button><button class="ghost" data-order="101">101</button></div><button id="targetToggle" aria-pressed="true">Show ideal targets</button></div>
+<div class="scopes">
+<div class="screen"><h3 style="color:#ffcf82">Square</h3><svg id="squarePlot" viewBox="0 0 460 230" role="img" aria-label="Square wave reconstructed from selected harmonics"></svg><div class="result"><span>RMS error <b id="squareErr"></b></span><span id="squareCount"></span></div><p>Odd harmonics; amplitudes fall as 1/n.</p></div>
+<div class="screen"><h3 style="color:#86e5cc">Sawtooth</h3><svg id="sawPlot" viewBox="0 0 460 230" role="img" aria-label="Sawtooth wave reconstructed from selected harmonics"></svg><div class="result"><span>RMS error <b id="sawErr"></b></span><span id="sawCount"></span></div><p>All integer harmonics; amplitudes fall as 1/n.</p></div>
+<div class="screen"><h3 style="color:#b7c8ff">Triangle</h3><svg id="triPlot" viewBox="0 0 460 230" role="img" aria-label="Triangular wave reconstructed from selected harmonics"></svg><div class="result"><span>RMS error <b id="triErr"></b></span><span id="triCount"></span></div><p>Odd harmonics; amplitudes fall as 1/n².</p></div>
+</div>
+<p class="dim">Identical time and vertical scales. The ideal targets are dashed. All three have the same target peak magnitude (1) and zero mean. Error is measured over one full period.</p>
+<div class="status row" role="status"><span id="cutoff"></span><span id="period"></span><span id="nextChange" class="mint"></span></div>
+<div class="screen spectrum-wrap">
+<div class="row"><span class="label">02 · Amplitude spectrum</span><div class="buttons"><button id="peakMode" aria-pressed="true">Peak amplitude</button><button id="dbMode" aria-pressed="false">Relative dB</button></div></div>
+<div class="legend"><span><i class="swatch" style="--c:#ffcf82"></i>Square</span><span><i class="swatch" style="--c:#86e5cc"></i>Sawtooth</span><span><i class="swatch" style="--c:#b7c8ff"></i>Triangle</span></div>
+<svg id="spectrum" viewBox="0 0 700 282" role="img" aria-label="Spectrum comparing the amplitudes of the three waveforms, showing retained and rejected harmonics"></svg>
+<p id="spectrumHint" class="dim"></p>
+</div>
+<p class="dim">This is an ideal mathematical bandwidth limit, with no phase shift or real amplifier behaviour.</p>
+</div>
+<article>
+<small>Experiment 1 &nbsp; / &nbsp; Corners and jumps</small>
+<h2>Which waveform is easiest to reconstruct?</h2>
+<p>Start with a single harmonic. Then pass the first five. The triangle already has remarkably straight sides. The square and sawtooth still have quite visible ripples near their jumps.</p>
+<div class="buttons"><button data-preset="1">Fundamental only ↑</button><button data-preset="5">Through the 5th ↑</button><button data-preset="31">Through the 31st ↑</button></div>
+<p>Watch the RMS error under each trace. It measures the average size of the difference between the reconstructed and ideal waveform, with the error squared before averaging and taking the square root. Smaller is better.</p>
+<details><summary>Why do sharp jumps need more harmonics?</summary><p>Each sine wave is smooth. Their sum must become very steep to reproduce a sudden jump. Higher frequencies help create those steep edges. The triangle changes its slope abruptly at its peaks, but its actual height is continuous. It therefore needs much less high-frequency amplitude to approximate its shape.</p></details>
+<h3>Look for the second harmonic</h3><p>Set N to 1, then advance to 2. Which trace changes?</p>
+<details><summary>Check your prediction</summary><p>Only the sawtooth. The square and triangle change sign after half a period, so their even harmonics cancel. The sawtooth does not have that half-period sign reversal; its second harmonic is non-zero.</p></details>
+</article>
+<article>
+<small>Experiment 2 &nbsp; / &nbsp; The rate of decay</small>
+<h2>1/n versus 1/n²</h2>
+<p>Let's compare the fifth harmonic with the fundamental of each waveform. For the square and sawtooth, it is one fifth as large. For the triangle, it is one twenty-fifth as large.</p>
+<div class="tablewrap"><table><thead><tr><th>Harmonic</th><th>Square</th><th>Sawtooth</th><th>Triangle</th></tr></thead><tbody><tr><td>1st</td><td>100%</td><td>100%</td><td>100%</td></tr><tr><td>3rd</td><td>33.33%</td><td>33.33%</td><td>11.11%</td></tr><tr><td>5th</td><td>20%</td><td>20%</td><td>4%</td></tr><tr><td>11th</td><td>9.09%</td><td>9.09%</td><td>0.826%</td></tr><tr><td>101st</td><td>0.990%</td><td>0.990%</td><td>0.0098%</td></tr></tbody></table></div>
+<p>These are amplitude ratios relative to each waveform's own first harmonic. The absolute first-harmonic amplitudes differ, as you saw on the traces.</p>
+<button id="decayPreset">Compare the decay in decibels ↑</button>
+<details><summary>What do −20 dB and −40 dB per decade mean?</summary><div class="formula">Relative amplitude (dB) = 20 log₁₀(|bₙ| / |b₁|)</div><p>Multiply the harmonic number by ten and an amplitude proportional to 1/n becomes ten times smaller, a drop of 20 dB. An amplitude proportional to 1/n² becomes one hundred times smaller, a drop of 40 dB. Odd-only spectra have gaps at even n; these slopes describe the nonzero components. Zero amplitude has no finite dB value.</p></details>
+</article>
+<div class="bench" id="probeLab">
+<div class="row"><span class="label">03 · Harmonic microscope</span><span class="dim">Measure a Fourier coefficient</span></div>
+<p>Back in Lesson 01 we multiplied a mystery signal by a sine wave. Now try exactly the same experiment on these three ideal waveforms.</p>
+<div class="settings">
+<label>Test harmonic n <output id="probeOut" for="probeN">2</output><input type="range" id="probeN" min="1" max="21" value="2"></label>
+<label>Waveform <select id="probeShape"><option value="square">Square</option><option value="saw" selected>Sawtooth</option><option value="tri">Triangle</option></select></label>
+</div>
+<div class="microscope">
+<div class="screen"><div class="row"><span class="label">Ideal signal &amp; test sine</span></div><svg id="probePlot" viewBox="0 0 460 230" role="img" aria-label="Ideal waveform and the sine wave used to measure its coefficient"></svg><div class="legend"><span><i class="swatch" style="--c:#e5e7e6"></i>Ideal waveform</span><span><i class="swatch" style="--c:#ffcf82"></i>Test sine</span></div></div>
+<div class="screen"><div class="row"><span class="label">Their point-by-point product</span></div><svg id="product" viewBox="0 0 460 230" role="img" aria-label="Positive and negative areas of the product of the target and test sine"></svg><div class="legend"><span><i class="swatch" style="--c:#86e5cc"></i>Positive area</span><span><i class="swatch" style="--c:#f0aa78"></i>Negative area</span></div></div>
+</div>
+<div class="readings" role="status"><div><span>Mean product</span><b id="meanOut"></b></div><div><span>2 × mean (numerical)</span><b id="measuredOut"></b></div><div><span>Exact sine coefficient bₙ</span><b id="exactOut"></b></div></div>
+<p id="phaseInfo" class="gold"></p><p class="dim">Numerical integration uses 8,192 midpoint samples across one full period. A negative coefficient means a 180° reversal relative to the test sine, not a negative amplitude.</p>
+</div>
+<article>
+<small>Optional maths &nbsp; / &nbsp; Three Fourier series</small>
+<h2>Where do those coefficients come from?</h2>
+<p>Let θ = 2πft, where f is the fundamental. We choose our time origins so all three waveforms are odd about zero: changing θ to −θ changes the sign of the waveform. They therefore have no mean or cosine terms.</p>
+<div class="formula"><strong>Square</strong><br>y(θ) = (4/π)[sin θ + sin(3θ)/3 + sin(5θ)/5 + …]</div>
+<p>For the square, a positive half-cycle is followed by a negative one. Only odd harmonics survive, and all their sine coefficients are positive in this convention.</p>
+<div class="formula"><strong>Sawtooth</strong><br>y(θ) = (2/π)[sin θ − sin(2θ)/2 + sin(3θ)/3 − sin(4θ)/4 + …]</div>
+<p>The sawtooth rises linearly from −1 to +1 between −π and +π, then falls suddenly. All harmonics are present and the sine coefficients alternate in sign.</p>
+<div class="formula"><strong>Triangle</strong><br>y(θ) = (8/π²)[sin θ − sin(3θ)/9 + sin(5θ)/25 − sin(7θ)/49 + …]</div>
+<p>The triangle rises from zero to +1 at π/2, falls to −1 at 3π/2 and returns to zero. Its odd harmonics alternate in sign and fall off as 1/n².</p>
+<details class="math"><summary>Derive the sawtooth coefficients</summary><p>On −π &lt; θ &lt; π the sawtooth is y = θ/π. Odd symmetry means we can measure over the positive half and double it.</p><div class="formula">bₙ = (2/π²) ∫₀<sup>π</sup> θ sin(nθ) dθ<br>= (2/π²)[−θ cos(nθ)/n + sin(nθ)/n²]₀<sup>π</sup><br>= 2(−1)<sup>n+1</sup> / (πn).</div><p>At the ends of the integral sin(nπ) = 0 and cos(nπ) = (−1)ⁿ. The alternating sign comes from this last term.</p></details>
+<details class="math"><summary>Why does integrating a square wave give a triangle?</summary><p>At every point except the corners, the derivative of our triangular wave is a constant positive slope or a constant negative slope. It is proportional to a square wave shifted by a quarter cycle. Conversely, integrating a square wave gives the triangle, after choosing the constant of integration to give zero mean.</p><p>Integrating a harmonic sin(nθ) gives −cos(nθ)/n. The extra division by n multiplies the square wave's 1/n decay by another 1/n, giving 1/n². That is why the triangle's harmonic spectrum falls so much faster; its alternating signs here reflect our chosen phase convention.</p></details>
+<details><summary>How is the RMS error calculated?</summary><p>The mean square of an ideal square wave with levels ±1 is 1. For the symmetric sawtooth and triangle of peak 1 it is 1/3. Orthogonality tells us the energy in a sine harmonic of peak amplitude bₙ is bₙ²/2 per period.</p><div class="formula">RMS error = √(mean square of target − ½ Σ bₙ²)</div><p>The sum includes all harmonics through N. This exact calculation avoids confusing a sampled error at a discontinuity with the error over a complete period.</p></details>
+</article>
+<article>
+<small>Experiment 3 &nbsp; / &nbsp; The electronics bench</small>
+<h2>Which signal is more demanding of an amplifier?</h2>
+<p>Imagine a 1 kHz test signal and an amplifier with an ideal 5 kHz cutoff. The first five harmonics fit inside its passband. Look at the error in each waveform.</p>
+<button id="ampPreset">1 kHz fundamental, 5 kHz bandwidth ↑</button>
+<p>The triangle is reproduced much more faithfully. Square and sawtooth edges suffer because their higher harmonics have significant amplitude. A real amplifier also has phase response, finite slew rate and other limitations. The result here is a principle, not a measured WF5 specification.</p>
+<p>This is a useful way of thinking about <a href="https://astralrandd.github.io/Astral-HiFi-Amplifier/wf5-junior.html">our WF5 Junior amplifier</a> and, eventually, the fine detail in a television picture. Sharp changes in the picture signal demand bandwidth.</p>
+</article>
+<article><small>Check your understanding</small><h2>Three questions before moving on</h2>
+<details><summary>1. A sawtooth has a non-zero sixth harmonic. Should our triangle have one?</summary><p>No. It has half-wave antisymmetry, so the even sine and cosine coefficients vanish.</p></details>
+<details><summary>2. Why does the 11th harmonic of a triangle contribute much less than the 11th of a square?</summary><p>The triangle's amplitude falls as 1/n² relative to its fundamental. The square's falls as 1/n. Their absolute fundamental amplitudes also differ.</p></details>
+<details><summary>3. If the third-harmonic coefficient is negative, does that mean its frequency is negative?</summary><p>No. The frequency is 3f. The minus sign reverses the sine wave, equivalent to adding a phase shift of π radians. The amplitude spectrum plots its magnitude.</p></details>
+<p>Next we will draw a waveform of our own, measure its coefficients, and use them to reconstruct it. We will no longer need to know the formula for the target in advance.</p>
+</article>
+<footer class="row"><a href="square-wave.html">← Lesson 02 · Building a square wave</a><a href="./#course">Course outline · Lesson 04 planned →</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),set=(id,t)=>$(id).textContent=t;
+const TAU=2*Math.PI;
+const shapes={square:{name:'Square',color:'#ffcf82',power:1},saw:{name:'Sawtooth',color:'#86e5cc',power:1/3},tri:{name:'Triangle',color:'#b7c8ff',power:1/3}};
+let N=1,f=100,showTarget=true,mode='peak';
+function coeff(k,n){if(k==='square')return n%2?4/(Math.PI*n):0;if(k==='saw')return 2*(n%2?1:-1)/(Math.PI*n);return n%2?8*(n%4===1?1:-1)/(Math.PI*Math.PI*n*n):0}
+function ideal(k,t){t=((t%1)+1)%1;if(k==='square')return t<.5?1:-1;if(k==='saw')return t<.5?2*t:2*t-2;return t<.25?4*t:t<.75?2-4*t:4*t-4}
+function rms(k,n){let energy=0;for(let i=1;i<=n;i++)energy+=coeff(k,i)**2/2;return Math.sqrt(Math.max(0,shapes[k].power-energy))}
+function count(k,n){return k==='saw'?n:Math.ceil(n/2)}
+function freqLabel(x){return x>=1000?Number((x/1000).toFixed(3))+' kHz':x+' Hz'}
+const fmt=x=>Math.abs(x)<.00005?'0.0000':x.toFixed(4).replace('-','−');
+const SX=40,EX=446,CY=105,YS=63;
+function pathOf(fn,samples=650){let d='';for(let i=0;i<=samples;i++){let t=i/samples;d+=(i?'L':'M')+(SX+(EX-SX)*t).toFixed(2)+' '+(CY-YS*fn(t)).toFixed(2)}return d}
+function targetPath(k){let pts=k==='square'?[[0,0],[0,1],[.5,1],[.5,-1],[1,-1],[1,0]]:k==='saw'?[[0,0],[.5,1],[.5,-1],[1,0]]:[[0,0],[.25,1],[.75,-1],[1,0]];return pts.map(([t,v],i)=>(i?'L':'M')+(SX+t*(EX-SX))+' '+(CY-v*YS)).join('')}
+function grid(){let s='<rect x="'+SX+'" y="10" width="'+(EX-SX)+'" height="190" rx="4" fill="#0c2638"/>';
+ for(let v of [-1,0,1]){let y=CY-v*YS;s+='<path d="M'+SX+' '+y+'H'+EX+'" stroke="'+(v===0?'#8199a8':'#365267')+'" stroke-width="'+(v===0?1.3:1)+'"/><text x="33" y="'+(y+4)+'" text-anchor="end" fill="#c2d8df" font-size="14">'+(v>0?'+1':v===0?'0':'−1')+'</text>'}
+ for(let [t,name] of [[0,'0'],[.25,'¼'],[.5,'½'],[.75,'¾'],[1,'1 T']]){let x=SX+(EX-SX)*t;s+='<path d="M'+x+' 10V200" stroke="#365267"/><text x="'+x+'" y="218" text-anchor="'+(t===1?'end':t===0?'start':'middle')+'" fill="#c2d8df" font-size="14">'+name+'</text>'}return s}
+function renderWave(k){let a=Array.from({length:N},(_,i)=>coeff(k,i+1));let d=pathOf(t=>a.reduce((sum,c,i)=>sum+c*Math.sin(TAU*(i+1)*t),0),Math.max(650,12*N));let target=showTarget?'<path d="'+targetPath(k)+'" fill="none" stroke="#c5c9ca" stroke-dasharray="6 4" stroke-width="1.8" vector-effect="non-scaling-stroke"/>':'';
+ $(k+'Plot').innerHTML=grid()+target+'<path d="'+d+'" fill="none" stroke="'+shapes[k].color+'" stroke-width="2.7" vector-effect="non-scaling-stroke"/>';
+ set(k+'Err',fmt(rms(k,N)));let n=count(k,N);set(k+'Count',n+' component'+(n===1?'':'s'))
+}
+function renderSpectrum(){let svg=$('spectrum'),w=Math.max(330,Math.min(700,svg.clientWidth||700)),h=282,x0=49,x1=w-20,y0=18,y1=230;svg.setAttribute('viewBox','0 0 '+w+' '+h);let all=Object.keys(shapes),maxN=mode==='peak'?Math.max(21,N):101;
+ const X=n=>mode==='peak'?x0+(x1-x0)*(n-1)/(maxN-1):x0+(x1-x0)*Math.log10(n)/Math.log10(maxN);
+ const Y=v=>mode==='peak'?y1-v/1.4*(y1-y0):y0+(-v/85)*(y1-y0);
+ let s='<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" fill="#0c2638" rx="3"/>';
+ const ticks=mode==='peak'?[0,.35,.7,1.05,1.4]:[0,-20,-40,-60,-80];
+ for(let v of ticks){let y=Y(v);s+='<path d="M'+x0+' '+y+'H'+x1+'" stroke="#365267"/><text x="'+(x0-8)+'" y="'+(y+5)+'" text-anchor="end" fill="#c2d8df" font-size="16">'+(mode==='peak'?v.toFixed(2):v)+'</text>'}
+ const tickN= mode==='db'?(w<510?[1,3,10,30,101]:[1,3,5,10,20,50,101]):w<510?[1,Math.round(maxN/2),maxN]:maxN<=21?[1,5,9,13,17,21]:maxN<=51?[1,10,20,30,40,50].filter(x=>x<=maxN):[1,20,40,60,80,101].filter(x=>x<=maxN);
+ if(!tickN.includes(maxN)&&X(maxN)-X(tickN[tickN.length-1])>35)tickN.push(maxN);
+ for(let n of tickN){let x=X(n);s+='<path d="M'+x+' '+y0+'V'+y1+'" stroke="#365267"/><text x="'+x+'" y="249" text-anchor="'+(n===1?'start':n===maxN?'end':'middle')+'" fill="#c2d8df" font-size="16">'+n+'</text>'}
+ let cut=X(Math.min(N,maxN));s+='<rect x="'+cut+'" y="'+y0+'" width="'+Math.max(0,x1-cut)+'" height="'+(y1-y0)+'" fill="#071621" opacity=".5"/><path d="M'+cut+' '+y0+'V'+y1+'" stroke="#fff4d7" stroke-width="1.5" stroke-dasharray="5 5"/>';
+ if(mode==='db'){
+  for(let [p,c] of [[1,'#e0f1e9'],[2,'#b7c8ff']]){s+='<path d="M'+X(1)+' '+Y(0)+'L'+X(101)+' '+Y(-20*p*Math.log10(101))+'" fill="none" stroke="'+c+'" stroke-opacity=".5" stroke-dasharray="5 4"/>'}
+ }
+ for(let k of all){let idx=all.indexOf(k);for(let n=1;n<=maxN;n++){let c=Math.abs(coeff(k,n));if(!c)continue;let v=mode==='peak'?c:20*Math.log10(c/Math.abs(coeff(k,1)));let x=X(n)+(idx-1)*(mode==='peak'?Math.min(5,200/maxN):1.8),y=Y(v),opa=n<=N?1:.31;let color=shapes[k].color;
+ if(mode==='peak'){s+='<path d="M'+x+' '+y1+'V'+y+'" stroke="'+color+'" stroke-width="'+(maxN>51?1.6:3)+'" opacity="'+opa+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(maxN>51?1.6:2.5)+'" fill="'+color+'" opacity="'+opa+'"><title>'+shapes[k].name+' harmonic '+n+': '+c.toFixed(5)+'</title></circle>'}
+ else {s+='<circle cx="'+x+'" cy="'+y+'" r="'+(idx===0?4.3:idx===1?2.6:3.2)+'" fill="'+(idx===0?'#0c2638':color)+'" stroke="'+color+'" stroke-width="1.7" opacity="'+opa+'"><title>'+shapes[k].name+' harmonic '+n+': '+v.toFixed(2)+' dB</title></circle>'}
+ }}
+ s+='<text x="'+((x0+x1)/2)+'" y="273" fill="#c2d8df" font-size="16" text-anchor="middle">Harmonic number n '+(mode==='db'?'(log scale)':'')+'</text><text x="'+x0+'" y="12" fill="#fff1c9" font-size="14">'+(mode==='peak'?'Peak amplitude':'dB relative to own fundamental')+'</text>';
+ svg.innerHTML=s;set('spectrumHint',mode==='peak'?'Absolute peak amplitudes. Faint components beyond N are not included in the reconstruction. Even harmonics appear only for the sawtooth.':'Logarithmic harmonic-number axis; dashed guides show 1/n (−20 dB/decade) and 1/n² (−40 dB/decade). Zero coefficients have no dot. Faint points are beyond N.');
+}
+function render(){
+ N=+$('order').value;f=+$('freq').value;set('orderOut',N);$('add').disabled=N>=101;
+ for(let k of Object.keys(shapes))renderWave(k);
+ set('cutoff','Ideal cutoff: '+freqLabel(f*N));set('period','T = '+(1000/f).toFixed(2)+' ms');
+ set('nextChange',N>=101?'Maximum harmonic selected':N%2?'Next even harmonic changes sawtooth only':'Next odd harmonic changes all three');
+ for(let b of document.querySelectorAll('[data-order]'))b.setAttribute('aria-pressed',+b.dataset.order===N);
+ $('targetToggle').setAttribute('aria-pressed',showTarget);set('targetToggle',showTarget?'Show ideal targets':'Ideal targets hidden');
+ $('peakMode').setAttribute('aria-pressed',mode==='peak');$('dbMode').setAttribute('aria-pressed',mode==='db');renderSpectrum();
+}
+function setN(n){$('order').value=n;render()}
+function jump(){ $('lab').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+$('order').oninput=render;$('freq').onchange=render;$('add').onclick=()=>setN(Math.min(101,N+1));
+$('targetToggle').onclick=()=>{showTarget=!showTarget;render()};$('peakMode').onclick=()=>{mode='peak';render()};$('dbMode').onclick=()=>{mode='db';render()};
+$('reset').onclick=()=>{$('order').value=1;$('freq').value=100;showTarget=true;mode='peak';render()};
+for(let b of document.querySelectorAll('[data-order]'))b.onclick=()=>setN(+b.dataset.order);
+for(let b of document.querySelectorAll('[data-preset]'))b.onclick=()=>{setN(+b.dataset.preset);jump()};
+$('decayPreset').onclick=()=>{mode='db';setN(101);jump()};$('ampPreset').onclick=()=>{$('freq').value=1000;mode='peak';setN(5);jump()};
+function probe(){
+ const k=$('probeShape').value,n=+$('probeN').value,b=coeff(k,n),sine=t=>Math.sin(TAU*n*t),prod=t=>ideal(k,t)*sine(t);
+ set('probeOut',n);$('probePlot').innerHTML=grid()+'<path d="'+targetPath(k)+'" fill="none" stroke="#e5e7e6" stroke-width="2.5"/><path d="'+pathOf(sine,600)+'" fill="none" stroke="#ffcf82" stroke-width="2"/>';
+ let pos='M'+SX+' '+CY,neg=pos,steps=1000;
+ for(let i=0;i<=steps;i++){let t=i/steps,x=SX+(EX-SX)*t,p=prod(t);pos+='L'+x.toFixed(2)+' '+(CY-YS*Math.max(0,p)).toFixed(2);neg+='L'+x.toFixed(2)+' '+(CY-YS*Math.min(0,p)).toFixed(2)}
+ pos+='L'+EX+' '+CY+'Z';neg+='L'+EX+' '+CY+'Z';
+ $('product').innerHTML=grid()+'<path d="'+pos+'" fill="#86e5cc" fill-opacity=".77"/><path d="'+neg+'" fill="#f0aa78" fill-opacity=".8"/><path d="'+pathOf(prod,steps)+'" stroke="#f5eee2" stroke-width="1.4" fill="none"/>';
+ let m=0;for(let j=0;j<8192;j++)m+=prod((j+.5)/8192);m/=8192;
+ set('meanOut',fmt(m));set('measuredOut',fmt(2*m));set('exactOut',fmt(b));set('phaseInfo',b===0?'Positive and negative areas cancel: this sine coefficient is zero.':b<0?'The negative area wins: harmonic '+n+' is reversed relative to the unit sine.':'The positive area wins: harmonic '+n+' is in phase with the unit sine.');
+}
+$('probeN').oninput=probe;$('probeShape').onchange=probe;
+render();probe();window.addEventListener('resize',renderSpectrum);
+</script>
+</body></html>
