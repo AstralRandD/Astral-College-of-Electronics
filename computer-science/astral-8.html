@@ -7,7 +7,7 @@
 @media(max-width:840px){.split{grid-template-columns:1fr}.deck{padding:11px}.regs{grid-template-columns:repeat(3,1fr)}.panel{padding:9px}.tabs button{flex:1}.row{gap:7px}#memory{grid-template-columns:repeat(8,1fr)}.scroll{max-height:240px}}
 @media(max-width:520px){body{font-size:16px}button,select{font-size:14px;padding:9px}.regs b{font-size:17px}.lamps{gap:6px}.lamp{width:17px;height:17px}.phase span{font-size:13px;padding:5px 8px}#status{margin-left:0}td,th{padding:5px 4px}table{font-size:13px}#message{font-size:15px}nav{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.wire.lit{animation:none}}
-</style></head><body>
+</style><link rel="stylesheet" href="../listening-library/listen.css"></head><body>
 <header><nav><b>Astral College</b><a href="./">← Computer Science</a><a href="#guide">Lesson notes</a><a href="#reference">Instruction set</a></nav></header>
 <main><small id="course"></small><h1>Astral–8 <span style="font-size:.57em">/ teaching processor</span></h1>
 <div class="buttons tabs"><button id="archTab">CS–04 · Architecture</button><button id="asmTab">CS–05 · Assembly language</button></div>
@@ -61,6 +61,17 @@
 <p>Z is 1 when the last result that updates Z was zero. C records carry out on addition and is 1 for <em>no borrow</em> on subtraction. Results wrap modulo 256. Unlisted flags retain their old values. On reset both flags are cleared.</p>
 <p>Execution begins at $00. Branches must target a loaded instruction. The teaching monitor stops writes over loaded code, execution beyond the listing and continuous runs after 10,000 instructions. Reset restores the assembled memory image. Back restores one previous instruction boundary, including RAM, flags and output, for up to 128 instructions. Unassembled edits stay in the editor until loaded or replaced.</p>
 <p>Astral–8 is a new teaching instruction set, simulated here in software. The two courses share one live machine in this tab. Reloading the page starts a new session.</p></section>
+
+<div class="ac-listen" id="alan-turing" role="region" aria-labelledby="alan-turing-title">
+<div class="ac-label">You might like to listen…</div>
+<div class="ac-title" role="heading" aria-level="2" id="alan-turing-title">Alan Turing</div>
+<div class="ac-meta">BBC Radio 4 · In Our Time · 15 October 2020 · 53 min</div>
+<div class="ac-copy">Turing asked what a machine following a set of rules could compute. The discussion explores the reach and limits of that idea.</div>
+<div class="ac-copy"><strong>Why listen?</strong> Load two different programs into Astral–8 and single-step each one. Watch how the same hardware carries out different jobs.</div>
+<div class="ac-question"><strong>Something to think about</strong><br>Which parts of the processor would you need to change to run a different program using the same instruction set?</div>
+<div class="ac-links"><a href="https://www.bbc.co.uk/programmes/m000ncmw">Listen on the BBC ↗</a><a href="https://podcasts.apple.com/gb/podcast/alan-turing/id73330895?i=1000494828670">Apple Podcasts ↗</a>
+<a href="../listening-library/#alan-turing">Astral Listening Library →</a></div>
+</div>
 <footer><a href="#processor">↑ Back to the processor</a> · <a href="fm-01.html">FM–01 · Testing and proof</a> · <a href="./">Computer Science</a></footer></article></main>
 <script>
 'use strict';

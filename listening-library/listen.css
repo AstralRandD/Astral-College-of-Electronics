@@ -1,0 +1,11 @@
+.ac-listen{box-sizing:border-box;grid-column:1/-1;max-width:58rem;min-width:0;margin:2rem auto;padding:clamp(1rem,4vw,2rem);background:#fffdf7;color:#182f43;border:1px solid #d6d4c9;border-top:4px solid #ad7824;border-radius:8px;font:1rem/1.55 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere;scroll-margin-top:5rem}
+.ac-listen .ac-label{font:bold .8rem/1.5 system-ui;color:#805415;letter-spacing:.08em;text-transform:uppercase}
+.ac-listen .ac-title{font:bold 1.7rem/1.18 Georgia,serif;color:#102e49;margin:.45rem 0}
+.ac-listen .ac-meta{font-size:.9rem;color:#496071}
+.ac-listen .ac-copy{margin:.85rem 0}
+.ac-listen .ac-question{padding:.8rem 1rem;background:#edf3f4;border-left:3px solid #23666b;margin:1rem 0}
+.ac-listen .ac-links{display:flex;gap:.75rem 1.25rem;flex-wrap:wrap;align-items:center}
+.ac-listen .ac-links a{font:bold .95rem/1.5 system-ui;color:#125472;text-decoration:underline;text-underline-offset:3px}
+.ac-listen .ac-links a:first-child{background:#153a55;color:white;padding:.65rem .95rem;border-radius:5px;text-decoration:none}
+.ac-listen .ac-links a:hover{text-decoration:underline}
+.ac-listen:target{outline:3px solid #ad7824}
