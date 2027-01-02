@@ -38,6 +38,20 @@ footer{font:15px system-ui}article p:last-child{margin-bottom:0}
 @media(max-width:760px){.scopes{grid-template-columns:1fr;gap:9px}.row{gap:7px}.screen{padding:9px 5px 4px}.settings{gap:14px}nav{font-size:14px}.bench{font-size:14px}.label{font-size:12px}}
 @media(max-width:510px){.settings{grid-template-columns:1fr;gap:3px}.buttons{gap:6px}button,select{font-size:14px;padding:8px 10px}body{font-size:17px}#quick button{min-width:39px}table{font-size:14px}}
 @media print{.bench{print-color-adjust:exact}button,nav,.buttons{display:none}article{break-inside:avoid}}
+
+/* Founder's question and harmonic analyser */
+#founders-question{border-top:4px solid #b99654}
+#founders-question blockquote{border-left:3px solid #b99654;padding:4px 0 4px 18px;margin:20px 0;font-size:1.13em;color:#344657}
+#founders-question blockquote p{margin:0 0 9px}
+#founders-question .attribution{font:14px system-ui;color:#81541e}
+#harmonic-analyser .screen{padding:12px 8px 7px}#harmonic-analyser h3{font:700 19px system-ui}
+#harmonic-analyser .filter-controls{display:flex;gap:8px 22px;align-items:center;flex-wrap:wrap;margin:14px 0}
+#harmonic-analyser .filter-controls label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#harmonic-analyser .result{font:700 17px/1.65 system-ui;color:#93efd6;font-variant-numeric:tabular-nums}
+#harmonic-analyser .output-copy{color:#b9cfdb}#harmonic-analyser .signal-flow{font:600 14px/1.5 system-ui;display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:#f5eddf;margin-top:12px}
+#harmonic-analyser .signal-flow span{padding:8px 12px;border:1px solid #698192;border-radius:5px}
+#harmonic-analyser .signal-flow b{color:#ffda96}
+#harmonic-analyser .screen svg{height:auto;aspect-ratio:480/210}
 </style></head>
 <body><header><nav><a href="./">← Fourier 01</a><a href="./#course">Course outline</a><a href="sawtooth-triangle.html">Lesson 03 →</a><a href="../">Mathematics</a></nav></header>
 <main>
@@ -83,6 +97,42 @@ footer{font:15px system-ui}article p:last-child{margin-bottom:0}
 <button data-mode="tone">Set up the listening test ↑</button>
 <p>Switch on <strong>All 51</strong> and slowly reduce the bandwidth. Listen for the buzz softening. If you remove the fundamental and leave only harmonic 3, you’ll hear a sine wave at three times the original frequency.</p>
 <p>The screen shows the mathematical sum. The loudspeaker uses the same coefficients but leaves out frequencies at or above half the audio sample rate. Your hearing and loudspeaker can limit the audible difference further.</p></article>
+
+<article id="founders-question">
+<small>Founder's note · Jon Butt</small>
+<h2>The question I never asked in 1982</h2>
+<blockquote><p>During a lecture in 1982, I wanted to ask a question but couldn't quite bring myself to do so.</p>
+<p>We had been shown that a square wave could be reproduced by adding together sine waves. But what I really wanted to know was whether that was what a square wave actually <em>was</em>.</p>
+<p>Forty-five years later, I finally asked the question.</p></blockquote>
+<p>A transistor switching between two voltage levels can produce a square wave without any sine-wave oscillators. The sine-wave description does not tell us how that signal was originally generated.</p>
+<p>But it is more than a convenient mathematical trick. Feed the switched signal into a sharply tuned bandpass filter and a particular harmonic can emerge as an almost pure sine wave. Change the tuning and you can extract another. A spectrum analyser measures these frequency components, even though the source was simply switching between two levels.</p>
+<p><strong>Two descriptions of one signal:</strong> the time domain tells us how voltage varies with time, as an oscilloscope displays it. The frequency domain tells us the amplitudes and phases of the components, as a Fourier analyser describes them. Neither description is more real than the other.</p>
+<p>In our ideal square wave, infinitely many odd harmonics are needed to reproduce an instantaneous edge. An actual transistor switches in a finite time, so its real waveform and high-frequency spectrum will differ from that ideal.</p>
+<p><strong>At Astral College, no student should feel embarrassed to ask a question.</strong> Sometimes an apparently simple question takes us right to the heart of a subject.</p>
+</article>
+<section class="bench" id="harmonic-analyser" aria-labelledby="ha-title">
+<div class="row"><span class="label">Virtual bench · Analysis rather than synthesis</span><button class="ghost" id="ha-reset">Reset</button></div>
+<h3 id="ha-title">Can we extract a sine wave from a switched signal?</h3>
+<p>The source is a 100 Hz square wave defined by switching directly between +1 V and −1 V. It feeds a selectable bandpass filter. Predict what will appear at the filter output before changing its tuning.</p>
+<div class="signal-flow" aria-label="Switched source feeds bandpass filter then oscilloscope"><span>100 Hz switch</span><b aria-hidden="true">→</b><span>Bandpass filter</span><b aria-hidden="true">→</b><span>Oscilloscope</span></div>
+<div class="filter-controls">
+<label>Filter tuned to <select id="ha-harmonic"><option value="1">100 Hz · 1st</option><option value="2">200 Hz · 2nd</option><option value="3">300 Hz · 3rd</option><option value="4">400 Hz · 4th</option><option value="5">500 Hz · 5th</option><option value="6">600 Hz · 6th</option><option value="7">700 Hz · 7th</option><option value="8">800 Hz · 8th</option><option value="9">900 Hz · 9th</option></select></label>
+<label>Filter model <select id="ha-filter"><option value="ideal">Ideal harmonic selector</option><option value="8">Bandpass · Q = 8</option><option value="25">Bandpass · Q = 25</option><option value="80">Bandpass · Q = 80</option></select></label>
+</div>
+<div class="scopes">
+<div class="screen"><div class="row"><span class="label">CH1 · Switched input</span><span class="dim">±1 V</span></div><svg id="ha-input" viewBox="0 0 480 210" role="img" aria-label="Ideal switched input, two cycles, plus or minus one volt"></svg></div>
+<div class="screen"><div class="row"><span class="label">CH2 · Filter output</span><span class="dim">Same voltage scale</span></div><svg id="ha-output" viewBox="0 0 480 210" role="img" aria-label="Steady state output of selected harmonic filter"></svg></div>
+</div>
+<div class="status" aria-live="polite"><div id="ha-result" class="result"></div><div id="ha-reading" class="output-copy"></div></div>
+<p class="dim">Both scopes show two periods (20 ms) on identical voltage scales. The ideal selector passes only the chosen harmonic with unity gain. The finite-Q option models a unity-peak-gain second-order bandpass in sinusoidal steady state; its output is computed from the first 201 harmonic orders of the ideal switched source. It includes leakage and phase shift, not switching transients or a particular physical filter circuit.</p>
+</section>
+<article>
+<small>Investigation · The question from 1982</small>
+<h2>What does the filter tell us?</h2>
+<ol><li>Tune the ideal filter to 100 Hz. Why is the sine wave's peak about 1.273 V, even though the square wave switches between ±1 V?</li><li>Tune to 300 Hz, then 500 Hz. Compare the amplitudes and the number of cycles with the input.</li><li>Try 200 Hz. Where has the signal gone?</li><li>Switch to Q = 8 and tune to 200 Hz again. Observe the residual output from nearby odd harmonics. Raise Q to 80 and compare.</li></ol>
+<details><summary>Check your reasoning</summary><p>The ideal selector passes the fundamental at 4/π V peak, the third at 4/(3π) V and the fifth at 4/(5π) V. In the original waveform the harmonics add and cancel one another at different instants, so an individual extracted component can exceed the peak of the sum. The second harmonic is absent in this symmetrical square wave. A real, finite-bandwidth filter can still pass some neighbouring odd components; their leakage is not evidence of an even harmonic. Increasing Q narrows the passband.</p></details>
+<p>This is also a practical laboratory idea: use a low-voltage square-wave generator, a suitably designed tunable filter and a two-channel oscilloscope. The simulator uses idealised signals and filter responses; physical measurements would depend on the source and actual filter.</p>
+</article>
 <details class="math"><summary>Show me the mathematics</summary>
 <h2>Why a third, a fifth and a seventh?</h2>
 <p>Take the target to be +1 for the first half of a cycle and −1 for the second. Measure each sine component by doubling the average of the target times the test sine, just as we did in Lesson 1.</p>
@@ -289,4 +339,39 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
 })
 window.addEventListener('resize',spectrum)
 render()
+</script>
+<script>
+(()=>{'use strict';
+const $h=id=>document.getElementById('ha-'+id);
+const f0=100, x=t=>40+426*t/2,y=v=>94-v*52;
+const amplitude=n=>n%2?4/(Math.PI*n):0;
+function response(n,k,q){
+ if(q==='ideal')return n===k?{re:1,im:0}:{re:0,im:0};
+ let r=n/k,a=1-r*r,b=r/Number(q),d=a*a+b*b;
+ return {re:b*b/d,im:a*b/d};
+}
+function terms(k,q){return Array.from({length:101},(_,i)=>2*i+1).map(n=>{
+ const h=response(n,k,q),b=amplitude(n);
+ return {n,s:b*h.re,c:b*h.im};
+})}
+function calc(ts,t){let sum=0;for(const a of ts){let p=2*Math.PI*a.n*t;sum+=a.s*Math.sin(p)+a.c*Math.cos(p)}return sum}
+function axes(){
+ let s='<rect x="40" y="12" width="426" height="164" rx="4" fill="#0c2638"/>';
+ for(const v of [-1,0,1]){let yy=y(v);s+='<path d="M40 '+yy+'H466" stroke="'+(v===0?'#8199a8':'#365267')+'"/><text x="34" y="'+(yy+4)+'" fill="#b9cfdb" text-anchor="end">'+(v>0?'+1':v)+'</text>'}
+ for(const t of [0,.5,1,1.5,2]){let xx=x(t);s+='<path d="M'+xx+' 12V176" stroke="#365267"/><text x="'+xx+'" y="195" fill="#b9cfdb" text-anchor="'+(t===0?'start':t===2?'end':'middle')+'">'+(t*10)+(t===2?' ms':'')+'</text>'}
+ return s+'<text x="15" y="19" fill="#b9cfdb">V</text>';
+}
+function draw(){
+ let k=+$h('harmonic').value,q=$h('filter').value,ts=terms(k,q),exact=amplitude(k);
+ $h('input').innerHTML=axes()+'<path d="M40 '+y(1)+'H'+x(.5)+'V'+y(-1)+'H'+x(1)+'V'+y(1)+'H'+x(1.5)+'V'+y(-1)+'H466" fill="none" stroke="#ffcf82" stroke-width="2.7" vector-effect="non-scaling-stroke"/>';
+ let d='',rms=Math.sqrt(ts.reduce((s,a)=>s+(a.s*a.s+a.c*a.c)/2,0));
+ for(let i=0;i<=1600;i++){let t=2*i/1600;d+=(i?'L':'M')+x(t).toFixed(2)+' '+y(calc(ts,t)).toFixed(2)}
+ $h('output').innerHTML=axes()+'<path d="'+d+'" fill="none" stroke="#86e5cc" stroke-width="2.5" vector-effect="non-scaling-stroke"/>';
+ $h('result').textContent=(k*f0)+' Hz tuning · '+exact.toFixed(4)+' V peak at the selected frequency';
+ $h('reading').textContent=(q==='ideal'?(exact?'A sine wave emerges.':'The selected even harmonic is absent; output is zero.'):(exact?'Selected harmonic plus leakage from other odd harmonics.':'No harmonic at the tuned frequency; residual output comes from other odd harmonics.'))+' Total output: '+rms.toFixed(4)+' V RMS.';
+}
+$h('harmonic').onchange=draw;$h('filter').onchange=draw;
+$h('reset').onclick=()=>{$h('harmonic').value=1;$h('filter').value='ideal';draw()};
+draw();
+})();
 </script></body></html>
