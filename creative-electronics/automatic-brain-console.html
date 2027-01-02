@@ -10,7 +10,7 @@
 <section class="lower"><div class="bank modebank"><div class="banktitle"><span>PROGRAM SELECT</span><span class="tiny">Press again for variations · <span id="selectedText">A SELECTED</span></span></div><div id="modeButtons" class="switchgrid"></div></div><div class="bank sysbank"><div class="banktitle"><span>SYSTEM CONTROL</span><span class="tiny" id="autoLabel">EXHIBITION</span></div><div class="systemgrid">
 <button class="key auto active" data-action="auto"><kbd>A</kbd><i></i><b>AUTO DEMO</b><small>Cycle programs</small></button><button class="key" data-action="sound"><kbd>S</kbd><i></i><b>SOUND</b><small id="soundText">Muted</small></button><button class="key" data-action="night"><kbd>N</kbd><i></i><b>NIGHT</b><small>Auto 22–07</small></button><button class="key" data-action="full"><kbd>F</kbd><i></i><b>FULL SCREEN</b><small>TV mode</small></button><button class="key" data-action="play"><kbd>M</kbd><i></i><b>GAME PILOT</b><small id="playText">Automatic</small></button><button class="key" data-action="cuckoo"><kbd>C</kbd><i></i><b>CALL CUCKOO</b><small>Demonstrate</small></button></div></div><div class="bank meterbank"><div class="banktitle"><span>PROCESS STATUS</span><span class="tiny">LIVE</span></div><canvas id="meter" width="312" height="154" aria-label="Animated process meter"></canvas><div class="vent"></div><div class="meterlabels"><span>DISPLAY A</span><span>DISPLAY B</span></div><div class="outputlights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
 <footer class="foot"><div class="footleft"><a href="automatic-brain.html" id="back">← AUTOMATIC BRAIN PROJECT</a><button id="download">SAVE OFFLINE COPY ↓</button></div><div id="message" role="status">EXHIBITION RUNNING · Select L or R, then keys 0–9</div><div class="footright"><button id="settings">SETTINGS ⚙</button><button id="help">CONTROLS ?</button></div></footer>
-<div id="modal" hidden><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">Console controls</h2><button id="closeModal" aria-label="Close">×</button></div><div id="helpBody"><p>Connect a PC to your television by HDMI. Press <strong>F</strong> or the FULL SCREEN button; Esc returns to your desktop.</p><dl><dt>L / R</dt><dd>Choose monitor A or B; click its label to do the same.</dd><dt>1–9 / 0</dt><dd>Choose program on the selected monitor; press again to cycle variations. Selecting a program holds that monitor in its current mode.</dd><dt>A</dt><dd>Resume or pause automatic exhibition on both displays.</dd><dt>S / N</dt><dd>Toggle effects and manually override night mode. Night normally dims the panel and silences effects between 22:00 and 07:00.</dd><dt>M</dt><dd>Take manual control of the selected game; arrows turn, thrust and brake as applicable; Space fires a clearing pulse in Asteroid Patrol or thrusts in Lander. M returns to autopilot.</dd><dt>C</dt><dd>Show the cuckoo clock and strike the current local hour on the selected screen (1–12 calls).</dd><dt>F</dt><dd>Full screen or exit. The browser may require a click first.</dd></dl><p>On a permanent display, use exhibition mode and the television's own power-saving schedule. A subtle shifting frame reduces static exposure but cannot prevent burn-in. Audio starts only after you enable it. The exhibition also periodically shows monochrome heritage television tuning signals: an illustration of the early BBC 1934 30-line circle-and-line pattern (historical reference: <a href="https://commons.wikimedia.org/wiki/File:First_TV_TestCard.svg" target="_blank" rel="noopener">Alex:D, Wikimedia Commons, public-domain geometry</a>), followed by an original Astral 405-line tuning card. Neither is presented as an official later BBC test card. The exhibition includes all six FPGA demonstration scenes: rotating Earth, activity matrix, analogue clock, digital LED clock, Nixie clock and cuckoo mechanism, alongside the other programs. In automatic exhibition, the mainframe moves through standby, normal operation, memory search, processing, overload, fault diagnosis and recovery. Its background sounds, load needles and activity lamps respond together. The occasional wordless machine conversations, bleeps and cuckoo calls continue. During a conversation the speaking monitor’s lamps glow amber in step with the voice’s measured audio envelope, while the other monitor listens. Normal activity resumes afterwards. Each cuckoo demonstration strikes the current local hour, and the display waits until the bird has retracted. Night mode suppresses all effects.</p><p>For offline use, save the single HTML file. It contains the whole console and runs locally in a modern browser. Future mobile remote and dedicated FPGA controls are not implemented here.</p></div><div id="settingsBody" hidden><label>Exhibition dwell <select id="dwell"><option value="20">20 seconds</option><option value="40" selected>40 seconds</option><option value="75">75 seconds</option><option value="120">120 seconds</option></select></label><label>Phosphor <select id="phosphor"><option value="native">Program default</option><option value="green">Green</option><option value="white">White</option><option value="amber">Amber</option></select></label><label>Effects volume <input id="volume" type="range" min="0" max="100" value="38"></label><label>Night schedule <select id="nightSchedule"><option value="auto">Automatic (22:00–07:00)</option><option value="off">Always bright</option><option value="on">Always dim</option></select></label><label><span>Hourly cuckoo</span><input type="checkbox" id="hourly" checked></label><label><span>Subtle screen shift</span><input type="checkbox" id="shift" checked></label><p>Settings are saved in this browser when local storage is available. On the hour, the clock can make its traditional call even while another program is running (sound must be enabled; night mode silences it).</p><button id="restore">Restore defaults</button></div></div></div>
+<div id="modal" hidden><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">Console controls</h2><button id="closeModal" aria-label="Close">×</button></div><div id="helpBody"><p>Connect a PC to your television by HDMI. Press <strong>F</strong> or the FULL SCREEN button; Esc returns to your desktop.</p><dl><dt>L / R</dt><dd>Choose monitor A or B; click its label to do the same.</dd><dt>1–9 / 0</dt><dd>Choose program on the selected monitor; press again to cycle variations. Selecting a program holds that monitor in its current mode.</dd><dt>A</dt><dd>Resume or pause automatic exhibition on both displays.</dd><dt>S / N</dt><dd>Toggle effects and manually override night mode. Night normally dims the panel and silences effects between 22:00 and 07:00.</dd><dt>M</dt><dd>Take manual control of the selected game; arrows turn, thrust and brake as applicable; Space fires a clearing pulse in Asteroid Patrol or thrusts in Lander. M returns to autopilot.</dd><dt>H</dt><dd>Open or close the shared inter-processor chess game. The two monitors play actual legal moves and resume unfinished games at subsequent exhibition visits.</dd><dt>C</dt><dd>Show the cuckoo clock and strike the current local hour on the selected screen (1–12 calls).</dd><dt>F</dt><dd>Full screen or exit. The browser may require a click first.</dd></dl><p>On a permanent display, use exhibition mode and the television's own power-saving schedule. A subtle shifting frame reduces static exposure but cannot prevent burn-in. Audio starts only after you enable it. The exhibition also periodically shows monochrome heritage television tuning signals: an illustration of the early BBC 1934 30-line circle-and-line pattern (historical reference: <a href="https://commons.wikimedia.org/wiki/File:First_TV_TestCard.svg" target="_blank" rel="noopener">Alex:D, Wikimedia Commons, public-domain geometry</a>), followed by an original Astral 405-line tuning card. Neither is presented as an official later BBC test card. The exhibition includes all six FPGA demonstration scenes: rotating Earth, activity matrix, analogue clock, digital LED clock, Nixie clock and cuckoo mechanism, alongside the other programs. In automatic exhibition, the mainframe moves through standby, normal operation, memory search, processing, overload, fault diagnosis and recovery. Its background sounds, load needles and activity lamps respond together. The occasional wordless machine conversations, bleeps and cuckoo calls continue. During a conversation the speaking monitor’s lamps glow amber in step with the voice’s measured audio envelope, while the other monitor listens. Normal activity resumes afterwards. Each cuckoo demonstration strikes the current local hour, and the display waits until the bird has retracted. Night mode suppresses all effects.</p><p>For offline use, save the single HTML file. It contains the whole console and runs locally in a modern browser. Future mobile remote and dedicated FPGA controls are not implemented here.</p></div><div id="settingsBody" hidden><label>Exhibition dwell <select id="dwell"><option value="20">20 seconds</option><option value="40" selected>40 seconds</option><option value="75">75 seconds</option><option value="120">120 seconds</option></select></label><label>Phosphor <select id="phosphor"><option value="native">Program default</option><option value="green">Green</option><option value="white">White</option><option value="amber">Amber</option></select></label><label>Effects volume <input id="volume" type="range" min="0" max="100" value="38"></label><label>Night schedule <select id="nightSchedule"><option value="auto">Automatic (22:00–07:00)</option><option value="off">Always bright</option><option value="on">Always dim</option></select></label><label><span>Hourly cuckoo</span><input type="checkbox" id="hourly" checked></label><label><span>Subtle screen shift</span><input type="checkbox" id="shift" checked></label><p>Settings are saved in this browser when local storage is available. On the hour, the clock can make its traditional call even while another program is running (sound must be enabled; night mode silences it).</p><button id="restore">Restore defaults</button></div></div></div>
 </div></main><script>
 const LanderPhysics=(()=>{
 'use strict';
@@ -133,7 +133,7 @@ const AUDIO={"switch": "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2Z
 "use strict";
 const $=id=>document.getElementById(id),W=800,H=600,PI=Math.PI,TAU=2*PI,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t;
 const groups=[
- {key:"1",title:"COMPUTATION",names:["matrix","standby","search","overload","fault","memory","hex"]},
+ {key:"1",title:"COMPUTATION",names:["matrix","standby","search","overload","fault","memory","hex","chess"]},
  {key:"2",title:"RADAR",names:["radar"]},
  {key:"3",title:"GLOBAL",names:["earth","cube"]},
  {key:"4",title:"WAVEFORM",names:["xy","scope","spectrum"]},
@@ -144,7 +144,7 @@ const groups=[
  {key:"9",title:"ASTEROID PATROL",names:["patrol"]},
  {key:"0",title:"SYSTEM TEST",names:["test","bars","vintage"]}
 ];
-const modes={standby:["STANDBY","PROCESSOR STANDBY","green"],search:["SEARCH OPERATION","MEMORY SWEEP","green"],overload:["OVERLOAD","PROCESSOR LOAD HIGH","amber"],matrix:["ACTIVITY MATRIX","PROCESSOR ACTIVITY","green"],memory:["CORE MEMORY","MAGNETIC MEMORY","amber"],hex:["HEX TERMINAL","DATA ACQUISITION","green"],fault:["FAULT SEARCH","DIAGNOSTIC SCAN","amber"],radar:["RADAR SWEEP","SURVEILLANCE","green"],earth:["GLOBAL MONITOR","ORBIT TRACKING","green"],cube:["WIREFRAME","GEOMETRY PROCESSOR","white"],xy:["LISSAJOUS","X–Y OSCILLOSCOPE","green"],scope:["DUAL TRACE","SIGNAL ANALYSIS","green"],spectrum:["SPECTRUM","FREQUENCY ANALYSIS","amber"],clock:["ANALOGUE CLOCK","LOCAL CHRONOMETER","white"],led:["DIGITAL LED","LOCAL CHRONOMETER","red"],nixie:["NIXIE CLOCK","LOCAL CHRONOMETER","amber"],cuckoo:["CUCKOO CLOCK","MECHANICAL CLOCK","amber"],instruments:["SCIENTIFIC INSTRUMENTS","ANALOGUE TELEMETRY","white"],automotive:["AUTOMOTIVE PANEL","LIVE SPEED / RPM","amber"],lander:["LUNAR LANDER","DESCENT TRAINER","green"],patrol:["ASTEROID PATROL","COURIER ESCORT","white"],vintage:["VINTAGE TELEVISION","MONOCHROME TUNING SIGNAL","white"],test:["ALIGNMENT CARD","DISPLAY DIAGNOSTICS","white"],bars:["COLOUR BARS","DISPLAY DIAGNOSTICS","white"]};
+const modes={chess:["INTER-PROCESSOR CHESS","LIVE SELF-PLAY","white"],standby:["STANDBY","PROCESSOR STANDBY","green"],search:["SEARCH OPERATION","MEMORY SWEEP","green"],overload:["OVERLOAD","PROCESSOR LOAD HIGH","amber"],matrix:["ACTIVITY MATRIX","PROCESSOR ACTIVITY","green"],memory:["CORE MEMORY","MAGNETIC MEMORY","amber"],hex:["HEX TERMINAL","DATA ACQUISITION","green"],fault:["FAULT SEARCH","DIAGNOSTIC SCAN","amber"],radar:["RADAR SWEEP","SURVEILLANCE","green"],earth:["GLOBAL MONITOR","ORBIT TRACKING","green"],cube:["WIREFRAME","GEOMETRY PROCESSOR","white"],xy:["LISSAJOUS","X–Y OSCILLOSCOPE","green"],scope:["DUAL TRACE","SIGNAL ANALYSIS","green"],spectrum:["SPECTRUM","FREQUENCY ANALYSIS","amber"],clock:["ANALOGUE CLOCK","LOCAL CHRONOMETER","white"],led:["DIGITAL LED","LOCAL CHRONOMETER","red"],nixie:["NIXIE CLOCK","LOCAL CHRONOMETER","amber"],cuckoo:["CUCKOO CLOCK","MECHANICAL CLOCK","amber"],instruments:["SCIENTIFIC INSTRUMENTS","ANALOGUE TELEMETRY","white"],automotive:["AUTOMOTIVE PANEL","LIVE SPEED / RPM","amber"],lander:["LUNAR LANDER","DESCENT TRAINER","green"],patrol:["ASTEROID PATROL","COURIER ESCORT","white"],vintage:["VINTAGE TELEVISION","MONOCHROME TUNING SIGNAL","white"],test:["ALIGNMENT CARD","DISPLAY DIAGNOSTICS","white"],bars:["COLOUR BARS","DISPLAY DIAGNOSTICS","white"]};
 const playlist=["matrix","radar","earth","led","clock","xy","nixie","cuckoo","vintage","lander","scope","patrol","instruments","memory","standby","cube","search","spectrum","automotive","hex","overload","fault","test","bars"];
 const fpgaScenes=new Set(["earth","matrix","clock","led","nixie","cuckoo"]);
 const defaults={dwell:40,phosphor:"native",volume:38,nightSchedule:"auto",hourly:true,shift:true};
@@ -284,6 +284,212 @@ function voiceLampState(turns,audioTime){
  const level=speaking.envelope[Math.min(speaking.envelope.length-1,Math.max(0,Math.floor((audioTime-speaking.start)/.04)))]||0;
  return {turns:relevant,active:true,side:speaking.side,count:level<.045?0:Math.max(1,Math.min(6,Math.ceil(Math.sqrt(level)*6)))};
 }
+// College chess tutor engine, isolated to avoid collisions with console globals.
+const BrainChess=(()=>{
+'use strict';
+// a1 is 0. Upper case pieces play towards increasing ranks.
+const file=i=>i&7,rank=i=>i>>3,sq=i=>'abcdefgh'[file(i)]+(rank(i)+1),idx=s=>'abcdefgh'.indexOf(s[0])+8*(Number(s[1])-1)
+const side=p=>!p?0:p===p.toUpperCase()?1:-1,type=p=>p.toLowerCase()
+const nameOf={k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'},value={p:100,n:320,b:330,r:500,q:900,k:20000}
+const initial='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR'
+function position(fen=initial){
+ return {b:fen.split('/').reverse().join('').replace(/[1-8]/g,n=>' '.repeat(+n)).split('').map(x=>x.trim()),t:1,c:fen===initial?'KQkq':'',ep:-1,h:0}
+}
+const straight=[[1,0],[-1,0],[0,1],[0,-1]],diag=[[1,1],[-1,1],[1,-1],[-1,-1]],all=straight.concat(diag),horse=[[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]]
+function step(i,x,y){let f=file(i)+x,r=rank(i)+y;return f<0||f>7||r<0||r>7?-1:r*8+f}
+function attacks(b,i,j){
+ const p=b[i],k=type(p),x=file(j)-file(i),y=rank(j)-rank(i),a=Math.abs(x),d=Math.abs(y)
+ if(!p||i===j)return false
+ if(k==='p')return a===1&&y===side(p)
+ if(k==='n')return a*d===2
+ if(k==='k')return Math.max(a,d)===1
+ if(!((a===d&&k!=='r')||((!a||!d)&&k!=='b')))return false
+ let inc=Math.sign(x)+8*Math.sign(y)
+ for(let z=i+inc;z!==j;z+=inc)if(b[z])return false
+ return true
+}
+function hit(b,j,t){for(let i=0;i<64;i++)if(side(b[i])===t&&attacks(b,i,j))return true;return false}
+const king=(b,t)=>b.indexOf(t===1?'K':'k'),check=(s,t=s.t)=>hit(s.b,king(s.b,t),-t)
+function play(s,m){
+ let {i,j,prom}=m,{t,c}=s,b=s.b.slice(),p=b[i],k=type(p),pawn=k==='p',h=pawn||b[j]?0:s.h+1
+ if(pawn&&j===s.ep)b[j-8*t]=''
+ b[j]=prom?(t===1?prom.toUpperCase():prom):p;b[i]=''
+ if(k==='k'){
+ c=c.replace(t===1?/[KQ]/g:/[kq]/g,'')
+ if(Math.abs(i-j)===2){let a=j>i?i+3:i-4;b[(i+j)/2]=b[a];b[a]=''}
+ }
+ for(let z of [i,j])if(z===0||z===7||z===56||z===63)c=c.replace(({0:'Q',7:'K',56:'q',63:'k'})[z],'')
+ return {b,t:-t,c,ep:pawn&&Math.abs(i-j)===16?(i+j)/2:-1,h}
+}
+function moves(s){
+ let {b,t}=s,out=[]
+ for(let i=0;i<64;i++){
+ if(side(b[i])!==t)continue
+ let k=type(b[i])
+ function add(j){
+ for(let prom of k==='p'&&(rank(j)===7||!rank(j))?['q','r','b','n']:['']){
+ let m={i,j,prom};if(!check(play(s,m),t))out.push(m)
+ }}
+ if(k==='p'){
+ let j=i+8*t
+ if(!b[j]){add(j);if(rank(i)===(t===1?1:6)&&!b[j+8*t])add(j+8*t)}
+ for(let x of [-1,1]){j=step(i,x,t);if(j>=0&&(side(b[j])===-t||j===s.ep))add(j)}
+ continue}
+ for(let [x,y] of k==='n'?horse:k==='b'?diag:k==='r'?straight:all){
+ for(let j=step(i,x,y);j>=0&&side(b[j])!==t;j=step(j,x,y)){
+ add(j);if(b[j]||k==='k'||k==='n')break
+ }}
+ if(k==='k'&&s.c&&!check(s))for(let d of [1,-1]){
+ let right=d===1?'K':'Q'
+ if(s.c.includes(t===1?right:right.toLowerCase())&&!b[i+d]&&!b[i+2*d]&&(d===1||!b[i-3])&&!check(play(s,{i,j:i+d}),t))add(i+2*d)
+ }
+ }
+ return out
+}
+const code=m=>sq(m.i)+sq(m.j)+m.prom,captured=(s,m)=>s.b[m.j]||(type(s.b[m.i])==='p'&&m.j===s.ep?'p':'')
+const key=s=>s.b.map(p=>p||'.').join('')+s.t+s.c+(s.ep>=0&&moves(s).some(m=>m.j===s.ep&&type(s.b[m.i])==='p')?s.ep:'')
+function outcome(hist,ms){
+ let s=hist.at(-1),pieces=s.b.filter(p=>p&&type(p)!=='k')
+ if(!ms.length)return check(s)?'Checkmate · '+(s.t===1?'Black':'White')+' wins':'Stalemate · draw'
+ if(!pieces.length||pieces.length===1&&/[bn]/i.test(pieces[0])||pieces.every(p=>type(p)==='b')&&new Set(s.b.flatMap((p,i)=>type(p)==='b'?[(file(i)+rank(i))%2]:[])).size===1)return 'Draw · insufficient material'
+ if(s.h>=100)return 'Draw · fifty-move rule'
+ let id=key(s);if(hist.filter(z=>key(z)===id).length>=3)return 'Draw · repeated position'
+ return ''
+}
+function notation(s,m){
+ let p=type(s.b[m.i]),take=captured(s,m),z=play(s,m),amb=moves(s).filter(a=>a.j===m.j&&a.i!==m.i&&s.b[a.i]===s.b[m.i])
+ let extra=!amb.length?'':!amb.some(a=>file(a.i)===file(m.i))?sq(m.i)[0]:!amb.some(a=>rank(a.i)===rank(m.i))?sq(m.i)[1]:sq(m.i)
+ return (p==='k'&&Math.abs(m.i-m.j)===2?(m.i<m.j?'O-O':'O-O-O'):(p==='p'?(take?sq(m.i)[0]:''):p.toUpperCase()+extra)+(take?'x':'')+sq(m.j)+(m.prom?'='+m.prom.toUpperCase():''))+(check(z)?moves(z).length?'+':'#':'')
+}
+function evaluate(s){
+ return s.b.reduce((v,p,i)=>{
+ if(!p)return v
+ let k=type(p),centre=7-Math.abs(file(i)-3.5)-Math.abs(rank(i)-3.5)
+ return v+side(p)*(value[k]+(k==='k'?-centre*3:k==='p'?centre*3+2*(side(p)>0?rank(i):7-rank(i)):centre*5))
+ },0)*s.t
+}
+function score(s,d,a=-1e6,b=1e6){
+ if(!d&&!check(s))return evaluate(s)
+ let ms=moves(s)
+ if(!ms.length)return check(s)?-90000-d:0
+ if(!d)return evaluate(s)
+ ms.sort((x,y)=>Number(!!s.b[y.j])-Number(!!s.b[x.j]))
+ for(let m of ms){a=Math.max(a,-score(play(s,m),d-1,-b,-a));if(a>=b)break}
+ return a
+}
+function choose(s,level){
+ let ms=moves(s),best=-Infinity,move
+ for(let m of ms){
+ let n=play(s,m),v=-score(n,level)+Math.random()*(level===0?220:level===1?20:4)
+ if(v>best){best=v;move=m}
+ }
+ return move
+}
+
+return {position,moves,play,check,king,choose,outcome,notation,captured,code,sq,side,type,nameOf};
+})();
+const BrainChessPieces=(()=>{
+const shapes={
+p:'M18 38Q18 31 25 25A10 10 0 1 1 39 25Q46 31 46 38L50 47H14Z',
+r:'M17 47L20 26L13 21V9H21V15H28V9H36V15H43V9H51V21L44 26L47 47Z M20 26H44',
+b:'M15 47Q24 40 21 35Q10 24 32 9Q54 24 43 35Q40 40 49 47Z M21 35H43M37 17L28 28',
+n:'M13 47Q15 38 29 28L18 33L10 27L21 11L19 5L29 10Q54 8 50 47Z M23 18L25 18M35 16Q45 23 44 37',
+q:'M19 47L10 18L23 29L24 13L32 27L40 13L41 29L54 18L45 47Z M18 40H46',
+k:'M18 47Q19 42 14 34C3 15 23 14 32 25C41 14 61 15 50 34Q45 42 46 47Z M32 6V35M25 12H39M17 39Q32 33 47 39'
+}
+return shapes;
+})();
+let chessVisit=null,chessGame=null,chessSerial=0,nextChess=boot+165000,chessPiecePaths=null;
+function newBrainChessGame(){return {id:++chessSerial,hist:[BrainChess.position()],log:[],last:null,result:"",captured:[]}}
+function currentChess(){return chessGame.hist[chessGame.hist.length-1]}
+function chessActive(){return chessVisit!==null}
+function startChess(now,forced=false){
+ if(chessVisit)return false;
+ if(now<callUntil||monitors.some(m=>m.mode==="cuckoo"&&(m.demoCallAt||now<m.cuckooUntil)))return false;
+ if(!forced&&(!monitors.every(m=>m.auto)||monitors.some(m=>m.game||m.mode==="cuckoo")||synthSources.size))return false;
+ if(!chessGame||chessGame.result)chessGame=newBrainChessGame();
+ const saved=monitors.map(m=>({mode:m.mode,index:m.index,since:m.since,auto:m.auto,game:m.game,acc:m.acc,ending:m.ending,camera:m.camera,cuckooUntil:m.cuckooUntil,cuckooStart:m.cuckooStart,cuckooCount:m.cuckooCount,demoCallAt:m.demoCallAt}));
+ chessVisit={start:now,until:now+55000,next:now+1900,saved,manual,finish:0};
+ manual=false;held.clear();stopSynth();
+ for(let m of monitors){m.mode="chess";m.since=now;m.game=null;m.demoCallAt=0;m.cuckooUntil=0;m.cuckooStart=0}
+ updateButtons();playEffect("switch",.55);announce("INTER-PROCESSOR CHESS · WHITE A v BLACK B · GAME "+chessGame.id);return true;
+}
+function endChess(now){
+ if(!chessVisit)return;
+ const visit=chessVisit,elapsed=now-visit.start;chessVisit=null;stopSynth();
+ for(let m of monitors){Object.assign(m,visit.saved[m.i]);m.since+=elapsed;if(m.ending!==null)m.ending+=elapsed;if(m.demoCallAt)m.demoCallAt+=elapsed}
+ manual=visit.manual;held.clear();nextChess=now+180000+Math.random()*120000;
+ updateButtons();announce("CHESS SESSION "+(chessGame.result?"COMPLETE":"PAUSED · GAME WILL RESUME")+" · EXHIBITION RESUMED");
+}
+function toggleChess(){let now=performance.now();if(chessVisit)endChess(now);else if(!startChess(now,true))announce("CHESS · WAIT FOR THE CUCKOO TO FINISH")}
+function chessThinkSide(){return chessGame&&!chessGame.result?(currentChess().t===1?0:1):-1}
+function tickChess(now){
+ if(!chessVisit){if(now>=nextChess)startChess(now);return}
+ if(chessVisit.finish&&now>=chessVisit.finish||now>=chessVisit.until){endChess(now);return}
+ if(chessGame.result||now<chessVisit.next||now<callUntil)return;
+ let state=currentChess(),player=state.t===1?0:1,m=BrainChess.choose(state,1);
+ if(!m){chessGame.result=BrainChess.outcome(chessGame.hist,[]);chessVisit.finish=now+6500;return}
+ let cap=BrainChess.captured(state,m),san=BrainChess.notation(state,m),next=BrainChess.play(state,m);
+ chessGame.last={...m,player};chessGame.log.push(san);chessGame.hist.push(next);
+ if(cap)chessGame.captured.push({player,piece:cap});
+ chessGame.result=BrainChess.outcome(chessGame.hist,BrainChess.moves(next));
+ // Voice of the moving player; sometimes the opponent protests a capture.
+ if(synthReady()&&now>=callUntil){
+   const question=makeMachineVoice("answer",player),protest=cap&&Math.random()<.65?makeMachineVoice("grumble",1-player):null,base=voiceCtx.currentTime+.06;
+   playSynth(question,player,.3,0,true,base);
+   if(protest)playSynth(protest,1-player,.31,question.length/synthRate+.32,true,base);
+ }
+ chessVisit.next=now+2600+Math.random()*1600;
+ if(chessGame.result){chessVisit.finish=now+7000;chessVisit.until=Math.max(chessVisit.until,chessVisit.finish)}
+}
+function chessBoardSquare(view,z){return view?z^7:z^56}
+function drawBrainChessPiece(c,p,x,y,size){
+ if(!p)return;
+ let k=BrainChess.type(p),w=BrainChess.side(p)>0;
+ if(typeof Path2D!=="function"){text(c,({K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"})[p],x+size/2,y+size*.78,w?"#fff8de":"#142c35",size*.83,"center",600,"Segoe UI Symbol,serif");return}
+ if(!chessPiecePaths){chessPiecePaths={};for(let [key,v] of Object.entries(BrainChessPieces))chessPiecePaths[key]=new Path2D(v);chessPiecePaths.base=new Path2D("M16 47H48L53 55H11Z");chessPiecePaths.accent={};for(let key of Object.keys(BrainChessPieces))chessPiecePaths.accent[key]=new Path2D(({b:"M37 17L28 28",n:"M23 18H25",r:"M21 26H43",k:"M19 39Q32 34 45 39"})[key]||"M20 42H44")}
+ c.save();c.translate(x+2,y+2);c.scale((size-4)/64,(size-4)/64);
+ c.fillStyle=w?"#fffcf1":"#142c35";c.strokeStyle=w?"#192f35":"#091c24";c.lineWidth=2.5;c.lineJoin="round";c.lineCap="round";
+ c.fill(chessPiecePaths[k]);c.stroke(chessPiecePaths[k]);c.fill(chessPiecePaths.base);c.stroke(chessPiecePaths.base);
+ if(k==="q"||k==="b"){for(let [px,py] of k==="q"?[[10,17],[24,12],[40,12],[54,17]]:[[32,8]]){c.beginPath();c.arc(px,py,3,0,TAU);c.fill();c.stroke()}}
+ if(!w){c.strokeStyle="#9abaa9";c.lineWidth=2;c.stroke(chessPiecePaths.accent[k])}
+ c.restore();
+}
+function drawBrainChess(c,m,now){
+ const game=chessGame,s=currentChess(),view=m.i,player=view?"BLACK":"WHITE",turn=s.t===1?"WHITE":"BLACK",turnSide=s.t===1?0:1;
+ c.save();c.setTransform(1,0,0,1,0,0);c.scale(c.canvas.width/800,c.canvas.height/600);
+ rect(c,0,0,800,600,"#112930");
+ text(c,"INTER-PROCESSOR CHESS",26,34,"#e3d4a8",22,"left",700);
+ text(c,"PLAYER "+(view?"B":"A")+" / "+player,774,34,"#bdc9bd",15,"right",700);
+ line(c,26,49,774,49,"#aa9767",1);
+ const bx=44,by=95,u=54,sz=u*8,light="#efe1c1",dark="#729089";
+ rect(c,bx-5,by-5,sz+10,sz+10,"#b99a59");
+ const check=BrainChess.check(s)?BrainChess.king(s.b,s.t):-1;
+ for(let z=0;z<64;z++){
+   let i=chessBoardSquare(view,z),f=z%8,r=z>>3,x=bx+f*u,y=by+r*u,piece=s.b[i],isLast=game.last&&(i===game.last.i||i===game.last.j);
+   rect(c,x,y,u,u,(f+r)%2?dark:light);
+   if(isLast){rect(c,x+2,y+2,u-4,u-4,"#d7ad56");rect(c,x+4,y+4,u-8,u-8,(f+r)%2?"#a49d60":"#ead398")}
+   if(check===i)rect(c,x+2,y+2,u-4,u-4,"#c77955");
+   drawBrainChessPiece(c,piece,x,y,u);
+ }
+ for(let n=0;n<8;n++){text(c,String(view?n+1:8-n),31,by+n*u+33,"#d5bc81",15,"center",700);text(c,"abcdefgh"[view?7-n:n],bx+n*u+u/2,by+sz+18,"#d5bc81",15,"center",700)}
+ rect(c,507,95,260,432,"#162f36","#8e845f");
+ text(c,"GAME "+String(game.id).padStart(2,"0"),526,123,"#d5bc81",17,"left",700);
+ const active=turnSide===view;
+ rect(c,526,143,13,13,game.result?"#a29a83":active?"#eac477":"#4b6966");
+ text(c,game.result?"COMPLETE":active?"ANALYSING":"LISTENING",549,155,active?"#ffda92":"#a5c4bb",19,"left",700);
+ text(c,game.result?"GAME OVER":turn+" TO MOVE",526,183,"#f4ecd3",17,"left",600);
+ if(check>=0&&!game.result)text(c,"KING IN CHECK",526,207,"#f2aa8a",14,"left",700);
+ line(c,526,220,749,220,"#526e6b",1);
+ text(c,"MOVE",526,244,"#9cbab2",14);text(c,"WHITE",596,244,"#d5bc81",14);text(c,"BLACK",687,244,"#d5bc81",14);
+ const full=Math.ceil(game.log.length/2),first=Math.max(0,full-9);
+ for(let i=first;i<full;i++){let y=267+(i-first)*22;let newRow=i===full-1; text(c,(i+1)+".",526,y,newRow?"#f4d08e":"#a3b9b0",16);text(c,game.log[2*i]||"—",596,y,"#fff1ce",16);text(c,game.log[2*i+1]||"—",687,y,"#bfd7d0",16)}
+ if(game.result){rect(c,526,467,224,44,"#364632");let parts=game.result.split(" · ");text(c,parts[0],638,484,"#e6d8a9",16,"center",700);text(c,parts[1]||"",638,503,"#e6d8a9",13,"center",600)}
+ else{text(c,"CAPTURES  A:"+game.captured.filter(v=>v.player===0).length+"   B:"+game.captured.filter(v=>v.player===1).length,526,508,"#b8cec2",13)}
+ line(c,26,556,774,556,"#aa9767",1);text(c,"ASTRAL CHESS ENGINE / LIVE SELF-PLAY",26,580,"#a5bdb4",13);text(c,"H · RETURN TO DEMO",774,580,"#d5bc81",13,"right");
+ c.restore();
+}
+
 function updateMonitorLamps(now){
  if(now-lastLampUpdate<55)return;lastLampUpdate=now;
  let state={active:false,side:-1,count:0};
@@ -291,11 +497,12 @@ function updateMonitorLamps(now){
  else if(voiceTurns.length)voiceTurns=[];
  for(let m of monitors){
    const bank=document.querySelector("#unit"+(m.i?"B":"A")+" .monitorlamps");
-   bank.classList.toggle("speaking",state.active&&state.side===m.i);
-   bank.classList.toggle("listening",state.active&&state.side!==m.i);
+   const thinking=chessVisit&&!state.active&&chessThinkSide()===m.i;
+   bank.classList.toggle("speaking",state.active&&state.side===m.i||!!thinking);
+   bank.classList.toggle("listening",state.active&&state.side!==m.i||!!(chessVisit&&!state.active&&!thinking));
    bank.querySelectorAll("i").forEach((lamp,j)=>{
       const index=m.i?5-j:j;
-      const lit=state.active?(state.side===m.i?index<state.count:index===0):phaseLight(j,now,m.i);
+      const lit=state.active?(state.side===m.i?index<state.count:index===0):chessVisit?(thinking?index===Math.floor(now/170)%6||index===(Math.floor(now/170)+1)%6:index===0):phaseLight(j,now,m.i);
       lamp.classList.toggle("on",lit);
    });
  }
@@ -303,6 +510,7 @@ function updateMonitorLamps(now){
 
 function machineTalk(now){
  if(!synthReady()){if(synthSources.size)stopSynth();return}
+ if(chessVisit)return; // chess has its own speech turns
  if(now<callUntil||synthSources.size)return; // leave the cuckoo and previous utterance room to finish
  if(now>=nextGrumble&&brainState==="overload"){
   nextGrumble=now+between(28000,52000);nextExchange=Math.max(nextExchange,now+10000);playSynth(makeMachineVoice("grumble",0),(monitors.find(m=>m.mode==="overload")?.i??0),.31,0,true);return
@@ -322,14 +530,14 @@ function stopSounds(){stopSynth();stopPhaseBeds();if(ambientLoop){ambientLoop.pa
 function hourCallCount(date=new Date()){return date.getHours()%12||12}
 function cuckoo(count=hourCallCount(),visual=true){let start=performance.now();if(start<callUntil)return false;stopSynth();let shown=visual&&monitors.some(m=>m.mode==="cuckoo"),lead=shown?1200:0,total=shown?lead+count*1550+1150:count*1550;callUntil=start+total;if(shown)for(let m of monitors)if(m.mode==="cuckoo"){m.cuckooStart=start;m.cuckooUntil=start+total;m.cuckooCount=count;m.demoCallAt=0}updateButtons();if(sound&&!nightNow())for(let i=0;i<count;i++){let t=setTimeout(()=>{pendingCalls=pendingCalls.filter(x=>x!==t);playEffect("cuckoo",.95)},lead+i*1550);pendingCalls.push(t)}return true}
 function initGame(m){m.acc=0;m.ending=null;m.camera=null;if(m.mode==="lander"){let site=LanderPhysics.sites[m.i%LanderPhysics.sites.length];m.game=LanderPhysics.newFlight(site);m.game.state="flight";m.game.auto=true}else if(m.mode==="patrol"){m.game=PatrolPhysics.makeGame("standard",20261223+m.i);m.game.mode="playing"}else m.game=null}
-function setMode(m,mode,manualChoice=false){if(!modes[mode])return;if(m.i===target)manual=false;m.mode=mode;m.index=playlist.indexOf(mode);m.since=performance.now();if(manualChoice)m.auto=false;initGame(m);m.cuckooUntil=0;m.cuckooStart=0;m.demoCallAt=mode==="cuckoo"&&!manualChoice&&m.auto?performance.now()+950:0;updateButtons();if(performance.now()-lastSwitch>650){playEffect("switch",.55);lastSwitch=performance.now()}announce("MONITOR "+(m.i?"B":"A")+" · "+modes[mode][0]+(m.auto?" · AUTO":" · HELD"))}
+function setMode(m,mode,manualChoice=false){if(!modes[mode])return;if(mode==="chess"){toggleChess();return}if(chessVisit&&manualChoice)endChess(performance.now());if(m.i===target)manual=false;m.mode=mode;m.index=playlist.indexOf(mode);m.since=performance.now();if(manualChoice)m.auto=false;initGame(m);m.cuckooUntil=0;m.cuckooStart=0;m.demoCallAt=mode==="cuckoo"&&!manualChoice&&m.auto?performance.now()+950:0;updateButtons();if(performance.now()-lastSwitch>650){playEffect("switch",.55);lastSwitch=performance.now()}announce("MONITOR "+(m.i?"B":"A")+" · "+modes[mode][0]+(m.auto?" · AUTO":" · HELD"))}
 function groupFor(mode){return groups.findIndex(g=>g.names.includes(mode))}
 function selectGroup(g){let m=monitors[target],i=g.names.indexOf(m.mode);setMode(m,g.names[(i+1)%g.names.length],true);held.clear()}
-function toggleAuto(){auto=!(monitors[0].auto&&monitors[1].auto);for(let m of monitors){m.auto=auto;m.since=performance.now()}manual=false;held.clear();syncAmbient();if(!auto){stopSynth();stopPhaseBeds()}else if(sound)unlockSynth();updateButtons();playEffect("switch");announce(auto?"EXHIBITION RUNNING · Both screens cycle independently":"EXHIBITION HELD · Select a program for each monitor")}
+function toggleAuto(){if(chessVisit)endChess(performance.now());auto=!(monitors[0].auto&&monitors[1].auto);for(let m of monitors){m.auto=auto;m.since=performance.now()}manual=false;held.clear();syncAmbient();if(!auto){stopSynth();stopPhaseBeds()}else if(sound)unlockSynth();updateButtons();playEffect("switch");announce(auto?"EXHIBITION RUNNING · Both screens cycle independently":"EXHIBITION HELD · Select a program for each monitor")}
 function toggleSound(){sound=!sound;if(!sound)stopSounds();else{unlockSynth();syncAmbient();playEffect("switch")}updateButtons();announce(sound?(nightNow()?"SOUND ENABLED · Night mode suppresses effects":"SOUND ENABLED"):"SOUND MUTED")}
 function toggleNight(){nightOverride=!nightNow();if(nightOverride)stopSounds();else if(sound)unlockSynth();applyNight();announce(nightOverride?"NIGHT MODE · Dimmed and silent":"NIGHT MODE OVERRIDE · Bright")}
-function toggleManual(){let m=monitors[target];if(!["lander","patrol"].includes(m.mode)){announce("Select Lunar Lander or Asteroid Patrol first");return}manual=!manual;m.auto=false;if(manual&&((m.mode==="lander"&&m.game.state==="done")||(m.mode==="patrol"&&m.game.mode!=="playing")))initGame(m);held.clear();updateButtons();announce(manual?"MANUAL PILOT · Arrow keys / Space · M returns to auto":"AUTOMATIC PILOT ACTIVE")}
-function doCuckoo(){if(performance.now()<callUntil){announce("CUCKOO CLOCK · Strike already in progress");return}let m=monitors[target],n=hourCallCount();if(m.mode!=="cuckoo")setMode(m,"cuckoo",true);else m.auto=false;cuckoo(n);announce("CUCKOO CLOCK · "+n+" "+(n===1?"call":"calls")+" for the current hour"+(!sound?" (sound muted)":""))}
+function toggleManual(){if(chessVisit)endChess(performance.now());let m=monitors[target];if(!["lander","patrol"].includes(m.mode)){announce("Select Lunar Lander or Asteroid Patrol first");return}manual=!manual;m.auto=false;if(manual&&((m.mode==="lander"&&m.game.state==="done")||(m.mode==="patrol"&&m.game.mode!=="playing")))initGame(m);held.clear();updateButtons();announce(manual?"MANUAL PILOT · Arrow keys / Space · M returns to auto":"AUTOMATIC PILOT ACTIVE")}
+function doCuckoo(){if(chessVisit)endChess(performance.now());if(performance.now()<callUntil){announce("CUCKOO CLOCK · Strike already in progress");return}let m=monitors[target],n=hourCallCount();if(m.mode!=="cuckoo")setMode(m,"cuckoo",true);else m.auto=false;cuckoo(n);announce("CUCKOO CLOCK · "+n+" "+(n===1?"call":"calls")+" for the current hour"+(!sound?" (sound muted)":""))}
 async function full(){try{if(!document.fullscreenElement)await $("viewport").requestFullscreen();else await document.exitFullscreen()}catch{announce("Full screen unavailable here · Try your browser's F11 key")}}
 document.addEventListener("fullscreenchange",()=>{fit();updateButtons()});
 function applyNight(){let state=nightNow();$("panel").classList.toggle("night",state);if(state&&!prevNight)stopSounds();prevNight=state;syncAmbient();updateButtons()}
@@ -343,7 +551,7 @@ for(let k of Object.keys(defaults)){let e=$(k);if(typeof defaults[k]==="boolean"
 $("restore").onclick=()=>{settings={...defaults};nightOverride=null;for(let [k,v] of Object.entries(settings)){if(typeof v==="boolean")$(k).checked=v;else $(k).value=v}storeSettings();for(let a of activeSounds)a.volume=clamp(settings.volume/100*(a.astralScale??1),0,1);if(ambientLoop)ambientLoop.volume=clamp(settings.volume/100*brainProfiles[brainState].compute,0,1);if(voiceGain)voiceGain.gain.value=clamp(settings.volume/100,0,1);applyNight();announce("DEFAULT SETTINGS RESTORED")};
 $("download").onclick=()=>{const clean=document.documentElement.cloneNode(true);clean.querySelector("#modal").hidden=true;clean.querySelector("#panel").removeAttribute("style");clean.querySelector("#panel").classList.remove("night");let blob=new Blob(["<!doctype html>\n"+clean.outerHTML],{type:"text/html"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Astral-Automatic-Brain-AB01.html";a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);announce("OFFLINE COPY SAVED · Open the HTML file in your browser")};
 // Code executes on every page load; the downloaded copy regenerates live controls and canvas frames.
-window.addEventListener("keydown",e=>{if(!$("modal").hidden){if(e.key==="Escape")$("modal").hidden=true;return}if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;let k=e.key.toLowerCase();if(["arrowleft","arrowright","arrowup","arrowdown"," "].includes(k)){if(manual){held.add(k);e.preventDefault()}return}if(e.repeat)return;let g=groups.find(g=>g.key===k);if(g){e.preventDefault();selectGroup(g);return}let keyActions={a:toggleAuto,s:toggleSound,n:toggleNight,f:full,m:toggleManual,c:doCuckoo,l:()=>setTarget(0),r:()=>setTarget(1),"?":()=>showModal("help")};if(keyActions[k]){e.preventDefault();keyActions[k]()}});
+window.addEventListener("keydown",e=>{if(!$("modal").hidden){if(e.key==="Escape")$("modal").hidden=true;return}if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;let k=e.key.toLowerCase();if(["arrowleft","arrowright","arrowup","arrowdown"," "].includes(k)){if(manual){held.add(k);e.preventDefault()}return}if(e.repeat)return;let g=groups.find(g=>g.key===k);if(g){e.preventDefault();selectGroup(g);return}let keyActions={a:toggleAuto,s:toggleSound,n:toggleNight,f:full,m:toggleManual,c:doCuckoo,h:toggleChess,l:()=>setTarget(0),r:()=>setTarget(1),"?":()=>showModal("help")};if(keyActions[k]){e.preventDefault();keyActions[k]()}});
 document.addEventListener("visibilitychange",()=>{syncAmbient();if(document.hidden){stopSynth();stopPhaseBeds()}else if(sound)unlockSynth()});window.addEventListener("keyup",e=>held.delete(e.key.toLowerCase()));window.addEventListener("blur",()=>held.clear());
 function line(c,x1,y1,x2,y2,col,width=1.5){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=col;c.lineWidth=width;c.stroke()}
 function poly(c,pts,col,width=1.5,close=false){if(!pts.length)return;c.beginPath();c.moveTo(...pts[0]);for(let p of pts.slice(1))c.lineTo(...p);if(close)c.closePath();c.strokeStyle=col;c.lineWidth=width;c.stroke()}
@@ -514,11 +722,12 @@ function updateGame(m,dt,now){if(!m.game)return;let pilot=manual&&m.i===target;m
 function lander(c,p,m,t){let s=m.game,site=LanderPhysics.sites[m.i%LanderPhysics.sites.length],pad=site.pad,alt=LanderPhysics.radar(s,site),center=(pad[0]+pad[1])/2,span=Math.abs(s.x-center),scale=Math.min(4.4,686/Math.max(195,span+130,alt*1.75+110));let wanted={x:(s.x+center)/2,k:scale};if(!m.camera)m.camera=wanted;else{m.camera.x=lerp(m.camera.x,wanted.x,.06);m.camera.k=lerp(m.camera.k,wanted.k,.06)}let X=x=>400+(x-m.camera.x)*m.camera.k,Y=y=>450-(y-pad[2])*m.camera.k;header(c,p,"LUNAR DESCENT TRAINER",manual&&m.i===target?"MANUAL":"AUTOMATIC PILOT");c.save();c.beginPath();c.rect(22,58,756,490);c.clip();for(let i=0;i<54;i++)rect(c,30+740*random(i*3),70+250*random(i*3+1),i%8===0?2:1,1,p.faint);poly(c,site.terrain.map(([x,y])=>[X(x),Y(y)]),p.dim,2);line(c,X(pad[0]),Y(pad[2])+2,X(pad[1]),Y(pad[2])+2,p.hot,4);for(let x of [pad[0],pad[1]])line(c,X(x),Y(pad[2])-12,X(x),Y(pad[2])+10,p.ink,2);let pt=(x,y)=>{let v=LanderPhysics.point(s,x,y);return [X(v[0]),Y(v[1])]};poly(c,[pt(-5,-2),pt(-5,3),pt(-2,7),pt(2,7),pt(5,3),pt(5,-2)],p.ink,2.7,true);for(let sign of [-1,1]){poly(c,[pt(sign*3,-2),pt(sign*5,-5.5),pt(sign*7,-5.5)],p.hot,2);line(c,...pt(sign*4,2),...pt(sign*6,4),p.ink,2)}if(s.power>.01){poly(c,[pt(-2,-3),pt(0,-5-s.power*(11+4*Math.sin(t*25))),pt(2,-3)],"#e6b56c",2.6)}if(s.state==="done")text(c,s.result.good?"LANDING CONFIRMED":"CONTACT · RESETTING",400,303,p.hot,25,"center",700);c.restore();text(c,"ALT "+alt.toFixed(1)+" m",35,81,p.ink,17);text(c,"V/S "+s.vy.toFixed(1)+" m/s",765,81,p.ink,17,"right");footer(c,p,"FUEL "+Math.round(s.fuel)+" kg","H/S "+s.vx.toFixed(1)+" m/s")}
 function patrol(c,p,m){let s=m.game;header(c,p,"ASTEROID PATROL","SECTOR "+s.sector+"/3 · "+(manual&&m.i===target?"MANUAL":"AUTO ESCORT"));c.save();c.beginPath();c.rect(26,67,748,420);c.clip();c.translate(26,67);c.scale(748/PatrolPhysics.W,420/PatrolPhysics.H);for(let l of PatrolPhysics.scene(s,false)){let col=l.ink==="courier"?"#c6e6e0":l.ink==="salvage"?"#b8f0b8":l.ink==="pulse"?"#ffdb9c":p.ink;c.globalAlpha=l.intensity;line(c,l.x0,l.y0,l.x1,l.y1,col,1.65)}c.globalAlpha=1;c.restore();text(c,"COURIER "+Math.round(s.courier.hull)+"%",32,515,p.ink,16);text(c,"SHIELD "+Math.round(s.ship.shield)+"%",400,515,p.ink,16,"center");text(c,"ENERGY "+Math.round(s.ship.energy)+"%",766,515,p.ink,16,"right");rect(c,32,531,734,7,p.faint);rect(c,32,531,734*s.progress,7,p.ink);if(s.mode!=="playing")text(c,s.mode==="won"?"MISSION COMPLETE":"MISSION LOST",400,293,p.hot,26,"center",700);footer(c,p,"SCORE "+String(s.score).padStart(5,"0"),"CLEARED "+s.cleared)}
 function bootScreen(c,p,t,m){text(c,"ASTRAL AUTOMATIC BRAIN",400,208,p.ink,26,"center",700);text(c,"MONITOR "+(m.i?"B":"A")+" · INITIALISING",400,246,p.dim,18,"center");let names=["GRAPHICS ENGINE","CONTROL INTERFACE","CHRONOMETER","PROGRAM MEMORY"];for(let i=0;i<names.length;i++){text(c,names[i],155,300+i*30,p.dim,17);text(c,t>.35+i*.35?"OK":"···",640,300+i*30,p.ink,17,"right")}rect(c,155,441,490,9,p.faint);rect(c,155,441,490*clamp(t/2,0,1),9,p.ink)}
-function draw(m,now,date){if(m.cuckooArt&&(m.mode!=="cuckoo"||now-boot<2000))m.cuckooArt.svg.style.display="none";let c=m.ctx,mode=m.mode,p=palettes[settings.phosphor==="native"?modes[mode][2]:settings.phosphor]||palettes.green,t=Math.max(0,(now-m.since)/1000);c.setTransform(1,0,0,1,0,0);rect(c,0,0,W,H,p.bg);if(settings.shift){let phase=Math.floor(now/90000)%4;c.translate([0,2,0,-2][phase],[0,0,2,0][phase])}if(now-boot<2000){bootScreen(c,p,(now-boot)/1000,m);return}switch(mode){case"matrix":case"memory":case"fault":case"standby":case"search":case"overload":matrix(c,p,t,mode);break;case"radar":radar(c,p,t);break;case"earth":earth(c,p,t);break;case"cube":cube(c,p,t);break;case"xy":case"scope":case"spectrum":waveform(c,p,t,mode);break;case"hex":hex(c,p,t);break;case"clock":case"led":case"nixie":clock(c,p,date,mode,t);break;case"cuckoo":cuckooClock(c,p,date,t,m,now);break;case"instruments":case"automotive":instruments(c,p,t,mode==="automotive");break;case"vintage":vintageTelevision(c,t);break;case"test":case"bars":testCard(c,p,t,mode==="bars");break;case"lander":lander(c,p,m,t);break;case"patrol":patrol(c,p,m);break}}
+function draw(m,now,date){if(m.cuckooArt&&(m.mode!=="cuckoo"||now-boot<2000))m.cuckooArt.svg.style.display="none";let c=m.ctx,mode=m.mode,p=palettes[settings.phosphor==="native"?modes[mode][2]:settings.phosphor]||palettes.green,t=Math.max(0,(now-m.since)/1000);c.setTransform(1,0,0,1,0,0);rect(c,0,0,W,H,p.bg);if(settings.shift){let phase=Math.floor(now/90000)%4;c.translate([0,2,0,-2][phase],[0,0,2,0][phase])}if(now-boot<2000){bootScreen(c,p,(now-boot)/1000,m);return}switch(mode){case"chess":drawBrainChess(c,m,now);break;case"matrix":case"memory":case"fault":case"standby":case"search":case"overload":matrix(c,p,t,mode);break;case"radar":radar(c,p,t);break;case"earth":earth(c,p,t);break;case"cube":cube(c,p,t);break;case"xy":case"scope":case"spectrum":waveform(c,p,t,mode);break;case"hex":hex(c,p,t);break;case"clock":case"led":case"nixie":clock(c,p,date,mode,t);break;case"cuckoo":cuckooClock(c,p,date,t,m,now);break;case"instruments":case"automotive":instruments(c,p,t,mode==="automotive");break;case"vintage":vintageTelevision(c,t);break;case"test":case"bars":testCard(c,p,t,mode==="bars");break;case"lander":lander(c,p,m,t);break;case"patrol":patrol(c,p,m);break}}
 function meter(now){let c=$("meter").getContext("2d"),t=now/1000;rect(c,0,0,312,154,"#d2cbb0");for(let j=0;j<2;j++){let x=81+150*j,y=119,r=63;for(let i=0;i<=10;i++){let a=PI*1.13+i*(PI*.74/10);line(c,x+Math.cos(a)*r,y+Math.sin(a)*r,x+Math.cos(a)*(r-(i%5===0?13:7)),y+Math.sin(a)*(r-(i%5===0?13:7)),"#47473a",i%5===0?2:1)}let a=PI*1.13+PI*.74*phaseLoad[j];line(c,x,y,x+Math.cos(a)*54,y+Math.sin(a)*54,"#a4472b",2.7);circle(c,x,y,4,"#4d4937",3);text(c,j?"B":"A",x,145,"#3c463b",19,"center",800);text(c,"LOAD",x,39,"#3c463b",13,"center",700)}}
 function tick(now){let dt=(now-last)/1000;last=now;let date=new Date(),hourKey=date.toDateString()+"-"+date.getHours();if(clockHour===null)clockHour=hourKey;else if(clockHour!==hourKey){clockHour=hourKey;if(date.getMinutes()<2&&settings.hourly){if(cuckoo(hourCallCount(date)))announce("CHRONOMETER · Hourly cuckoo")}}
- for(let m of monitors){try{if(m.auto){let duration=m.mode==="patrol"?Math.max(120,settings.dwell):m.mode==="lander"?Math.max(75,settings.dwell):settings.dwell;if(now-m.since>duration*1000&&!m.demoCallAt&&now>=m.cuckooUntil){let idx=(m.index+1)%playlist.length;if(playlist[idx]===monitors[1-m.i].mode&&!fpgaScenes.has(playlist[idx]))idx=(idx+1)%playlist.length;let inject=now>=nextDemoCuckoo&&m.mode!=="cuckoo"&&playlist[idx]!=="cuckoo"&&!monitors.some(u=>u.mode==="cuckoo");if(inject){setMode(m,"cuckoo");m.index=(idx-1+playlist.length)%playlist.length;nextDemoCuckoo=now+120000+Math.random()*80000}else if(now>=nextVintage&&m.mode!=="vintage"&&m.mode!=="cuckoo"&&playlist[idx]!=="cuckoo"&&playlist[idx]!=="vintage"&&!monitors.some(u=>u.mode==="vintage")){setMode(m,"vintage");m.index=(idx-1+playlist.length)%playlist.length;nextVintage=now+180000+Math.random()*120000}else{setMode(m,playlist[idx]);if(m.mode==="cuckoo")nextDemoCuckoo=now+120000+Math.random()*80000;if(m.mode==="vintage")nextVintage=now+180000+Math.random()*120000}}}if(m.demoCallAt&&now>=m.demoCallAt){if(m.auto&&m.mode==="cuckoo"&&now>=callUntil){let n=hourCallCount(date);cuckoo(n);announce("CUCKOO MECHANISM · "+n+" "+(n===1?"call":"calls")+" for the current hour")}else if(!m.auto||m.mode!=="cuckoo")m.demoCallAt=0}updateGame(m,dt,now);draw(m,now,date)}catch(err){console.error("Automatic Brain monitor "+(m.i?"B":"A")+" recovered from a display error",err);m.auto=false;m.mode="matrix";m.index=playlist.indexOf("matrix");m.since=now;m.game=null;announce("MONITOR "+(m.i?"B":"A")+" · "+String(err&&err.message||err).slice(0,100));updateButtons();draw(m,now,date)}}
- if(now-lastStatus>220){lastStatus=now;let tm=date.toLocaleTimeString("en-GB",{hour12:false});$("sysTime").textContent=tm;updateBrainPhase(now);$("sysState").textContent=nightNow()?"NIGHT OPERATION":brainProfiles[brainState].label;if(nightNow()!==prevNight)applyNight();for(let m of monitors){let dur=m.mode==="patrol"?Math.max(120,settings.dwell):m.mode==="lander"?Math.max(75,settings.dwell):settings.dwell;$("timer"+(m.i?"B":"A")).textContent=now<m.cuckooUntil?"STRIKING · "+Math.ceil((m.cuckooUntil-now)/1000)+"s":m.auto?"AUTO "+Math.max(0,Math.ceil(dur-(now-m.since)/1000))+"s":"PROGRAM HELD";}document.querySelectorAll(".outputlights i").forEach((x,j)=>x.classList.toggle("on",phaseLight(j,now,2)));meter(now);if(now-messageTime>9500)$("message").textContent=monitors.every(m=>m.auto)?"EXHIBITION RUNNING · L/R select monitor · 0–9 select program":"PROGRAM CONTROL · A resumes exhibition · M controls games";if(callUntil&&now>callUntil){callUntil=0;updateButtons()}syncAmbient();syncPhaseBed();machineTalk(now);if(now>nextAmbient){nextAmbient=now+6500+Math.random()*5500;if(ambientWanted()&&now>=callUntil&&brainState!=="standby"&&brainState!=="fault"){let radarOn=monitors.some(m=>m.mode==="radar");playEffect(radarOn?"radar":"compute",brainState==="overload"?.25:.14)}}}
+ tickChess(now);
+ for(let m of monitors){try{if(m.auto&&!chessVisit){let duration=m.mode==="patrol"?Math.max(120,settings.dwell):m.mode==="lander"?Math.max(75,settings.dwell):settings.dwell;if(now-m.since>duration*1000&&!m.demoCallAt&&now>=m.cuckooUntil){let idx=(m.index+1)%playlist.length;if(playlist[idx]===monitors[1-m.i].mode&&!fpgaScenes.has(playlist[idx]))idx=(idx+1)%playlist.length;let inject=now>=nextDemoCuckoo&&m.mode!=="cuckoo"&&playlist[idx]!=="cuckoo"&&!monitors.some(u=>u.mode==="cuckoo");if(inject){setMode(m,"cuckoo");m.index=(idx-1+playlist.length)%playlist.length;nextDemoCuckoo=now+120000+Math.random()*80000}else if(now>=nextVintage&&m.mode!=="vintage"&&m.mode!=="cuckoo"&&playlist[idx]!=="cuckoo"&&playlist[idx]!=="vintage"&&!monitors.some(u=>u.mode==="vintage")){setMode(m,"vintage");m.index=(idx-1+playlist.length)%playlist.length;nextVintage=now+180000+Math.random()*120000}else{setMode(m,playlist[idx]);if(m.mode==="cuckoo")nextDemoCuckoo=now+120000+Math.random()*80000;if(m.mode==="vintage")nextVintage=now+180000+Math.random()*120000}}}if(m.demoCallAt&&now>=m.demoCallAt){if(m.auto&&m.mode==="cuckoo"&&now>=callUntil){let n=hourCallCount(date);cuckoo(n);announce("CUCKOO MECHANISM · "+n+" "+(n===1?"call":"calls")+" for the current hour")}else if(!m.auto||m.mode!=="cuckoo")m.demoCallAt=0}updateGame(m,dt,now);draw(m,now,date)}catch(err){console.error("Automatic Brain monitor "+(m.i?"B":"A")+" recovered from a display error",err);m.auto=false;m.mode="matrix";m.index=playlist.indexOf("matrix");m.since=now;m.game=null;announce("MONITOR "+(m.i?"B":"A")+" · "+String(err&&err.message||err).slice(0,100));updateButtons();draw(m,now,date)}}
+ if(now-lastStatus>220){lastStatus=now;let tm=date.toLocaleTimeString("en-GB",{hour12:false});$("sysTime").textContent=tm;updateBrainPhase(now);$("sysState").textContent=nightNow()?"NIGHT OPERATION":brainProfiles[brainState].label;if(nightNow()!==prevNight)applyNight();for(let m of monitors){let dur=m.mode==="patrol"?Math.max(120,settings.dwell):m.mode==="lander"?Math.max(75,settings.dwell):settings.dwell;$("timer"+(m.i?"B":"A")).textContent=now<m.cuckooUntil?"STRIKING · "+Math.ceil((m.cuckooUntil-now)/1000)+"s":chessVisit?"CHESS "+Math.max(0,Math.ceil((chessVisit.until-now)/1000))+"s":m.auto?"AUTO "+Math.max(0,Math.ceil(dur-(now-m.since)/1000))+"s":"PROGRAM HELD";}document.querySelectorAll(".outputlights i").forEach((x,j)=>x.classList.toggle("on",phaseLight(j,now,2)));meter(now);if(now-messageTime>9500)$("message").textContent=chessVisit?"INTER-PROCESSOR CHESS · H returns to exhibition":monitors.every(m=>m.auto)?"EXHIBITION RUNNING · L/R select monitor · 0–9 select program":"PROGRAM CONTROL · A resumes exhibition · M controls games";if(callUntil&&now>callUntil){callUntil=0;updateButtons()}syncAmbient();syncPhaseBed();machineTalk(now);if(now>nextAmbient){nextAmbient=now+6500+Math.random()*5500;if(ambientWanted()&&now>=callUntil&&brainState!=="standby"&&brainState!=="fault"){let radarOn=monitors.some(m=>m.mode==="radar");playEffect(radarOn?"radar":"compute",brainState==="overload"?.25:.14)}}}
  updateMonitorLamps(now);requestAnimationFrame(tick)}
 // Stagger exhibition changes on the two screens.
 monitors[1].since=boot-settings.dwell*500;setTarget(0);applyNight();requestAnimationFrame(tick);
