@@ -10,7 +10,7 @@
 <section class="lower"><div class="bank modebank"><div class="banktitle"><span>PROGRAM SELECT</span><span class="tiny">Press again for variations · <span id="selectedText">A SELECTED</span></span></div><div id="modeButtons" class="switchgrid"></div></div><div class="bank sysbank"><div class="banktitle"><span>SYSTEM CONTROL</span><span class="tiny" id="autoLabel">EXHIBITION</span></div><div class="systemgrid">
 <button class="key auto active" data-action="auto"><kbd>A</kbd><i></i><b>AUTO DEMO</b><small>Cycle programs</small></button><button class="key active" data-action="sound"><kbd>S</kbd><i></i><b>SOUND</b><small id="soundText">Enabled</small></button><button class="key" data-action="night"><kbd>N</kbd><i></i><b>NIGHT</b><small>Auto 22–07</small></button><button class="key" data-action="full"><kbd>F</kbd><i></i><b>FULL SCREEN</b><small>TV mode</small></button><button class="key" data-action="play"><kbd>M</kbd><i></i><b>GAME PILOT</b><small id="playText">Automatic</small></button><button class="key" data-action="cuckoo"><kbd>C</kbd><i></i><b>CALL CUCKOO</b><small>Demonstrate</small></button></div></div><div class="bank meterbank"><div class="banktitle"><span>PROCESS STATUS</span><span class="tiny">LIVE</span></div><canvas id="meter" width="312" height="154" aria-label="Animated process meter"></canvas><div class="vent"></div><div class="meterlabels"><span>DISPLAY A</span><span>DISPLAY B</span></div><div class="outputlights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
 <footer class="foot"><div class="footleft"><a href="automatic-brain.html" id="back">← AUTOMATIC BRAIN PROJECT</a><button id="download">SAVE OFFLINE COPY ↓</button></div><div id="message" role="status">EXHIBITION RUNNING · Select L or R, then keys 0–9</div><div class="footright"><button id="settings">SETTINGS ⚙</button><button id="help">CONTROLS ?</button></div></footer>
-<div id="modal" hidden><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">Console controls</h2><button id="closeModal" aria-label="Close">×</button></div><div id="helpBody"><p>Connect a PC to your television by HDMI. Press <strong>F</strong> or the FULL SCREEN button; Esc returns to your desktop.</p><dl><dt>L / R</dt><dd>Choose monitor A or B; click its label to do the same.</dd><dt>1–9 / 0</dt><dd>Choose program on the selected monitor; press again to cycle variations. Selecting a program holds that monitor in its current mode.</dd><dt>A</dt><dd>Resume or pause automatic exhibition on both displays.</dd><dt>S / N</dt><dd>Toggle effects and manually override night mode. Night normally dims the panel and silences effects between 22:00 and 07:00.</dd><dt>M</dt><dd>Take manual control of the selected game; arrows turn, thrust and brake as applicable; Space fires a clearing pulse in Asteroid Patrol or thrusts in Lander. M returns to autopilot.</dd><dt>H</dt><dd>Open or close the shared inter-processor chess game. The two monitors play actual legal moves and resume unfinished games at subsequent exhibition visits.</dd><dt>C</dt><dd>Show the cuckoo clock and strike the current local hour on the selected screen (1–12 calls).</dd><dt>F</dt><dd>Full screen or exit. The browser may require a click first.</dd></dl><p>On a permanent display, use exhibition mode and the television's own power-saving schedule. A subtle shifting frame reduces static exposure but cannot prevent burn-in. Sound is enabled by default. If your browser blocks automatic audio, click the console or press any ordinary control key to start it. The SOUND button or S still toggles mute. The exhibition also periodically shows monochrome heritage television tuning signals: an illustration of the early BBC 1934 30-line circle-and-line pattern (historical reference: <a href="https://commons.wikimedia.org/wiki/File:First_TV_TestCard.svg" target="_blank" rel="noopener">Alex:D, Wikimedia Commons, public-domain geometry</a>), followed by an original Astral 405-line tuning card. Neither is presented as an official later BBC test card. The exhibition includes all six FPGA demonstration scenes: rotating Earth, activity matrix, analogue clock, digital LED clock, Nixie clock and cuckoo mechanism, alongside the other programs. In automatic exhibition, the mainframe moves through standby, normal operation, memory search, processing, overload, fault diagnosis and recovery. Its background sounds, load needles and activity lamps respond together. The occasional wordless machine conversations, bleeps and cuckoo calls continue. During a conversation the speaking monitor’s lamps glow amber in step with the voice’s measured audio envelope, while the other monitor listens. Normal activity resumes afterwards. Each cuckoo demonstration strikes the current local hour, and the display waits until the bird has retracted. Night mode suppresses all effects.</p><p>For offline use, save the single HTML file. It contains the whole console and runs locally in a modern browser. Future mobile remote and dedicated FPGA controls are not implemented here.</p></div><div id="settingsBody" hidden><label>Exhibition dwell <select id="dwell"><option value="20">20 seconds</option><option value="40" selected>40 seconds</option><option value="75">75 seconds</option><option value="120">120 seconds</option></select></label><label>Phosphor <select id="phosphor"><option value="native">Program default</option><option value="green">Green</option><option value="white">White</option><option value="amber">Amber</option></select></label><label>Effects volume <input id="volume" type="range" min="0" max="100" value="38"></label><label>Night schedule <select id="nightSchedule"><option value="auto">Automatic (22:00–07:00)</option><option value="off">Always bright</option><option value="on">Always dim</option></select></label><label><span>Hourly cuckoo</span><input type="checkbox" id="hourly" checked></label><label><span>Subtle screen shift</span><input type="checkbox" id="shift" checked></label><p>Settings are saved in this browser when local storage is available. On the hour, the clock can make its traditional call even while another program is running (sound must be enabled; night mode silences it).</p><button id="restore">Restore defaults</button></div></div></div>
+<div id="modal" hidden><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">Console controls</h2><button id="closeModal" aria-label="Close">×</button></div><div id="helpBody"><p>Connect a PC to your television by HDMI. Press <strong>F</strong> or the FULL SCREEN button; Esc returns to your desktop.</p><dl><dt>L / R</dt><dd>Choose monitor A or B; click its label to do the same.</dd><dt>1–9 / 0</dt><dd>Choose program on the selected monitor; press again to cycle variations. Selecting a program holds that monitor in its current mode.</dd><dt>A</dt><dd>Resume or pause automatic exhibition on both displays.</dd><dt>S / N</dt><dd>Toggle effects and manually override night mode. Night normally dims the panel and silences effects between 22:00 and 07:00.</dd><dt>M</dt><dd>Take manual control of the selected game; arrows turn, thrust and brake as applicable; Space fires a clearing pulse in Asteroid Patrol or thrusts in Lander. M returns to autopilot.</dd><dt>H</dt><dd>Open or close the shared inter-processor chess game. The two monitors play actual legal moves and resume unfinished games at subsequent exhibition visits.</dd><dt>C</dt><dd>Show the cuckoo clock and strike the current local hour on the selected screen (1–12 calls).</dd><dt>F</dt><dd>Full screen or exit. The browser may require a click first.</dd></dl><p>On a permanent display, use exhibition mode and the television's own power-saving schedule. A subtle shifting frame reduces static exposure but cannot prevent burn-in. Sound is enabled by default. If your browser blocks automatic audio, click the console or press any ordinary control key to start it. The SOUND button or S still toggles mute. The exhibition also periodically shows monochrome heritage television tuning signals: an illustration of the early BBC 1934 30-line circle-and-line pattern (historical reference: <a href="https://commons.wikimedia.org/wiki/File:First_TV_TestCard.svg" target="_blank" rel="noopener">Alex:D, Wikimedia Commons, public-domain geometry</a>), followed by an original Astral 405-line tuning card. Neither is presented as an official later BBC test card. The exhibition includes all six FPGA demonstration scenes: rotating Earth, activity matrix, analogue clock, digital LED clock, Nixie clock and cuckoo mechanism, alongside the other programs. In automatic exhibition, the mainframe moves through standby, normal operation, memory search, processing, overload, fault diagnosis and recovery. Its background sounds, load needles and activity lamps respond together. The occasional wordless machine conversations, bleeps and cuckoo calls continue. Very occasionally the processors hum a few bars of Harry Dacre’s <em>Daisy Bell</em>, using the public-domain <a href="https://levysheetmusic.mse.jhu.edu/collection/140/090" target="_blank" rel="noopener">1892 T.B. Harms score, Levy Collection 140.090</a>, in a new two-voice synthesized arrangement. During a conversation the speaking monitor’s lamps glow amber in step with the voice’s measured audio envelope, while the other monitor listens. Normal activity resumes afterwards. Each cuckoo demonstration strikes the current local hour, and the display waits until the bird has retracted. Night mode suppresses all effects.</p><p>For offline use, save the single HTML file. It contains the whole console and runs locally in a modern browser. Future mobile remote and dedicated FPGA controls are not implemented here.</p></div><div id="settingsBody" hidden><label>Exhibition dwell <select id="dwell"><option value="20">20 seconds</option><option value="40" selected>40 seconds</option><option value="75">75 seconds</option><option value="120">120 seconds</option></select></label><label>Phosphor <select id="phosphor"><option value="native">Program default</option><option value="green">Green</option><option value="white">White</option><option value="amber">Amber</option></select></label><label>Effects volume <input id="volume" type="range" min="0" max="100" value="38"></label><label>Night schedule <select id="nightSchedule"><option value="auto">Automatic (22:00–07:00)</option><option value="off">Always bright</option><option value="on">Always dim</option></select></label><label><span>Hourly cuckoo</span><input type="checkbox" id="hourly" checked></label><label><span>Subtle screen shift</span><input type="checkbox" id="shift" checked></label><p>Settings are saved in this browser when local storage is available. On the hour, the clock can make its traditional call even while another program is running (sound must be enabled; night mode silences it).</p><button id="restore">Restore defaults</button></div></div></div>
 </div></main><script>
 const LanderPhysics=(()=>{
 'use strict';
@@ -150,7 +150,7 @@ const fpgaScenes=new Set(["earth","matrix","clock","led","nixie","cuckoo"]);
 const defaults={dwell:40,phosphor:"native",volume:38,nightSchedule:"auto",hourly:true,shift:true};
 let settings={...defaults};try{let saved=JSON.parse(localStorage.getItem("astral-ab01-settings")||"null");if(saved&&typeof saved==="object")settings={...defaults,...saved}}catch{}
 if(![20,40,75,120].includes(+settings.dwell))settings.dwell=40;
-let target=0,auto=true,sound=true,nightOverride=null,manual=false,held=new Set(),messageTime=0,clockHour=null,callUntil=0,activeSounds=new Set(),pendingCalls=[],lastSwitch=-100,boot=performance.now(),last=boot,lastStatus=0,lastAmbient=boot,nextAmbient=boot+4000,nextDemoCuckoo=boot+45000,nextVintage=boot+105000,ambientLoop=null,ambientPending=false,ambientBlocked=false,soundStartAttempt=false,nextBleep=boot+8000,nextExchange=boot+23000,nextGrumble=boot+12000,voiceCtx=null,voiceGain=null,synthSources=new Set(),voiceTurns=[],lastLampUpdate=-100,phase=0,prevNight=false,phaseBed=null,phaseBeds=new Set(),phaseBuffers=new Map(),phaseIndex=0,phaseDue=boot+16000,brainState='normal',phaseLoad=[.43,.39],phaseRecoveryUntil=0,lastForcedPhase=null;
+let target=0,auto=true,sound=true,nightOverride=null,manual=false,held=new Set(),messageTime=0,clockHour=null,callUntil=0,activeSounds=new Set(),pendingCalls=[],lastSwitch=-100,boot=performance.now(),last=boot,lastStatus=0,lastAmbient=boot,nextAmbient=boot+4000,nextDemoCuckoo=boot+45000,nextVintage=boot+105000,ambientLoop=null,ambientPending=false,ambientBlocked=false,soundStartAttempt=false,nextBleep=boot+8000,nextExchange=boot+23000,nextHum=boot+95000+Math.random()*45000,nextGrumble=boot+12000,voiceCtx=null,voiceGain=null,synthSources=new Set(),voiceTurns=[],lastLampUpdate=-100,phase=0,prevNight=false,phaseBed=null,phaseBeds=new Set(),phaseBuffers=new Map(),phaseIndex=0,phaseDue=boot+16000,brainState='normal',phaseLoad=[.43,.39],phaseRecoveryUntil=0,lastForcedPhase=null;
 const palettes={green:{ink:"#a6f4af",dim:"#4b945f",faint:"#214e35",bg:"#07110c",hot:"#e3ffe9"},white:{ink:"#dceee7",dim:"#79938d",faint:"#334b44",bg:"#080e0e",hot:"#ffffff"},amber:{ink:"#ffd093",dim:"#b17d43",faint:"#634327",bg:"#130d08",hot:"#fff0bd"},red:{ink:"#ff7670",dim:"#913f38",faint:"#45231e",bg:"#160909",hot:"#ffc6ae"}};
 const monitors=[0,1].map((i)=>({i,canvas:$("screen"+(i?"B":"A")),ctx:$("screen"+(i?"B":"A")).getContext("2d"),mode:i?"earth":"matrix",index:i?2:0,since:boot,auto:true,game:null,acc:0,ending:null,camera:null,seed:257+i,cuckooUntil:0,cuckooStart:0,cuckooCount:1,demoCallAt:0}));
 function random(n){let x=Math.sin(n*12.9898+78.233)*43758.5453;return x-Math.floor(x)}
@@ -276,13 +276,15 @@ function voiceEnvelope(data,rate){
  return levels.map(rms=>peak>0?Math.min(1,rms/peak):0);
 }
 function voiceLampState(turns,audioTime){
- const relevant=turns.filter(v=>audioTime<v.end);
- if(!relevant.length)return {turns:relevant,active:false,side:-1,count:0};
- // The gap between the question and answer remains a listening/thinking pause.
- const speaking=relevant.find(v=>audioTime>=v.start&&audioTime<v.end);
- if(!speaking)return {turns:relevant,active:true,side:-1,count:0};
- const level=speaking.envelope[Math.min(speaking.envelope.length-1,Math.max(0,Math.floor((audioTime-speaking.start)/.04)))]||0;
- return {turns:relevant,active:true,side:speaking.side,count:level<.045?0:Math.max(1,Math.min(6,Math.ceil(Math.sqrt(level)*6)))};
+ const relevant=turns.filter(v=>audioTime<v.end),counts=[0,0],speaking=[false,false];
+ // Each channel follows its own real audio envelope, including simultaneous harmony.
+ for(let v of relevant){if(audioTime<v.start||v.side!==0&&v.side!==1)continue;
+   speaking[v.side]=true;
+   const level=v.envelope[Math.min(v.envelope.length-1,Math.max(0,Math.floor((audioTime-v.start)/.04)))]||0;
+   const count=level<.045?0:Math.max(1,Math.min(6,Math.ceil(Math.sqrt(level)*6)));
+   counts[v.side]=Math.max(counts[v.side],count);
+ }
+ return {turns:relevant,active:relevant.length>0,speaking,counts};
 }
 // College chess tutor engine, isolated to avoid collisions with console globals.
 const BrainChess=(()=>{
@@ -492,26 +494,62 @@ function drawBrainChess(c,m,now){
 
 function updateMonitorLamps(now){
  if(now-lastLampUpdate<55)return;lastLampUpdate=now;
- let state={active:false,side:-1,count:0};
+ let state={active:false,speaking:[false,false],counts:[0,0]};
  if(voiceTurns.length&&synthReady()){state=voiceLampState(voiceTurns,voiceCtx.currentTime);voiceTurns=state.turns}
  else if(voiceTurns.length)voiceTurns=[];
  for(let m of monitors){
    const bank=document.querySelector("#unit"+(m.i?"B":"A")+" .monitorlamps");
    const thinking=chessVisit&&!state.active&&chessThinkSide()===m.i;
-   bank.classList.toggle("speaking",state.active&&state.side===m.i||!!thinking);
-   bank.classList.toggle("listening",state.active&&state.side!==m.i||!!(chessVisit&&!state.active&&!thinking));
+   bank.classList.toggle("speaking",state.active&&state.speaking[m.i]||!!thinking);
+   bank.classList.toggle("listening",state.active&&!state.speaking[m.i]||!!(chessVisit&&!state.active&&!thinking));
    bank.querySelectorAll("i").forEach((lamp,j)=>{
       const index=m.i?5-j:j;
-      const lit=state.active?(state.side===m.i?index<state.count:index===0):chessVisit?(thinking?index===Math.floor(now/170)%6||index===(Math.floor(now/170)+1)%6:index===0):phaseLight(j,now,m.i);
+      const lit=state.active?(state.speaking[m.i]?index<state.counts[m.i]:index===0):chessVisit?(thinking?index===Math.floor(now/170)%6||index===(Math.floor(now/170)+1)%6:index===0):phaseLight(j,now,m.i);
       lamp.classList.toggle("on",lit);
    });
  }
+}
+
+// Harry Dacre, Daisy Bell (1892), chorus, T.B. Harms & Co., Levy Collection
+// 140.090, printed p.5. Melody transposed down an octave; independent new
+// lower harmony. The public-domain score is the source, not any recording.
+// Durations are quarter-note beats in 3/4; null denotes a rest.
+const humPhrases=[
+ {lead:[[62,3],[59,3],[55,3],[50,2],[null,1]],harmony:[[null,3],[55,3],[50,3],[47,2],[null,1]]},
+ {lead:[[52,1],[54,1],[55,1],[52,2],[55,1],[50,5],[null,1]],harmony:[[null,3],[48,2],[52,1],[47,5],[null,1]]}
+];
+function makeHummedPhrase(notes,beat,side){
+ const dur=notes.reduce((a,[,n])=>a+n,0)*beat,data=new Float32Array(Math.ceil(dur*synthRate));let cursor=0;
+ for(let [midi,beats] of notes){
+   const seconds=beats*beat,offset=Math.round(cursor*synthRate);cursor+=seconds;if(midi===null)continue;
+   const len=Math.round(seconds*synthRate),f=440*Math.pow(2,(midi-69)/12),release=Math.min(.10,seconds*.27),attack=Math.min(.065,seconds*.22);
+   let phase=0; // Soft nasal "mmm": strong fundamental and restrained nasal overtones.
+   for(let i=0;i<len&&offset+i<data.length;i++){
+      let t=i/synthRate,env=Math.max(0,Math.min(1,t/attack,(seconds-t)/release));
+      env=env*env*(3-2*env);
+      let wobble=1+(side?.005:.0035)*Math.sin(TAU*(side?4.7:5.2)*t+side*.9);
+      phase+=TAU*f*wobble/synthRate;
+      let tone=Math.sin(phase)+.29*Math.sin(2*phase)+.18*Math.sin(3*phase)+.075*Math.sin(4*phase)+.035*Math.sin(5*phase);
+      let breath=.91+.09*Math.sin(TAU*2.1*t+side*1.4);
+      data[offset+i]=tone*env*breath;
+   }
+ }
+ return normaliseSound(data,.62);
+}
+function humTogether(now){
+ let phrase=humPhrases[Math.floor(Math.random()*humPhrases.length)],leadSide=Math.random()<.5?0:1,beat=between(.44,.51);
+ let lead=makeHummedPhrase(phrase.lead,beat,leadSide),harmony=makeHummedPhrase(phrase.harmony.slice(1),beat,1-leadSide),base=voiceCtx.currentTime+.08;
+ // Both sources share one audio clock; the other processor comes in at bar two.
+ playSynth(lead,leadSide,.18,0,true,base);
+ playSynth(harmony,1-leadSide,.13,3*beat,true,base);
+ nextHum=now+between(160000,270000);nextExchange=Math.max(nextExchange,now+9000);nextBleep=Math.max(nextBleep,now+7500);
 }
 
 function machineTalk(now){
  if(!synthReady()){if(synthSources.size)stopSynth();return}
  if(chessVisit)return; // chess has its own speech turns
  if(now<callUntil||synthSources.size)return; // leave the cuckoo and previous utterance room to finish
+ if(now>=nextHum&&brainState!=="overload"&&brainState!=="fault"&&brainState!=="standby"&&!monitors.some(m=>m.mode==="cuckoo"||m.demoCallAt)&&nextDemoCuckoo>now+8000&&nextChess>now+8000){humTogether(now);return}
  if(now>=nextGrumble&&brainState==="overload"){
   nextGrumble=now+between(28000,52000);nextExchange=Math.max(nextExchange,now+10000);playSynth(makeMachineVoice("grumble",0),(monitors.find(m=>m.mode==="overload")?.i??0),.31,0,true);return
  }
